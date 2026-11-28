@@ -51,7 +51,7 @@ td:first-child{font-weight:700}
 .std .uline{position:absolute;left:4.2%;top:15.3%;width:4.2%;height:4px;border-radius:2px;background:#d4a52a}
 .std .body{top:19.5%;bottom:8.5%;gap:1.6%}
 .std .col{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*.85);min-width:0}
-.std .lead{background:linear-gradient(135deg,#dff1e8,#eaf6ef);border:1.5px solid #bfe0cf;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*1) calc(var(--u)*1.3);font-size:calc(var(--f)*1.08);line-height:1.38;font-weight:600;color:#14324a}
+.std .lead{background:linear-gradient(135deg,#dff1e8,#eaf6ef);border:1.5px solid #bfe0cf;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*1) calc(var(--u)*1.3);font-size:var(--f);line-height:1.38;font-weight:600;color:#14324a}
 .std .lead b{color:#0f7a62}
 .std .lead{display:flex;gap:calc(var(--u)*.75);align-items:flex-start}.std .lead .e{flex:0 0 auto;width:calc(var(--f)*1.9);height:calc(var(--f)*1.9);border-radius:calc(var(--f)*.55);display:flex;align-items:center;justify-content:center;font-size:calc(var(--f)*1.05);background:rgba(255,255,255,.8)}
 .std .pts{gap:calc(var(--u)*1.1)}
@@ -103,6 +103,7 @@ td:first-child{font-weight:700}
 <script>
 function over(b){ return b.scrollHeight > b.clientHeight + 2 || [...b.querySelectorAll('.cards,.road,.col,.vs,.side')].some(c => c.scrollHeight > b.clientHeight + 2); }
 /* standard deck: grow short text so the slide is filled (up to 1.4x), then size the diagram panel to the text column */
+const GROW = false;
 function grow(){
   const b = document.querySelector('.body'); if (!b || !document.body.classList.contains('std')) return;
   const col = b.querySelector('.col, .vs, .road, .cards'); if (!col) return;
@@ -112,7 +113,7 @@ function grow(){
   if (panel){ b.style.alignItems = 'flex-start'; panel.style.height = (b.clientHeight * 0.7) + 'px'; }
   const ch = () => { const t = col.getBoundingClientRect().top; return Math.max(...[...col.children].map(c => c.getBoundingClientRect().bottom)) - t; };
   let f = f0;
-  for (let i = 0; i < 14; i++){
+  for (let i = 0; i < 14 && GROW; i++){ /* text growth is off: every slide keeps the same Biomolecules-projector text size */
     const nf = f * 1.04; if (nf > f0 * cap) break;
     root.style.setProperty('--f', nf + 'px');
     if (over(b) || ch() > b.clientHeight * fill){ root.style.setProperty('--f', f + 'px'); break; }
@@ -126,7 +127,7 @@ function grow(){
     const h = Math.min(b.clientHeight * 0.82, tb.rows.length * fNow * 4.2), rh = h / tb.rows.length;
     if (h > tb.offsetHeight){ [...tb.rows].forEach(r => { r.style.height = rh + 'px'; }); if (over(b)) [...tb.rows].forEach(r => { r.style.height = ''; }); }
   }
-  if (panel){ panel.style.height = (panel.classList.contains('ncert') ? b.clientHeight : Math.min(b.clientHeight, Math.max(ch(), b.clientHeight * 0.7))) + 'px'; } /* NCERT figures get the full height */
+  if (panel){ panel.style.height = b.clientHeight + 'px'; } /* diagrams always use the full height */
 }
 function fit(){ /* shrink text until the body fits */
   const b = document.querySelector('.body'); if (!b) return; let f = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--f'));
@@ -202,7 +203,7 @@ function stdSlide(s, U){
 window.renderSlide = function(s){
   const W = innerWidth, u = W / 100 * 1.04; const large = s.kind === 'large';
   document.documentElement.style.setProperty('--u', u + 'px');
-  document.documentElement.style.setProperty('--f', (large ? u * 2.3 : u * 2.1) + 'px'); /* big, last-bench text like the Biomolecules deck */
+  document.documentElement.style.setProperty('--f', (u * 2.3) + 'px'); /* big, last-bench text like the Biomolecules deck */
   document.body.className = (large ? "std large" : "std") + " lang-" + s.lang; /* both decks use the infographic style; the large deck keeps bigger text */
   const U = s.ui, el = document.getElementById('s');
   /* photo thumbnail as the first and last slide of both decks (same as the Biomolecules deck) */
