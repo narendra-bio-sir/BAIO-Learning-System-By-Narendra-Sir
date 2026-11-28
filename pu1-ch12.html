@@ -560,6 +560,8 @@ footer{text-align:center;color:var(--ink-dim);font-size:11px;margin:22px 16px 14
 .ppt-deck-switch button{flex:1;min-width:120px;padding:9px 10px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;}
 .ppt-deck-switch button span{display:block;font-weight:500;font-size:11px;opacity:.75;margin-top:2px;}
 .ppt-deck-switch button.active{background:var(--gold);color:#111;}
+.ppt-deck-switch a.nlm{flex:1;min-width:120px;padding:9px 10px;border-radius:10px;border:1px dashed var(--gold);background:transparent;color:var(--ink);font-weight:700;font-size:13px;text-align:center;text-decoration:none;}
+.ppt-deck-switch a.nlm span{display:block;font-weight:500;font-size:11px;opacity:.75;margin-top:2px;}
 .ppt-lang-switch{display:flex;gap:6px;margin-bottom:10px;}
 .ppt-lang-switch button{flex:1;padding:8px 6px;border-radius:10px;border:1px solid var(--teal);background:transparent;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;}
 .ppt-lang-switch button.active{background:var(--teal);color:#fff;}
@@ -4020,6 +4022,9 @@ window.addEventListener('message', (e)=>{
   const d = e.data || {};
   if(d.type === 'baio-anim-height'){ const f = pptAnimFrame(); if(f && d.h > 200 && d.h < 4000) f.style.height = Math.ceil(d.h) + 'px'; }
 });
+/* Narendra Sir's NotebookLM presentation (hand-written style slides). NotebookLM can't be shown inside the app, so it opens in a new tab. */
+const PPT_NLM_URL = 'https://notebooklm.link.google/BoB41IqLxlQj';
+function pptNlmLink(){ return `<a class="nlm" href="${PPT_NLM_URL}" target="_blank" rel="noopener">✍️ NotebookLM Slides <span>hand-written style · opens ↗</span></a>`; }
 function renderClassPptAnimated(){
   document.getElementById('content').innerHTML = `<div class="setup-card">
     <h3 style="color:var(--gold);margin-bottom:8px;">Class Presentation</h3>
@@ -4027,6 +4032,7 @@ function renderClassPptAnimated(){
       <button type="button" onclick="pptSetDeck('std')">🖼️ Standard <span>${CLASS_SLIDES.length} slides</span></button>
       <button type="button" onclick="pptSetDeck('large')">🔠 Large Text · Projector <span>${CLASS_SLIDES_LARGE.length} slides</span></button>
       <button type="button" class="active" onclick="pptSetDeck('anim')">🎬 Animated <span>10 topics · step by step</span></button>
+      ${pptNlmLink()}
     </div>
     <div class="ppt-lang-switch" id="pptLangBar" role="group" aria-label="Slide language">${pptLangButtons()}</div>
     <iframe id="pptAnimFrame" title="Animated slides" src="pu1-ch12-assets/animated.html?lang=${pptLang}&v=1" allow="fullscreen; autoplay" allowfullscreen loading="eager" style="width:100%;height:760px;border:0;display:block;background:transparent;"></iframe>
@@ -4052,6 +4058,7 @@ function renderClassPpt(){
       <button type="button" class="${pptDeck==='std'?'active':''}" onclick="pptSetDeck('std')">🖼️ Standard <span>${CLASS_SLIDES.length} slides</span></button>
       <button type="button" class="${pptDeck==='large'?'active':''}" onclick="pptSetDeck('large')">🔠 Large Text · Projector <span>${CLASS_SLIDES_LARGE.length} slides</span></button>
       <button type="button" class="${pptDeck==='anim'?'active':''}" onclick="pptSetDeck('anim')">🎬 Animated <span>10 topics · step by step</span></button>
+      ${pptNlmLink()}
     </div>
     <div class="ppt-lang-switch" id="pptLangBar" role="group" aria-label="Slide language">${pptLangButtons()}</div>
     <div class="ppt-progress-track"><div class="ppt-progress-fill" id="pptProgressFill"></div></div>
