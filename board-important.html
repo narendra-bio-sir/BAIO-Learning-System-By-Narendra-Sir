@@ -108,6 +108,17 @@
 .pvw{position:relative;display:block;width:100%;margin-top:16px;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:pointer;max-height:340px}
 .pvw img{display:block;width:100%;height:auto;filter:blur(1.2px)}
 .pvw span{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;font:800 13.5px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.72);padding:10px 16px;border-radius:999px}
+.bc .wl{font:600 12px Inter,sans-serif;color:var(--ink-dim)}
+.wt{margin-top:14px;padding:14px;border-radius:16px;border:1.5px solid var(--gold);background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(212,175,55,.04))}
+.wt-h{display:flex;gap:12px;align-items:center}
+.wt-h > span:last-child b{display:block;font:700 15px 'Space Grotesk',sans-serif}.wt-h small{display:block;font-size:11.5px;color:var(--ink-dim);margin-top:2px;line-height:1.35}
+.wt-m{flex:0 0 auto;width:68px;height:68px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1406}
+.wt-m b{font:800 26px/1 Inter,sans-serif}.wt-m small{font:700 9.5px Inter,sans-serif;color:#3a2a06;margin-top:3px}
+.wt-q{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:12px}
+.wt-q div{padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+.wt-q b{display:block;font:800 15px Inter,sans-serif}.wt-q span{font-size:11.5px;color:var(--ink-dim)}
+.wt-d{margin-top:10px;font-size:12.5px;color:var(--ink-dim)}.wt-d summary{cursor:pointer;font-weight:700;color:var(--ink)}.wt-d ul{margin:8px 0 0;padding-left:18px;line-height:1.6}.wt-d a{color:var(--gold);font-weight:700}
+.wt p{font-size:12.5px;color:var(--ink-dim);margin-top:10px;line-height:1.5}
 .openbi{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:52px;border-radius:14px;text-decoration:none;font:800 16px Inter,sans-serif;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1406}
 </style>
 </head>
@@ -145,6 +156,27 @@ const cls = id => id.startsWith('pu1') ? 'I PUC' : 'II PUC', chNo = id => id.spl
 const short = id => (id.startsWith('pu1') ? 'PU-I' : 'PU-II') + ' Ch ' + chNo(id);
 const name = id => (CH[id] || {}).t || short(id), icon = id => (CH[id] || {}).i || '📌', col = id => (CH[id] || {}).c || '#c0392b';
 const pageOf = id => (CH[id] || {}).h + '#boardimp';
+/* Official board weightage per chapter: [marks out of 105 (with internal choice, 70-mark paper), questions as [1M, 2M, 3M, 5M], teaching hours].
+   Source: KSEAB 2026-27 Blue Print — I PUC Biology (36) and II PUC Biology (36), copies in exam-corner/*-biology-blueprint-2026-27.pdf.
+   Same figures as worksheets/data (I PUC) and exam-corner/exam-scorer-data.js (II PUC). */
+const WEIGHT = {"pu1-ch2":[4,[1,0,1,0],5],"pu1-ch3":[6,[1,1,1,0],6],"pu1-ch4":[8,[1,1,0,1],9],"pu1-ch5":[5,[0,0,0,1],6],"pu1-ch6":[4,[2,1,0,0],4],"pu1-ch8":[10,[3,1,0,1],11],"pu1-ch9":[6,[1,0,0,1],7],"pu1-ch10":[5,[0,1,1,0],6],"pu1-ch11":[6,[1,0,0,1],7],"pu1-ch12":[6,[1,0,0,1],7],"pu2-ch1":[11,[1,1,1,1],12],"pu2-ch2":[10,[2,0,1,1],11],"pu2-ch3":[6,[1,1,1,0],7],"pu2-ch4":[13,[1,1,0,2],15],"pu2-ch5":[13,[1,1,0,2],15],"pu2-ch6":[7,[2,1,1,0],8],"pu2-ch7":[11,[3,0,1,1],13],"pu2-ch8":[7,[2,1,1,0],8],"pu2-ch9":[7,[2,0,0,1],8],"pu2-ch10":[6,[1,0,0,1],7],"pu2-ch11":[6,[1,0,0,1],6],"pu2-ch12":[4,[1,0,1,0],5],"pu2-ch13":[4,[2,1,0,0],5]};
+const MK = [1, 2, 3, 5];
+const patternOf = id => { const w = WEIGHT[id]; return w ? w[1].map((n, i) => n ? n + ' × ' + MK[i] + ' mark' + (MK[i] > 1 ? 's' : '') : '').filter(Boolean) : []; };
+const weightLine = id => { const w = WEIGHT[id]; return w ? w[0] + ' marks · ' + patternOf(id).join(' + ') : ''; };
+/* question-paper design, 2026-27 (KSEAB): Part A all compulsory; Parts B, C, D answer 5 of 7 / 5 of 7 / 5 of 10 */
+const DESIGN = {
+  pu1: ['Part A · 15 MCQs + 5 fill in the blanks · all compulsory (20 marks)', 'Part B · 7 questions × 2 marks · answer any 5', 'Part C · 7 questions × 3 marks · answer any 5', 'Part D · 7 long answers (answer any 4) + 3 HOTS questions (answer any 1) × 5 marks'],
+  pu2: ['Part A · 20 questions × 1 mark · all compulsory (20 marks)', 'Part B · 7 questions × 2 marks · answer any 5', 'Part C · 7 questions × 3 marks · answer any 5', 'Part D · 10 questions × 5 marks · answer any 5']
+};
+function weightBox(id){
+  const w = WEIGHT[id]; if(!w) return '';
+  const c = id.startsWith('pu1') ? 'pu1' : 'pu2';
+  const part = ['Part A · 1 mark (MCQ / fill in the blank)', 'Part B · 2 marks (short answer)', 'Part C · 3 marks (short answer)', 'Part D · 5 marks (long answer)'];
+  return `<div class="wt"><div class="wt-h"><span class="wt-m"><b>${w[0]}</b><small>of 105 marks</small></span><span><b>📊 Board weightage &amp; paper pattern</b><small>Official KSEAB 2026-27 ${c === 'pu1' ? 'I' : 'II'} PUC Biology (36) Blue Print · ${w[2]} teaching hours</small></span></div>
+    <div class="wt-q">${w[1].map((n, i) => n ? `<div><b>${n} × ${MK[i]}M</b><span>${part[i]}</span></div>` : '').join('')}</div>
+    <p>This chapter: <b>${w[0]} marks</b> (${patternOf(id).join(' + ')}) · ${w[1].reduce((a, b) => a + b, 0)} question${w[1].reduce((a, b) => a + b, 0) > 1 ? 's' : ''} in the paper.</p>
+    <details class="wt-d"><summary>Question-paper design · 70 marks · 3 hours</summary><ul>${DESIGN[c].map(x => '<li>' + x + '</li>').join('')}</ul><p>44 questions worth 105 marks are set; students answer 35 of them for 70 marks. <a href="exam-corner/${c === 'pu1' ? 'i' : 'ii'}-puc-biology-blueprint-2026-27.pdf" target="_blank" rel="noopener">📄 Official blue print (PDF)</a></p></details></div>`;
+}
 const BP = window.BI_PAGES || {}, pagesOf = id => (BP[id] || {}).pages || [];   /* board-important/bi-data.js (scripts/board-important/build.js) */
 
 /* ---------- prices (scripts/build-store-data.py reads PRICE and BUNDLES for the BAIO Store) ----------
@@ -215,7 +247,7 @@ function drawHome(){
   $('#libN').textContent = list.length + ' chapters';
   $('#lib').innerHTML = [['pu1', 'I PUC'], ['pu2', 'II PUC']].filter(([k]) => !only || k === only).map(([k, n]) => `<h3 style="font:700 14px Inter,sans-serif;color:var(--gold);margin:14px 0 8px">${n}</h3><div class="grid">` +
     list.filter(id => id.startsWith(k)).map(id => { const ok = unlocked(id);
-      return `<button type="button" class="bc" data-go="${id}"><span class="ic" style="background:linear-gradient(150deg,${col(id)},#1b0b0b)">${icon(id)}</span><span class="bd"><small>${cls(id)} · CH ${chNo(id)}</small><b>${esc(name(id))}</b></span>${ok ? '<span class="ok">✓ Open</span>' : `<span class="p">₹${PRICE}</span>`}</button>`; }).join('') + '</div>').join('');
+      return `<button type="button" class="bc" data-go="${id}"><span class="ic" style="background:linear-gradient(150deg,${col(id)},#1b0b0b)">${icon(id)}</span><span class="bd"><small>${cls(id)} · CH ${chNo(id)}${WEIGHT[id] ? ' · ' + WEIGHT[id][0] + ' MARKS' : ''}</small><b>${esc(name(id))}</b>${WEIGHT[id] ? '<span class="wl">📊 ' + esc(patternOf(id).join(' + ')) + '</span>' : ''}</span>${ok ? '<span class="ok">✓ Open</span>' : `<span class="p">₹${PRICE}</span>`}</button>`; }).join('') + '</div>').join('');
 }
 $('#cls').onclick = e => { const b = e.target.closest('[data-k]'); if(!b) return; only = b.dataset.k; drawHome(); };
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(g){ location.hash = g.dataset.go; } });
@@ -257,7 +289,7 @@ function head(id){ return `<button type="button" class="btn back" id="bk">← Al
 const GETS = ['📌 <span><b>High-yield board questions</b> of this chapter, the ones that come again and again</span>', '✍️ <span><b>Model answers</b> written the way the board examiner wants them</span>', '🖼️ <span><b>Labelled diagrams</b> linked to the NCERT textbook page</span>', '🃏 <span><b>Chapter Quick Card</b>: the whole chapter on one revision card</span>', '♾️ <span>One-time payment · read it here in the protected reader, or inside the chapter page</span>'];
 function reader(id, all){
   const P = pagesOf(id); if(!P.length || !window.baioPreview) return;
-  if(all) baioPreview({ title: name(id) + ' · Board Important', sub: cls(id) + ' · Chapter ' + chNo(id) + ' · ' + P.length + ' pages', imgs: P, tag: 'BOARD IMPORTANT', full: true, spot: true, more: 'End of ' + short(id) + ' Board Important. All the best for your exam!' });
+  if(all) baioPreview({ title: name(id) + ' · Board Important', sub: cls(id) + ' · Chapter ' + chNo(id) + ' · ' + (WEIGHT[id] ? WEIGHT[id][0] + ' marks · ' : '') + P.length + ' pages', imgs: P, tag: 'BOARD IMPORTANT', full: true, spot: true, more: 'End of ' + short(id) + ' Board Important. All the best for your exam!' });
   else baioPreview({ title: name(id) + ' · Board Important', sub: cls(id) + ' · Chapter ' + chNo(id) + ' · free preview · page 1 of ' + P.length, imgs: [P[0]], spot: true,
     more: (P.length - 1) + ' more page' + (P.length > 2 ? 's' : '') + ' in the full Board Important', feats: GETS.map(g => g.replace(/<[^>]+>/g, '')), cta: { t: '🛒 Buy · ₹' + PRICE, fn: () => { const b = document.getElementById('payUpi'); if(b) b.scrollIntoView({behavior: 'smooth', block: 'center'}); } } });
 }
@@ -278,7 +310,7 @@ function locked(id){
 }
 function drawChapter(id){
   const ok = unlocked(id);
-  $('#view').innerHTML = head(id) + (ok ? full(id) : locked(id));
+  $('#view').innerHTML = head(id) + weightBox(id) + (ok ? full(id) : locked(id));
   $('#bk').onclick = () => { location.hash = ''; };
   if(ok){ $('#readBi').onclick = () => reader(id, true); }
   else { wireBuy(id, PRICE, short(id) + ' Board Important'); $('#pvBi').onclick = () => reader(id, false); }
