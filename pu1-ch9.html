@@ -5331,6 +5331,8 @@ const PREMIUM_PRICE_RUPEES = 1999;
 const PREMIUM_PRICE_ORIGINAL = 3000;
 const RAZORPAY_PREMIUM_LINK = 'upi://pay?pa=paytm.s4qa42a@pty&pn=Narendra%20Sir&am=1999&cu=INR&tn=PU-I%20Ch%209%20Premium';
 const PREMIUM_LOCKED_TABS = ['mindmap','classppt','oneshot','mcq','neet','kcet','papergen','boardimp','podcast'];
+/* Board Important bought on its own (board-important.html) unlocks just the Board Important tab */
+(function(){ try{ var s = JSON.parse(localStorage.getItem('baio_boardimp_unlock') || '{}') || {}; if(s['*'] || s['pu1-ch9'] || s['pu1-all']){ var i = PREMIUM_LOCKED_TABS.indexOf('boardimp'); if(i > -1) PREMIUM_LOCKED_TABS.splice(i, 1); } }catch(e){} })();
 const PREMIUM_TAB_LABELS = {mindmap:'Mind Map', classppt:'Class Presentation', oneshot:'One-Shot Revision', mcq:'MCQ Quiz', neet:'NEET Practice', kcet:'KCET Practice', papergen:'Paper Generator', boardimp:'Board Important', podcast:'Audio Podcast'};
 /* Lock screen: list exactly the tabs that are premium-locked in this chapter */
 function premiumBundleLabelList(){
@@ -6361,5 +6363,7 @@ window.shareAllSocial = shareAllSocial;
 <script src="neet-tricks/nt-link.js?v=9" data-ch="pu1-ch9" defer></script>
 <script src="pay/upi.js?v=2"></script>
 <script src="chapter-ui/home-skin.js?v=6" data-icon="🧪" data-ch="pu1-ch9"></script>
+<script>/* BAIO Store links open a tab directly: page.html#boardimp opens Board Important (locked tabs show the unlock prompt) */
+(function(){var t=(location.hash||'').slice(1);if(t!=='boardimp')return;function go(){try{if(typeof window.switchTab==='function')window.switchTab(t);else{var b=document.querySelector('.tab-btn[data-tab="'+t+'"]');if(b)b.click();}var el=document.getElementById('panel-'+t)||document.getElementById('content');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});}catch(e){}}if(document.readyState==='complete')setTimeout(go,350);else window.addEventListener('load',function(){setTimeout(go,350);});})();</script>
 </body>
 </html>

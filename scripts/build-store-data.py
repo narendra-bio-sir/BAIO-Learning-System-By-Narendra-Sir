@@ -28,6 +28,7 @@ hwp = rd('handwritten-notes.html'); hwd = json.loads(re.search(r'window\.HWN = (
 out['hwn'] = {k: v['uk'] for k, v in hwd.items()}; out['hwnPrice'] = const(hwp, 'PRICE')
 n1 = sum(k.startswith('pu1') for k in hwd); n2 = len(hwd) - n1   # a bundle is sold only with 2+ chapters (same rule as the page)
 out['hwnB'] = {k: int(v) for k, v in re.findall(r"'((?:pu[12]-)?all)': \{price:(\d+)", hwp) if (k == 'pu1-all' and n1 >= 2) or (k == 'pu2-all' and n2 >= 2) or (k == 'all' and len(hwd) > max(n1, n2) and len(hwd) >= 2)}
+bi = rd('board-important.html'); out['biPrice'] = const(bi, 'PRICE'); out['biB'] = {k: int(v) for k, v in re.findall(r"'(pu[12]-all)': \{price:(\d+)", bi)}
 mm = rd('mind-maps.html'); out['mmPrice'] = const(mm, 'PRICE'); out['mmB'] = {k: int(v) for k, v in re.findall(r"'((?:pu[12]-)?all)': \{price:(\d+)", mm)}
 out['mm'] = re.findall(r'"(pu[12]-ch\d+)":\[', rd('mind-maps/mm-data.js'))
 fc = rd('flashcards.html'); out['fcPrice'] = const(fc, 'FC_PRICE')

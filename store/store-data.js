@@ -35,6 +35,7 @@ window.STORE_DATA = {"ch":{"pu1-ch1":{"t":"The Living World","i":"🌍","c":"#2E
 "ntPrice":99,"ntB":{"pu1-all":549,"pu2-all":799},
 "hwn":{"pu1-ch2":"ch2_hw_unlock","pu1-ch3":"ch3_hw_unlock","pu1-ch5":"pu1ch5_hw_unlock","pu1-ch6":"pu1ch6_hw_unlock","pu1-ch8":"pu1ch8_hw_unlock","pu1-ch9":"pu1ch9_hw_unlock","pu1-ch10":"pu1ch10_hw_unlock","pu1-ch11":"pu1ch11_hw_unlock","pu1-ch12":"pu1ch12_hw_unlock","pu2-ch9":"ch9_hw_unlock"},
 "hwnPrice":100,"hwnB":{"pu1-all":599,"all":649},
+"biPrice":99,"biB":{"pu1-all":699,"pu2-all":899},
 "mmPrice":49,"mmB":{"pu1-all":299,"pu2-all":399,"all":599},
 "mm":["pu1-ch2","pu1-ch3","pu1-ch4","pu1-ch5","pu1-ch6","pu1-ch8","pu1-ch9","pu1-ch10","pu1-ch11","pu1-ch12","pu2-ch1","pu2-ch2","pu2-ch3","pu2-ch4","pu2-ch5","pu2-ch6","pu2-ch7","pu2-ch8","pu2-ch9","pu2-ch10","pu2-ch11","pu2-ch12","pu2-ch13"],"fcPrice":50,"fcLink":"https://rzp.io/rzp/cfFaVLoE","fcLinks":{"pu1-ch11":"https://rzp.io/rzp/hDpfP67"},
 "bundle":[33150,"https://rzp.io/rzp/AEFNemg9",39000],"mathsCn":[100,"upi://pay?pa=paytm.s4qa42a@pty&pn=Narendra%20Sir&am=100&cu=INR&tn=II%20PUC%20Maths%20Colour%20Notes"]};
