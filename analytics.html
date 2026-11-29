@@ -6956,6 +6956,8 @@ const SHARE_UNLOCK_CODES = {"25MPU0087": "xaji0y", "25MPU0075": "6dpbhs", "25MPU
    - PU-II KCET OBT 5/7/2/8: one student's rows carried 25MPU0005 (not on the roster) instead of 25MPU0004,
      and on the KCET OBT 8 sheet another student's row carried 25MPU0004 instead of 25MPU0003.
    - PU-II KCET OBT 5/8/3/9: rows carried 26MPU0077 (a PU-I style ID) for PU-II student 25MPU0077.
+   - PU-I KCET OBT 2: one row carried 26MPU0012 for roster student 26MPU0102 (who was marked absent).
+   - PU-II slip tests / OBTs: the same three PU-II ID mix-ups, and one OBT 1 row that carried 25MPU0038 for 25MPU0098.
    Records are re-keyed by their test's position so rounds never overwrite each other. */
 (function fixResultIds(){
   /* round key of a record = position of its test in the tests list (obt1, obt2, ...); falls back to the old key */
@@ -6986,6 +6988,30 @@ const SHARE_UNLOCK_CODES = {"25MPU0087": "xaji0y", "25MPU0075": "6dpbhs", "25MPU
       }
       move(K, T, '25MPU0005', '25MPU0004');
       move(K, T, '26MPU0077', '25MPU0077');
+    }
+    /* PU-I KCET OBT 2: one student's row carried a classmate's ID (26MPU0012); her own ID 26MPU0102 was marked absent */
+    if(typeof KCET_BY_CODE !== 'undefined'){
+      const k2 = KCET_TESTS.find(t=>t.label === 'KCET OBT 2'), row = k2 && k2.students.find(x=>x.code === '26MPU0012' && /FATIMA/i.test(x.name));
+      const own = KCET_BY_CODE['26MPU0102'], wrong = KCET_BY_CODE['26MPU0012'];
+      if(row && wrong && wrong.obt2 && own && (!own.obt2 || own.obt2.ABSENT)){ own.obt2 = wrong.obt2; delete wrong.obt2; row.code = '26MPU0102'; }
+    }
+    /* PU-II slip tests / OBTs: the same wrong IDs as the KCET sheets, plus one OBT 1 row that carried a classmate's ID.
+       Only rows whose name matches the right student are changed. */
+    if(typeof PU2_TESTS !== 'undefined'){
+      const nameOf = c => ((PU2_STUDENTS.find(x=>x.code === c) || {}).name || '').toUpperCase().split(' ')[0];
+      PU2_TESTS.forEach(t=>{
+        const has = c => t.students.some(x=>x.code === c);
+        t.students.forEach(x=>{
+          const n = String(x.name || '').toUpperCase();
+          if(x.code === '25MPU0004' && nameOf('25MPU0003') && n.startsWith(nameOf('25MPU0003')) && !has('25MPU0003')) x.code = '25MPU0003';
+        });
+        t.students.forEach(x=>{
+          const n = String(x.name || '').toUpperCase();
+          if(x.code === '25MPU0005' && n.startsWith(nameOf('25MPU0004')) && !has('25MPU0004')) x.code = '25MPU0004';
+          if(x.code === '26MPU0077' && n.startsWith(nameOf('25MPU0077')) && !has('25MPU0077')) x.code = '25MPU0077';
+          if(x.code === '25MPU0038' && /AMAAN/.test(n) && !has('25MPU0098')) x.code = '25MPU0098';
+        });
+      });
     }
   }catch(e){ console.warn('result id fix', e); }
 })();
