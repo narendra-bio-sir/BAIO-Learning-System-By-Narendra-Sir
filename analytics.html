@@ -770,7 +770,9 @@ window.addEventListener('afterprint', function(){
     padding:16px; max-width:480px; width:100%; margin:auto;
   }
   .achievement-preview-card img{ width:100%; height:auto; border-radius:10px; display:block; }
-  .achievement-preview-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .achievement-preview-actions{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+  .achievement-preview-actions > button{ width:100%; margin:0; min-height:48px; display:flex; align-items:center; justify-content:center; gap:6px; padding:10px 12px; box-sizing:border-box; }
+  .achievement-preview-actions > .achievement-preview-close{ grid-column:1 / -1; }
   .achievement-preview-close{
     background:transparent; border:1.5px solid var(--border); color:var(--text);
     border-radius:10px; padding:11px 20px; font-family:'Space Grotesk'; font-weight:700;
@@ -10137,13 +10139,12 @@ function studentPerformanceCategories(student, pu){
     const midtermMax = midtermTotalMaxFor(student, pu);
     if(midtermMax>0) cats.push({label:'Midterm Exam', pct: Math.round((student.midterm.TOTAL/midtermMax)*1000)/10});
   }
-  // Track-relevant competitive exams only: a Biology student is never going to sit
-  // JEE (no Biology paper), so it's not something to "bring the same focus to";
-  // KCET (PCB stream) is used for Biology students instead of the PCM stream, since
-  // that's the one that actually carries their Biology marks. Electronics-track
-  // students get the reverse (PCM-stream KCET + JEE, no NEET).
+  // Competitive exams: KCET uses the stream that carries the student's own marks (PCB for Biology,
+  // PCM for Electronics); NEET for Biology students; JEE for every student who has written a JEE mock.
+  // An exam with no attempts on file is left out (never shown as 0%).
   const isEle = isElectronicsOnly(student, pu);
-  const examCats = isEle ? [['jee','JEE'],['kcet','KCET']] : [['neet','NEET'],['kcetpcb','KCET']];
+  /* JEE is shown for any student who has actually written a JEE mock (it is simply left out when there is no JEE data) */
+  const examCats = isEle ? [['jee','JEE'],['kcet','KCET']] : [['neet','NEET'],['kcetpcb','KCET'],['jee','JEE']];
   examCats.forEach(([key,label])=>{
     const r = computeStudentExamReadiness(key, student, pu, null);
     if(r && r.latestPct!==null && r.latestPct!==undefined) cats.push({label:label, pct:r.latestPct, band:r.band});
