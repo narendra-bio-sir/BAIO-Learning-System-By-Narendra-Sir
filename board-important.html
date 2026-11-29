@@ -105,6 +105,9 @@
 .bc b{font:700 15px/1.3 'Space Grotesk',sans-serif}
 .bc .p{flex:0 0 auto;font:800 14px Inter,sans-serif;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1406}
 .bc .ok{flex:0 0 auto;font:800 12.5px Inter,sans-serif;color:var(--ok)}
+.pvw{position:relative;display:block;width:100%;margin-top:16px;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:pointer;max-height:340px}
+.pvw img{display:block;width:100%;height:auto;filter:blur(1.2px)}
+.pvw span{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;font:800 13.5px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.72);padding:10px 16px;border-radius:999px}
 .openbi{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:52px;border-radius:14px;text-decoration:none;font:800 16px Inter,sans-serif;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1406}
 </style>
 </head>
@@ -117,7 +120,7 @@
       <div class="eyebrow">BAIO Store · by Narendra Sir</div>
       <h1>📌 Board <span class="accent">Important</span></h1>
       <p class="lead">The questions that carry the marks. Every chapter's high-yield board exam questions with model answers and labelled diagrams, plus the one-page chapter Quick Card. Buy just Board Important, without the full chapter Premium.</p>
-      <div class="chips"><span id="cCount">📚 chapters</span><span>✍️ Model answers</span><span>🖼️ Labelled diagrams</span><span>💸 ₹99 a chapter</span></div>
+      <div class="chips"><span id="cCount">📚 chapters</span><span>✍️ Model answers</span><span>🖼️ Labelled diagrams</span><span>👁️ Free preview</span><span>💸 ₹99 a chapter</span></div>
     </section>
     <div class="sec"><h2>🔥 Best value bundles</h2><span>one payment · one code</span></div>
     <div class="deals" id="deals"></div>
@@ -129,17 +132,20 @@
   <footer>Narendra Sir · Biology Lecturer · Founder &amp; CEO, BAIO Learning System</footer>
 </div>
 <script src="store/store-data.js?v=4"></script>
+<script src="board-important/bi-data.js?v=1"></script>
+<script src="premium/preview.js?v=3"></script>
 <script>
 (function(){
 const $ = s => document.querySelector(s), root = document.documentElement;
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CH = (window.STORE_DATA || {}).ch || {};
 const ord = id => (id.startsWith('pu1') ? 0 : 100) + +id.split('-ch')[1];
-const IDS = Object.keys(CH).filter(id => CH[id].prem && CH[id].h).sort((a, b) => ord(a) - ord(b));   /* every chapter page with a Board Important tab */
+const IDS = Object.keys(CH).filter(id => CH[id].prem && CH[id].h && (window.BI_PAGES || {})[id]).sort((a, b) => ord(a) - ord(b));   /* every chapter page with a Board Important tab */
 const cls = id => id.startsWith('pu1') ? 'I PUC' : 'II PUC', chNo = id => id.split('-ch')[1];
 const short = id => (id.startsWith('pu1') ? 'PU-I' : 'PU-II') + ' Ch ' + chNo(id);
 const name = id => (CH[id] || {}).t || short(id), icon = id => (CH[id] || {}).i || '📌', col = id => (CH[id] || {}).c || '#c0392b';
 const pageOf = id => (CH[id] || {}).h + '#boardimp';
+const BP = window.BI_PAGES || {}, pagesOf = id => (BP[id] || {}).pages || [];   /* board-important/bi-data.js (scripts/board-important/build.js) */
 
 /* ---------- prices (scripts/build-store-data.py reads PRICE and BUNDLES for the BAIO Store) ----------
    Codes come from ns-gen.html with content key BI-<PU>-<CH> (e.g. BI-PU1-CH10), same formula as every student code.
@@ -242,20 +248,30 @@ function wireBuy(target, price, note){
     if(!hit){ m.className = 'msg bad'; m.textContent = '❌ That code does not match these details. Check the spelling of your name, roll number and section.'; return; }
     save(hit[1], {by: 'code', key: hit[0]});
     try{ localStorage.setItem(WHO, JSON.stringify({name: nm.trim(), roll: roll.trim(), section: sec.trim()})); }catch(e){}
-    m.className = 'msg good'; m.textContent = '✅ Unlocked! Opening Board Important…'; setTimeout(route, 700);
+    m.className = 'msg good'; m.textContent = '✅ Unlocked! Tap Read Board Important.'; setTimeout(route, 700);
   };
 }
 
 /* ---------- chapter view ---------- */
 function head(id){ return `<button type="button" class="btn back" id="bk">← All chapters</button><div class="vh"><span class="ic" style="background:linear-gradient(150deg,${col(id)},#1b0b0b)">${icon(id)}</span><div><small>${cls(id)} · Chapter ${chNo(id)} · Board Important</small><h1>${esc(name(id))}</h1></div></div>`; }
-const GETS = ['📌 <span><b>High-yield board questions</b> of this chapter, the ones that come again and again</span>', '✍️ <span><b>Model answers</b> written the way the board examiner wants them</span>', '🖼️ <span><b>Labelled diagrams</b> linked to the NCERT textbook page</span>', '🃏 <span><b>Chapter Quick Card</b>: the whole chapter on one revision card</span>', '♾️ <span>One-time payment · opens on this phone inside the chapter page</span>'];
+const GETS = ['📌 <span><b>High-yield board questions</b> of this chapter, the ones that come again and again</span>', '✍️ <span><b>Model answers</b> written the way the board examiner wants them</span>', '🖼️ <span><b>Labelled diagrams</b> linked to the NCERT textbook page</span>', '🃏 <span><b>Chapter Quick Card</b>: the whole chapter on one revision card</span>', '♾️ <span>One-time payment · read it here in the protected reader, or inside the chapter page</span>'];
+function reader(id, all){
+  const P = pagesOf(id); if(!P.length || !window.baioPreview) return;
+  if(all) baioPreview({ title: name(id) + ' · Board Important', sub: cls(id) + ' · Chapter ' + chNo(id) + ' · ' + P.length + ' pages', imgs: P, tag: 'BOARD IMPORTANT', full: true, more: 'End of ' + short(id) + ' Board Important. All the best for your exam!' });
+  else baioPreview({ title: name(id) + ' · Board Important', sub: cls(id) + ' · Chapter ' + chNo(id) + ' · free preview · page 1 of ' + P.length, imgs: [P[0]],
+    more: (P.length - 1) + ' more page' + (P.length > 2 ? 's' : '') + ' in the full Board Important', feats: GETS.map(g => g.replace(/<[^>]+>/g, '')), cta: { t: '🛒 Buy · ₹' + PRICE, fn: () => { const b = document.getElementById('payUpi'); if(b) b.scrollIntoView({behavior: 'smooth', block: 'center'}); } } });
+}
 function full(id){
-  return `<div class="okbar">✅ Board Important is unlocked on this phone.</div><a class="openbi" href="${esc(pageOf(id))}">📌 Open Board Important →</a>` +
+  const n = pagesOf(id).length;
+  return `<div class="okbar">✅ Board Important is unlocked on this phone.</div><button type="button" class="openbi" id="readBi" style="width:100%;border:0;cursor:pointer">📖 Read Board Important · ${n} pages</button>` +
+    `<a class="btn" style="width:100%;margin-top:8px" href="${esc(pageOf(id))}">Open it inside the chapter page →</a>` +
     (isOwner() && !store()[id] ? '<div class="owner">👤 Owner view: your master code is saved on this phone, so every chapter is open. Students see the price.</div>' : '');
 }
 function locked(id){
   const b = bundleOf(id), B = BUNDLES[b], n = bundleIds(b).length;
-  return `<ul class="gets">${GETS.map(g => '<li>' + g + '</li>').join('')}</ul>
+  const P = pagesOf(id);
+  return `<button type="button" class="pvw" id="pvBi"><img src="${esc(P[0])}" alt="" loading="lazy"><span>👁️ Free preview · page 1 of ${P.length}</span></button>
+  <ul class="gets">${GETS.map(g => '<li>' + g + '</li>').join('')}</ul>
   ${buyBox(id, PRICE, 0, 'one-time · ' + short(id) + ' Board Important', short(id) + ' Board Important')}
   <a class="upsell" href="#${b}"><span style="font-size:28px">🎁</span><span><b>All ${n} ${b === 'pu1-all' ? 'I' : 'II'} PUC chapters for ₹${B.price}</b><small>Save ₹${n * PRICE - B.price} with one code for the whole class →</small></span></a>
   <p style="font-size:12.5px;color:var(--ink-dim);margin-top:10px;line-height:1.5">Already have this chapter's Premium? Board Important is included: enter your Premium code above.</p>`;
@@ -264,7 +280,8 @@ function drawChapter(id){
   const ok = unlocked(id);
   $('#view').innerHTML = head(id) + (ok ? full(id) : locked(id));
   $('#bk').onclick = () => { location.hash = ''; };
-  if(!ok) wireBuy(id, PRICE, short(id) + ' Board Important');
+  if(ok){ $('#readBi').onclick = () => reader(id, true); }
+  else { wireBuy(id, PRICE, short(id) + ' Board Important'); $('#pvBi').onclick = () => reader(id, false); }
 }
 function drawBundle(b){
   const B = BUNDLES[b], L = bundleIds(b), n = L.length, own = bundleOwned(b);

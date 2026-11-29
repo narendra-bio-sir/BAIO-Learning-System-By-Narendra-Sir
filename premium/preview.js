@@ -1,5 +1,6 @@
 /* Protected preview viewer for paid notes (home "Premium Notes" sheet).
-   window.baioPreview({title, sub, imgs:[url], more, feats:[text], cta:{t, h} or {t, fn}})  fn: closes the preview, then runs
+   window.baioPreview({title, sub, imgs:[url], more, feats:[text], cta:{t, h} or {t, fn}, tag, full})  fn: closes the preview, then runs;
+   tag: header badge (default PREVIEW); full: true when the student owns it (no "unlock" line at the end)
    - Pages are drawn on <canvas> (no image to long-press and save) under a live watermark with the
      student's name / roll (from this phone's BAIO profile), the date and time, that slowly drifts so it
      shows on any screenshot or recording.
@@ -43,9 +44,9 @@
     if(!n){ try{ n = String(localStorage.getItem('baio_user_name') || '').trim(); }catch(e){} }
     return { n:n.slice(0, 24), r:r.slice(0, 12) };
   }
-  function stamp(){
+  function stamp(full){
     var w = who(), d = new Date(), t = d.toLocaleDateString('en-IN', { day:'2-digit', month:'short' }) + ' ' + d.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
-    return 'BAIO PREVIEW · ' + (w.n ? w.n + (w.r ? ' #' + w.r : '') : 'Narendra Sir') + ' · ' + t;
+    return (full ? 'BAIO · ' : 'BAIO PREVIEW · ') + (w.n ? w.n + (w.r ? ' #' + w.r : '') : 'Narendra Sir') + ' · ' + t;
   }
   /* draw one page on a canvas, with the viewer's stamp burnt into the pixels too */
   function draw(url, box, text){
@@ -69,15 +70,16 @@
 
   window.baioPreview = function(o){
     var ov = document.createElement('div'); ov.className = 'pv-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Preview: ' + o.title);
-    var text = stamp();
-    ov.innerHTML = '<div class="pv-hd"><div><b>' + esc(o.title) + '</b><small>' + esc(o.sub || '') + '</small></div><span class="tg">PREVIEW</span><button type="button" class="pv-x" aria-label="Close preview">✕</button></div>'
+    var text = stamp(o.full);
+    ov.innerHTML = '<div class="pv-hd"><div><b>' + esc(o.title) + '</b><small>' + esc(o.sub || '') + '</small></div><span class="tg">' + esc(o.tag || 'PREVIEW') + '</span><button type="button" class="pv-x" aria-label="Close preview">✕</button></div>'
       + '<div class="pv-sc"></div>'
       + '<div class="pv-sh">🔒 Preview hidden<span>Tap here to continue</span></div>';
     var sc = ov.querySelector('.pv-sc');
     (o.imgs || []).forEach(function(u){ var b = document.createElement('div'); b.className = 'pv-pg'; b.innerHTML = '<div class="ld">Loading preview…</div>'; sc.appendChild(b); draw(u, b, text); });
-    var end = '<div class="pv-end"><b>🔒 ' + esc(o.more || 'The preview ends here') + '</b>'
+    /* o.full: the student owns this, so the end card closes the reading instead of asking them to unlock */
+    var end = '<div class="pv-end"><b>' + (o.full ? '✅ ' : '🔒 ') + esc(o.more || 'The preview ends here') + '</b>'
       + (o.feats && o.feats.length ? '<ul>' + o.feats.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : '')
-      + '<p>Unlock the full version on this phone with your code.</p>'
+      + (o.full ? '' : '<p>Unlock the full version on this phone with your code.</p>')
       + (o.cta ? (o.cta.fn ? '<button type="button" class="pv-go" style="border:0;width:100%;cursor:pointer;font-family:inherit">' + esc(o.cta.t) + '</button>' : '<a class="pv-go" href="' + esc(o.cta.h) + '">' + esc(o.cta.t) + '</a>') : '') + '</div>'
       + '<p class="pv-safe">Preview is watermarked with your name and the time. Screenshots and recordings carry the watermark. Sharing paid notes is not allowed.</p>';
     sc.insertAdjacentHTML('beforeend', end);
