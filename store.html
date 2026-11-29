@@ -58,7 +58,7 @@ button{font-family:inherit}
 .tile[aria-pressed="true"]{outline:3px solid var(--p1);outline-offset:2px}
 .g-notes{background:linear-gradient(145deg,#FFE0B2,#FDBA74)}.g-prem{background:linear-gradient(145deg,#FFE9A8,#FFD166)}.g-book{background:linear-gradient(145deg,#FFD6EC,#F7A8D8)}
 .g-pdf{background:linear-gradient(145deg,#C9F2D9,#7FDCA6)}.g-pod{background:linear-gradient(145deg,#E3D9FF,#B9A3FF)}
-.g-fc{background:linear-gradient(145deg,#D3E8FF,#8EC5FF)}.g-mm{background:linear-gradient(145deg,#D6F5EC,#7FD9BF)}.g-nt{background:linear-gradient(145deg,#FFE0CC,#FFAB7A)}
+.g-fc{background:linear-gradient(145deg,#D3E8FF,#8EC5FF)}.g-mm{background:linear-gradient(145deg,#D6F5EC,#7FD9BF)}.g-nt{background:linear-gradient(145deg,#FFE0CC,#FFAB7A)}.g-bi{background:linear-gradient(145deg,#FFE0E0,#FF9B9B)}
 .g-all{background:linear-gradient(145deg,#F0E9FF,#D9C9FF)}
 /* how it works */
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -202,6 +202,7 @@ const readJSON = k => { try{ return JSON.parse(localStorage.getItem(k) || 'null'
 const bought = k => { const u = k && readJSON(k); return !!(u && u.unlocked && ['demo', 'masterdemo', 'trial'].indexOf(u.method) === -1); };
 const inStore = (k, id, b) => { const s = readJSON(k) || {}; return !!(s['*'] || s[id] || (b && s[b])); };
 const bOf = id => id.startsWith('pu1') ? 'pu1-all' : 'pu2-all';
+const BI_INC = 'Board Important: the high-yield board exam questions of this chapter with model answers and labelled diagrams. It comes with the chapter Premium, so the same code also unlocks Mind Map, Class Presentation, MCQ, NEET & KCET Practice, Answer Practice, Paper Generator and the Audio Podcast.';
 const PREMIUM_INC = 'Mind Map, Class Presentation, MCQ Quiz, NEET & KCET Practice, Answer Practice, Paper Generator, Board Important and the chapter Audio Podcast.';
 
 /* theme toggle (same key as the home page; light by default) */
@@ -215,6 +216,8 @@ const P = [];
 IDS.slice().sort((a, b) => ord(a) - ord(b)).forEach(id => {
   const c = D.ch[id], k = id.slice(0, 3);
   if(c.prem) P.push({id: 'prem-' + id, cat: 'prem', c: k, ic: c.i, col: c.c, k: cls(id) + ' · Ch ' + chNo(id), t: c.t + ' Premium', inc: PREMIUM_INC, p: c.prem[0], was: c.prem[2] > c.prem[0] ? c.prem[2] : 0, pay: c.prem[1], open: page(id), own: () => bought(c.prem[3]), note: short(id) + ' Premium'});
+  /* Board Important is part of the chapter's Premium: same price, payment and unlock code; opens straight on the Board Important tab */
+  if(c.prem) P.push({id: 'bi-' + id, cat: 'bi', c: k, ic: '📌', col: c.c, k: cls(id) + ' · Ch ' + chNo(id), t: c.t + ' Board Important', inc: BI_INC, p: c.prem[0], was: c.prem[2] > c.prem[0] ? c.prem[2] : 0, pay: c.prem[1], open: page(id) + '#boardimp', own: () => bought(c.prem[3]), note: short(id) + ' Premium (Board Important)'});
   /* handwritten notes: only chapters with real notes (handwritten-notes/hw-data.js → D.hwn) */
   if(D.hwn && D.hwn[id]) P.push({id: 'hw-' + id, cat: 'pdf', c: k, ic: '✍️', col: c.c, k: cls(id) + ' · Ch ' + chNo(id) + ' · PDF', t: c.t + ' Handwritten Notes', inc: 'Narendra Sir\'s own handwritten notes for the full chapter, with diagrams, as a PDF to keep. Blurred preview free.', p: D.hwnPrice || (c.hw ? c.hw[0] : 100), pay: c.hw && /^https:\/\//.test(c.hw[1]) ? c.hw[1] : '', open: 'handwritten-notes.html#' + id, own: () => bought(D.hwn[id]) || inStore('baio_hwnotes_unlock', id, bOf(id)), note: short(id) + ' Handwritten Notes'});
   if(c.cn) P.push({id: 'cn-' + id, cat: 'pdf', c: k, ic: '🎨', col: c.c, k: cls(id) + ' · Ch ' + chNo(id) + ' · PDF', t: c.t + ' Colour Notes', inc: 'Narendra Sir\'s colour notes for the chapter, as a PDF to keep.', p: c.cn[0], pay: c.cn[1], open: page(id), own: () => bought(c.cn[2]), note: short(id) + ' Colour Notes'});
@@ -239,11 +242,13 @@ const B = [
   {id: 'b-hw2', cat: 'pdf', c: 'pu2', ic: '✍️', tag: 'ALL II PUC HANDWRITTEN NOTES', k: 'II PUC · ' + Object.keys(D.hwn || {}).filter(i => i.startsWith('pu2')).length + ' chapters · PDF', t: 'All PU-II Handwritten Notes', inc: 'Narendra Sir\'s handwritten notes for every II PUC chapter that has them, one payment and one code.', p: (D.hwnB || {})['pu2-all'], was: Object.keys(D.hwn || {}).filter(i => i.startsWith('pu2')).length * D.hwnPrice, pay: '', open: 'handwritten-notes.html#pu2-all', own: () => inStore('baio_hwnotes_unlock', 'pu2-all'), note: 'All PU-II Handwritten Notes'},
   {id: 'b-hwall', cat: 'pdf', c: '', ic: '✍️', tag: 'EVERY HANDWRITTEN NOTE', k: 'I PUC + II PUC · ' + Object.keys(D.hwn || {}).length + ' chapters · PDF', t: 'Every Handwritten Note', inc: 'All of Narendra Sir\'s handwritten chapter notes, one payment and one code.', p: (D.hwnB || {})['all'], was: Object.keys(D.hwn || {}).length * D.hwnPrice, pay: '', open: 'handwritten-notes.html#all', own: () => inStore('baio_hwnotes_unlock', 'all'), note: 'Every Handwritten Note (both classes)'}
 ];
+B.filter(x => x.cat === 'prem').forEach(x => B.push(Object.assign({}, x, {id: x.id + '-bi', cat: 'bi', tag: 'BOARD IMPORTANT · EVERY CHAPTER', t: x.t + ' · Board Important included', open: x.open})));   /* the Premium bundle also unlocks every Board Important tab */
 for(let i = B.length - 1; i >= 0; i--) if(!B[i].p) B.splice(i, 1);   /* a bundle without a price is not on sale (e.g. II PUC notes with fewer than 2 chapters) */
 const ALL = {}; P.concat(B).forEach(x => { ALL[x.id] = x; });
 const CAT = {
   notes: {n: 'Premium Notes', e: '📒', g: 'g-notes', d: ['📒 Premium Notes', 'Free watermarked preview, then buy.']},
   prem: {n: 'Premium', e: '⭐', g: 'g-prem', d: ['⭐ Premium chapters', 'Unlock every Premium tab of a chapter page.']},
+  bi: {n: 'Board Important', e: '📌', g: 'g-bi', d: ['📌 Board Important', 'High-yield board questions with model answers, chapter by chapter.']},
   book: {n: 'E-Books', e: '📕', g: 'g-book', d: ['📕 E-Books', 'Board Exam Scorer revision e-books.']},
   pdf: {n: 'PDF Notes', e: '📄', g: 'g-pdf', d: ['📄 PDF Notes', 'Handwritten and colour notes to keep.']},
   pod: {n: 'Podcasts', e: '🎧', g: 'g-pod', d: ['🎧 Audio Podcasts', 'Every chapter, explained by Narendra Sir.']},
@@ -251,16 +256,17 @@ const CAT = {
   nt: {n: 'NEET Tricks', e: '🎯', g: 'g-nt', d: ['🎯 NEET Tricks', 'Memory tricks and examiner traps.']},
   mm: {n: 'Mind Maps', e: '🗺️', g: 'g-mm', d: ['🗺️ Mind Maps', 'The whole chapter on one HD page.']}
 };
-const ORDER = ['notes', 'prem', 'mm', 'book', 'pdf', 'pod', 'fc', 'nt'];
+const ORDER = ['notes', 'prem', 'bi', 'mm', 'book', 'pdf', 'pod', 'fc', 'nt'];
 const GRAD = {prem: 'linear-gradient(145deg,#FFE9A8,#FFD166)', book: 'linear-gradient(145deg,#FFD6EC,#F7A8D8)', pdf: 'linear-gradient(145deg,#C9F2D9,#7FDCA6)', pod: 'linear-gradient(145deg,#E3D9FF,#B9A3FF)', fc: 'linear-gradient(145deg,#D3E8FF,#8EC5FF)', nt: 'linear-gradient(145deg,#FFE0CC,#FFAB7A)', mm: 'linear-gradient(145deg,#D6F5EC,#7FD9BF)'};
 GRAD.notes = 'linear-gradient(145deg,#FFE0B2,#FDBA74)';
-const SOFT = {prem: '#FFF1C9', book: '#FFE3F1', pdf: '#DDF6E7', pod: '#ECE6FF', fc: '#E1EFFF', nt: '#FFE8DA', mm: '#DDF5EE'};
+GRAD.bi = 'linear-gradient(145deg,#FFE0E0,#FF9B9B)';
+const SOFT = {bi: '#FFE6E6', prem: '#FFF1C9', book: '#FFE3F1', pdf: '#DDF6E7', pod: '#ECE6FF', fc: '#E1EFFF', nt: '#FFE8DA', mm: '#DDF5EE'};
 const DEALG = {'b-hw1': 'radial-gradient(circle at 90% 10%,rgba(255,220,120,.45),transparent 50%),linear-gradient(135deg,#7A3E0E,#C2782A)', 'b-hw2': 'radial-gradient(circle at 90% 10%,rgba(190,160,255,.5),transparent 50%),linear-gradient(135deg,#3B1FA8,#7C4DFF)', 'b-hwall': 'radial-gradient(circle at 90% 10%,rgba(255,200,120,.5),transparent 50%),linear-gradient(135deg,#5A2E0E,#B8912A)', 'b-mm1': 'radial-gradient(circle at 90% 10%,rgba(255,220,120,.45),transparent 50%),linear-gradient(135deg,#0F6E5C,#13977F)', 'b-mm2': 'radial-gradient(circle at 90% 10%,rgba(190,160,255,.5),transparent 50%),linear-gradient(135deg,#1F4FA8,#3F7DE0)', 'b-mmall': 'radial-gradient(circle at 90% 10%,rgba(255,200,120,.5),transparent 50%),linear-gradient(135deg,#0B5D4B,#C79A2A)', 'b-prem2': 'radial-gradient(circle at 90% 10%,rgba(255,220,120,.45),transparent 50%),linear-gradient(135deg,#0F6E5C,#13977F)', 'b-pod1': 'radial-gradient(circle at 90% 10%,rgba(255,150,210,.45),transparent 50%),linear-gradient(135deg,#7A1E5A,#C2407F)', 'b-pod2': 'radial-gradient(circle at 90% 10%,rgba(190,160,255,.5),transparent 50%),linear-gradient(135deg,#3B1FA8,#7C4DFF)', 'b-nt1': 'radial-gradient(circle at 90% 10%,rgba(255,230,140,.45),transparent 50%),linear-gradient(135deg,#B85C00,#F08A24)', 'b-nt2': 'radial-gradient(circle at 90% 10%,rgba(255,180,140,.45),transparent 50%),linear-gradient(135deg,#A3361A,#E8612F)'};
 
 let cat = 'all', only = '';
 try{ const z = JSON.parse(localStorage.getItem('baio_zone') || '{}'); if(z.cls === 1) only = 'pu1'; else if(z.cls === 2) only = 'pu2'; }catch(e){}
 const h0 = location.hash.slice(1); if(CAT[h0]) cat = h0;
-$('#nItems').textContent = '🛒 ' + P.length + ' items · ' + B.length + ' bundles';
+$('#nItems').textContent = '🛒 ' + P.filter(x => x.cat !== 'bi').length + ' items · ' + B.filter(x => x.cat !== 'bi').length + ' bundles';   /* Board Important items are the chapter Premium, so they are not counted twice */
 
 /* Premium Notes: every chapter's paid notes (handwritten, colour, mind map, Premium) with a free preview.
    Preview images: premium/preview-data.js (scripts/premium-preview/build.py); viewer: premium/preview.js. */
