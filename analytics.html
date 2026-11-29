@@ -10158,9 +10158,15 @@ function studentPerformanceCategories(student, pu){
 function shortAchievementRemark(student, cats){
   if(!cats.length) return student.name+', keep attending tests so we can start tracking progress here.';
   const best = cats[0];
+  /* entrance exams: the remark names the highest of KCET / NEET / JEE (cats is already sorted high to low) */
+  const exam = cats.find(c=>/^(KCET|NEET|JEE)$/.test(c.label));
+  if(exam){
+    if(exam === best) return student.name+', top score in '+exam.label+' at '+exam.pct+'% — keep building on it for the entrance exam!';
+    return student.name+', strong in '+best.label+' at '+best.pct+'% — best entrance-exam score is '+exam.label+' at '+exam.pct+'%, keep building on it.';
+  }
   const weakest = cats[cats.length-1];
   if(cats.length===1 || best.pct-weakest.pct<15) return student.name+', solid all-round showing at '+best.pct+'% in '+best.label+' — keep it up!';
-  return student.name+', strong in '+best.label+' ('+best.pct+'%) — bring that same focus to '+weakest.label+'.';
+  return student.name+', strong in '+best.label+' at '+best.pct+'% — bring that same focus to '+weakest.label+'.';
 }
 async function buildStudentAchievementCard(student, pu){
   // Follows the app theme (same palettes as the report card image): dark green in dark mode,
