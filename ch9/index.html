@@ -645,6 +645,7 @@ html:not([data-theme="light"]) #pptImg,html:not([data-theme="light"]) .ppt-thumb
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../chapter-ui/home-skin.css?v=9">
 <script>/* keep the page hidden for a moment until the chapter skin has built it, so refresh does not flash a half-built page */(function(){var d=document.documentElement;d.classList.add("hs-wait");setTimeout(function(){d.classList.remove("hs-wait")},2500);})();</script>
+<script src="../mm-zoom.js?v=1"></script>
 </head>
 <body>
 <div id="pageLoadOverlay" style="position:fixed; inset:0; z-index:99999; background:#0B1B14;"></div>
@@ -5537,6 +5538,13 @@ function renderMindMap(){
     </div>
     <div class="mm-caption">${m.title} &middot; use the buttons above or pinch to zoom; drag only works once zoomed in</div>
   </div>`;
+  if(window.BaioZoom){
+    document.getElementById('content').innerHTML = `<div class="mm-wrap" style="align-items:stretch">
+      <div id="mmViewport" style="width:100%;max-height:75vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2)"><img id="mmImg" src="${m.img}" alt="${m.title}" style="width:100%" onload="this.classList.add('loaded')"></div>
+      <div class="mm-caption">${m.title} &middot; pinch or double-tap to zoom (or use the + / &minus; buttons), drag or scroll to move around</div></div>`;
+    BaioZoom.attach(document.getElementById('mmViewport'), document.getElementById('mmImg'));
+    return;
+  }
   document.getElementById('content').innerHTML = html;
   mmScale = 1; mmX = 0; mmY = 0; mmApply();
   const vp = document.getElementById('mmViewport');

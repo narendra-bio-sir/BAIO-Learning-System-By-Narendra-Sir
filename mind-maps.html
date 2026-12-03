@@ -96,6 +96,7 @@
 .inc a em{font-style:normal;margin-left:auto;font-size:11.5px;color:var(--ok);font-weight:800}
 .owner{margin-top:12px;padding:10px 12px;border-radius:12px;border:1px dashed var(--teal);font-size:12.5px;color:var(--ink-dim)}
 </style>
+<script src="mm-zoom.js?v=1"></script>
 </head>
 <body>
 <nav class="topnav"><div class="topnav-inner"><a class="brand" href="index.html"><div class="b">B</div><span>BAIO · Mind Maps</span></a>
@@ -239,7 +240,7 @@ function wireBuy(target, price, note){
 /* ---------- chapter view ---------- */
 function head(id){ return `<button type="button" class="btn back" id="bk">← All mind maps</button><div class="vh"><span class="ic" style="background:linear-gradient(150deg,${col(id)},#0b1b14)">${icon(id)}</span><div><small>${cls(id)} · Chapter ${chNo(id)} · Mind Map</small><h1>${esc(name(id))}</h1></div></div>`; }
 function full(id){
-  return `<div class="okbar">✅ Unlocked on this phone. Pinch or use the buttons to zoom; save it to keep it offline.</div>` + MM[id].map((m, i) => `<div class="map"><h3>${esc(m.t)}<span>${m.w}×${m.h}px</span></h3>
+  return `<div class="okbar">✅ Unlocked on this phone. Pinch or double-tap the map to zoom (or use the buttons); save it to keep it offline.</div>` + MM[id].map((m, i) => `<div class="map"><h3>${esc(m.t)}<span>${m.w}×${m.h}px</span></h3>
     <div class="mv" id="mv${i}"><img src="${m.f}" alt="${esc(name(id) + ' — ' + m.t)}" style="width:100%"></div>
     <div class="tools2"><button class="btn" data-z="${i}" data-d="-1" type="button">− Zoom out</button><button class="btn" data-z="${i}" data-d="1" type="button">+ Zoom in</button><button class="btn" data-fs="${i}" type="button">⛶ Full screen</button><a class="btn primary" href="${m.f}" download="BAIO-Mind-Map-${short(id).replace(/ /g, '-')}${MM[id].length > 1 ? '-' + (i + 1) : ''}.jpg">⬇ Save HD</a><button class="btn" data-pr="${i}" type="button">🖨️ Print</button></div></div>`).join('') +
     (isOwner() && !store()[id] ? '<div class="owner">👤 Owner view: your master code is saved on this phone, so every map is open. Students see a blurred preview and the price.</div>' : '');
@@ -252,9 +253,10 @@ function locked(id){
   <a class="upsell" href="#${b}"><span style="font-size:28px">🎁</span><span><b>All ${n} ${b === 'pu1-all' ? 'I' : 'II'} PUC mind maps for ₹${B.price}</b><small>Save ₹${n * PRICE - B.price} with one code for the whole class →</small></span></a>`;
 }
 function wireFull(id){
-  const z = {};
-  document.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const i = b.dataset.z; z[i] = Math.max(1, Math.min(4, (z[i] || 1) + 0.5 * +b.dataset.d)); $('#mv' + i + ' img').style.width = (z[i] * 100) + '%'; });
-  document.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => { const el = $('#mv' + b.dataset.fs); (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el); });
+  const z = {}, Z = {};
+  if(window.BaioZoom) document.querySelectorAll('.mv').forEach(el => { const i = el.id.slice(2); Z[i] = BaioZoom.attach(el, el.querySelector('img'), {toolbar:false}); });
+  document.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const i = b.dataset.z; if(Z[i]){ +b.dataset.d > 0 ? Z[i].zoomIn() : Z[i].zoomOut(); return; } z[i] = Math.max(1, Math.min(4, (z[i] || 1) + 0.5 * +b.dataset.d)); $('#mv' + i + ' img').style.width = (z[i] * 100) + '%'; });
+  document.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => { if(Z[b.dataset.fs]){ Z[b.dataset.fs].full(); return; } const el = $('#mv' + b.dataset.fs); (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el); });
   document.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => { const m = MM[id][+b.dataset.pr], w = window.open('', '_blank'); if(!w) return;
     w.document.write(`<!doctype html><title>${esc(name(id))} · Mind Map</title><style>@page{size:${m.w > m.h ? 'A4 landscape' : 'A4'};margin:8mm}body{margin:0}img{width:100%;height:auto}</style><img src="${new URL(m.f, location.href).href}" onload="setTimeout(()=>print(),200)">`); w.document.close(); });
 }

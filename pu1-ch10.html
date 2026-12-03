@@ -1015,6 +1015,7 @@ html:not([data-theme="light"]) .ppt-scene{filter:invert(.93) hue-rotate(180deg) 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="chapter-ui/home-skin.css?v=9">
 <script>/* keep the page hidden for a moment until the chapter skin has built it, so refresh does not flash a half-built page */(function(){var d=document.documentElement;d.classList.add("hs-wait");setTimeout(function(){d.classList.remove("hs-wait")},2500);})();</script>
+<script src="mm-zoom.js?v=1"></script>
 </head>
 <body>
 <div class="app">
@@ -2953,7 +2954,7 @@ function renderBoardImportant(){
 
 function renderMindmap(){
   const html = `<div class="dl-topic-block"><div class="dl-section-title">Cell Cycle and Cell Division &ndash; Mind Map</div>
-    <div style="color:var(--ink-dim);font-size:12px;margin:6px 0 10px;">One-page visual overview of the whole chapter &middot; scroll or drag to pan, hold Ctrl and scroll (or press +/&minus;) to zoom, arrow keys to pan when focused, pinch to zoom on touch</div>
+    <div style="color:var(--ink-dim);font-size:12px;margin:6px 0 10px;">One-page visual overview of the whole chapter &middot; pinch or double-tap to zoom (or use the + / &minus; buttons), drag or scroll to move around, &#x26F6; Full screen for the biggest view</div>
     <div class="board-page-wrap" id="mmWrap"><img id="mmImg" src="pu1-ch10-assets/mindmap.jpg" alt="Cell Cycle and Cell Division Mind Map" onload="this.classList.add('loaded')"></div>
     <div class="dl-row" style="margin-top:12px;">
       <div class="dl-info">
@@ -3030,7 +3031,7 @@ function renderMindmap(){
     }
     const wrap = document.getElementById('mmWrap');
     const img = document.getElementById('mmImg');
-    if(wrap && img) attachPinchZoomScroll(wrap, img);
+    if(wrap && img){ if(window.BaioZoom) BaioZoom.attach(wrap, img); else attachPinchZoomScroll(wrap, img); }
     const dlBtn = document.getElementById('mmDownloadBtn');
     if(dlBtn){
       dlBtn.addEventListener('click', ()=>{
