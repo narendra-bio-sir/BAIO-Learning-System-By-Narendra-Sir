@@ -50,6 +50,22 @@ label.f{display:block; font-size:11px; font-weight:700; color:var(--ink-dim); le
 .seg button{flex:1 1 auto; border:1px solid var(--line); background:var(--panel2); color:var(--ink); border-radius:10px; padding:9px 10px; font:inherit; font-size:13px; font-weight:700; cursor:pointer;}
 .seg button[aria-pressed="true"]{background:var(--teal2); color:#fff; border-color:var(--teal2);}
 select{width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--panel2); color:var(--ink); font:inherit; font-size:14px;}
+/* chapter picker: icon list grouped by class (the native select stays hidden and holds the value) */
+.chpick{width:100%; display:flex; align-items:center; gap:12px; padding:9px 12px; border-radius:12px; border:1.5px solid var(--line); background:var(--panel2); color:var(--ink); font:inherit; text-align:left; cursor:pointer;}
+.chpick[aria-expanded="true"]{border-color:var(--teal);}
+.chpick .ci,.chrow .ci{flex:none; width:38px; height:38px; border-radius:11px; display:grid; place-items:center; font-size:20px; background:var(--panel); border:1px solid var(--line);}
+.chpick .ct,.chrow .ct{flex:1; min-width:0;}
+.chpick b,.chrow b{display:block; font-size:14.5px; font-weight:700; line-height:1.3;}
+.chpick small,.chrow small{display:block; font-size:12px; color:var(--ink-dim); margin-top:1px;}
+.chpick .cv{flex:none; color:var(--ink-dim); transition:transform .2s;}
+.chpick[aria-expanded="true"] .cv{transform:rotate(180deg);}
+.chlist{margin-top:6px; border:1.5px solid var(--line); border-radius:14px; background:var(--panel); max-height:380px; overflow:auto; padding:4px; overscroll-behavior:contain;}
+.chlist h4{position:sticky; top:-4px; z-index:1; margin:0; padding:9px 10px 6px; font-size:11.5px; font-weight:800; letter-spacing:.08em; color:var(--gold); background:var(--panel); text-transform:uppercase;}
+.chrow{width:100%; display:flex; align-items:center; gap:11px; padding:7px 8px; border:0; border-radius:11px; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer;}
+.chrow:hover,.chrow:focus-visible{background:var(--panel2);}
+.chrow[aria-selected="true"]{background:var(--panel2); box-shadow:inset 0 0 0 1.5px var(--teal);}
+.chrow .n{flex:none; font-size:11.5px; font-weight:800; color:var(--teal); background:var(--panel2); border:1px solid var(--line); border-radius:99px; padding:2px 8px; white-space:nowrap;}
+.chrow .n.dn{color:var(--ok);}
 .count{font-size:12px; color:var(--ink-dim); margin-top:10px;}
 .go{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;}
 .btn{border:none; border-radius:12px; padding:13px 12px; font:inherit; font-size:14px; font-weight:800; cursor:pointer; color:#fff; background:var(--teal2);}
@@ -119,7 +135,9 @@ select{width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(-
       <button type="button" data-v="2" aria-pressed="false">II PUC (XII)</button>
     </div>
     <label class="f" for="selCh">CHAPTER</label>
-    <select id="selCh"></select>
+    <select id="selCh" hidden></select>
+    <button type="button" class="chpick" id="chPick" aria-haspopup="listbox" aria-expanded="false" aria-controls="chList"><span class="ci" id="chPickIc">📚</span><span class="ct"><b id="chPickT">All chapters</b><small id="chPickS"></small></span><span class="cv" aria-hidden="true">▾</span></button>
+    <div class="chlist" id="chList" role="listbox" aria-label="Chapters" hidden></div>
     <label class="f">QUESTION TYPE</label>
     <div class="seg" id="segType">
       <button type="button" data-v="all" aria-pressed="true">All</button>
@@ -214,17 +232,57 @@ var QUESTIONS = [{"id":"1-2-6-m","type":"match","q":"Identify the parts labelled
       });
     });
   }
+  var CH_IC = { '1-1':'🌍','1-2':'🌳','1-3':'🌿','1-4':'🐾','1-5':'🌸','1-6':'🔬','1-7':'🐸','1-8':'🧫','1-9':'🧪','1-10':'🔄','1-11':'☀️','1-12':'🍃','1-13':'🌱','1-14':'🫁','1-15':'❤️','1-16':'💧','1-17':'🦴','1-18':'🧠','1-19':'⚗️',
+    '2-1':'🌸','2-2':'👶','2-3':'🏥','2-4':'🧬','2-5':'🔬','2-6':'🐒','2-7':'🦠','2-8':'🧫','2-9':'🧬','2-10':'💉','2-11':'🦁','2-12':'🌳','2-13':'🦋' };
+  var CHS = [];
   function fillChapters(){
     var seen = {}, opts = ['<option value="all">All chapters</option>'];
+    CHS = [];
     QUESTIONS.forEach(function(q){
       if(st.cls && q.cls !== st.cls) return;
       var k = q.cls + '-' + q.ch;
-      if(seen[k]) return; seen[k] = 1;
+      if(seen[k]){ seen[k].n++; return; }
+      seen[k] = { k:k, cls:q.cls, ch:q.ch, t:q.chTitle, n:1 }; CHS.push(seen[k]);
       opts.push('<option value="' + k + '">' + (q.cls === 1 ? 'XI' : 'XII') + ' · Ch ' + q.ch + ' · ' + q.chTitle + '</option>');
     });
+    CHS.sort(function(a, b){ return a.cls - b.cls || a.ch - b.ch; });
     $('selCh').innerHTML = opts.join('');
     st.ch = 'all';
+    renderChList(); syncPick();
   }
+  function done(k){ return QUESTIONS.filter(function(q){ return (q.cls + '-' + q.ch) === k && prog[q.id] != null; }).length; }
+  function chRow(c){
+    var d = done(c.k);
+    return '<button type="button" class="chrow" role="option" data-k="' + c.k + '" aria-selected="' + (st.ch === c.k) + '"><span class="ci" aria-hidden="true">' + (CH_IC[c.k] || '📘') + '</span>'
+      + '<span class="ct"><b>' + c.t + '</b><small>' + (c.cls === 1 ? 'I PUC' : 'II PUC') + ' · Chapter ' + c.ch + '</small></span>'
+      + '<span class="n' + (d && d === c.n ? ' dn' : '') + '">' + (d ? d + '/' : '') + c.n + ' Qs</span></button>';
+  }
+  function renderChList(){
+    var total = CHS.reduce(function(a, c){ return a + c.n; }, 0);
+    var h = '<button type="button" class="chrow" role="option" data-k="all" aria-selected="' + (st.ch === 'all') + '"><span class="ci" aria-hidden="true">📚</span><span class="ct"><b>All chapters</b><small>' + CHS.length + ' chapters</small></span><span class="n">' + total + ' Qs</span></button>';
+    [1, 2].forEach(function(cl){
+      var cs = CHS.filter(function(c){ return c.cls === cl; }); if(!cs.length) return;
+      h += '<h4>' + (cl === 1 ? 'I PUC · Class XI' : 'II PUC · Class XII') + '</h4>' + cs.map(chRow).join('');
+    });
+    $('chList').innerHTML = h;
+  }
+  function syncPick(){
+    var v = $('selCh').value || 'all', c = CHS.filter(function(x){ return x.k === v; })[0];
+    if(c){ $('chPickIc').textContent = CH_IC[c.k] || '📘'; $('chPickT').textContent = c.t; $('chPickS').textContent = (c.cls === 1 ? 'I PUC' : 'II PUC') + ' · Chapter ' + c.ch + ' · ' + c.n + ' questions'; }
+    else { $('chPickIc').textContent = '📚'; $('chPickT').textContent = 'All chapters'; $('chPickS').textContent = CHS.length + ' chapters · tap to choose one'; }
+    $('chList').querySelectorAll('.chrow').forEach(function(r){ r.setAttribute('aria-selected', r.dataset.k === v ? 'true' : 'false'); });
+  }
+  function openList(on){
+    $('chList').hidden = !on; $('chPick').setAttribute('aria-expanded', on ? 'true' : 'false');
+    if(on){ renderChList(); var sel = $('chList').querySelector('[aria-selected="true"]'); if(sel) sel.scrollIntoView({ block:'nearest' }); }
+  }
+  $('chPick').addEventListener('click', function(){ openList($('chList').hidden); });
+  $('chList').addEventListener('click', function(e){
+    var r = e.target.closest('.chrow'); if(!r) return;
+    $('selCh').value = r.dataset.k; st.ch = r.dataset.k; syncPick(); updateCount(); openList(false); $('chPick').focus();
+  });
+  document.addEventListener('click', function(e){ if(!$('chList').hidden && !e.target.closest('#chList') && !e.target.closest('#chPick')) openList(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('chList').hidden){ openList(false); $('chPick').focus(); } });
   seg('segCls', 'cls', fillChapters);
   seg('segType', 'type');
   seg('segMark', 'mark');
@@ -247,7 +305,7 @@ var QUESTIONS = [{"id":"1-2-6-m","type":"match","q":"Identify the parts labelled
     var c = new URLSearchParams(location.search).get('c'), m = c && /^([12])-(\d{1,2})$/.exec(c);
     if(m && QUESTIONS.some(function(q){ return q.cls === +m[1] && q.ch === +m[2]; })){
       $('segCls').querySelectorAll('button')[+m[1]].click();
-      $('selCh').value = c; st.ch = c; updateCount();
+      $('selCh').value = c; st.ch = c; syncPick(); updateCount();
       var q0 = QUESTIONS.filter(function(q){ return q.cls === +m[1] && q.ch === +m[2]; })[0];
       var note = document.createElement('div');
       note.className = 'count'; note.style.cssText = 'color:var(--gold);font-weight:700;margin-top:0;margin-bottom:6px;';
