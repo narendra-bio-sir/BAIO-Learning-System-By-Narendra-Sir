@@ -35,21 +35,25 @@
 
     var pct = null;
     function paint(){ if(isImg) target.style.width = (scale * 100) + '%'; else target.style.zoom = scale; if(pct) pct.textContent = Math.round(scale * 100) + '%'; if(opts.onChange) opts.onChange(scale); }
+    /* keep the box the size it has at "fit" while zoomed, so only the map grows inside it, not the page */
+    function lock(){ if(full || wrap.style.height) return; var h = wrap.getBoundingClientRect().height; if(h > 40){ wrap.style.boxSizing = 'border-box'; wrap.style.height = h + 'px'; } }
+    function unlock(){ wrap.style.height = ''; }
     /* zoom to s, keeping the point (cx, cy) of the box (client coordinates) where it is */
     function zoomTo(s, cx, cy){
       s = Math.max(MIN, Math.min(MAX, s)); if(Math.abs(s - scale) < 0.001) return;
+      lock();
       var r = wrap.getBoundingClientRect(); if(cx == null){ cx = r.left + wrap.clientWidth / 2; cy = r.top + wrap.clientHeight / 2; }
       var fx = cx - r.left, fy = cy - r.top, k = s / scale;
       var px = (wrap.scrollLeft + fx) * k - fx, py = (wrap.scrollTop + fy) * k - fy;
       scale = s; paint(); wrap.scrollLeft = px; wrap.scrollTop = py;
     }
     function step(d, cx, cy){ zoomTo(scale * (d > 0 ? 1.4 : 1 / 1.4), cx, cy); }
-    function fit(){ scale = isImg ? 1 : Math.max(MIN, Math.min(1, wrap.clientWidth / Math.max(1, wrap.scrollWidth / scale))); paint(); wrap.scrollLeft = 0; wrap.scrollTop = 0; }
+    function fit(){ unlock(); scale = isImg ? 1 : Math.max(MIN, Math.min(1, wrap.clientWidth / Math.max(1, wrap.scrollWidth / scale))); paint(); wrap.scrollLeft = 0; wrap.scrollTop = 0; }
 
     /* toolbar */
     var full = false, closeBtn = null, fbar = null;
     function setFull(on){
-      if(on === full) return; full = on; wrap.classList.toggle('bz-full', on);
+      if(on === full) return; unlock(); full = on; wrap.classList.toggle('bz-full', on);
       document.documentElement.style.overflow = on ? 'hidden' : '';
       if(on){
         closeBtn = document.createElement('button'); closeBtn.className = 'bz-close'; closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'Close full screen'); closeBtn.textContent = '✕'; closeBtn.onclick = function(){ setFull(false); };
@@ -83,7 +87,7 @@
     wrap.addEventListener('touchmove', function(e){
       if(pin && e.touches.length === 2){ e.preventDefault();
         var m = mid(e.touches), r = wrap.getBoundingClientRect(), s = Math.max(MIN, Math.min(MAX, pin.s * dist(e.touches) / pin.d));
-        scale = s; paint(); wrap.scrollLeft = pin.x * s - (m[0] - r.left); wrap.scrollTop = pin.y * s - (m[1] - r.top); }
+        lock(); scale = s; paint(); wrap.scrollLeft = pin.x * s - (m[0] - r.left); wrap.scrollTop = pin.y * s - (m[1] - r.top); }
       else if(e.touches.length === 1 && Math.hypot(e.touches[0].clientX - tapX, e.touches[0].clientY - tapY) > 10) moved = true;
     }, { passive:false });
     wrap.addEventListener('touchend', function(e){
