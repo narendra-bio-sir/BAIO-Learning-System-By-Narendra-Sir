@@ -1,7 +1,7 @@
 /* Top colleges & seats (careers.html). Seat numbers are approximate first-year intakes for 2025-26 from the NMC / MCC /
    JoSAA / KEA seat matrices as reported in Nov 2026; where sources differ a range or "≈" is shown. NIRF = NIRF 2025 rank.
    t: type key (ini = Institute of National Importance, cg = central govt, sg = state govt, pv = private, dm = deemed / private university)
-   k: 1 = in Karnataka. Text fields that need translation are {en, kn, hi}; college names stay in English. */
+   k: 1 = in Karnataka; group ka2 = more good Karnataka options (second choices), seats approximate, '—' where not checked. Text fields that need translation are {en, kn, hi}; college names stay in English. */
 window.TOP_COLLEGES = {
   med: {
     stats: [
@@ -41,6 +41,33 @@ window.TOP_COLLEGES = {
         { n:'MS Ramaiah Medical College', c:'Bengaluru', t:'pv', s:'150–200', k:1, x:'NEET · KEA' },
         { n:'Kasturba Medical College (KMC) Mangaluru', c:'Mangaluru', t:'dm', s:'150–250', k:1, x:'NEET · MCC (deemed)' },
         { n:'Vydehi Institute of Medical Sciences', c:'Bengaluru', t:'pv', s:'250', k:1, x:'NEET · KEA' }
+      ]},
+      { id:'ka2', t:{en:'📍 More good options in Karnataka (second choices)', kn:'📍 ಕರ್ನಾಟಕದಲ್ಲಿ ಇನ್ನಷ್ಟು ಉತ್ತಮ ಆಯ್ಕೆಗಳು (ಎರಡನೇ ಆಯ್ಕೆ)', hi:'📍 कर्नाटक में और अच्छे विकल्प (दूसरी पसंद)'}, list:[
+        { n:'Vijayanagara Institute of Medical Sciences (VIMS)', c:'Ballari', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC', note:{en:'Government college: low KEA government fees; a good choice if you miss the top colleges.', kn:'ಸರ್ಕಾರಿ ಕಾಲೇಜು: KEA ಸರ್ಕಾರಿ ಶುಲ್ಕ ಕಡಿಮೆ; ಉನ್ನತ ಕಾಲೇಜು ಸಿಗದಿದ್ದರೆ ಉತ್ತಮ ಆಯ್ಕೆ.', hi:'सरकारी कॉलेज: KEA सरकारी फ़ीस कम; टॉप कॉलेज न मिलने पर अच्छा विकल्प।'} },
+        { n:'Belagavi Institute of Medical Sciences (BIMS)', c:'Belagavi', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC' },
+        { n:'Hassan Institute of Medical Sciences (HIMS)', c:'Hassan', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC' },
+        { n:'Shimoga Institute of Medical Sciences (SIMS)', c:'Shivamogga', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC' },
+        { n:'Mandya Institute of Medical Sciences (MIMS)', c:'Mandya', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC' },
+        { n:'Bowring & Lady Curzon Medical College', c:'Bengaluru', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC' },
+        { n:'Gulbarga Institute of Medical Sciences (GIMS)', c:'Kalaburagi', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC' },
+        { n:'Raichur Institute of Medical Sciences (RIMS)', c:'Raichur', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC' },
+        { n:'Bidar Institute of Medical Sciences (BRIMS)', c:'Bidar', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC' },
+        { n:'Karwar Institute of Medical Sciences (KRIMS)', c:'Karwar', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC' },
+        { n:'Kodagu Institute of Medical Sciences (KoIMS)', c:'Madikeri', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC' },
+        { n:'Chamarajanagar Institute of Medical Sciences (CIMS)', c:'Chamarajanagar', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC' },
+        { n:'Gadag Institute of Medical Sciences (GIMS)', c:'Gadag', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC' },
+        { n:'Koppal Institute of Medical Sciences (KIMS)', c:'Koppal', t:'sg', s:'≈ 150', k:1, x:'NEET · KEA + MCC' },
+        { n:'ESIC Medical College', c:'Kalaburagi', t:'cg', s:'≈ 150', k:1, x:'NEET · MCC + KEA', note:{en:'Central government (ESIC) college; some seats are kept for children of insured workers (IP quota).', kn:'ಕೇಂದ್ರ ಸರ್ಕಾರದ (ESIC) ಕಾಲೇಜು; ಕೆಲವು ಸೀಟುಗಳು ವಿಮಾ ಕಾರ್ಮಿಕರ ಮಕ್ಕಳಿಗೆ (IP ಕೋಟಾ).', hi:'केंद्र सरकार (ESIC) का कॉलेज; कुछ सीटें बीमित कर्मचारियों के बच्चों (IP कोटा) के लिए।'} },
+        { n:'Kasturba Medical College (KMC) Manipal', c:'Manipal', t:'dm', s:'≈ 250', k:1, x:'NEET · MCC (deemed)', note:{en:'Private / deemed colleges: fees are much higher than government seats — compare the fee before you choose.', kn:'ಖಾಸಗಿ / ಡೀಮ್ಡ್ ಕಾಲೇಜುಗಳು: ಶುಲ್ಕ ಸರ್ಕಾರಿ ಸೀಟಿಗಿಂತ ತುಂಬಾ ಹೆಚ್ಚು — ಆಯ್ಕೆ ಮಾಡುವ ಮೊದಲು ಶುಲ್ಕ ಹೋಲಿಸಿ.', hi:'निजी / डीम्ड कॉलेज: फ़ीस सरकारी सीट से बहुत ज़्यादा — चुनने से पहले फ़ीस की तुलना करें।'} },
+        { n:'KLE Jawaharlal Nehru Medical College', c:'Belagavi', t:'dm', s:'≈ 200', k:1, x:'NEET · MCC (deemed)' },
+        { n:'Kempegowda Institute of Medical Sciences (KIMS)', c:'Bengaluru', t:'pv', s:'≈ 150', k:1, x:'NEET · KEA' },
+        { n:'JJM Medical College', c:'Davangere', t:'pv', s:'≈ 245', k:1, x:'NEET · KEA' },
+        { n:'Father Muller Medical College', c:'Mangaluru', t:'pv', s:'≈ 150', k:1, x:'NEET · KEA (minority)' },
+        { n:'AJ Institute of Medical Sciences', c:'Mangaluru', t:'pv', s:'≈ 150', k:1, x:'NEET · KEA' },
+        { n:'SDM College of Medical Sciences', c:'Dharwad', t:'dm', s:'≈ 150', k:1, x:'NEET · MCC (deemed)' },
+        { n:'Adichunchanagiri Institute of Medical Sciences', c:'BG Nagara (Mandya)', t:'dm', s:'≈ 150', k:1, x:'NEET · MCC (deemed)' },
+        { n:'Sri Devaraj Urs Medical College', c:'Kolar', t:'dm', s:'≈ 150', k:1, x:'NEET · MCC (deemed)' },
+        { n:'Yenepoya Medical College', c:'Mangaluru', t:'dm', s:'≈ 150', k:1, x:'NEET · MCC (deemed)' }
       ]}
     ]
   },
@@ -80,6 +107,22 @@ window.TOP_COLLEGES = {
         { n:'RV College of Engineering (RVCE)', c:'Bengaluru', t:'pv', s:'≈ 1,000+', k:1, x:'KCET · COMEDK' },
         { n:'BMS College of Engineering', c:'Bengaluru', t:'pv', s:'≈ 1,600', k:1, x:'KCET · COMEDK' },
         { n:'PES University', c:'Bengaluru', t:'dm', s:'≈ 1,650', k:1, x:'KCET · PESSAT' }
+      ]},
+      { id:'ka2', t:{en:'📍 More good options in Karnataka (second choices)', kn:'📍 ಕರ್ನಾಟಕದಲ್ಲಿ ಇನ್ನಷ್ಟು ಉತ್ತಮ ಆಯ್ಕೆಗಳು (ಎರಡನೇ ಆಯ್ಕೆ)', hi:'📍 कर्नाटक में और अच्छे विकल्प (दूसरी पसंद)'}, list:[
+        { n:'Ramaiah Institute of Technology (MSRIT)', c:'Bengaluru', t:'pv', s:'—', k:1, x:'KCET · COMEDK', note:{en:'Strong KCET / COMEDK colleges below the top three; check last year\'s closing ranks for your branch on the KEA and COMEDK websites.', kn:'ಉನ್ನತ ಮೂರರ ನಂತರದ ಉತ್ತಮ KCET / COMEDK ಕಾಲೇಜುಗಳು; ನಿಮ್ಮ ಶಾಖೆಯ ಕಳೆದ ವರ್ಷದ ಕೊನೆಯ ರ‍್ಯಾಂಕ್ KEA ಮತ್ತು COMEDK ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ನೋಡಿ.', hi:'टॉप तीन के बाद अच्छे KCET / COMEDK कॉलेज; अपनी ब्रांच की पिछले साल की क्लोज़िंग रैंक KEA और COMEDK वेबसाइट पर देखें।'} },
+        { n:'University Visvesvaraya College of Engineering (UVCE)', c:'Bengaluru', t:'sg', s:'—', k:1, x:'KCET', note:{en:'Government university college: very low fees.', kn:'ಸರ್ಕಾರಿ ವಿಶ್ವವಿದ್ಯಾಲಯ ಕಾಲೇಜು: ಶುಲ್ಕ ತುಂಬಾ ಕಡಿಮೆ.', hi:'सरकारी विश्वविद्यालय कॉलेज: फ़ीस बहुत कम।'} },
+        { n:'Dayananda Sagar College of Engineering', c:'Bengaluru', t:'pv', s:'—', k:1, x:'KCET · COMEDK' },
+        { n:'BMS Institute of Technology & Management (BMSIT)', c:'Bengaluru', t:'pv', s:'—', k:1, x:'KCET · COMEDK' },
+        { n:'Bangalore Institute of Technology (BIT)', c:'Bengaluru', t:'pv', s:'—', k:1, x:'KCET · COMEDK' },
+        { n:'Sir M. Visvesvaraya Institute of Technology', c:'Bengaluru', t:'pv', s:'—', k:1, x:'KCET · COMEDK' },
+        { n:'Dr. Ambedkar Institute of Technology', c:'Bengaluru', t:'pv', s:'—', k:1, x:'KCET · COMEDK' },
+        { n:'Siddaganga Institute of Technology (SIT)', c:'Tumakuru', t:'pv', s:'—', k:1, x:'KCET · COMEDK' },
+        { n:'The National Institute of Engineering (NIE)', c:'Mysuru', t:'pv', s:'—', k:1, x:'KCET · COMEDK' },
+        { n:'JSS Science and Technology University (SJCE)', c:'Mysuru', t:'dm', s:'—', k:1, x:'KCET · COMEDK' },
+        { n:'Manipal Institute of Technology (MIT)', c:'Manipal', t:'dm', s:'—', k:1, x:'MET' },
+        { n:'NMAM Institute of Technology', c:'Nitte (Udupi)', t:'dm', s:'—', k:1, x:'KCET · COMEDK · own test' },
+        { n:'KLE Technological University', c:'Hubballi', t:'dm', s:'—', k:1, x:'KCET · COMEDK' },
+        { n:'Malnad College of Engineering', c:'Hassan', t:'pv', s:'—', k:1, x:'KCET · COMEDK' }
       ]}
     ]
   },
