@@ -1,6 +1,6 @@
 /* BAIO speech helper — loaded on every page that reads text aloud.
    Before any text is spoken, class names are rewritten so the voice says them clearly:
-   "I PUC" → "First year P U C", "II PUC" → "Second year P U C", "BAIO" → "Bio" (Kannada: ಪ್ರಥಮ / ದ್ವಿತೀಯ ಪಿ ಯು ಸಿ, Hindi: प्रथम / द्वितीय वर्ष पी यू सी).
+   "I PUC" → "First year P U C", "II PUC" → "Second year P U C", "BAIO" → "Bio", "NADH" → "N A D H" (Kannada: ಪ್ರಥಮ / ದ್ವಿತೀಯ ಪಿ ಯು ಸಿ, Hindi: प्रथम / द्वितीय वर्ष पी यू सी).
    Works for every page because it wraps speechSynthesis.speak itself. */
 (function(){
   if (!('speechSynthesis' in window) || window.BAIOSpeak) return;
@@ -26,7 +26,12 @@
       // "BAIO" is said "Bio"
       .replace(/(?<![A-Za-z])(?:BAIO|Baio)(?![A-Za-z])/g, w.baio)
       // "Ch 8" / "Ch. 8" → "Chapter 8"
-      .replace(/(?<![A-Za-z])Ch\.?\s+(\d+)/g, w.ch + ' $1');
+      .replace(/(?<![A-Za-z])Ch\.?\s+(\d+)/g, w.ch + ' $1')
+      // biology abbreviations are spelt out letter by letter: NADH → "N A D H", FADH₂ → "F A D H 2", NAD⁺ → "N A D plus", mRNA → "m R N A"
+      .replace(/(?<![A-Za-z0-9])([mtr]?)(NADPH|NADP|NADH|NAD|FADH|FAD|ATP|ADP|AMP|GTP|GDP|PGAL|BPGA|PGA|PEP|OAA|DHAP|RuBP|ETS|TCA|EMP|RQ|DNA|RNA)(₂|2)?([+⁺])?(s)?(?![A-Za-z0-9])/g,
+        function(m, pre, ab, two, plus, pl){ return (pre ? pre + ' ' : '') + ab.toUpperCase().split('').join(' ') + (pl || '') + (two ? ' 2' : '') + (plus ? ' plus' : ''); })
+      // acetyl CoA → "acetyl co A"
+      .replace(/(?<![A-Za-z])CoA(?![A-Za-z])/g, 'co A');
   }
   const ss = window.speechSynthesis, orig = ss.speak.bind(ss);
   ss.speak = function(u){
