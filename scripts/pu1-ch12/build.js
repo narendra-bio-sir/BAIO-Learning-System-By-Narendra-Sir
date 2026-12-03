@@ -46,7 +46,7 @@ topics.forEach(t => { const L = Q.neet[t.id].filter(x => x.t !== 'ar'), T = targ
 const WS = { 'breathe':'worksheet-t1-do-plants-breathe.html', 'glycolysis':'worksheet-t2-glycolysis.html', 'fermentation':'worksheet-t3-fermentation.html', 'krebs':'worksheet-t4-krebs-cycle.html', 'ets':'worksheet-t5-ets.html', 'balance':'worksheet-t6-balance-sheet.html', 'amphibolic':'worksheet-t7-amphibolic.html', 'rq':'worksheet-t8-rq.html' };
 DATA.pdfs.handwritten_notes = { title: "Narendra Sir's Handwritten Notes", desc: 'Complete Chapter 12 notes in handwritten style · ' + (man.hwPages || 10) + ' pages · diagrams, tables & exam stars', section: 'study', data: A + '/pdf-handwritten_notes.pdf?v=1' };
 DATA.pdfs.typed_notes = { title: "Narendra Sir's Typed Notes", desc: 'Complete Chapter 12 study notes with NCERT diagrams (original PDF)', section: 'study', data: A + '/pdf-typed_notes.pdf?v=1' };
-DATA.pdfs.diagrams = { title: 'Important Diagrams (PDF)', desc: 'All ' + M.diagrams.length + ' labelled diagrams of this chapter on printable pages', section: 'study', data: A + '/pdf-diagrams.pdf?v=1' };
+DATA.pdfs.diagrams = { title: 'Important Diagrams (PDF)', desc: 'All ' + M.diagrams.length + ' diagrams of this chapter (' + M.diagrams.filter(d => d.ncert).length + ' NCERT figures) on printable pages', section: 'study', data: A + '/pdf-diagrams.pdf?v=2' };
 const TOPIC_WORKSHEET_FILES = {};
 topics.forEach(t => { const k = 'ws_' + t.id; TOPIC_WORKSHEET_FILES[t.id] = k; DATA.pdfs[k] = { title: t.name, desc: 'Worksheet · 2 pages', section: 'worksheet', data: A + '/' + WS[t.id] }; });
 
@@ -99,14 +99,16 @@ setConst('GLOSSARY_TRANSLATIONS_CH9', J(GLOSS_TR));
 /* Important Diagrams: our own drawn, labelled images (zoomable) instead of NCERT page links */
 cut('/* ---- Important Diagrams: Board Exam Mandatory Diagram Guide', 'window.renderDiagrams = renderDiagrams;',
 `/* ---- Important Diagrams: Board Exam Mandatory Diagram Guide, grouped by priority tier ----
-   Every diagram is drawn for BAIO (pu1-ch12-assets/diag-*.jpg); pinch, double-tap or Ctrl+scroll to zoom. */
+   NCERT Class XI figures (pu1-ch12-assets/ncert-fig-12-*.jpg); the two topics with no NCERT figure use BAIO charts (diag-*.jpg).
+   Pinch, double-tap or Ctrl+scroll to zoom. */
 const CH12_DIAGRAMS = ${J(M.diagrams)};
 function diagramRefItems(key){
   const items = CH12_DIAGRAMS.filter(d=>d.key===key);
   return items.map((d,i)=>\`<div class="diagram-ref-item">
     <div class="diagram-ref-head"><span class="diagram-ref-name">\${d.fig}</span><span class="diagram-ref-badges"><span class="diagram-ref-marks">\${d.marks}</span><span class="diagram-ref-priority \${d.pr}">\${d.prLabel}</span></span></div>
     <div class="diagram-ref-labels"><b>Labels to mark:</b> \${d.labels}</div>
-    <div class="board-page-wrap diagram-img-wrap" id="diagWrap_\${key}_\${i}"><img id="diagImg_\${key}_\${i}" src="${A}/\${d.src}?v=1" alt="\${d.fig.replace(/<[^>]+>/g,'')}" loading="lazy" onload="this.classList.add('loaded')"></div>
+    <div class="diagram-ref-src">\${d.ncert ? '\\u{1F4D7} NCERT Class XI &middot; ' + d.ncert : '\\u{1F3A8} BAIO chart &middot; NCERT has no figure for this'}</div>
+    <div class="board-page-wrap diagram-img-wrap" id="diagWrap_\${key}_\${i}"><img id="diagImg_\${key}_\${i}" src="${A}/\${d.src}?v=2" alt="\${d.fig.replace(/<[^>]+>/g,'')}\${d.ncert ? ' (NCERT ' + d.ncert + ')' : ''}" loading="lazy" onload="this.classList.add('loaded')"></div>
   </div>\`).join('');
 }
 const DIAGRAM_SECTIONS = ${J(M.diagramSections)};
