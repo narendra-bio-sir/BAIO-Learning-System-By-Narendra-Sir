@@ -259,12 +259,36 @@
     }).join('');
   }
 
+  /* "Engineering career guide": every engineering / technology path with its full details, from the careers data (D). */
+  var GL = {
+    en:{ dur:'Duration', exam:'How to get in', elig:'Eligibility', fee:'Fees (approx.)', pay:'Starting pay (approx.)', scope:'Future scope', ex:'Entrance exams to write' },
+    kn:{ dur:'ಅವಧಿ', exam:'ಪ್ರವೇಶ ಹೇಗೆ', elig:'ಅರ್ಹತೆ', fee:'ಶುಲ್ಕ (ಅಂದಾಜು)', pay:'ಆರಂಭಿಕ ಸಂಬಳ (ಅಂದಾಜು)', scope:'ಭವಿಷ್ಯದ ಅವಕಾಶ', ex:'ಬರೆಯಬೇಕಾದ ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳು' },
+    hi:{ dur:'अवधि', exam:'दाख़िला कैसे', elig:'योग्यता', fee:'फ़ीस (अनुमान)', pay:'शुरुआती वेतन (अनुमान)', scope:'भविष्य', ex:'देने वाली प्रवेश परीक्षाएँ' } };
+  function engGuide(lang){
+    if(!D || !D.groups || !D.list) return '';
+    var g = GL[lang] || GL.en;
+    var row = function(k, lab, v){ return v ? '<div class="egr"><span>'+k+'</span><div><b>'+lab+'</b>'+esc(M(v, lang))+'</div></div>' : ''; };
+    var h = D.groups.filter(function(x){ return x.st === 'pcm'; }).map(function(grp){
+      var cs = D.list.filter(function(c){ return c.g === grp.id; }); if(!cs.length) return '';
+      return '<div class="chg"><div class="chh">'+grp.ic+' '+esc(M(grp.t, lang))+'</div>' + cs.map(function(c){
+        return '<details class="egc"><summary><span class="ci">'+c.ic+'</span><span><b>'+esc(c.name)+'</b><small>'+esc(M(c.sub, lang))+'</small></span><span class="cv">▾</span></summary>'
+          + '<div class="egb"><p>'+esc(M(c.what, lang))+'</p>'
+          + row('⏳', g.dur, c.dur) + row('📝', g.exam, c.exam) + row('✅', g.elig, c.elig) + row('💰', g.fee, c.fee) + row('💼', g.pay, c.pay) + row('🚀', g.scope, c.scope)
+          + '</div></details>';
+      }).join('') + '</div>';
+    }).join('');
+    var ex = (D.exams || []).filter(function(x){ return x.st === 'pcm'; });
+    if(ex.length) h += '<div class="chg"><div class="chh">🗓️ '+g.ex+'</div>' + ex.map(function(x){
+      return '<div class="egx"><b>'+esc(x.n)+'</b> <small>· '+esc(x.by)+'</small><div>'+esc(M(x.m, lang))+'</div><div class="f">'+esc(M(x.f, lang))+'</div></div>'; }).join('') + '</div>';
+    return h;
+  }
+
   /* ---------- How BAIO helps (tailored) ---------- */
   function helps(r){
     var s = r.sub || {}, out = [];
     if(isPcm(r)) return [
       { u:'pcm.html', e:'⚛️', t:{ en:'Physics, Chemistry & Maths', kn:'ಭೌತ, ರಸಾಯನ ಮತ್ತು ಗಣಿತ', hi:'भौतिकी, रसायन और गणित' }, d:{ en:'Notes, solved problems with "Explain simply" and voice, MCQs for JEE and KCET.', kn:'ನೋಟ್ಸ್, "ಸರಳವಾಗಿ ವಿವರಿಸಿ" ಮತ್ತು ಧ್ವನಿ ಸಹಿತ ಸಮಸ್ಯೆಗಳು, JEE ಮತ್ತು KCET MCQ.', hi:'नोट्स, "आसान भाषा" और आवाज़ के साथ हल सवाल, JEE और KCET MCQ।' } },
-      { u:'careers.html#pcm', e:'⚙️', t:{ en:'Engineering career guide', kn:'ಎಂಜಿನಿಯರಿಂಗ್ ವೃತ್ತಿ ಮಾರ್ಗದರ್ಶಿ', hi:'इंजीनियरिंग करियर गाइड' }, d:{ en:'Branches, exams, fees and pay for every engineering path.', kn:'ಪ್ರತಿ ಎಂಜಿನಿಯರಿಂಗ್ ದಾರಿಗೆ ಶಾಖೆ, ಪರೀಕ್ಷೆ, ಶುಲ್ಕ, ಸಂಬಳ.', hi:'हर इंजीनियरिंग रास्ते की ब्रांच, परीक्षा, फ़ीस और वेतन।' } },
+      { eng:true, u:'careers.html#pcm', e:'⚙️', t:{ en:'Engineering career guide', kn:'ಎಂಜಿನಿಯರಿಂಗ್ ವೃತ್ತಿ ಮಾರ್ಗದರ್ಶಿ', hi:'इंजीनियरिंग करियर गाइड' }, d:{ en:'Branches, exams, fees and pay for every engineering path.', kn:'ಪ್ರತಿ ಎಂಜಿನಿಯರಿಂಗ್ ದಾರಿಗೆ ಶಾಖೆ, ಪರೀಕ್ಷೆ, ಶುಲ್ಕ, ಸಂಬಳ.', hi:'हर इंजीनियरिंग रास्ते की ब्रांच, परीक्षा, फ़ीस और वेतन।' } },
       { u:'exam-corner.html', e:'📝', t:{ en:'Exam Corner', kn:'ಪರೀಕ್ಷಾ ಕಾರ್ನರ್', hi:'एग्ज़ाम कॉर्नर' }, d:{ en:'Your personal timetable, practice papers and exam tips.', kn:'ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ವೇಳಾಪಟ್ಟಿ, ಅಭ್ಯಾಸ ಪತ್ರಿಕೆಗಳು, ಸಲಹೆಗಳು.', hi:'आपका पर्सनल टाइमटेबल, प्रैक्टिस पेपर और टिप्स।' } },
       { u:'offline.html', e:'📥', t:{ en:'Use BAIO offline', kn:'ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ BAIO', hi:'ऑफ़लाइन BAIO' }, d:{ en:'Save chapters once and study even without internet.', kn:'ಒಮ್ಮೆ ಉಳಿಸಿ, ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಓದಿ.', hi:'एक बार सेव करें, बिना इंटरनेट के भी पढ़ें।' } }
     ];
@@ -367,6 +391,7 @@
     h += '<h4>'+u.baio+'</h4><div class="hp">' + helps(r).map(function(x){
       var inner = '<span class="e">'+x.e+'</span><span><b>'+esc(M(x.t, lang))+'</b><small>'+esc(M(x.d, lang))+'</small></span>';
       if(x.ch) return '<details class="hpd"><summary>'+inner+'<span class="cv">▾</span></summary><div class="chl">'+chapterList()+'</div></details>';
+      if(x.eng){ var eg = engGuide(lang); if(eg) return '<details class="hpd"><summary>'+inner+'<span class="cv">▾</span></summary><div class="chl">'+eg+'</div></details>'; }
       return '<a href="'+x.u+'">'+inner+'</a>'; }).join('') + '</div>';
     h += '<div class="qact"><button type="button" class="btn" data-rp="print">'+u.print+'</button><button type="button" class="btn ghost" data-rp="share">'+u.share+'</button></div>';
     h += '<p class="note">'+u.note+'</p>';
