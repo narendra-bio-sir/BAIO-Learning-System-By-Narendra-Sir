@@ -14,4 +14,7 @@ export STOP='Answer\s*Key' TOL=55
 for a in "n2021 n2021b bio 0 10 100" "n2021 n2021c che 13 18 50" "n2021 n2021p phy 20 26 50" "n2022 n2022b bio 0 9 100" "n2022 n2022c che 12 18 50" "n2022 n2022p phy 20 24 50"; do set -- $a; $PY -I runscan.py $@; done
 for a in "2025 n2025 1 1234" "2024 n2024 1 1234" "2023 n2023b 0 abcd" "2023 n2023p 18 abcd" "2023 n2023c 28 abcd"; do set -- $a; $PY -I extract_text.py ../neet/neet-$1.pdf $2 $3 $4; done
 OMP_THREAD_LIMIT=1 $PY -I ocr_text.py n2021b n2021c n2021p n2022b n2022c n2022p
-$PY -I merge.py n2021b n2021c n2021p n2022b n2022c n2022p n2023b n2023c n2023p n2024 n2025
+# NEET 2026 / RE-NEET 2026 (scans): no draft text; fixes/n2026.py and fixes/nre2026.py hold the typed questions, answers and tags,
+# with diagrams redrawn as SVG (svgdraw.py) or cleaned crops from the 220-dpi page renders.
+python3 -c "import json;[json.dump([{'n':n,'q':'','o':None,'figs':[],'flags':[]} for n in range(1,181)],open('text/%s.json'%k,'w')) for k in ('n2026','nre2026')]"
+$PY -I merge.py n2021b n2021c n2021p n2022b n2022c n2022p n2023b n2023c n2023p n2024 n2025 n2026 nre2026

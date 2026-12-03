@@ -59,15 +59,30 @@ def merge(key):
             q = re.sub(r'\s+(?=(?:[A-E]\.\s?[A-Z‘\'(]|Statement I{1,2}\s?:|Assertion\s?\(?A|Reason\s?\(?R|Choose the|Select the correct answer|In the light))', '<br>', q)
             q = re.sub(r'^<br>', '', q)
         figs = f.get('figs', d['figs'])
-        for extra in list(f.get('figq', {})) + list(f.get('figpdf', {})) + list(f.get('figpage', {})):
+        for extra in list(f.get('figq', {})) + list(f.get('figpdf', {})) + list(f.get('figpage', {})) + list(f.get('figsvg', {})):
             if extra not in figs: figs = figs + [extra]
         # figure files
         names = {}
         for fn in figs:
-            if fn in f.get('figpage', {}):
-                src, x0, y0, x1, y1 = f['figpage'][fn]
+            if fn in f.get('figsvg', {}):
+                newn = key + '-' + fn.replace('.png', '') + '.svg'
+                open(os.path.join(FIGDIR, newn), 'w').write(f['figsvg'][fn]); names[fn] = newn
+            elif fn in f.get('figpage', {}):
+                src, x0, y0, x1, y1 = f['figpage'][fn][:5]
                 tmp = os.path.join(FIGDIR, '_tmp_' + fn)
-                Image.open(os.path.join(HERE, src)).crop((x0, y0, x1, y1)).save(tmp)
+                im = Image.open(os.path.join(HERE, src))
+                if '/n2026/' in src or '/nre/' in src:  # scans with red answer boxes + red watermark: keep the red channel only
+                    import numpy as np
+                    r = np.array(im.convert('RGB'))[:, :, 0].astype(int)
+                    r = np.clip((r - 70) * 255 // 150, 0, 255)  # lift paper tint, keep print black
+                    r[r > 200] = 255
+                    im = Image.fromarray(r.astype('uint8'))
+                im = im.crop((x0, y0, x1, y1))
+                if len(f['figpage'][fn]) > 5:  # erase pen marks: boxes in page pixels
+                    from PIL import ImageDraw
+                    dr = ImageDraw.Draw(im)
+                    for ex0, ey0, ex1, ey1 in f['figpage'][fn][5]: dr.rectangle((ex0 - x0, ey0 - y0, ex1 - x0, ey1 - y0), fill=255)
+                im.save(tmp)
                 nm = save_fig(key, tmp); os.remove(tmp)
                 newn = key + '-' + fn.replace('.png', '') + '.webp'
                 os.replace(os.path.join(FIGDIR, nm), os.path.join(FIGDIR, newn)); names[fn] = newn
