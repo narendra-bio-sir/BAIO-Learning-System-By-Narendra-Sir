@@ -240,6 +240,25 @@
     return out;
   }
 
+  /* Biology chapters that have a chapter app, for the "Chapter Study Mode + MCQs" list (icons match the PYQ hub). */
+  var CHAPTERS = {
+    'I PUC': [[2,'🌳','Biological Classification','ch2/'],[3,'🌿','Plant Kingdom','ch3/'],[4,'🐾','Animal Kingdom','pu1-ch4.html'],
+      [5,'🌸','Morphology of Flowering Plants','pu1-ch5.html'],[6,'🔬','Anatomy of Flowering Plants','pu1-ch6.html'],[8,'🧫','Cell: The Unit of Life','pu1-ch8.html'],
+      [9,'🧪','Biomolecules','pu1-ch9.html'],[10,'🔄','Cell Cycle and Cell Division','pu1-ch10.html'],[11,'☀️','Photosynthesis in Higher Plants','pu1-ch11.html'],
+      [12,'🍃','Respiration in Plants','pu1-ch12.html']],
+    'II PUC': [[1,'🌸','Sexual Reproduction in Flowering Plants','pu2-ch1.html'],[2,'👶','Human Reproduction','pu2-ch2.html'],[3,'🏥','Reproductive Health','pu2-ch3.html'],
+      [4,'🧬','Principles of Inheritance and Variation','pu2-ch4.html'],[5,'🔬','Molecular Basis of Inheritance','pu2-ch5.html'],[6,'🐒','Evolution','pu2-ch6.html'],
+      [7,'🦠','Human Health and Disease','pu2-ch7.html'],[8,'🧫','Microbes in Human Welfare','pu2-ch8.html'],[9,'🧬','Biotechnology: Principles and Processes','ch9/'],
+      [10,'💉','Biotechnology and its Applications','pu2-ch10.html'],[11,'🦁','Organisms and Populations','pu2-ch11.html'],[12,'🌳','Ecosystem','pu2-ch12.html'],
+      [13,'🦋','Biodiversity and Conservation','pu2-ch13.html']]
+  };
+  function chapterList(){
+    return Object.keys(CHAPTERS).map(function(cls){
+      return '<div class="chg"><div class="chh">'+cls+' Biology</div><div class="chs">' + CHAPTERS[cls].map(function(c){
+        return '<a href="'+c[3]+'"><span class="ci">'+c[1]+'</span><span><small>Ch '+c[0]+'</small>'+esc(c[2])+'</span></a>'; }).join('') + '</div></div>';
+    }).join('');
+  }
+
   /* ---------- How BAIO helps (tailored) ---------- */
   function helps(r){
     var s = r.sub || {}, out = [];
@@ -250,7 +269,7 @@
       { u:'offline.html', e:'📥', t:{ en:'Use BAIO offline', kn:'ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ BAIO', hi:'ऑफ़लाइन BAIO' }, d:{ en:'Save chapters once and study even without internet.', kn:'ಒಮ್ಮೆ ಉಳಿಸಿ, ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಓದಿ.', hi:'एक बार सेव करें, बिना इंटरनेट के भी पढ़ें।' } }
     ];
     var pk = r.pu === 2 ? 'II PUC' : 'I PUC';
-    out.push({ u:'index.html', e:'📖', t:{ en:'Chapter Study Mode + MCQs', kn:'ಅಧ್ಯಾಯ ಸ್ಟಡಿ ಮೋಡ್ + MCQ', hi:'अध्याय स्टडी मोड + MCQ' }, d:{ en:'Learn every '+pk+' Biology chapter step by step, then test yourself with NEET-style MCQs.', kn:'ಪ್ರತಿ '+pk+' ಜೀವಶಾಸ್ತ್ರ ಅಧ್ಯಾಯವನ್ನು ಹಂತಹಂತವಾಗಿ ಕಲಿಯಿರಿ, ನಂತರ NEET ಮಾದರಿ MCQ.', hi:'हर '+pk+' बायोलॉजी अध्याय स्टेप-बाय-स्टेप सीखें, फिर NEET जैसे MCQ।' } });
+    out.push({ ch:true, u:'index.html', e:'📖', t:{ en:'Chapter Study Mode + MCQs', kn:'ಅಧ್ಯಾಯ ಸ್ಟಡಿ ಮೋಡ್ + MCQ', hi:'अध्याय स्टडी मोड + MCQ' }, d:{ en:'Learn every '+pk+' Biology chapter step by step, then test yourself with NEET-style MCQs.', kn:'ಪ್ರತಿ '+pk+' ಜೀವಶಾಸ್ತ್ರ ಅಧ್ಯಾಯವನ್ನು ಹಂತಹಂತವಾಗಿ ಕಲಿಯಿರಿ, ನಂತರ NEET ಮಾದರಿ MCQ.', hi:'हर '+pk+' बायोलॉजी अध्याय स्टेप-बाय-स्टेप सीखें, फिर NEET जैसे MCQ।' } });
     if(r.neet || r.pu === 2) out.push({ u:'neet-3-steps.html', e:'🩺', t:{ en:'NEET in 3 steps', kn:'3 ಹಂತಗಳಲ್ಲಿ NEET', hi:'3 स्टेप में NEET' }, d:{ en:'Study → practise → mock test: the routine that lifts NEET scores.', kn:'ಓದು → ಅಭ್ಯಾಸ → ಮಾಕ್ ಟೆಸ್ಟ್: NEET ಅಂಕ ಹೆಚ್ಚಿಸುವ ದಿನಚರಿ.', hi:'पढ़ो → अभ्यास → मॉक टेस्ट: NEET स्कोर बढ़ाने वाली दिनचर्या।' } });
     out.push({ u:'tricks.html', e:'🧠', t:{ en:'Short Notes & Tricks', kn:'ಶಾರ್ಟ್ ನೋಟ್ಸ್ ಮತ್ತು ಟ್ರಿಕ್ಸ್', hi:'शॉर्ट नोट्स और ट्रिक्स' }, d:{ en:'One-page notes, memory tricks and exam traps for fast revision.', kn:'ವೇಗದ ಪುನರಾವರ್ತನೆಗೆ ಒಂದು ಪುಟದ ನೋಟ್ಸ್, ಟ್ರಿಕ್ಸ್, ಪರೀಕ್ಷಾ ಬಲೆಗಳು.', hi:'तेज़ दोहराव के लिए एक पेज के नोट्स, ट्रिक्स, परीक्षा जाल।' } });
     if((s.PHY != null && s.PHY < 60) || (s.CHE != null && s.CHE < 60) || (s.MAT != null && s.MAT < 60))
@@ -345,7 +364,10 @@
       return '<button type="button" class="sg" data-go="'+c.id+'"><span class="e">'+c.ic+'</span><span><b>'+esc(c.name)+'</b><small>'+esc(M(x.why, lang))+'</small></span><span class="op">'+u.open+'</span></button>';
     }).join('');
     h += '<h4>'+u.steps+'</h4><ol class="stp">' + steps(r).map(function(x){ return '<li>'+esc(M(x, lang))+'</li>'; }).join('') + '</ol>';
-    h += '<h4>'+u.baio+'</h4><div class="hp">' + helps(r).map(function(x){ return '<a href="'+x.u+'"><span class="e">'+x.e+'</span><span><b>'+esc(M(x.t, lang))+'</b><small>'+esc(M(x.d, lang))+'</small></span></a>'; }).join('') + '</div>';
+    h += '<h4>'+u.baio+'</h4><div class="hp">' + helps(r).map(function(x){
+      var inner = '<span class="e">'+x.e+'</span><span><b>'+esc(M(x.t, lang))+'</b><small>'+esc(M(x.d, lang))+'</small></span>';
+      if(x.ch) return '<details class="hpd"><summary>'+inner+'<span class="cv">▾</span></summary><div class="chl">'+chapterList()+'</div></details>';
+      return '<a href="'+x.u+'">'+inner+'</a>'; }).join('') + '</div>';
     h += '<div class="qact"><button type="button" class="btn" data-rp="print">'+u.print+'</button><button type="button" class="btn ghost" data-rp="share">'+u.share+'</button></div>';
     h += '<p class="note">'+u.note+'</p>';
     return h;
