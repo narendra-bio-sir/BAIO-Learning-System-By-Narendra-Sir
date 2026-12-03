@@ -717,6 +717,7 @@ html .clg-deck-switch button.active{background:#0f7b6c;border-color:#0f7b6c;colo
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../chapter-ui/home-skin.css?v=9">
 <script>/* keep the page hidden for a moment until the chapter skin has built it, so refresh does not flash a half-built page */(function(){var d=document.documentElement;d.classList.add("hs-wait");setTimeout(function(){d.classList.remove("hs-wait")},2500);})();</script>
+<script src="../mm-zoom.js?v=1"></script>
 </head>
 <body>
 <div class="app">
@@ -3441,7 +3442,7 @@ function renderMindmap(){
   mmZoom = 1;
   mmFsState.scale = 1;
   const wrap = document.getElementById('mmWrap'), img = document.getElementById('mmImg');
-  if(wrap && img) attachPinchZoom(wrap, img, mmFsState);
+  if(wrap && img){ if(window.BaioZoom) window.__mmZ = BaioZoom.attach(wrap, img, {toolbar:false}); else { window.__mmZ = null; attachPinchZoom(wrap, img, mmFsState); } }
 }
 function mmSelect(i){ mmIdx = i; renderMindmap(); }
 window.mmSelect = mmSelect;
@@ -3458,24 +3459,28 @@ function mmApplyZoom(){
   }
 }
 function mmZoomIn(){
+  if(window.__mmZ){ window.__mmZ.zoomIn(); return; }
   const wrap = document.getElementById('mmWrap');
   if(isWrapFullscreen(wrap)){ mmFsState.scale = Math.min(mmFsState.scale+0.25, 4); }
   else { mmZoom = Math.min(mmZoom+0.25, 4); }
   mmApplyZoom();
 }
 function mmZoomOut(){
+  if(window.__mmZ){ window.__mmZ.zoomOut(); return; }
   const wrap = document.getElementById('mmWrap');
   if(isWrapFullscreen(wrap)){ mmFsState.scale = Math.max(mmFsState.scale-0.25, 1); }
   else { mmZoom = Math.max(mmZoom-0.25, 0.5); }
   mmApplyZoom();
 }
 function mmZoomReset(){
+  if(window.__mmZ){ window.__mmZ.fit(); return; }
   const wrap = document.getElementById('mmWrap');
   if(isWrapFullscreen(wrap)){ mmFsState.scale = 1; mmFsState.tx = 0; mmFsState.ty = 0; }
   else { mmZoom = 1; }
   mmApplyZoom();
 }
 function mmFullscreen(){
+  if(window.__mmZ){ window.__mmZ.full(); return; }
   const wrap = document.getElementById('mmWrap');
   if(!wrap) return;
   enterCustomFullscreen(wrap);
