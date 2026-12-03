@@ -5123,5 +5123,20 @@ window.shareAllSocial = shareAllSocial;
 <script src="chapter-ui/home-skin.js?v=6" data-icon="🌸" data-ch="pu1-ch5"></script>
 <script>/* BAIO Store links open a tab directly: page.html#boardimp opens Board Important (locked tabs show the unlock prompt) */
 (function(){var t=(location.hash||'').slice(1);if(t!=='boardimp')return;function go(){try{if(typeof window.switchTab==='function')window.switchTab(t);else{var b=document.querySelector('.tab-btn[data-tab="'+t+'"]');if(b)b.click();}var el=document.getElementById('panel-'+t)||document.getElementById('content');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});}catch(e){}}if(document.readyState==='complete')setTimeout(go,350);else window.addEventListener('load',function(){setTimeout(go,350);});})();</script>
+<script>
+/* Topic pills and the main tab bar are rebuilt when a topic or tab is chosen (their scroll goes back to the
+   start), so the selected one could end up half hidden under the ‹ › buttons. Whenever the selected pill or
+   tab changes, centre it in its row. */
+(function(){
+  function centre(row, sel){ if(!row) return; var a = row.querySelector(sel); if(!a || a === row.__baioActive) return; row.__baioActive = a;
+    var r = row.getBoundingClientRect(), p = a.getBoundingClientRect(); if(!r.width) return;
+    var d = (p.left + p.width / 2) - (r.left + r.width / 2); if(Math.abs(d) > 2) row.scrollLeft += d; }
+  var queued = false;
+  function all(){ queued = false; document.querySelectorAll('.pillrow').forEach(function(r){ centre(r, '.pill.active'); }); document.querySelectorAll('.tabbar').forEach(function(r){ centre(r, '.tab.active'); }); }
+  function soon(){ if(!queued){ queued = true; requestAnimationFrame(all); } }
+  try{ new MutationObserver(soon).observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:['class'] }); }catch(e){}
+  window.addEventListener('load', soon);
+})();
+</script>
 </body>
 </html>
