@@ -213,6 +213,16 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
 .cal .dt i{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
 .cal .dt .op{border-color:#10B981;color:#047857}.cal .dt .cl{color:var(--dim)}
 [data-theme="dark"] .cal .dt .op{color:#34D399}
+.cal.tap{cursor:pointer;border-radius:12px}.cal.tap:hover{background:color-mix(in srgb,var(--panel2) 60%,transparent)}
+.cal.open{background:color-mix(in srgb,#F59E0B 7%,var(--panel));margin:0 -8px;padding:10px 8px}
+.cal .cmore{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:#B45309}
+[data-theme="dark"] .cal .cmore{color:#FBBF24}
+.cdet{margin-top:8px;border-top:1px dashed var(--line);padding-top:4px;cursor:auto}
+.cdet .cr{display:flex;gap:9px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.5}
+.cdet .cr>span{flex:none;width:20px;text-align:center}
+.cdet .cr b{display:block;font-size:11.5px;color:var(--dim);font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.cdet .cr a{color:var(--teal);font-weight:700;word-break:break-all}
+.cdet .cfm{margin:8px 0 2px;font-size:12px;color:var(--dim);line-height:1.45}
 .ex-more{margin-top:10px;border:1.5px solid #F59E0B;background:none;color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer}
 .qcard.loan-btn{border-color:#3B7BD9}.qcard.loan-btn small{display:block;line-height:1.4;margin-top:2px}
 /* scholarship finder */
@@ -315,6 +325,7 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
 <script src="careers/data-col.js?v=1"></script>
 <script src="careers/data-abroad.js?v=1"></script>
 <script src="careers/data-cal.js?v=1"></script>
+<script src="careers/data-cal-more.js?v=1"></script>
 <script src="careers/report.js?v=18"></script>
 <script src="careers/share-card.js?v=2" defer></script>
 <script>
@@ -525,7 +536,7 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
     html += '<h4>💡</h4><ul class="dl">' + u.tips.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('') + '</ul><p class="note">'+esc(u.note)+'</p>';
     $('cols').innerHTML = html;
   }
-  var CAL = window.EXAM_CAL, calTab = null;
+  var CAL = window.EXAM_CAL, calTab = null, calOpenD = {};
   var CALM = { kn:{Jan:'ಜನವರಿ',Feb:'ಫೆಬ್ರವರಿ',Mar:'ಮಾರ್ಚ್',Apr:'ಏಪ್ರಿಲ್',May:'ಮೇ',Jun:'ಜೂನ್',Nov:'ನವೆಂಬರ್',Dec:'ಡಿಸೆಂಬರ್'},
                hi:{Jan:'जनवरी',Feb:'फ़रवरी',Mar:'मार्च',Apr:'अप्रैल',May:'मई',Jun:'जून',Nov:'नवंबर',Dec:'दिसंबर'} };
   function calTxt(v){
@@ -547,8 +558,15 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
     CAL.list.forEach(function(x, i){
       if(tab !== 'all' && x.c.indexOf(tab) < 0) return;
       var ac = x.a === 'Closed' ? ' class="cl"' : (x.a === 'Open now' || /^Open till/.test(x.a)) ? ' class="op"' : '';
-      html += '<div class="cal"><span class="no">'+(i + 1)+'</span><div class="bd"><b>'+esc(x.n)+'</b><small>'+esc(L(x.f))+'</small>'
-        + '<div class="dt"><div'+ac+'><i>📝 '+u.apply+'</i>'+esc(calTxt(x.a))+'</div><div><i>✍️ '+u.exam+'</i>'+esc(calTxt(x.x))+'</div></div></div></div>';
+      var dd = CAL.details && CAL.details[x.n], du = u.d || (CAL.ui.en.d || {}), op = !!calOpenD[x.n];
+      var det = dd ? '<div class="cdet"' + (op ? '' : ' hidden') + '>' + [['by','🏛️'],['web','🌐'],['el','✅'],['pat','📝'],['mk','🎯'],['adm','🎓'],['tip','💡']].map(function(k){
+          if(!dd[k[0]]) return ''; var v = esc(dd[k[0]]);
+          if(k[0] === 'web') v = dd.web.split(' · ').map(function(w){ return '<a href="https://' + esc(w) + '" target="_blank" rel="noopener">' + esc(w) + '</a>'; }).join(' · ');
+          return '<div class="cr"><span>' + k[1] + '</span><div><b>' + esc(du[k[0]]) + '</b>' + v + '</div></div>'; }).join('')
+        + '<p class="cfm">' + esc(du.confirm) + (du.en ? ' ' + esc(du.en) : '') + '</p></div>' : '';
+      html += '<div class="cal' + (dd ? ' tap' : '') + (op ? ' open' : '') + '"' + (dd ? ' data-cx="' + esc(x.n) + '" role="button" tabindex="0" aria-expanded="' + op + '"' : '') + '><span class="no">'+(i + 1)+'</span><div class="bd"><b>'+esc(x.n)+'</b><small>'+esc(L(x.f))+'</small>'
+        + '<div class="dt"><div'+ac+'><i>📝 '+u.apply+'</i>'+esc(calTxt(x.a))+'</div><div><i>✍️ '+u.exam+'</i>'+esc(calTxt(x.x))+'</div></div>'
+        + (dd ? '<span class="cmore">' + (op ? '▴ ' + esc(du.less) : '▾ ' + esc(du.more)) + '</span>' : '') + det + '</div></div>';
     });
     $('cal').innerHTML = html + '<p class="note">'+esc(u.note)+'</p>';
   }
@@ -713,7 +731,13 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
   $('abOpen').onclick = function(){ toAbroad(); };
   $('calOpen').onclick = function(){ toCal(); };
   $('exams').addEventListener('click', function(e){ if(e.target.closest('[data-cal]')) toCal(); });
-  $('cal').addEventListener('click', function(e){ var t = e.target.closest('[data-ct]'); if(t){ calTab = t.dataset.ct; renderCal(); } });
+  $('cal').addEventListener('click', function(e){ var t = e.target.closest('[data-ct]'); if(t){ calTab = t.dataset.ct; renderCal(); return; }
+    if(e.target.closest('a')) return;
+    var r = e.target.closest('[data-cx]'); if(!r || e.target.closest('.cdet')) return;
+    var k = r.dataset.cx, on = !calOpenD[k]; calOpenD[k] = on;
+    var u = (CAL.ui[lang] || CAL.ui.en).d || CAL.ui.en.d;
+    r.classList.toggle('open', on); r.setAttribute('aria-expanded', on); r.querySelector('.cdet').hidden = !on; r.querySelector('.cmore').textContent = on ? '▴ ' + u.less : '▾ ' + u.more; });
+  $('cal').addEventListener('keydown', function(e){ if((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-cx]')){ e.preventDefault(); e.target.click(); } });
   $('abroad').addEventListener('click', function(e){
     var t = e.target.closest('[data-at]'); if(t){ abTab = t.dataset.at; renderAbroad(); return; }
     if(e.target.closest('[data-loans]')) toLoans();
