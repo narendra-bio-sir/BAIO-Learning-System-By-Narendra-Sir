@@ -95,7 +95,7 @@ window.BAIO_TOPICS = [
 { id:'cards', ic:'🧠', url:'flashcards.html', kw:'flash card flashcards quick card cards important neet high yield share image zip ಫ್ಲ್ಯಾಶ್ ಕಾರ್ಡ್ ಕ್ವಿಕ್ फ़्लैश कार्ड क्विक',
   mock:[['top','🧠 Flash Cards','',''],['grid',['FLASH CARD 1','FLASH CARD 2','FLASH CARD 3','FLASH CARD 4'],1],['card','🃏','Quick Card · Ch 8','Board + NEET high-yield',2],['btn','📤 Share card · ⬇ ZIP',3,1]],
   t:{ en:{h:'Flash Cards & Quick Cards', s:'Fast revision cards you can share as images.',
-          p:['Flash Cards: six cards per chapter — definitions, key terms, formulas and tables.','Board & NEET Quick Cards: one card per chapter with board-important topics and NEET high-yield facts.','Tap 📤 Share card to send it as an image with the BAIO link, or download all cards as a ZIP.']},
+          p:['Flash Cards: six cards per chapter — definitions, key terms, formulas and tables.','Board & NEET Important Topics: one card per chapter with board-important topics and NEET high-yield facts.','Tap 📤 Share card to send it as an image with the BAIO link, or download all cards as a ZIP.']},
       kn:{h:'ಫ್ಲ್ಯಾಶ್ ಕಾರ್ಡ್‌ಗಳು ಮತ್ತು ಕ್ವಿಕ್ ಕಾರ್ಡ್‌ಗಳು', s:'ಚಿತ್ರವಾಗಿ ಹಂಚಬಹುದಾದ ವೇಗದ ಪುನರಾವರ್ತನಾ ಕಾರ್ಡ್‌ಗಳು.',
           p:['ಫ್ಲ್ಯಾಶ್ ಕಾರ್ಡ್: ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಆರು ಕಾರ್ಡ್‌ಗಳು — ವ್ಯಾಖ್ಯಾನ, ಮುಖ್ಯ ಪದ, ಸೂತ್ರ ಮತ್ತು ಕೋಷ್ಟಕಗಳು.','Board & NEET Quick Cards: ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಒಂದು ಕಾರ್ಡ್ — ಬೋರ್ಡ್ ಮುಖ್ಯ ವಿಷಯಗಳು ಮತ್ತು NEET ಹೈ-ಯೀಲ್ಡ್ ಸಂಗತಿಗಳು.','📤 Share card ಒತ್ತಿ BAIO ಲಿಂಕ್ ಜೊತೆ ಚಿತ್ರವಾಗಿ ಕಳಿಸಿ, ಅಥವಾ ಎಲ್ಲ ಕಾರ್ಡ್‌ಗಳನ್ನು ZIP ಆಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.']},
       hi:{h:'फ़्लैश कार्ड और क्विक कार्ड', s:'झटपट रिवीज़न कार्ड, जिन्हें चित्र की तरह शेयर कर सकते हो।',
