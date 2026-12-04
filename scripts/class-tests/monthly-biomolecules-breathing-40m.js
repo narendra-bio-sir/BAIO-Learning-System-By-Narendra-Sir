@@ -1,4 +1,4 @@
-// Monthly test (40 marks, 1 hr 30 min): I PUC Biology, Ch 9 Biomolecules + Ch 14 Breathing and Exchange of Gases.
+// Home practice test (40 marks, 1 hr 30 min): I PUC Biology, Ch 9 Biomolecules + Ch 14 Breathing and Exchange of Gases.
 // The 40-mark version of the 20-mark monthly test on the same two chapters: all 14 of its questions, shuffled within
 // each part, plus 13 more question-bank questions, in the chapter pattern of the official I PUC Biology Blue Print
 // 2026-27 (Ch 9: 1-mark and 5-mark only; Ch 14: 2-mark and 3-mark only):
@@ -11,7 +11,7 @@ const MONTHLY = require('./monthly-biomolecules-breathing');
 
 const monthlyIds = order(MONTHLY);
 const M40 = {
-  kind: 'MONTHLY TEST', base: 'biology-i-puc-monthly-test-biomolecules-and-breathing-40m', time: '1 hour 30 minutes', total: 40,
+  kind: 'PRACTICE TEST', base: 'biology-i-puc-monthly-test-biomolecules-and-breathing-40m', time: '1 hour 30 minutes', total: 40,
   parts: {
     mcq: ['valine', 'rubisco', 'glycosidic', 'adenosine', 'transition', 'compet', 'galactose', 'ester', 'rate'],
     fib: ['cytosine', 'water', 'lowering', 'cellulose'],
