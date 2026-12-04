@@ -156,6 +156,21 @@ ol.stp{margin:0;padding-left:20px;font-size:14.5px;line-height:1.55}ol.stp li{ma
   html,body{background:#fff!important;color:#111!important}}
 #myReport,#quiz,#sch,#finder,#fres,.car{scroll-margin-top:64px}
 /* scholarships */
+/* ₹50 unlock for scholarships, loans, top colleges and study abroad */
+.cbuy{margin-top:14px;padding:15px;border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--gold2) 16%,var(--panel)),var(--panel));border:2px solid var(--gold2)}
+.cbuy .hd{display:flex;gap:12px;align-items:center}
+.cbuy .hd .e{font-size:26px;flex:none;letter-spacing:-4px}
+.cbuy h3{margin:0;font:700 17.5px/1.25 'Space Grotesk','Noto Sans Kannada','Noto Sans Devanagari'}
+.cbuy .pr{display:inline-block;margin-top:3px;font:800 13px Inter,sans-serif;color:#1a1406;background:var(--gold2);border-radius:99px;padding:2px 10px}
+.cbuy ul{margin:10px 0 0;padding-left:20px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.cbuy .st{margin:12px 0 0;font-size:13px;font-weight:700;color:var(--ink)}
+.cbuy .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cbuy .btn{flex:1 1 auto;text-align:center;text-decoration:none;font:700 14px Inter,'Noto Sans Kannada','Noto Sans Devanagari';padding:11px 12px;border-radius:12px;border:0;cursor:pointer}
+.cbuy .btn.pay{background:var(--gold2);color:#1a1406}.cbuy .btn.wa{background:#1FA855;color:#fff}.cbuy .btn.go{background:var(--teal);color:#fff;flex:0 0 auto}
+.cbuy .qr{display:block;width:150px;height:150px;margin:10px auto 0;border-radius:12px;background:#fff;padding:6px}
+.cbuy input{flex:1 1 130px;min-width:0;font:600 14px Inter,sans-serif;padding:10px 11px;border-radius:11px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.cbuy .msg{margin-top:6px;font-size:13px;font-weight:700;color:#C2410C;min-height:1em}
+.cbuy .note{margin:8px 0 0;font-size:12px;color:var(--dim);line-height:1.45}
 .qcard.sch-btn{border-color:var(--gold2)}.qcard.sch-btn small{display:block;line-height:1.4;margin-top:2px}
 .schf{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
 .schf button{border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:6px 11px;font:700 13px Inter,'Noto Sans Kannada','Noto Sans Devanagari';cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -301,6 +316,7 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
   <button class="qcard loan-btn" id="loanOpen" type="button"><span class="e">🏦</span><span><b id="loanT"></b><small id="loanS"></small></span></button>
   <button class="qcard col-btn" id="colOpen" type="button"><span class="e">🏛️</span><span><b id="colT"></b><small id="colS"></small></span></button>
   <button class="qcard ab-btn" id="abOpen" type="button"><span class="e">✈️</span><span><b id="abT"></b><small id="abS"></small></span></button>
+  <section class="cbuy" id="cBuy" hidden></section>
   <div class="autost" id="autoSt" hidden></div>
   <div class="seg2" id="streams" role="tablist"></div>
   <div class="groups" id="groups" role="tablist"></div>
@@ -377,8 +393,76 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
   var AB = window.STUDY_ABROAD, abTab = null;
   /* Members only: scholarships, education loans, top colleges and study abroad are shown only after a student
      opens their own report (roll number + report-card password) or the teacher's master code is unlocked
-     (careers/report.js → CareerReport.access()). For everyone else they are simply not there. */
-  function member(){ return !!(window.CareerReport && window.CareerReport.access && window.CareerReport.access()); }
+     (careers/report.js → CareerReport.access()), or after the ₹50 unlock below (paid()). For everyone else they are hidden and the ₹50 card is shown. */
+  function member(){ return paid() || !!(window.CareerReport && window.CareerReport.access && window.CareerReport.access()); }
+  /* ---- ₹50 unlock: anyone can open scholarships, loans, top colleges and study abroad (BAIO students with a report login
+     and the teacher get them free). Pay by UPI, send the screenshot on WhatsApp, enter the code Narendra Sir sends
+     (ns-gen.html, content key CAREER-GUIDANCE, same formula as the other unlock codes). Saved in 'baio_career_unlock'. ---- */
+  var CG_PRICE = 50, CG_KEY = 'baio_career_unlock', CG_UPI = 'paytm.s4qa42a@pty', CG_WA = '919008968389', CG_MASTER = 'NS-MASTER-2027';
+  var CODE_SALT = 'BAIO-STUDENT-LOCK-2026', CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function nf(s){ return (s || '').toString().trim().toUpperCase().replace(/\s+/g, ' '); }
+  function fnv(str){ var h = 0x811c9dc5; for(var i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; }
+  function stuCode(name, roll, section, ck){
+    var key = CODE_SALT + '|' + nf(name) + '|' + nf(roll) + '|' + nf(section) + '|' + nf(ck);
+    var h1 = fnv(key), h2 = fnv(key.split('').reverse().join('') + CODE_SALT);
+    var n = (BigInt(h1) << 32n) | BigInt(h2), base = BigInt(CODE_CHARS.length), code = '';
+    for(var i = 0; i < 8; i++){ code += CODE_CHARS[Number(n % base)]; n = n / base; }
+    return code.slice(0, 4) + '-' + code.slice(4, 8);
+  }
+  function paid(){ try{ var u = JSON.parse(localStorage.getItem(CG_KEY) || 'null'); return !!(u && u.unlocked); }catch(e){ return false; } }
+  var CB = {
+    en:{ h:'Scholarships, loans, top colleges & study abroad', pr:'Unlock for ₹50', li:['💰 Scholarships you can get, with a finder that matches them to you','🏦 Education loans: banks, interest, how to apply','🏛️ Top medical and engineering colleges, cut-offs and fees','✈️ Study abroad: countries, costs and exams'],
+         s1:'1. Pay ₹50', pay:'Pay ₹50 by UPI', qr:'Or scan this QR with any UPI app', s2:'2. Send the payment screenshot', wa:'Send on WhatsApp', s3:'3. Enter the code Narendra Sir sends you',
+         name:'Your name', sec:'Class / section', roll:'Roll no.', code:'Unlock code', go:'Unlock', need:'Fill your name, class / section, roll no. and the code, exactly as sent to Sir.', bad:'That code does not match these details. Check the spelling of your name, class and roll no.', ok:'Unlocked! Scholarships, loans, colleges and study abroad are open below.',
+         note:'Already a BAIO student? Open your report above with your roll number and report-card password: these sections open free.',
+         waMsg:function(n, s, r){ return 'Hi Narendra Sir, I paid ₹50 for BAIO Career Guidance (scholarships, loans, top colleges & study abroad). Please send my unlock code.\nName: ' + n + '\nClass / section: ' + s + '\nRoll no.: ' + r + '\n(Payment screenshot attached)'; } },
+    kn:{ h:'ವಿದ್ಯಾರ್ಥಿವೇತನ, ಶಿಕ್ಷಣ ಸಾಲ, ಉನ್ನತ ಕಾಲೇಜುಗಳು ಮತ್ತು ವಿದೇಶ ಅಧ್ಯಯನ', pr:'₹50 ಕ್ಕೆ ತೆರೆಯಿರಿ', li:['💰 ನಿಮಗೆ ಸಿಗುವ ವಿದ್ಯಾರ್ಥಿವೇತನಗಳು, ನಿಮಗೆ ಹೊಂದುವುದನ್ನು ಹುಡುಕುವ ಸಾಧನದೊಂದಿಗೆ','🏦 ಶಿಕ್ಷಣ ಸಾಲ: ಬ್ಯಾಂಕುಗಳು, ಬಡ್ಡಿ, ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ','🏛️ ಉನ್ನತ ವೈದ್ಯಕೀಯ ಮತ್ತು ಎಂಜಿನಿಯರಿಂಗ್ ಕಾಲೇಜುಗಳು, ಕಟ್-ಆಫ್ ಮತ್ತು ಶುಲ್ಕ','✈️ ವಿದೇಶ ಅಧ್ಯಯನ: ದೇಶಗಳು, ವೆಚ್ಚ ಮತ್ತು ಪರೀಕ್ಷೆಗಳು'],
+         s1:'1. ₹50 ಪಾವತಿಸಿ', pay:'UPI ಮೂಲಕ ₹50 ಪಾವತಿಸಿ', qr:'ಅಥವಾ ಯಾವುದೇ UPI ಆ್ಯಪ್‌ನಲ್ಲಿ ಈ QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ', s2:'2. ಪಾವತಿಯ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಕಳುಹಿಸಿ', wa:'WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ', s3:'3. ನರೇಂದ್ರ ಸರ್ ಕಳುಹಿಸುವ ಕೋಡ್ ನಮೂದಿಸಿ',
+         name:'ನಿಮ್ಮ ಹೆಸರು', sec:'ತರಗತಿ / ವಿಭಾಗ', roll:'ರೋಲ್ ಸಂಖ್ಯೆ', code:'ಅನ್‌ಲಾಕ್ ಕೋಡ್', go:'ತೆರೆಯಿರಿ', need:'ಸರ್‌ಗೆ ಕಳುಹಿಸಿದಂತೆಯೇ ಹೆಸರು, ತರಗತಿ / ವಿಭಾಗ, ರೋಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಕೋಡ್ ನಮೂದಿಸಿ.', bad:'ಈ ಕೋಡ್ ಈ ವಿವರಗಳಿಗೆ ಹೊಂದುತ್ತಿಲ್ಲ. ಹೆಸರು, ತರಗತಿ ಮತ್ತು ರೋಲ್ ಸಂಖ್ಯೆಯ ಕಾಗುಣಿತ ಪರಿಶೀಲಿಸಿ.', ok:'ತೆರೆಯಲಾಗಿದೆ! ವಿದ್ಯಾರ್ಥಿವೇತನ, ಸಾಲ, ಕಾಲೇಜುಗಳು ಮತ್ತು ವಿದೇಶ ಅಧ್ಯಯನ ಕೆಳಗೆ ಲಭ್ಯ.',
+         note:'ನೀವು ಈಗಾಗಲೇ BAIO ವಿದ್ಯಾರ್ಥಿಯೇ? ಮೇಲೆ ರೋಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ವರದಿ-ಪತ್ರ ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ನಿಮ್ಮ ವರದಿ ತೆರೆಯಿರಿ: ಈ ವಿಭಾಗಗಳು ಉಚಿತವಾಗಿ ತೆರೆಯುತ್ತವೆ.',
+         waMsg:function(n, s, r){ return 'ನಮಸ್ಕಾರ ನರೇಂದ್ರ ಸರ್, BAIO ವೃತ್ತಿ ಮಾರ್ಗದರ್ಶನಕ್ಕೆ (ವಿದ್ಯಾರ್ಥಿವೇತನ, ಸಾಲ, ಕಾಲೇಜು, ವಿದೇಶ ಅಧ್ಯಯನ) ₹50 ಪಾವತಿಸಿದ್ದೇನೆ. ದಯವಿಟ್ಟು ಅನ್‌ಲಾಕ್ ಕೋಡ್ ಕಳುಹಿಸಿ.\nಹೆಸರು: ' + n + '\nತರಗತಿ / ವಿಭಾಗ: ' + s + '\nರೋಲ್ ಸಂಖ್ಯೆ: ' + r + '\n(ಪಾವತಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಲಗತ್ತಿಸಲಾಗಿದೆ)'; } },
+    hi:{ h:'छात्रवृत्ति, शिक्षा ऋण, टॉप कॉलेज और विदेश में पढ़ाई', pr:'₹50 में खोलें', li:['💰 आपको मिलने वाली छात्रवृत्तियाँ, आपके लिए सही छात्रवृत्ति खोजने वाले टूल के साथ','🏦 शिक्षा ऋण: बैंक, ब्याज, आवेदन का तरीका','🏛️ टॉप मेडिकल और इंजीनियरिंग कॉलेज, कट-ऑफ और फ़ीस','✈️ विदेश में पढ़ाई: देश, खर्च और परीक्षाएँ'],
+         s1:'1. ₹50 भुगतान करें', pay:'UPI से ₹50 भुगतान करें', qr:'या किसी भी UPI ऐप से यह QR स्कैन करें', s2:'2. भुगतान का स्क्रीनशॉट भेजें', wa:'WhatsApp पर भेजें', s3:'3. नरेंद्र सर का भेजा कोड डालें',
+         name:'आपका नाम', sec:'कक्षा / सेक्शन', roll:'रोल नंबर', code:'अनलॉक कोड', go:'खोलें', need:'नाम, कक्षा / सेक्शन, रोल नंबर और कोड ठीक वैसे ही भरें जैसे सर को भेजे थे।', bad:'यह कोड इन विवरणों से मेल नहीं खाता। नाम, कक्षा और रोल नंबर की स्पेलिंग जाँचें।', ok:'खुल गया! छात्रवृत्ति, ऋण, कॉलेज और विदेश में पढ़ाई नीचे उपलब्ध हैं।',
+         note:'पहले से BAIO छात्र हैं? ऊपर अपने रोल नंबर और रिपोर्ट-कार्ड पासवर्ड से अपनी रिपोर्ट खोलें: ये हिस्से मुफ़्त खुल जाते हैं।',
+         waMsg:function(n, s, r){ return 'नमस्ते नरेंद्र सर, मैंने BAIO करियर गाइडेंस (छात्रवृत्ति, ऋण, टॉप कॉलेज, विदेश में पढ़ाई) के लिए ₹50 का भुगतान किया है। कृपया मेरा अनलॉक कोड भेजें।\nनाम: ' + n + '\nकक्षा / सेक्शन: ' + s + '\nरोल नंबर: ' + r + '\n(भुगतान का स्क्रीनशॉट संलग्न)'; } }
+  };
+  var cgMsg = '';
+  function ea(x){ return esc(x).replace(/"/g, '&quot;'); }
+  function renderBuy(){
+    var box = $('cBuy'), c = CB[lang] || CB.en, show = !member() && !!(S || LN || TC || AB);
+    box.hidden = !show; if(!show) return;
+    var v = function(id){ var e = $(id); return e ? e.value : ''; };
+    var nm = v('cgName'), sc = v('cgSec'), rl = v('cgRoll');
+    var upi = 'upi://pay?pa=' + CG_UPI + '&pn=' + encodeURIComponent('Narendra Sir') + '&am=' + CG_PRICE + '&cu=INR&tn=' + encodeURIComponent('BAIO Career Guidance');
+    box.innerHTML = '<div class="hd"><span class="e" aria-hidden="true">💰🏦🏛️✈️</span><div><h3>'+ea(c.h)+'</h3><span class="pr">🔓 '+ea(c.pr)+'</span></div></div>'
+      + '<ul>' + c.li.map(function(x){ return '<li>'+ea(x)+'</li>'; }).join('') + '</ul>'
+      + '<p class="st">'+ea(c.s1)+'</p><div class="row"><a class="btn pay" href="'+upi+'">'+ea(c.pay)+'</a></div>'
+      + '<img class="qr" src="prep-books-assets/upi-qr.png" alt="'+ea(c.qr)+'" width="150" height="150" loading="lazy"><p class="note" style="text-align:center;margin-top:4px">'+ea(c.qr)+'</p>'
+      + '<p class="st">'+ea(c.s2)+'</p><div class="row"><a class="btn wa" id="cgWa" href="#" target="_blank" rel="noopener">'+ea(c.wa)+'</a></div>'
+      + '<p class="st">'+ea(c.s3)+'</p><div class="row"><input id="cgName" placeholder="'+ea(c.name)+'" value="'+ea(nm)+'" autocomplete="name"><input id="cgSec" placeholder="'+ea(c.sec)+'" value="'+ea(sc)+'"><input id="cgRoll" placeholder="'+ea(c.roll)+'" value="'+ea(rl)+'"></div>'
+      + '<div class="row"><input id="cgCode" placeholder="'+ea(c.code)+'" autocapitalize="characters" autocomplete="off"><button type="button" class="btn go" id="cgGo">'+ea(c.go)+'</button></div>'
+      + '<div class="msg" id="cgMsg" role="status">'+ea(cgMsg)+'</div><p class="note">'+ea(c.note)+'</p>';
+    var wa = function(){ $('cgWa').href = 'https://wa.me/' + CG_WA + '?text=' + encodeURIComponent(c.waMsg(v('cgName').trim(), v('cgSec').trim(), v('cgRoll').trim())); };
+    wa(); ['cgName', 'cgSec', 'cgRoll'].forEach(function(id){ $(id).addEventListener('input', wa); });
+    $('cgGo').onclick = function(){
+      var name = v('cgName').trim(), sec = v('cgSec').trim(), roll = v('cgRoll').trim(), code = nf(v('cgCode')).replace(/\s/g, '');
+      if(code && code === CG_MASTER){ cgSave({ method:'master' }); return; }
+      if(!name || !sec || !roll || !code){ cgMsg = c.need; $('cgMsg').textContent = cgMsg; return; }
+      if(stuCode(name, roll, sec, 'CAREER-GUIDANCE') === code){ cgSave({ method:'code', name:name, section:sec, roll:roll }); return; }
+      cgMsg = c.bad; $('cgMsg').textContent = cgMsg;
+    };
+  }
+  function cgSave(o){
+    try{ localStorage.setItem(CG_KEY, JSON.stringify(Object.assign({ unlocked:true, ts:Date.now() }, o))); }catch(e){}
+    cgMsg = ''; render();
+    var c = CB[lang] || CB.en, t = document.createElement('div');
+    t.className = 'cbuy'; t.setAttribute('role', 'status'); t.textContent = '✅ ' + c.ok; t.style.fontWeight = '700';
+    var ref = $('cBuy'); ref.parentNode.insertBefore(t, ref); setTimeout(function(){ t.remove(); }, 6000);
+    t.scrollIntoView({ behavior:'smooth', block:'center' });
+    try{ window.dispatchEvent(new Event('baio-career-access')); }catch(e){}
+  }
+
   var pendingLink = null;   /* a deep link to a members-only section, run once the student has unlocked */
   function gate(){
     var ok = member();
@@ -660,6 +744,7 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
     renderAbroad();
     renderCal();
     gate();
+    renderBuy();
   }
   function onPick(sg, byGoal){
     autoPick = sg;
