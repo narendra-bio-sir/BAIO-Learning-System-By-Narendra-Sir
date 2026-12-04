@@ -329,8 +329,8 @@ const bp = doc(`${header('Blueprint')}
 <p class="note">${NOTE} All questions are taken from the II PUC Biology Question Bank.</p>
 <h2>Official 2026-27 II PUC Blue Print (KSEAB)</h2>
 ${official}
-<h2>Chapter-wise questions in this paper</h2>
-${weight(true)}
+<h2>Chapter-wise number of questions in this paper</h2>
+${weight(false)}
 <h2>Question paper design</h2>
 <table>
 <tr><th>Part</th><th class="l">Type of question</th><th>Q. No.</th><th>Marks each</th><th>Questions set</th><th>To answer</th><th>Marks</th></tr>
@@ -342,7 +342,7 @@ ${weight(true)}
 <tr><td class="l">VI. Long answer: application, picture and pedigree based</td><td>42–44</td><td>5</td><td>3</td><td>any 1</td><td>5</td></tr>
 <tr><th></th><th class="l">Total</th><th></th><th></th><th>44</th><th></th><th>70</th></tr>
 </table>
-<p class="note" style="margin-top:8px"><b>Diagrams in this paper:</b> dicot embryo (Q21), human female reproductive system (Q35), monohybrid cross schematic (Q36), logistic growth curve (Q41), embryo sac (Q42, picture based) and a pedigree chart (Q43). <b>Problems:</b> blood groups (Q23), Chargaff's rule (Q24), sex of the next child (Q3), gametes needed (Q2), callus ploidy (Q12), death rate (Q13) and the 10 % law (Q14).</p>`, 'h2{margin:9px 0 4px}table{font-size:8.9pt}th,td{padding:2px 4px}.note{font-size:9pt}');
+<p class="note" style="margin-top:8px"><b>How to prepare:</b> the 5-mark questions come from Sexual Reproduction in Flowering Plants, Human Reproduction, Principles of Inheritance and Variation (two), Molecular Basis of Inheritance (two), Human Health and Disease, Biotechnology: Principles and Processes, Biotechnology and its Applications, and Organisms and Populations; practise the NCERT diagrams, crosses, pedigree charts and simple problems of these chapters. Every chapter also gives 1-mark questions, so revise the whole Question Bank for Part A. Section VI has application, picture and pedigree based questions.</p>`, 'h2{margin:9px 0 4px}table{font-size:8.9pt}th,td{padding:2px 4px}.note{font-size:9pt}');
 
 (async () => {
   const {chromium} = require('playwright');
