@@ -1,0 +1,99 @@
+/* Year-wise KCET PYQ PDFs from the PYQ hub data (the same questions, chapter tags and answers as pyq.html).
+   usage (repo root): node scripts/kcet-pyq/make-pdfs.js
+   writes exam-corner/kcet-papers/kcet-<year>-<subject>.pdf  (Biology 2015–2026, Physics/Chemistry/Maths 2019–2026) */
+const fs = require('fs'), path = require('path');
+const {chromium} = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const OUT = path.join(ROOT, 'exam-corner', 'kcet-papers');
+
+global.window = {};
+require(path.join(ROOT, 'pyq/pyq-kcet.js'));
+require(path.join(ROOT, 'pyq/pyq-kcet-papers.js'));
+const Q = window.PYQ.map(q => Object.assign({s: 'bio', ex: 'KCET'}, q)).filter(q => q.ex === 'KCET');
+const html = fs.readFileSync(path.join(ROOT, 'pyq.html'), 'utf8');
+const CH = eval('(' + html.match(/const CH = (\{[\s\S]*?\n\});/)[1] + ')');
+const SUB = {phy: ['physics', 'Physics'], che: ['chemistry', 'Chemistry'], mat: ['maths', 'Mathematics'], bio: ['biology', 'Biology']};
+const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const lab = (q, i) => q.ol ? (q.ol === '1234' ? '(' + (i + 1) + ')' : '(' + q.ol[i] + ')') : '(' + 'ABCD'[i] + ')';
+const chTag = id => (id.startsWith('pu1-') ? 'I PUC' : id.startsWith('pu2-') ? 'II PUC' : 'Lab') + (/-ch(\d+)$/.test(id) ? ' Ch ' + id.match(/-ch(\d+)$/)[1] : '') + ' · ' + (CH[id] ? CH[id][0] : '');
+const KI = 'pyq-assets/kcet/';
+
+const CSS = `
+@page{size:A4;margin:14mm 12mm 16mm}
+*{box-sizing:border-box}
+body{font:10.5pt/1.45 Inter,'Segoe UI',Arial,sans-serif;color:#1d2420;margin:0}
+.hd{border:1.5px solid #13977F;border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hd .b{font-size:8.5pt;font-weight:800;letter-spacing:.08em;color:#13977F;text-transform:uppercase}
+.hd h1{margin:2px 0 2px;font-size:19pt;color:#8a6a12}
+.hd p{margin:0;font-size:8.8pt;color:#556}
+.hd .yr{font:800 26pt Arial,sans-serif;color:#13977F}
+.cols{column-count:2;column-gap:7mm;column-rule:1px solid #e3e3e3}
+.q{break-inside:avoid;margin:0 0 9px;padding-bottom:7px;border-bottom:1px dashed #ddd}
+.tg{font-size:7.6pt;font-weight:700;color:#13977F;margin-bottom:3px}
+.tg b{color:#8a6a12;margin-right:4px}
+.qt{font-weight:600}
+.qt img,.sol img{display:block;max-width:100%;height:auto;margin:2px 0}
+img.qf{max-height:55mm;margin:4px auto}
+ol.o{list-style:none;margin:4px 0 0;padding:0;font-weight:400}
+ol.o li{margin:1px 0;padding-left:22px;text-indent:-22px}
+table.ml{border-collapse:collapse;width:100%;margin:4px 0;font-size:9pt}
+table.ml th,table.ml td{border:1px solid #bbb;padding:2px 4px;text-align:left;vertical-align:top}
+h2{font-size:13pt;color:#8a6a12;margin:0 0 6px;border-bottom:2px solid #D4AF37;padding-bottom:3px}
+.key{display:grid;grid-template-columns:repeat(6,1fr);gap:3px 8px;font-size:9pt;margin-bottom:10px}
+.key span{border:1px solid #e0e0e0;border-radius:4px;padding:2px 5px}
+.key b{color:#13977F}
+.sol{break-inside:avoid;margin:0 0 7px;padding-bottom:5px;border-bottom:1px dashed #ddd;font-size:9.4pt}
+.sol .a{font-weight:800;color:#13977F}
+.pb{break-before:page}
+.note{font-size:8pt;color:#667;margin:6px 0 0}
+`;
+
+function paperHtml(list, y, s) {
+  const typed = !list[0].qi;
+  const ans = q => q.a.length === 4 ? 'any (bonus)' : q.a.map(i => lab(q, i)).join(' & ');
+  const qs = list.map(q => {
+    let body = q.qi ? `<img src="${KI}${q.qi}.webp" width="${q.qw}" alt="">`
+      : `${q.q}${q.img ? `<img class="qf" src="${esc(q.img)}" alt="">` : ''}<ol class="o">${q.o.map((o, i) => `<li><b>${lab(q, i)}</b> ${o}</li>`).join('')}</ol>`;
+    return `<div class="q"><div class="tg"><b>Q${q.n}</b>${esc(chTag(q.ch))}</div><div class="qt">${body}</div></div>`;
+  }).join('');
+  const key = list.map(q => `<span><b>Q${q.n}</b> ${ans(q)}</span>`).join('');
+  const sols = list.filter(q => q.x || q.xw).map(q => `<div class="sol"><span class="a">Q${q.n} · Answer ${ans(q)}</span>${q.x ? ' — ' + q.x : ''}${q.xw ? `<img src="${KI}${q.qi}-s.webp" width="${q.xw}" alt="">` : ''}</div>`).join('');
+  const src = typed ? 'From the official KEA question paper; answers from KEA\'s answer key.' : 'Questions as printed in the KCET paper; answers and worked solutions from the solved paper.';
+  return `<!doctype html><html><head><meta charset="utf-8"><base href="file://${ROOT}/"><style>${CSS}</style></head><body>
+  <div class="hd"><div><div class="b">BAIO Learning System · KCET PYQs</div><h1>KCET ${y} · ${SUB[s][1]}</h1>
+  <p>${list.length} questions in paper order, each tagged with its NCERT chapter. Answer key${sols ? ' and solutions' : ''} at the end.</p>
+  <p class="note">${src} Questions on topics no longer in the NCERT syllabus and grace-mark questions are left out. Practise these online: BAIO app → NEET &amp; KCET PYQs.</p></div><div class="yr">${y}</div></div>
+  <div class="cols">${qs}</div>
+  <div class="pb"><h2>Answer key</h2><div class="key">${key}</div>
+  ${sols ? `<h2>${typed ? 'Explanations' : 'Worked solutions'}</h2><div class="cols">${sols}</div>` : ''}</div>
+  </body></html>`;
+}
+
+(async () => {
+  fs.mkdirSync(OUT, {recursive: true});
+  const b = await chromium.launch();
+  const p = await b.newPage();
+  const tmp = path.join(OUT, '.tmp.html');
+  let n = 0;
+  for (const s of ['phy', 'che', 'mat', 'bio']) {
+    const years = [...new Set(Q.filter(q => q.s === s).map(q => q.y))].sort();
+    for (const y of years) {
+      const list = Q.filter(q => q.s === s && q.y === y).sort((a, b) => a.n - b.n);
+      fs.writeFileSync(tmp, paperHtml(list, y, s));
+      await p.goto('file://' + tmp, {waitUntil: 'load'});
+      await p.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))));
+      const broken = await p.evaluate(() => [...document.images].filter(i => !i.naturalWidth).map(i => i.getAttribute('src')));
+      if (broken.length) console.log('BROKEN', s, y, broken);
+      const f = path.join(OUT, `kcet-${y}-${SUB[s][0]}.pdf`);
+      await p.pdf({path: f, format: 'A4', printBackground: true, displayHeaderFooter: true,
+        headerTemplate: '<span></span>',
+        footerTemplate: `<div style="font:8px Arial;color:#888;width:100%;padding:0 12mm;display:flex;justify-content:space-between"><span>BAIO Learning System · KCET ${y} ${SUB[s][1]} PYQs</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+        margin: {top: '14mm', bottom: '16mm', left: '12mm', right: '12mm'}});
+      console.log(path.basename(f), list.length, (fs.statSync(f).size / 1024).toFixed(0) + ' KB');
+      n++;
+    }
+  }
+  fs.unlinkSync(tmp);
+  await b.close();
+  console.log(n, 'PDFs');
+})();
