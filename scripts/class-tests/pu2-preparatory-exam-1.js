@@ -8,7 +8,8 @@
 // 1, 2, 3 and 5-mark questions as in the blueprint (checked below), so the marks set per chapter equal the blueprint
 // marks (11, 10, 6, 13, 13, 7, 11, 7, 7, 6, 6, 4, 4 = 105 with choice).
 // Every question is from the II PUC Biology Question Bank (biology-ii-puc-question-bank-2025-26.pdf); questions that
-// already appear in the five KSEAB 2026-27 model papers were avoided. Answers follow the current NCERT Class XII text.
+// already appear in the five KSEAB 2026-27 model papers were avoided, except Q21 (the monocot embryo diagram, chosen by
+// Narendra Sir; Model Paper 1 asks it for 3 marks). Answers follow the current NCERT Class XII text.
 // NCERT figures used in the paper and the key are in scripts/class-tests/pu2-figs/.
 // Builds 3 PDFs into exam-corner/pu-board-2026-27/: …-1.pdf (question paper), …-1-answer-key.pdf, …-1-blueprint.pdf
 // Run: NODE_PATH=<global node_modules with playwright> node scripts/class-tests/pu2-preparatory-exam-1.js
@@ -79,9 +80,10 @@ const FIB = [
 
 /* ---------------------------------------------------------------- Part B: 2 marks ---------------------------------------------------------------- */
 const B = [
-  {ch: 1, ref: 'B III · Q18', lv: 'Average', q: 'Draw a neat labelled diagram of a typical dicotyledonous embryo.', fig: 'fig-1-14a.jpg', figT: 'NCERT Figure 1.14 (a): A typical dicot embryo',
-    p: [['Correct diagram (embryonal axis with two cotyledons, root cap at the tip)', 1], ['Any four labels: plumule, cotyledons, hypocotyl, radicle, root cap (epicotyl), ½ mark per two labels', 1]],
-    m: `<p>A typical dicot embryo has an <b>embryonal axis</b> and <b>two cotyledons</b>. The portion of the axis above the cotyledons is the <b>epicotyl</b>, ending in the <b>plumule</b> (stem tip); the portion below is the <b>hypocotyl</b>, ending in the <b>radicle</b> (root tip), covered by a <b>root cap</b>.</p>`},
+  /* QB C IV Q13 (L.S. of grass embryo, 3 marks) set as a 2-mark diagram: diagram 1 + any four labels 1 */
+  {ch: 1, ref: 'C IV · Q13 (as 2 marks)', lv: 'Easy', q: 'Draw a neat labelled diagram of the L.S. of a monocotyledonous (grass) embryo and label any four parts.', fig: 'fig-1-14b.jpg', figT: 'NCERT Figure 1.14 (b): L.S. of an embryo of grass', figW: '42mm',
+    p: [['Correct diagram of the L.S. of a grass embryo (single cotyledon, the scutellum, at one side of the embryonal axis)', 1], ['Any four correct labels: scutellum, coleoptile, shoot apex, epiblast, radicle, root cap, coleorhiza (½ mark for every two labels)', 1]],
+    m: `<p>Embryos of monocotyledons (e.g. grass) possess only <b>one cotyledon</b>, called the <b>scutellum</b>, situated towards one side (lateral) of the embryonal axis. At its lower end the embryonal axis has the <b>radicle</b> and <b>root cap</b> enclosed in an undifferentiated sheath called the <b>coleorhiza</b>. The portion of the axis above the level of attachment of the scutellum is the epicotyl; it has the <b>shoot apex</b> and a few leaf primordia enclosed in a hollow foliar structure, the <b>coleoptile</b>. The <b>epiblast</b> is a small outgrowth opposite the scutellum.</p>`},
   {ch: 3, ref: 'B III · Q6', lv: 'Difficult', q: 'Parents of a one-year-old child wanted to space their second child. Their doctor suggested Cu-T. Explain its contraceptive actions.',
     p: [['Cu-T is a copper-releasing intra-uterine device (IUD) inserted by a doctor into the uterus through the vagina; an ideal method for spacing children', 1], ['IUDs increase phagocytosis of sperms within the uterus, and the Cu ions released suppress sperm motility and the fertilising capacity of sperms', 1]],
     m: `<ul><li><b>Cu-T</b> is a <b>copper-releasing IUD</b> (intra-uterine device) inserted by a doctor or trained nurse into the uterus through the vagina. IUDs are ideal contraceptives for females who want to <b>delay pregnancy or space children</b>.</li><li>IUDs <b>increase phagocytosis of sperms</b> within the uterus, and the <b>Cu ions released suppress sperm motility and the fertilising capacity</b> of sperms.</li></ul>`},
@@ -316,7 +318,7 @@ const key = doc(`${header('Answer Key &amp; Scheme of Valuation')}
 ${weight(true)}
 <h2>Source of each question in the Question Bank</h2>
 <table><tr><th>Q</th><th>Ch</th><th>QB reference</th><th>Level</th><th>Q</th><th>Ch</th><th>QB reference</th><th>Level</th></tr>${srcRows.join('\n')}</table>
-<p class="note">All 44 questions are from the <b>II PUC Biology Question Bank</b> (Department of School Education (Pre-University) and KSEAB); references are part · section · question number within the chapter. Questions already used in the five KSEAB 2026-27 model papers were avoided. "${EXTRA}" in the word box is the extra word and is not an answer. Answers follow the current NCERT Class XII Biology text.</p>
+<p class="note">All 44 questions are from the <b>II PUC Biology Question Bank</b> (Department of School Education (Pre-University) and KSEAB); references are part · section · question number within the chapter. Apart from Q21 (the monocot embryo diagram, also asked in KSEAB Model Paper 1 for 3 marks), questions already used in the five KSEAB 2026-27 model papers were avoided. "${EXTRA}" in the word box is the extra word and is not an answer. Answers follow the current NCERT Class XII Biology text.</p>
 <div><h2>Part A: Answer key (1 mark each)</h2>
 <table>${oneTable}</table>
 <p class="note">${one.map(q => `<b>Q${q.n}:</b> ${q.e}`).join(' ')}</p></div>
