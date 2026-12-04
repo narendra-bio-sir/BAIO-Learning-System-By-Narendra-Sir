@@ -250,7 +250,7 @@ td.l,th.l{text-align:left}
 `;
 const CHAP = 'Full syllabus · Chapters 1–13';
 const header = (sub) => `<div class="hd"><div class="t0">2026-27 · II PUC · Tuesday, 22 December 2026</div><div class="t1">PREPARATORY EXAMINATION – I</div><div class="t2">BIOLOGY (36) · ${sub}</div><div class="t3">${CHAP}</div></div>
-<div class="meta"><span>Time: 3 hours</span><span>No. of questions: 44</span><span>Max. Marks: 70</span></div>`;
+<div class="meta"><span>Time: 10:00 AM – 1:00 PM (3 hours)</span><span>No. of questions: 44</span><span>Max. Marks: 70</span></div>`;
 const doc = (body, extra = '') => `<!doctype html><html><head><meta charset="utf-8"><style>${css}${extra}</style></head><body>${body}</body></html>`;
 const pts = (v) => String(v).replace('0.5', '½').replace('1.5', '1½');
 const qline = (q) => `<div class="q"><span class="n">${q.n}.</span><div class="b">${q.q}${q.o ? `<div class="op${q.wide ? ' w' : ''}${q.one ? ' o1' : ''}">${q.o.map((o, i) => `<span>${'abcd'[i]}) ${o}</span>`).join('')}</div>` : ''}${q.qfig ? `<div class="qf"><img src="${img(q.qfig)}"><div>${q.qfigT}</div></div>` : ''}</div></div>`;
