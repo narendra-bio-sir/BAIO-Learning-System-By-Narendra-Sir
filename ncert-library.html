@@ -181,10 +181,10 @@ footer{text-align:center; color:var(--ink-dim); font-size:11px; margin-top:34px;
   </details>
 
   <div class="section-label" id="kcet">🎯 KCET Previous Year Papers</div>
-  <div class="section-sub">Karnataka CET 2019–2026 · Physics, Chemistry, Maths &amp; Biology — solved papers with answers</div>
+  <div class="section-sub">Karnataka CET · Physics, Chemistry &amp; Maths 2019–2026, Biology 2015–2026 — year-wise PDFs with answers</div>
   <a href="pyq.html" style="display:block;margin:8px 0 10px;padding:11px 14px;border-radius:14px;border:1.5px solid #13977F;font-weight:800;font-size:13.5px;text-decoration:none;color:#13977F">📝 Practise NEET &amp; KCET questions chapter-wise in the app, with answers &amp; explanations →</a>
   <div class="ch-list" id="kcetList"></div>
-  <div class="kcet-note">Each PDF is the full solved paper: every question with its answer and worked solution.</div>
+  <div class="kcet-note">Each PDF has that year's questions from the BAIO PYQ hub, tagged chapter-wise, with the answer key and solutions at the end.</div>
 
   <div class="section-label" id="pu-board">📋 PU Board Model Question Papers &amp; Blue Prints</div>
   <div class="section-sub">Karnataka Department of School Education (PU) official papers, for board exam pattern practice &mdash; updated for the new 2026-27 Lesson Based Evaluation cycle</div>
@@ -342,16 +342,17 @@ renderLabList('pu2LabList', PU2_LAB, 'classXII', 'https://ncert.nic.in/science-l
    filenames (search-indexed, not guessed) — KEA's naming isn't a fixed formula like
    NCERT's, so each year below was found and checked one at a time. Years not yet
    individually found are left out rather than linked with a guessed filename. ---- */
-const KCET_PAPERS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019].map(year => ({year}));
-/* solved papers: exam-corner/kcet-papers/kcet-<year>-<subject>.pdf */
+const KCET_PAPERS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015].map(year => ({year}));
+/* year-wise PDFs made from the PYQ hub (scripts/kcet-pyq/make-pdfs.js): exam-corner/kcet-papers/kcet-<year>-<subject>.pdf;
+   Physics, Chemistry and Maths from 2019, Biology from 2015 */
 const KCET_SUBJECTS = [['physics', '⚛️ Physics'], ['chemistry', '⚗️ Chemistry'], ['maths', '➗ Maths'], ['biology', '🧬 Biology']];
 function renderKcetList(containerId, items){
   const el = document.getElementById(containerId);
   el.innerHTML = items.map(it => {
-    const links = KCET_SUBJECTS.map(([f, label]) => `<a class="ch-link" href="exam-corner/kcet-papers/kcet-${it.year}-${f}.pdf" target="_blank" rel="noopener">${label}</a>`);
+    const links = KCET_SUBJECTS.filter(([f]) => it.year >= 2019 || f === 'biology').map(([f, label]) => `<a class="ch-link" href="exam-corner/kcet-papers/kcet-${it.year}-${f}.pdf" target="_blank" rel="noopener">${label}</a>`);
     return `<div class="ch-row">
       <div class="ch-num">${it.year}</div>
-      <div class="ch-body"><div class="ch-title">KCET ${it.year} &middot; Solved papers</div></div>
+      <div class="ch-body"><div class="ch-title">KCET ${it.year} &middot; ${it.year >= 2019 ? 'PCMB' : 'Biology'}</div></div>
       <div class="ch-links" style="flex:1 1 100%;flex-wrap:wrap">${links.join('')}</div>
     </div>`;
   }).join('');
