@@ -15,7 +15,7 @@ scenes = json.loads(subprocess.check_output(['node', '-e', "global.window={};req
 
 def speakable(t):
     t = t.replace('’', "'")
-    for a, b in [('MCQs', 'M C Qs'), ('NCERT', 'N C E R T'), ('BAIO', 'Bio'), (' PU ', ' P U '), ('HOTS', 'hots'), ('PDF', 'P D F'), ('2026 27', '2026 to 27')]:
+    for a, b in [('II PUC', 'Second P U C'), ('I PUC', 'First P U C'), ('MCQs', 'M C Qs'), ('NCERT', 'N C E R T'), ('BAIO', 'Bio'), (' PU ', ' P U '), ('HOTS', 'hots'), ('PDF', 'P D F'), ('2026 27', '2026 to 27')]:
         t = t.replace(a, b)
     return t
 
