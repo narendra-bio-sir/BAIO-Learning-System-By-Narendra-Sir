@@ -29,6 +29,15 @@ body{font-family:Inter,'Noto Sans Kannada','Noto Sans Devanagari',system-ui,sans
 .cd span{display:block;font-size:12px;line-height:1.35;margin-top:4px;color:var(--dim)}.cd .main span{color:#C7CFDD}
 .nowc{margin-top:10px;padding:11px 13px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--gold2) 55%,transparent);background:color-mix(in srgb,var(--gold2) 12%,var(--panel));font-size:14px;line-height:1.5}
 .nowc b{font-family:'Space Grotesk','Noto Sans Kannada','Noto Sans Devanagari'}
+/* video guide */
+.vid{margin-top:10px;background:var(--panel);border:1.5px solid var(--teal);border-radius:16px;padding:11px 13px}
+.vid summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.vid summary::-webkit-details-marker{display:none}
+.vid .vp{flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:14px;padding-left:2px}
+.vid .vt{flex:1;min-width:0;font-weight:700;font-size:14.5px;line-height:1.3}
+.vid .vd{flex:none;font:700 12px Inter,sans-serif;color:var(--teal);border:1.5px solid var(--teal);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.vid[open] .vp{background:var(--dim)}
+.vid video{display:block;width:100%;max-width:330px;aspect-ratio:9/16;margin:12px auto 2px;border-radius:14px;background:#000}
 /* pattern table */
 table.pt{width:100%;border-collapse:collapse;font-size:13.5px}
 .pt th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);text-align:left;padding:6px 4px}
@@ -179,6 +188,9 @@ ul.tips{margin:0;padding-left:20px}ul.tips li{margin:6px 0;font-size:14px;line-h
     </section>
     <div class="cd" id="cd"></div>
     <div class="nowc" id="nowc"></div>
+    <details class="vid" id="howVid"><summary id="vidT"></summary>
+      <video controls preload="none" playsinline poster="reels/guide-pu1-board-planner-cover.jpg" src="reels/guide-pu1-board-planner.mp4"></video>
+    </details>
     <nav class="jump" id="jump"></nav>
     <section class="blk" id="paper"></section>
     <section class="blk" id="bp"></section>
@@ -201,7 +213,7 @@ ul.tips{margin:0;padding-left:20px}ul.tips li{margin:6px 0;font-size:14px;line-h
 (function(){
   var P = window.PU1_PLAN;
   var UI = {
-    en:{ eyebrow:'I PUC Biology · Annual Exam 2027', h1:'Board Exam Planner',
+    en:{ vid:['Watch: how to use this planner for your board exam','4½ min'], eyebrow:'I PUC Biology · Annual Exam 2027', h1:'Board Exam Planner',
       intro:'Everything you need to score well in the I PUC Biology annual exam: the official blueprint, where each question comes from, what to prepare in every chapter, a week-by-week plan and a mock test every Sunday.',
       cd:['days to the Biology exam','weeks left to prepare','mock tests written'], examOn:'Mon 22 Feb 2027 · 10:00 AM – 1:00 PM',
       jump:[['paper','📋 Paper pattern'],['bp','📊 Blueprint'],['src','🎯 Question sources'],['strat','🧭 Strategy'],['guide','📚 Chapter guide'],['plan','🗓️ Weekly plan'],['mocks','📝 Mock tests']],
@@ -247,7 +259,7 @@ ul.tips{margin:0;padding-left:20px}ul.tips li{margin:6px 0;font-size:14px;line-h
       chartH:'📈 My mock scores (%)', target:'My target in the exam:', of70:'/ 70', tgtMsg:function(t, a){ return a == null ? 'Write your first mock to see how close you are.' : (a >= t / 70 * 100 ? 'You are on target. Keep going!' : 'Average so far: ' + a + '%. Your target needs ' + Math.round(t / 70 * 100) + '%. Revise the chapters where you lost marks.'); },
       back:'← Back to the planner', print:'🖨 Print / save PDF',
       note:'The blueprint and timetable are from the Department of School Education (Pre-University), 2026-27. Ticks and scores are saved on this device only. Show your mock answers to Narendra Sir for checking.' },
-    kn:{ eyebrow:'ಪ್ರಥಮ ಪಿಯುಸಿ ಜೀವಶಾಸ್ತ್ರ · ವಾರ್ಷಿಕ ಪರೀಕ್ಷೆ 2027', h1:'ಬೋರ್ಡ್ ಪರೀಕ್ಷೆ ಯೋಜಕ',
+    kn:{ vid:['ವೀಕ್ಷಿಸಿ: ಬೋರ್ಡ್ ಪರೀಕ್ಷೆಗೆ ಈ ಯೋಜಕವನ್ನು ಹೇಗೆ ಬಳಸುವುದು (ಇಂಗ್ಲಿಷ್)','4½ ನಿಮಿಷ'], eyebrow:'ಪ್ರಥಮ ಪಿಯುಸಿ ಜೀವಶಾಸ್ತ್ರ · ವಾರ್ಷಿಕ ಪರೀಕ್ಷೆ 2027', h1:'ಬೋರ್ಡ್ ಪರೀಕ್ಷೆ ಯೋಜಕ',
       intro:'ಪ್ರಥಮ ಪಿಯುಸಿ ಜೀವಶಾಸ್ತ್ರ ವಾರ್ಷಿಕ ಪರೀಕ್ಷೆಯಲ್ಲಿ ಉತ್ತಮ ಅಂಕ ಗಳಿಸಲು ಬೇಕಾದ ಎಲ್ಲವೂ: ಅಧಿಕೃತ ನೀಲನಕ್ಷೆ, ಪ್ರತಿ ಪ್ರಶ್ನೆ ಯಾವ ಅಧ್ಯಾಯದಿಂದ, ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಏನು ಓದಬೇಕು, ವಾರವಾರು ಯೋಜನೆ ಮತ್ತು ಪ್ರತಿ ಭಾನುವಾರ ಅಣಕು ಪರೀಕ್ಷೆ.',
       cd:['ಜೀವಶಾಸ್ತ್ರ ಪರೀಕ್ಷೆಗೆ ದಿನಗಳು','ತಯಾರಿಗೆ ಉಳಿದ ವಾರಗಳು','ಬರೆದ ಅಣಕು ಪರೀಕ್ಷೆಗಳು'], examOn:'ಸೋಮ 22 ಫೆಬ್ರವರಿ 2027 · ಬೆಳಗ್ಗೆ 10:00 – ಮಧ್ಯಾಹ್ನ 1:00',
       jump:[['paper','📋 ಪತ್ರಿಕೆ ಮಾದರಿ'],['bp','📊 ನೀಲನಕ್ಷೆ'],['src','🎯 ಪ್ರಶ್ನೆಗಳ ಮೂಲ'],['strat','🧭 ತಂತ್ರ'],['guide','📚 ಅಧ್ಯಾಯ ಮಾರ್ಗದರ್ಶಿ'],['plan','🗓️ ವಾರದ ಯೋಜನೆ'],['mocks','📝 ಅಣಕು ಪರೀಕ್ಷೆ']],
@@ -293,7 +305,7 @@ ul.tips{margin:0;padding-left:20px}ul.tips li{margin:6px 0;font-size:14px;line-h
       chartH:'📈 ನನ್ನ ಅಣಕು ಅಂಕಗಳು (%)', target:'ಪರೀಕ್ಷೆಯಲ್ಲಿ ನನ್ನ ಗುರಿ:', of70:'/ 70', tgtMsg:function(t, a){ return a == null ? 'ನೀವು ಎಷ್ಟು ಹತ್ತಿರ ಇದ್ದೀರಿ ಎಂದು ನೋಡಲು ಮೊದಲ ಅಣಕು ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ.' : (a >= t / 70 * 100 ? 'ನೀವು ಗುರಿಯಲ್ಲಿದ್ದೀರಿ. ಮುಂದುವರಿಸಿ!' : 'ಇಲ್ಲಿಯವರೆಗಿನ ಸರಾಸರಿ: ' + a + '%. ನಿಮ್ಮ ಗುರಿಗೆ ' + Math.round(t / 70 * 100) + '% ಬೇಕು. ಅಂಕ ಕಳೆದುಕೊಂಡ ಅಧ್ಯಾಯಗಳನ್ನು ಪುನರಾವರ್ತಿಸಿ.'); },
       back:'← ಯೋಜಕಕ್ಕೆ ಹಿಂತಿರುಗಿ', print:'🖨 ಮುದ್ರಿಸಿ / PDF ಉಳಿಸಿ',
       note:'ನೀಲನಕ್ಷೆ ಮತ್ತು ವೇಳಾಪಟ್ಟಿ ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ (ಪದವಿಪೂರ್ವ), 2026-27 ರಿಂದ. ಗುರುತು ಮತ್ತು ಅಂಕಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ. ಅಣಕು ಉತ್ತರಗಳನ್ನು ಪರಿಶೀಲನೆಗೆ ನರೇಂದ್ರ ಸರ್ ಅವರಿಗೆ ತೋರಿಸಿ.' },
-    hi:{ eyebrow:'प्रथम पीयूसी जीवविज्ञान · वार्षिक परीक्षा 2027', h1:'बोर्ड परीक्षा प्लानर',
+    hi:{ vid:['देखें: बोर्ड परीक्षा के लिए इस प्लानर का उपयोग कैसे करें (अंग्रेज़ी)','4½ मिनट'], eyebrow:'प्रथम पीयूसी जीवविज्ञान · वार्षिक परीक्षा 2027', h1:'बोर्ड परीक्षा प्लानर',
       intro:'प्रथम पीयूसी जीवविज्ञान वार्षिक परीक्षा में अच्छे अंक के लिए सब कुछ: आधिकारिक ब्लूप्रिंट, हर प्रश्न किस अध्याय से आता है, हर अध्याय में क्या तैयार करें, हफ़्ते-दर-हफ़्ते योजना और हर रविवार मॉक टेस्ट।',
       cd:['जीवविज्ञान परीक्षा में दिन','तैयारी के बचे हफ़्ते','दिए गए मॉक टेस्ट'], examOn:'सोम 22 फ़रवरी 2027 · सुबह 10:00 – दोपहर 1:00',
       jump:[['paper','📋 पेपर पैटर्न'],['bp','📊 ब्लूप्रिंट'],['src','🎯 प्रश्नों का स्रोत'],['strat','🧭 रणनीति'],['guide','📚 अध्याय गाइड'],['plan','🗓️ हफ़्ते की योजना'],['mocks','📝 मॉक टेस्ट']],
@@ -372,6 +384,7 @@ ul.tips{margin:0;padding-left:20px}ul.tips li{margin:6px 0;font-size:14px;line-h
     var u = UI[lang];
     document.documentElement.lang = lang;
     $('langs').innerHTML = [['en','English'],['kn','ಕನ್ನಡ'],['hi','हिंदी']].map(function(l){ return '<button class="lang'+(l[0]===lang?' on':'')+'" data-l="'+l[0]+'">'+l[1]+'</button>'; }).join('');
+    $('vidT').innerHTML = '<span class="vp">▶</span><span class="vt">'+u.vid[0]+'</span><span class="vd">'+u.vid[1]+'</span>';
     $('eyebrow').textContent = u.eyebrow; $('h1').textContent = u.h1; $('intro').textContent = u.intro; $('note').textContent = u.note;
     var dl = Math.max(0, days(P.exam)), wl = Math.max(0, Math.ceil(dl / 7)), done = P.mocks.filter(function(m){ return st.sc[m[0]] != null; }).length;
     $('cd').innerHTML = '<div class="main"><b>'+dl+'</b><span>'+u.cd[0]+'</span></div><div><b>'+wl+'</b><span>'+u.cd[1]+'</span></div><div><b>'+done+'/'+P.mocks.length+'</b><span>'+u.cd[2]+'</span></div>';
