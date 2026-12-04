@@ -249,7 +249,7 @@ td.l,th.l{text-align:left}
 .ka .sm{display:none}
 `;
 const CHAP = 'Full syllabus · Chapters 1–13';
-const header = (sub) => `<div class="hd"><div class="t0">2026-27 · II PUC</div><div class="t1">PREPARATORY EXAMINATION – I</div><div class="t2">BIOLOGY (36) · ${sub}</div><div class="t3">${CHAP}</div></div>
+const header = (sub) => `<div class="hd"><div class="t0">2026-27 · II PUC · Tuesday, 22 December 2026</div><div class="t1">PREPARATORY EXAMINATION – I</div><div class="t2">BIOLOGY (36) · ${sub}</div><div class="t3">${CHAP}</div></div>
 <div class="meta"><span>Time: 3 hours</span><span>No. of questions: 44</span><span>Max. Marks: 70</span></div>`;
 const doc = (body, extra = '') => `<!doctype html><html><head><meta charset="utf-8"><style>${css}${extra}</style></head><body>${body}</body></html>`;
 const pts = (v) => String(v).replace('0.5', '½').replace('1.5', '1½');
@@ -259,7 +259,7 @@ const part = (t) => `<div class="part">${t}</div>`;
 const by = (t) => ALL.filter(q => q.t === t);
 
 const paper = doc(`${header('Question Paper')}
-<div class="who"><span>Name:</span><span style="flex:.6">Reg. No.:</span><span style="flex:.45">Section:</span><span style="flex:.5">Date:</span></div>
+<div class="who"><span>Name:</span><span style="flex:.6">Reg. No.:</span><span style="flex:.45">Section:</span><span style="flex:.55">Room No.:</span></div>
 <div class="ins"><b>General Instructions:</b><ol>
 <li>This question paper consists of four parts A, B, C and D. Part A consists of I and II, and Part D consists of V and VI.</li>
 <li>All the parts are compulsory. Follow the internal choice given in Parts B, C and D.</li>
