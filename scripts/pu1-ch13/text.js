@@ -15,6 +15,8 @@ const WORDS = {
 /* speakable: no symbols the voice would stumble on, and no internal ". " that would split a sentence */
 function speak(h, L){
   let t = String(h).replace(/<sup>&minus;1<\/sup>/g, '').replace(/(\d)&ndash;(\d)/g, L === 'en' || !L ? '$1 to $2' : '$1 - $2'); if (L === 'en' || !L) CHEM.forEach(([a, b]) => { t = t.replace(a, b); }); else t = t.replace(/<sup>\+<\/sup>/g, '').replace(/<sup>&minus;<\/sup>/g, '').replace(/&deg;C/g, L === 'kn' ? ' ಡಿಗ್ರಿ ಸೆಲ್ಸಿಯಸ್' : ' डिग्री सेल्सियस'); t = plain(t);
+  t = t.replace(/\bFigs?\.\s*/g, 'Figure ')   /* "Fig. 13.1", "F.W. Went", "et al." must not end a sentence */
+       .replace(/\b([A-Z])\.\s*(?=[A-Z]|[^\x00-\x7F])/g, '$1 ').replace(/\bet al\./g, 'et al');
   (WORDS[L] || WORDS.en).forEach(([a, b]) => { t = t.replace(a, b); });
   t = t.replace(/\((i{1,3}|iv|v|vi)\)\s*/g, '').replace(/\s*[→⇌↔]\s*/g, TO[L] || TO.en).replace(/\s*[—–]\s*/g, ', ').replace(/[“”"‘’]/g, '').replace(/\s*·\s*/g, ', ').replace(/\s*:\s*/g, ': ').replace(/\s*;\s*/g, '; ')
        .replace(/\s*\+\s*/g, L === 'kn' ? ' ಮತ್ತು ' : L === 'hi' ? ' और ' : ' plus ').replace(/\s*=\s*/g, L === 'kn' ? ' ಎಂದರೆ ' : L === 'hi' ? ' यानी ' : ' means ')
@@ -29,7 +31,7 @@ function sentences(h, L){ return SPLIT(speak(h, L)).map(x => endP(x, L)); }
 function displaySentences(h){
   const out = []; let cur = '';
   const parts = String(h).split(/(?<=[.!?।](?:<\/b>)?)\s+/);
-  parts.forEach(p => { cur = cur ? cur + ' ' + p : p; if (!/(\be\.g\.|\bi\.e\.|ಉದಾ\.|\bvs\.|\bNo\.|(^|[\s>])[A-Z]\.)(<\/b>)?$/.test(cur)) { out.push(cur); cur = ''; } });
+  parts.forEach(p => { cur = cur ? cur + ' ' + p : p; if (!/(\be\.g\.|\bi\.e\.|ಉದಾ\.|\bvs\.|\bNo\.|\bFigs?\.|\bet al\.|(^|[\s>.])[A-Z]\.)(<\/b>)?$/.test(cur)) { out.push(cur); cur = ''; } });
   if (cur) out.push(cur);
   return out;
 }

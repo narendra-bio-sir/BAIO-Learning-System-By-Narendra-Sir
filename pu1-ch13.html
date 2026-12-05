@@ -691,6 +691,13 @@ html:not([data-theme="light"]) .ex-vis-stage img:not(.ppt-photo){filter:invert(.
 .ex-note{flex-basis:100%;font-size:12px;color:#b5532a;}
 @media (prefers-reduced-motion: reduce){ .ppt-spot,.ppt-spot-layer,#pptImg.ppt-zoomed{transition:none;} }
 .ppt-spot.soft{box-shadow:0 0 0 3px #D4AF37,0 0 0 4000px rgba(10,16,30,.12);}
+.ppt-hl{position:absolute;background-repeat:no-repeat;transform-origin:50% 55%;animation:pptHlIn .5s cubic-bezier(.2,.8,.2,1) both;isolation:isolate;pointer-events:none;}
+.ppt-hl.out{animation:pptHlOut .32s ease forwards;}
+@keyframes pptHlIn{from{transform:none;box-shadow:0 0 0 rgba(10,16,30,0)}to{transform:scale(1.035) translateY(-3px);box-shadow:0 12px 28px rgba(10,16,30,.26)}}
+@keyframes pptHlOut{from{transform:scale(1.035) translateY(-3px);opacity:1}to{transform:none;opacity:0}}
+.ppt-hl-mark{position:absolute;display:block;border-radius:.35em;background:linear-gradient(90deg,rgba(255,221,87,.85),rgba(255,200,40,.75));mix-blend-mode:multiply;transform:scaleX(0);transform-origin:0 50%;animation:pptMark .7s cubic-bezier(.3,.6,.3,1) forwards;}
+@keyframes pptMark{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){ .ppt-hl,.ppt-hl.out{animation:none;} .ppt-hl-mark{animation:none;transform:none;} }
 .ppt-scene{position:absolute;pointer-events:none;}
 .ppt-scene svg{display:block;width:100%;height:100%;overflow:visible;}
 .ppt-scene .sc-t{font-family:Inter,"Noto Sans Kannada","Noto Sans Devanagari",system-ui,sans-serif;font-weight:700;font-size:34px;}
@@ -1700,7 +1707,7 @@ const EX_LBL = {
 const exL = ()=>EX_LBL[currentLang] || EX_LBL.en;
 function exLoad(){
   if(EX_DATA) return Promise.resolve(EX_DATA);
-  if(!exLoading) exLoading = fetch('pu1-ch13-assets/explain.json?v=2').then(r=>{ if(!r.ok) throw new Error('explain'); return r.json(); }).then(j=>(EX_DATA=j)).catch(e=>{ exLoading=null; throw e; });
+  if(!exLoading) exLoading = fetch('pu1-ch13-assets/explain.json?v=3').then(r=>{ if(!r.ok) throw new Error('explain'); return r.json(); }).then(j=>(EX_DATA=j)).catch(e=>{ exLoading=null; throw e; });
   return exLoading;
 }
 function exBarHtml(kind){
@@ -3094,7 +3101,7 @@ let pptAuto = (function(){ try{ return localStorage.getItem('pu1ch13_ppt_auto')=
 let pptRate = (function(){ try{ const v = parseFloat(localStorage.getItem('pu1ch13_ppt_rate')); return v>0 ? v : 1; }catch(e){ return 1; } })();
 function pptLoadNarr(){
   if(PPT_NARR) return Promise.resolve(PPT_NARR);
-  if(!pptNarrLoading) pptNarrLoading = fetch('pu1-ch13-assets/narration.json?v=1').then(r=>{ if(!r.ok) throw new Error('narration '+r.status); return r.json(); }).then(j=>(PPT_NARR=j)).catch(e=>{ pptNarrLoading=null; throw e; });
+  if(!pptNarrLoading) pptNarrLoading = fetch('pu1-ch13-assets/narration.json?v=2').then(r=>{ if(!r.ok) throw new Error('narration '+r.status); return r.json(); }).then(j=>(PPT_NARR=j)).catch(e=>{ pptNarrLoading=null; throw e; });
   return pptNarrLoading;
 }
 function pptVoicesFor(l){
@@ -3241,7 +3248,7 @@ let PPT_CUES = null, pptCuesLoading = null, pptSpotLast = null;
 let pptAnim = (function(){ try{ return localStorage.getItem('pu1ch13_ppt_anim')!=='0'; }catch(e){ return true; } })();
 function pptLoadCues(){
   if(PPT_CUES) return Promise.resolve(PPT_CUES);
-  if(!pptCuesLoading) pptCuesLoading = fetch('pu1-ch13-assets/spot-cues.json?v=11').then(r=>{ if(!r.ok) throw new Error('cues'); return r.json(); }).then(j=>(PPT_CUES=j)).catch(e=>{ pptCuesLoading=null; throw e; });
+  if(!pptCuesLoading) pptCuesLoading = fetch('pu1-ch13-assets/spot-cues.json?v=12').then(r=>{ if(!r.ok) throw new Error('cues'); return r.json(); }).then(j=>(PPT_CUES=j)).catch(e=>{ pptCuesLoading=null; throw e; });
   return pptCuesLoading;
 }
 function pptSetAnim(on){ pptAnim = !!on; try{ localStorage.setItem('pu1ch13_ppt_anim', pptAnim?'1':'0'); }catch(e){} pptSceneMount(); if(!pptAnim) pptClearSpot(); else if(pptTalking && pptSpotLast) pptSpotlight(pptSpotLast[0], pptSpotLast[1]); }
@@ -3254,7 +3261,40 @@ function pptUnzoom(){
 function pptClearSpot(){
   pptSpotLast = null;
   const sp = document.getElementById('pptSpot'); if(sp) sp.classList.remove('on');
+  pptTextAnimOut(document.getElementById('pptSpotLayer'));
   pptUnzoom();
+}
+/* fade out the animated words of the previous sentence */
+function pptTextAnimOut(layer){
+  if(!layer) return; layer._hlSig = '';
+  layer.querySelectorAll('.ppt-hl:not(.out)').forEach(e=>{ e.classList.add('out'); setTimeout(()=>e.remove(), 340); });
+}
+/* a new slide image: never leave the last slide's words floating over it */
+document.addEventListener('load', e=>{ if(e.target && e.target.id === 'pptImg') pptTextAnimOut(document.getElementById('pptSpotLayer')); }, true);
+/* lift the card(s) this sentence is about and sweep a highlighter across their words, line by line */
+function pptTextAnim(g, targets){
+  const layer = g.layer, k = g.w/1920, src = g.img.currentSrc || g.img.src;
+  const sig = src + '|' + g.w + '|' + JSON.stringify(targets.map(t=>t.slice(0,4)));
+  if(layer._hlSig === sig) return;   /* same sentence again (resize, repeat): keep it as it is */
+  pptTextAnimOut(layer); layer._hlSig = sig;
+  const rad = Math.round(22*k) + 'px';
+  let delay = 0;
+  targets.forEach((t, n)=>{
+    const x = t[0]*k, y = t[1]*k, w = t[2]*k, h = t[3]*k;
+    const lines = (t[4] && t[4].length) ? t[4] : [[t[0] + t[2]*.05, t[1] + t[3]*.25, t[2]*.9, t[3]*.5]];
+    const el = document.createElement('div'); el.className = 'ppt-hl';
+    Object.assign(el.style, {left:x+'px', top:y+'px', width:w+'px', height:h+'px', borderRadius:rad,
+      backgroundImage:'url("'+src+'")', backgroundSize:g.w+'px '+g.h+'px', backgroundPosition:(-x)+'px '+(-y)+'px', animationDelay:(n*0.12)+'s'});
+    lines.forEach(l=>{
+      const lw = l[2]*k, lh = l[3]*k, b = document.createElement('i'); b.className = 'ppt-hl-mark';
+      const dur = Math.min(1.1, 0.35 + lw/900);
+      Object.assign(b.style, {left:(l[0]*k - x - 4)+'px', top:(l[1]*k - y + lh*.08)+'px', width:(lw + 8)+'px', height:(lh*.86)+'px',
+        animationDelay:(0.3 + delay)+'s', animationDuration:dur+'s'});
+      delay += dur*0.85;
+      el.appendChild(b);
+    });
+    layer.appendChild(el);
+  });
 }
 function pptPlaceLayer(){
   const img = document.getElementById('pptImg'), layer = document.getElementById('pptSpotLayer');
@@ -3640,28 +3680,14 @@ function pptSpotlight(i, total){
   if(!pptAnim || pptIdx === 0 || pptIdx === pptSlides().length-1){ pptClearSpot(); if(pptAnim) pptSpotLast = [i, total]; return; }  /* intro slide: no animation */
   if(pptFsState && pptFsState.scale && pptFsState.scale !== 1){ pptClearSpot(); return; }  /* teacher is pinch-zooming */
   const cues = PPT_CUES && PPT_CUES[pptDeck] && PPT_CUES[pptDeck][pptLang] && PPT_CUES[pptDeck][pptLang][pptIdx];
-  const sp = document.getElementById('pptSpot');
-  if(!cues || !cues.length || !sp){ pptClearSpot(); pptSpotLast = [i, total]; return; }
-  /* one cue per narration sentence; older/other-length lists fall back to proportional mapping */
-  const box = cues.length === total ? cues[i] : cues[Math.min(cues.length-1, Math.floor(i*cues.length/Math.max(1,total)))];
-  const g = pptPlaceLayer(); if(!g || !box){ return; }
-  const k = g.w/1920, pad = 6;
-  let x1 = box[0]*k - pad, y1 = box[1]*k - pad, x2 = (box[0]+box[2])*k + pad, y2 = (box[1]+box[3])*k + pad;
-  Object.assign(sp.style, {left: x1+'px', top: y1+'px', width: (x2-x1)+'px', height: (y2-y1)+'px'});
-  sp.classList.add('on');
-  /* gentle zoom toward small parts; never in the sideways (rotated) view; keep the whole box on screen */
-  /* no zoom: zooming pushed the slide edges (title, side cards) off screen */
-  pptUnzoom(); return;
-  const wrap = document.getElementById('pptWrap');
-  if(wrap && wrap.classList.contains('ppt-rotated')){ pptUnzoom(); return; }
-  const area = ((x2-x1)*(y2-y1))/(g.w*g.h);
-  let z = area < 0.12 ? 1.18 : area < 0.3 ? 1.09 : 1;
-  z = Math.min(z, (g.w-8)/(x2-x1), (g.h-8)/(y2-y1));
-  if(z <= 1.02){ pptUnzoom(); return; }
-  const org = (a,b,W)=>{ const lo = (z*b - W)/(z-1), hi = z*a/(z-1); return Math.max(lo, Math.min(hi, (a+b)/2)); };
-  const ox = org(Math.max(0,x1), Math.min(g.w,x2), g.w), oy = org(Math.max(0,y1), Math.min(g.h,y2), g.h);
-  g.img.classList.add('ppt-zoomed');
-  [g.img, g.layer].forEach(el=>{ el.style.transformOrigin = ox+'px '+oy+'px'; el.style.scale = z.toFixed(3); });
+  if(!cues || !cues.length){ pptClearSpot(); pptSpotLast = [i, total]; return; }
+  /* one cue per narration sentence (the card or cards it is about); other-length lists fall back to proportional mapping */
+  let tg = cues.length === total ? cues[i] : cues[Math.min(cues.length-1, Math.floor(i*cues.length/Math.max(1,total)))];
+  if(!tg || !tg.length) return;
+  if(typeof tg[0] === 'number') tg = [tg];   /* older single-box cues */
+  const g = pptPlaceLayer(); if(!g) return;
+  pptUnzoom();
+  pptTextAnim(g, tg);
 }
 window.addEventListener('resize', ()=>{ if(pptSpotLast && pptTalking) pptSpotlight(pptSpotLast[0], pptSpotLast[1]); });
  window.pptSetAuto = pptSetAuto; window.pptSetRate = pptSetRate;
