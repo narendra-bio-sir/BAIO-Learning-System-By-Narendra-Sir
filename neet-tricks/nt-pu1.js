@@ -243,5 +243,30 @@ Object.assign(window.NT, {
     {q:'Pyruvic acid is converted to acetyl CoA by:', o:['Pyruvic acid decarboxylase','Pyruvate dehydrogenase','Citrate synthase','Hexokinase'], a:1, x:'Oxidative decarboxylation in the matrix.'},
     {q:'Fatty acids enter the respiratory pathway as:', o:['PGAL','Pyruvic acid','Acetyl CoA','OAA'], a:2, x:'Glycerol enters as PGAL; fatty acids as acetyl CoA.'}
   ]
+},
+'pu1-ch13': {
+  title:'Plant Growth and Development', ch:'I PUC · Chapter 13', icon:'🌱', color:'#689F38', href:'pu1-ch13.html',
+  intro:'Growth phases, arithmetic vs geometric growth, de- and redifferentiation, and the five PGRs with their discoverers and uses: the facts NEET picks every year.',
+  tricks:[
+    {t:'Growth curves in one look', h:'<div class="tb"><table><tr><th></th><th>Arithmetic</th><th>Geometric</th></tr><tr><td>Who divides</td><td>Only <b>one</b> daughter cell</td><td><b>Both</b> daughter cells</td></tr><tr><td>Equation</td><td><b>L<sub>t</sub> = L<sub>0</sub> + rt</b></td><td><b>W<sub>1</sub> = W<sub>0</sub> e<sup>rt</sup></b></td></tr><tr><td>Curve</td><td><b>Linear</b></td><td><b>Sigmoid</b> (lag → log → stationary)</td></tr><tr><td>Example</td><td>Root elongating at a constant rate</td><td>Embryo, cells, organs</td></tr></table></div><p><b>r</b> = relative growth rate = <b>efficiency index</b>.</p>'},
+    {t:'Absolute vs relative growth rate', h:'<p><b>Absolute</b> = total growth per unit time. <b>Relative</b> = growth per unit time ÷ initial size.</p><p>Leaf A 5 → 10 cm² and leaf B 50 → 55 cm²: same absolute gain (5 cm²), but A has the higher <b>relative</b> growth rate (100% vs 10%).</p>'},
+    {t:'Three phases and the meristem facts', h:'<ul><li><b>Meristematic</b>: rich protoplasm, large nuclei, thin primary cellulosic walls, many plasmodesmata.</li><li><b>Elongation</b>: vacuolation, cell enlargement, new wall deposition.</li><li><b>Maturation</b>: maximal size in wall thickening and protoplasm.</li></ul><p>Numbers: a <b>maize</b> root apical meristem makes over <b>17,500</b> new cells per hour; <b>watermelon</b> cells grow up to <b>3,50,000</b> times in size. Zones are shown by the <b>parallel line technique</b>.</p>'},
+    {t:'De-, re- and differentiation', h:'<p>Meristem → <b>differentiation</b> → mature cell → <b>dedifferentiation</b> (regains division: <b>interfascicular cambium, cork cambium</b>) → <b>redifferentiation</b> (secondary xylem, phloem, cork).</p><p>Tracheary elements lose their <b>protoplasm</b> and build lignified walls. <b>Heterophylly</b> (cotton, coriander, larkspur; buttercup in water) = <b>plasticity</b>.</p>'},
+    {t:'Discoverers, matched', h:'<div class="tb"><table><tr><th>PGR</th><th>Discovery</th></tr><tr><td>Auxin</td><td><b>Darwins</b> (canary grass, phototropism) → <b>F.W. Went</b> (oat coleoptile)</td></tr><tr><td>Gibberellin</td><td><b>E. Kurosawa</b>: bakanae of rice, <i>Gibberella fujikuroi</i></td></tr><tr><td>Cytokinin</td><td><b>Skoog &amp; Miller</b>: kinetin from autoclaved herring sperm DNA</td></tr><tr><td>ABA</td><td>Inhibitor-B, abscission II and dormin, shown to be identical</td></tr><tr><td>Ethylene</td><td><b>Cousins</b>: ripened oranges hastened ripening of stored unripe bananas</td></tr></table></div>'},
+    {t:'One-line uses (the NEET list)', h:'<ul><li><b>Auxin</b>: rooting of cuttings, pineapple flowering, parthenocarpy (tomato), 2,4-D kills dicot weeds, apical dominance, xylem differentiation.</li><li><b>GA</b>: grape stalk length, apple shape, sugarcane +20 t/acre, malting, early seeds in conifers, <b>bolting</b> (beet, cabbage).</li><li><b>Cytokinin</b>: new leaves, chloroplasts, lateral shoots, overcomes apical dominance, <b>delays senescence</b>.</li><li><b>Ethylene</b>: ripening, climacteric, abscission, female flowers in cucumber, deep-water rice; <b>ethephon</b> is the source.</li><li><b>ABA</b>: stomatal closure, dormancy, stress hormone, antagonist of GA.</li></ul>'}
+  ],
+  traps:['Kinetin is <b>not</b> found naturally; <b>zeatin</b> is the natural cytokinin (corn kernels, coconut milk).','Auxin <b>prevents early</b> drop but <b>promotes</b> abscission of older leaves and fruits.','Ethylene is a <b>gas</b>; ethephon is the liquid that releases it.','Removing the shoot tip (decapitation) makes the <b>lateral</b> buds grow, which is used in tea plantations and hedges.','ABA is the stress hormone and closes stomata; it works against GA.'],
+  quiz:[
+    {q:'The sigmoid growth curve is typical of:', o:['Arithmetic growth','Geometric growth','Only root growth','Determinate growth only'], a:1, x:'Lag, log (exponential) and stationary phases.'},
+    {q:'In W₁ = W₀ e^rt, "r" is the:', o:['Absolute growth rate','Relative growth rate','Final size','Time'], a:1, x:'r = relative growth rate, also called the efficiency index.'},
+    {q:'Interfascicular cambium is an example of:', o:['Differentiation','Dedifferentiation','Redifferentiation','Senescence'], a:1, x:'Mature parenchyma regains the capacity to divide.'},
+    {q:'Bakanae disease of rice led to the discovery of:', o:['Auxin','Gibberellin','Cytokinin','Ethylene'], a:1, x:'Kurosawa; Gibberella fujikuroi.'},
+    {q:'Kinetin was first isolated from:', o:['Coconut milk','Corn kernels','Autoclaved herring sperm DNA','Human urine'], a:2, x:'Skoog and Miller; kinetin is a modified form of adenine.'},
+    {q:'Which PGR is used as a herbicide against dicot weeds?', o:['IAA','2,4-D','GA₃','Zeatin'], a:1, x:'2,4-D is a synthetic auxin; mature monocots are not affected.'},
+    {q:'Bolting in cabbage is caused by:', o:['Auxin','Ethylene','Gibberellin','ABA'], a:2, x:'GA causes internode elongation just before flowering.'},
+    {q:'The PGR that closes stomata under water stress is:', o:['Cytokinin','Gibberellin','ABA','Auxin'], a:2, x:'ABA is the stress hormone.'},
+    {q:'Ethephon increases the number of:', o:['Male flowers in cucumber','Female flowers in cucumber','Lateral roots','Seeds per fruit'], a:1, x:'Ethylene promotes female flowers in cucumbers.'}
+  ]
 }
+
 });

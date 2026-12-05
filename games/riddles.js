@@ -102,6 +102,16 @@ window.RIDDLES = [
   ['Citric acid',['I have six carbons.','I am the first product of the Krebs cycle.','I form from acetyl CoA and OAA.'],['Malic acid','Succinic acid','Pyruvic acid']],
   ['Respiratory quotient',['I am a ratio.','I am CO₂ released divided by O₂ used.','I am 0.7 for fats.'],['Balance sheet','Amphibolic pathway','Action spectrum']],
  ]},
+ {id:'pu1-ch13', pu:1, ch:13, t:'Plant Growth and Development', page:'pu1-ch13.html', r:[
+  ['Meristem',['I am a tissue.','My cells keep dividing.','Because of me plant growth is open.'],['Xylem','Epidermis','Cork']],
+  ['Elongation zone',['I lie just behind the root tip.','My cells fill with vacuoles.','Ink marks on me move apart the most.'],['Maturation zone','Root cap','Meristematic zone']],
+  ['Sigmoid curve',['I am S-shaped.','I have lag, log and stationary phases.','I show geometric growth.'],['Linear curve','Bell curve','Action spectrum']],
+  ['Dedifferentiation',['I happen in living mature cells.','I give them back the power to divide.','Interfascicular cambium forms by me.'],['Redifferentiation','Senescence','Abscission']],
+  ['Auxin',['I was first isolated from human urine.','Went found me in oat tips.','I cause apical dominance.'],['Gibberellin','Cytokinin','Ethylene']],
+  ['Gibberellin',['There are more than 100 of me.','All of us are acidic.','I make cabbage bolt.'],['Auxin','ABA','Zeatin']],
+  ['Ethylene',['I am a gas.','I ripen fruits.','Ethephon releases me.'],['Oxygen','ABA','Kinetin']],
+  ['Abscisic acid',['I am the stress hormone.','I close stomata.','I keep seeds dormant.'],['Auxin','Gibberellin','Cytokinin']],
+ ]},
  {id:'pu2-ch1', pu:2, ch:1, t:'Sexual Reproduction in Flowering Plants', page:'pu2-ch1.html', r:[
   ['Tapetum',['I am the innermost wall layer of the microsporangium.','My cells often have more than one nucleus.','I nourish the developing pollen grains.'],['Endothecium','Epidermis','Middle layer']],
   ['Sporopollenin',['I am found in the exine of pollen.','Strong acids, alkalis and high heat cannot destroy me.','I am the most resistant organic material known.'],['Pectin','Cellulose','Lignin']],

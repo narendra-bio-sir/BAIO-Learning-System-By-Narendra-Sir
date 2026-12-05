@@ -18,7 +18,7 @@ window.PU1_PLAN = {
     [10,'🔄','Cell Cycle and Cell Division',6,5,[0,1,1,0],3,'pu1-ch10.html'],
     [11,'☀️','Photosynthesis in Higher Plants',7,6,[1,0,0,1],4,'pu1-ch11.html'],
     [12,'🍃','Respiration in Plants',7,6,[1,0,0,1],4,'pu1-ch12.html'],
-    [13,'🌱','Plant Growth and Development',8,7,[2,1,1,0],4,''],
+    [13,'🌱','Plant Growth and Development',8,7,[2,1,1,0],4,'pu1-ch13.html'],
     [14,'🫁','Breathing and Exchange of Gases',6,5,[0,1,1,0],5,''],
     [15,'❤️','Body Fluids and Circulation',7,6,[1,0,0,1],5,''],
     [16,'🫘','Excretory Products and their Elimination',6,6,[1,0,0,1],5,''],

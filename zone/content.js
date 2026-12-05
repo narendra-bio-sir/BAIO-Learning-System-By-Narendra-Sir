@@ -32,6 +32,12 @@ ZONE.FACTS = [
  {t:'The Krebs cycle turns twice for every glucose, because one glucose gives two pyruvic acids.', c:'pu1-ch12'},
  {t:'Fats have a respiratory quotient of about 0.7, because they need extra oxygen to burn.', c:'pu1-ch12'},
  {t:'Bread rises because yeast releases carbon dioxide while fermenting sugar.', c:'pu1-ch12'},
+ {t:'One maize root apical meristem can make more than 17,500 new cells every hour.', c:'pu1-ch13'},
+ {t:'Cells of a watermelon can grow up to 3,50,000 times in size.', c:'pu1-ch13'},
+ {t:'Bakanae, the foolish seedling disease of rice, led to the discovery of gibberellins.', c:'pu1-ch13'},
+ {t:'Spraying gibberellins on sugarcane can raise the yield by up to 20 tonnes per acre.', c:'pu1-ch13'},
+ {t:'Kinetin, the first cytokinin, was found in autoclaved herring sperm DNA and does not occur naturally in plants.', c:'pu1-ch13'},
+ {t:'Ethylene is the most widely used plant growth regulator in agriculture.', c:'pu1-ch13'},
  {t:'Robert Brown discovered the nucleus in 1831.', c:'pu1-ch8'},
  {t:'Camillo Golgi first saw the Golgi apparatus in 1898.', c:'pu1-ch8'},
  {t:'Lysosomes are called "suicide bags": their hydrolytic enzymes work best at acidic pH.', c:'pu1-ch8'},
@@ -129,7 +135,11 @@ ZONE.CLUES = [
  {a:'Glycolysis', o:['Glycolysis','Krebs cycle','Calvin cycle','ETS'], c:['I am a pathway','I happen in the cytoplasm','I need no oxygen','I split glucose into two pyruvic acids'], ch:'pu1-ch12', e:'🍬'},
  {a:'ATP synthase', o:['ATP synthase','Cytochrome c','RuBisCO','Hexokinase'], c:['I am an enzyme complex','I sit in the inner mitochondrial membrane','Protons flow through my F₀ part','My F₁ head makes ATP'], ch:'pu1-ch12', e:'⚙️'},
  {a:'Fermentation', o:['Fermentation','Photolysis','Transpiration','Krebs cycle'], c:['I happen without oxygen','Yeast does me','I make ethanol or lactic acid','I give only 2 ATP per glucose'], ch:'pu1-ch12', e:'🫧'},
- {a:'Respiratory quotient', o:['Respiratory quotient','Action spectrum','Balance sheet','Water potential'], c:['I am a ratio','I compare two gases','I am 1 for carbohydrates','I am 0.7 for fats'], ch:'pu1-ch12', e:'📏'}
+ {a:'Respiratory quotient', o:['Respiratory quotient','Action spectrum','Balance sheet','Water potential'], c:['I am a ratio','I compare two gases','I am 1 for carbohydrates','I am 0.7 for fats'], ch:'pu1-ch12', e:'📏'},
+ {a:'Meristem', o:['Meristem','Xylem','Cork','Epidermis'], c:['I am a plant tissue','My cells keep dividing','I am found at root and shoot tips','I make plant growth open'], ch:'pu1-ch13', e:'🌱'},
+ {a:'Auxin', o:['Auxin','Gibberellin','Cytokinin','Ethylene'], c:['I am a plant hormone','I was first isolated from human urine','Went found me in oat tips','I cause apical dominance'], ch:'pu1-ch13', e:'🌿'},
+ {a:'Ethylene', o:['Ethylene','Oxygen','ABA','Zeatin'], c:['I am a plant hormone','I am a gas','Ripening fruits release me','Ethephon releases me slowly'], ch:'pu1-ch13', e:'🍌'},
+ {a:'Abscisic acid', o:['Abscisic acid','Gibberellin','Auxin','Kinetin'], c:['I am a plant hormone','I am a growth inhibitor','I close stomata in stress','I keep seeds dormant'], ch:'pu1-ch13', e:'⛔'}
 ];
 
 /* Meme of the week: images in zone/memes/, newest first. The first one is "this week's meme". */
