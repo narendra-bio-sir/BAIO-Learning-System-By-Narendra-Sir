@@ -1,0 +1,75 @@
+/* How to install the BAIO app: video guide (720x1280). Each scene: dev = which device is on screen
+   (android | iphone | laptop | board), say = narration (Narendra Sir), tag = label, cap = [[fraction, caption]],
+   steps = [[fraction, action]]: a string fires a named event used by stage.html (e.g. 'a.menu'),
+   {tap: selector} shows a finger tap there, {hl: selector | null} rings that part of the mock screen.
+   Used by narrate.py (audio) and stage.html (picture). */
+window.SCENES = [
+ { id:'intro', dev:'board', tag:'BAIO · Install Guide',
+   say:"Hello students, Narendra Sir here. In this short video I will show you how to install the BAIO Learning app on your phone or laptop. It takes less than a minute. There is nothing to download from the Play Store or the App Store. BAIO installs straight from your browser, as an app icon.",
+   cap:[[0,'Install the BAIO app in under a minute'],[0.5,'No Play Store · no App Store · just your browser']],
+   steps:[[0,'b.intro']] },
+
+ /* ---------- Android ---------- */
+ { id:'a-open', dev:'android', tag:'Android · Chrome',
+   say:"First, an Android phone. Open Chrome, and go to the BAIO website. You can tap the link I shared on WhatsApp, or scan the QR code.",
+   cap:[[0,'Open Chrome'],[0.35,'Go to the BAIO website']],
+   steps:[[0,'a.reset'],[0.12,{hl:'#a-url'}],[0.3,'a.url'],[0.62,'a.load'],[0.66,{hl:null}]] },
+ { id:'a-menu', dev:'android', tag:'Android · Chrome',
+   say:"Now tap the three dot menu, at the top right corner of Chrome.",
+   cap:[[0,'Tap the ⋮ menu (top right)']],
+   steps:[[0,{hl:'#a-dots'}],[0.55,{tap:'#a-dots'}],[0.6,'a.menu'],[0.62,{hl:null}]] },
+ { id:'a-install', dev:'android', tag:'Android · Chrome',
+   say:"In the list that opens, tap Install app. On some phones it says Add to Home screen. Both do the same thing.",
+   cap:[[0,'Tap “Install app”'],[0.45,'or “Add to Home screen”']],
+   steps:[[0,{hl:'#a-mi-install'}],[0.78,{tap:'#a-mi-install'}],[0.84,'a.dialog'],[0.85,{hl:null}]] },
+ { id:'a-confirm', dev:'android', tag:'Android · Chrome',
+   say:"A small box appears, asking you to install BAIO. Tap Install.",
+   cap:[[0,'Tap Install']],
+   steps:[[0.15,{hl:'#a-dlg-ok'}],[0.62,{tap:'#a-dlg-ok'}],[0.7,{hl:null}],[0.72,'a.home']] },
+ { id:'a-home', dev:'android', tag:'Android · Home screen',
+   say:"That's it! The BAIO icon is now on your home screen. Tap it, and the app opens full screen, without the browser bar, just like any other app.",
+   cap:[[0,'The BAIO icon is on your home screen'],[0.42,'Tap it → opens full screen, like any app']],
+   steps:[[0,'a.icon'],[0.1,{hl:'#a-baio'}],[0.45,{tap:'#a-baio'}],[0.5,{hl:null}],[0.5,'a.open']] },
+
+ /* ---------- iPhone ---------- */
+ { id:'i-open', dev:'iphone', tag:'iPhone · Safari',
+   say:"Next, an iPhone or iPad. Here you must use Safari. Chrome on iPhone cannot add apps to the home screen. Open Safari, and go to the BAIO website.",
+   cap:[[0,'iPhone / iPad: use Safari'],[0.3,'Chrome on iPhone can’t install apps'],[0.68,'Open the BAIO website in Safari']],
+   steps:[[0,'i.reset'],[0.62,{hl:'#i-addr'}],[0.66,'i.url'],[0.88,'i.load'],[0.9,{hl:null}]] },
+ { id:'i-share', dev:'iphone', tag:'iPhone · Safari',
+   say:"Tap the Share button at the bottom of the screen. It is the square with an arrow pointing up.",
+   cap:[[0,'Tap Share ⬆ (bottom of the screen)']],
+   steps:[[0.05,{hl:'#i-share'}],[0.62,{tap:'#i-share'}],[0.68,'i.sheet'],[0.7,{hl:null}]] },
+ { id:'i-add', dev:'iphone', tag:'iPhone · Safari',
+   say:"Scroll down the list a little, and tap Add to Home Screen.",
+   cap:[[0,'Scroll down'],[0.35,'Tap “Add to Home Screen”']],
+   steps:[[0.08,'i.scroll'],[0.35,{hl:'#i-a2hs'}],[0.74,{tap:'#i-a2hs'}],[0.8,'i.addpage'],[0.82,{hl:null}]] },
+ { id:'i-confirm', dev:'iphone', tag:'iPhone · Safari',
+   say:"Check that the name says BAIO, and tap Add, at the top right. The BAIO icon is now on your home screen, just like any other app.",
+   cap:[[0,'Tap Add (top right)'],[0.52,'The BAIO icon is on your home screen']],
+   steps:[[0.04,{hl:'#i-name'}],[0.25,{hl:'#i-addbtn'}],[0.42,{tap:'#i-addbtn'}],[0.46,{hl:null}],[0.47,'i.home'],[0.6,'i.icon'],[0.68,{hl:'#i-baio'}]] },
+
+ /* ---------- Laptop ---------- */
+ { id:'l-open', dev:'laptop', tag:'Laptop · Chrome or Edge',
+   say:"On a laptop or desktop, open the BAIO website in Chrome or Microsoft Edge. Look at the right end of the address bar. Click the install icon, the small screen with an arrow.",
+   cap:[[0,'Laptop: open the website in Chrome or Edge'],[0.5,'Click the install icon in the address bar']],
+   steps:[[0,'l.reset'],[0.08,'l.load'],[0.4,'l.zoom'],[0.47,{hl:'#l-inst'}],[0.86,{tap:'#l-inst'}],[0.9,'l.pop'],[0.9,{hl:null}]] },
+ { id:'l-install', dev:'laptop', tag:'Laptop · Chrome or Edge',
+   say:"Click Install. BAIO now opens in its own window. You can open it any time from your desktop, the taskbar, or the Start menu, without opening the browser first.",
+   cap:[[0,'Click Install'],[0.3,'BAIO opens in its own window'],[0.62,'Open it from the desktop, taskbar or Start menu']],
+   steps:[[0.04,{hl:'#l-ok'}],[0.22,{tap:'#l-ok'}],[0.26,{hl:null}],[0.27,'l.app'],[0.27,'l.unzoom'],[0.62,{hl:'#l-task-baio'}]] },
+
+ /* ---------- QR, tips, outro ---------- */
+ { id:'qr', dev:'board', tag:'Fastest way · QR code',
+   say:"The fastest way to reach the website is this QR code. Open your phone's camera, point it at the code, and tap the link that pops up. Then follow the same steps you just saw.",
+   cap:[[0,'Point your phone camera at the QR code'],[0.55,'Tap the link → follow the same steps']],
+   steps:[[0,'b.qr']] },
+ { id:'tips', dev:'board', tag:'Good to know',
+   say:"A few quick tips. If you don't see Install app in Chrome, update Chrome, or use Add to Home screen. The app takes only a few megabytes. And you need internet to load new chapters and tests.",
+   cap:[[0,'No “Install app”? Update Chrome or use “Add to Home screen”'],[0.5,'Only a few MB · needs internet for new chapters']],
+   steps:[[0,'b.tips'],[0.05,'b.tip1'],[0.48,'b.tip2'],[0.7,'b.tip3']] },
+ { id:'outro', dev:'board', tag:'You’re ready!',
+   say:"Once it is installed, open the BAIO icon, and read the Student Guide to get started. If you get stuck, open the Install Guide in the app and tap Get Help. See you in the app. All the best!",
+   cap:[[0,'Open BAIO → read the Student Guide'],[0.42,'Stuck? Install Guide → Get Help'],[0.8,'See you in the app! 🎯']],
+   steps:[[0,'b.outro']] }
+];
