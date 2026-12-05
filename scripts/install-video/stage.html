@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Stage for the "How to install the BAIO app" video (720x1280). frame(t) draws the picture at time t (seconds);
+     every animation is computed from t, so the render is the same however fast the frames are captured.
+     Phone and laptop screens are simple, generic mock-ups of the browser steps; the page inside is the real BAIO home page. -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;font-family:Inter,sans-serif;color:#1E1B14}
+body{background:radial-gradient(120% 70% at 85% 0%,#FFE9B8 0%,rgba(255,233,184,0) 60%),radial-gradient(90% 60% at 0% 100%,#CFEFE6 0%,rgba(207,239,230,0) 60%),#F7F2E7;position:relative}
+.hd{position:absolute;left:28px;right:28px;top:26px;height:62px;display:flex;align-items:center;gap:14px;z-index:5}
+.hd img{width:58px;height:58px;border-radius:16px;box-shadow:0 6px 16px rgba(19,151,127,.3)}
+.hd .t b{display:block;font:800 25px Inter,sans-serif;letter-spacing:-.2px}
+.hd .t small{display:block;font-size:16px;color:#6b6457;font-weight:600}
+.tag{margin-left:auto;padding:9px 16px;border-radius:99px;background:#fff;border:2px solid #E5C770;font:800 16px Inter,sans-serif;color:#8a6512;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.dev{position:absolute;opacity:0}
+/* ---------- phone ---------- */
+#ph{left:104px;top:108px;width:512px;height:950px;border-radius:44px;background:#121212;padding:12px;box-shadow:0 22px 50px rgba(0,0,0,.28),0 0 0 2px #2b2b2b inset}
+.scr{position:relative;width:488px;height:926px;border-radius:33px;overflow:hidden;background:#fff}
+.os{position:absolute;inset:0;display:none}
+.lay{position:absolute;left:0;right:0}
+/* Android (Chrome) */
+.a-status{top:0;height:34px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:600 15px Inter;color:#202124;z-index:3}
+.sysic{display:flex;gap:7px;align-items:center}.sysic i{display:block;width:16px;height:11px;border-radius:2px;background:#202124}.sysic i.w{width:14px;height:12px;border-radius:0;clip-path:polygon(50% 100%,0 15%,100% 15%)}
+.a-bar{top:34px;height:68px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 10px 0 16px;border-bottom:1px solid #e6e6e6;z-index:3}
+.a-home{font-size:26px;color:#5f6368;width:28px;text-align:center}
+.a-url{flex:1;height:46px;border-radius:23px;background:#f1f3f4;display:flex;align-items:center;gap:8px;padding:0 16px;font:500 17px Inter;color:#202124;white-space:nowrap;overflow:hidden}
+.a-url .ph{color:#80868b}.a-url .lock{font-size:13px;opacity:.7}
+.caret{display:inline-block;width:2px;height:20px;background:#1a73e8;margin-left:1px;vertical-align:middle}
+.a-tabs{width:26px;height:26px;border:2.5px solid #5f6368;border-radius:6px;font:700 13px Inter;color:#5f6368;display:grid;place-items:center}
+.a-dots{width:40px;height:46px;display:grid;place-items:center;font:900 28px Inter;color:#5f6368;line-height:1}
+.a-page{top:102px;bottom:0;background:#fff;overflow:hidden}.a-page img{width:488px;display:block}
+.a-prog{top:100px;height:4px;background:#1a73e8;width:0;z-index:4}
+.a-menu{position:absolute;right:8px;top:40px;width:268px;background:#fff;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.28);padding:8px 0;transform-origin:100% 0;z-index:6}
+.a-menu .top{display:flex;justify-content:space-around;padding:6px 10px 10px;border-bottom:1px solid #eee;font-size:20px;color:#5f6368}
+.mi{display:flex;align-items:center;gap:16px;height:47px;padding:0 20px;font:500 17px Inter;color:#202124}
+.mi i{font-style:normal;width:24px;text-align:center;font-size:18px;color:#5f6368}
+.mi.sep{border-top:1px solid #eee}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:7}
+.a-dlg{position:absolute;left:34px;right:34px;top:330px;background:#fff;border-radius:26px;padding:26px 26px 18px;z-index:8;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.a-dlg h4{font:600 23px Inter;color:#202124;margin-bottom:18px}
+.app-row{display:flex;gap:14px;align-items:center}.app-row img{width:56px;height:56px;border-radius:50%}
+.app-row b{display:block;font:700 19px Inter}.app-row small{display:block;font:500 14px Inter;color:#5f6368;margin-top:3px}
+.a-dlg .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.a-dlg .btns span{font:600 17px Inter;color:#1a73e8;padding:12px 18px;border-radius:22px}
+.a-dlg .btns #a-dlg-ok{background:#1a73e8;color:#fff}
+.home{position:absolute;inset:0;z-index:9;overflow:hidden}
+.a-wall{background:linear-gradient(160deg,#1d4f63 0%,#2f7d6d 45%,#c9a44c 100%)}
+.clock{position:absolute;left:0;right:0;top:86px;text-align:center;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.clock b{display:block;font:300 78px Inter;letter-spacing:-2px}.clock small{font:500 18px Inter;opacity:.9}
+.grid{position:absolute;left:22px;right:22px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:26px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font:500 14px Inter;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.ic .g{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:32px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.ic img{width:68px;height:68px;border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.i-home .ic .g,.i-home .ic img{border-radius:17px;width:70px;height:70px}
+.dock{position:absolute;left:22px;right:22px;bottom:34px;height:98px;border-radius:34px;background:rgba(255,255,255,.22);display:grid;grid-template-columns:repeat(4,1fr);align-items:center;justify-items:center}
+.dock .g{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px}
+.i-home .dock .g{border-radius:16px}
+.app{position:absolute;inset:0;z-index:12;background:#F7F5EE;overflow:hidden}
+.app .st{position:absolute;left:0;right:0;top:0;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:600 15px Inter;color:#202124;z-index:2;background:#F7F5EE}
+.app .page{position:absolute;left:0;right:0;top:34px;bottom:0;overflow:hidden}.app .page img{width:488px;display:block}
+.splash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:3;background:#F7F5EE}
+.splash img{width:130px;height:130px;border-radius:30px}.splash b{font:800 26px Inter;color:#1E1B14}
+/* iPhone (Safari) */
+.i-status{top:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0;font:600 17px Inter;color:#000;z-index:3;background:#fff}
+.island{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#000;z-index:20}
+.i-page{top:54px;bottom:0;overflow:hidden;background:#fff}.i-page img{width:488px;display:block}
+.i-bottom{bottom:0;height:150px;background:rgba(248,248,248,.96);border-top:1px solid #ddd;z-index:3}
+.i-addr{position:absolute;left:14px;right:14px;top:10px;height:50px;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;gap:8px;font:500 17px Inter;color:#000}
+.i-addr .aa{position:absolute;left:14px;font:600 16px Inter}.i-addr .rl{position:absolute;right:14px;font-size:18px;color:#555}
+.i-tools{position:absolute;left:10px;right:10px;top:70px;height:46px;display:flex;justify-content:space-around;align-items:center;color:#007AFF;font:400 30px Inter}
+.i-tools span{width:48px;height:44px;display:grid;place-items:center}.i-tools .dim{color:#b9c6d6}
+.hbar{position:absolute;left:50%;bottom:9px;width:150px;height:5px;margin-left:-75px;border-radius:3px;background:#111;z-index:30}
+.i-sheet{position:absolute;left:0;right:0;bottom:0;height:720px;background:#f2f2f7;border-radius:22px 22px 0 0;z-index:8;overflow:hidden}
+.i-sheet .hdl{width:40px;height:5px;border-radius:3px;background:#c7c7cc;margin:8px auto 10px}
+.i-sheet .head{display:flex;align-items:center;gap:12px;padding:6px 18px 14px}
+.i-sheet .head img{width:50px;height:50px;border-radius:12px}
+.i-sheet .head b{display:block;font:600 17px Inter}.i-sheet .head small{display:block;font:400 14px Inter;color:#8e8e93}
+.i-sheet .head .x{margin-left:auto;width:32px;height:32px;border-radius:50%;background:#e3e3e8;display:grid;place-items:center;font:600 15px Inter;color:#8e8e93}
+.circles{display:flex;gap:18px;padding:6px 18px 16px;border-bottom:1px solid #ddd}
+.circles div{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px Inter;color:#333}
+.circles i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-style:normal}
+.i-list{position:absolute;left:0;right:0;top:206px;padding:14px 16px}
+.grp{background:#fff;border-radius:12px;margin-bottom:16px;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 18px;font:400 18px Inter;color:#000;border-bottom:1px solid #e5e5ea}
+.row:last-child{border-bottom:0}.row svg{width:24px;height:24px}
+.i-addpg{position:absolute;left:0;right:0;bottom:0;top:46px;background:#f2f2f7;border-radius:22px 22px 0 0;z-index:10;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+.i-nav{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 18px;font:400 18px Inter;color:#007AFF}
+.i-nav b{color:#000;font:600 18px Inter}.i-nav #i-addbtn{font-weight:700;padding:6px 8px}
+.i-card{margin:12px 16px;background:#fff;border-radius:12px;display:flex;gap:16px;padding:14px;align-items:center}
+.i-card img{width:66px;height:66px;border-radius:15px}
+.i-card .f{flex:1}.i-card #i-name{font:400 19px Inter;border-bottom:1px solid #e5e5ea;padding:8px 4px}.i-card small{display:block;font:400 14px Inter;color:#8e8e93;padding:8px 4px}
+.i-note{margin:4px 30px;font:400 14px/1.4 Inter;color:#6d6d72}
+.i-wall{background:linear-gradient(170deg,#2c3e78 0%,#6a4c9c 45%,#e08a6b 100%)}
+.i-home .clock{top:70px}
+/* ---------- laptop ---------- */
+#lapcam{left:0;top:104px;width:720px;height:964px;overflow:hidden}
+#lap{position:absolute;left:18px;top:250px;width:684px;transform-origin:0 0}
+.lbez{width:684px;height:450px;border-radius:18px 18px 6px 6px;background:#1c1c1e;padding:12px;box-shadow:0 22px 50px rgba(0,0,0,.25)}
+#lscr{position:relative;width:660px;height:426px;overflow:hidden;background:#cfd8e3;border-radius:4px}
+.lbase{width:760px;height:22px;margin-left:-38px;border-radius:0 0 16px 16px;background:linear-gradient(#d9d9de,#a8a8ae);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.l-wall{position:absolute;inset:0;background:linear-gradient(150deg,#1f6f8b,#99c4b5 60%,#f1d9a7)}
+.l-task{position:absolute;left:0;right:0;bottom:0;height:30px;background:rgba(240,240,245,.92);display:flex;align-items:center;justify-content:center;gap:10px;z-index:9}
+.l-task span{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font-size:14px}
+.l-task img{width:22px;height:22px;border-radius:5px}
+#l-task-baio{position:relative}#l-task-baio::after{content:'';position:absolute;left:6px;right:6px;bottom:-5px;height:2px;border-radius:2px;background:#1a73e8}
+.l-win{position:absolute;left:10px;top:10px;right:10px;bottom:40px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.l-tabs{height:30px;background:#dee3ea;display:flex;align-items:flex-end;padding:0 8px;gap:4px}
+.l-tab{height:25px;width:200px;background:#fff;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:6px;padding:0 9px;font:500 11px Inter;color:#202124}
+.l-tab img{width:13px;height:13px;border-radius:3px}.l-tab .x{margin-left:auto;color:#5f6368}
+.l-ctl{margin-left:auto;display:flex;gap:14px;font:500 12px Inter;color:#444;align-self:center}
+.l-tool{height:34px;display:flex;align-items:center;gap:10px;padding:0 10px;font:500 15px Inter;color:#5f6368;border-bottom:1px solid #e3e3e3}
+.l-omni{flex:1;height:25px;border-radius:13px;background:#f1f3f4;display:flex;align-items:center;gap:6px;padding:0 6px 0 10px;font:500 11.5px Inter;color:#202124;white-space:nowrap;overflow:hidden}
+.l-omni .ur{flex:1;overflow:hidden}
+#l-inst{width:21px;height:21px;border-radius:50%;display:grid;place-items:center}
+#l-inst svg{width:15px;height:15px}
+.l-page{position:absolute;left:0;right:0;top:64px;bottom:0;overflow:hidden}.l-page img{width:640px;display:block}
+.l-pop{position:absolute;right:16px;top:56px;width:300px;background:#fff;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.3);padding:14px 16px 12px;z-index:5;transform-origin:92% 0}
+.l-pop h5{font:600 13.5px Inter;color:#202124;margin-bottom:10px}
+.l-pop .app-row img{width:34px;height:34px;border-radius:7px}.l-pop .app-row b{font-size:12.5px}.l-pop .app-row small{font-size:10.5px}
+.l-pop .btns{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.l-pop .btns span{font:600 12px Inter;padding:7px 14px;border-radius:15px;border:1px solid #dadce0;color:#1a73e8}
+.l-pop .btns #l-ok{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.l-app{position:absolute;left:40px;top:22px;right:40px;bottom:46px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.35);z-index:7}
+.l-title{height:28px;background:#F7F5EE;display:flex;align-items:center;gap:8px;padding:0 10px;font:600 11.5px Inter;color:#202124;border-bottom:1px solid #e6e2d6}
+.l-title img{width:15px;height:15px;border-radius:3px}.l-title .c{margin-left:auto;display:flex;gap:16px;color:#555}
+.l-app .l-page{top:28px}.l-app .l-page img{width:580px}
+/* ---------- board cards ---------- */
+#board{left:28px;right:28px;top:110px;height:950px}
+.bv{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.bcard{background:#fff;border-radius:30px;box-shadow:0 16px 40px rgba(0,0,0,.10);padding:30px 32px;width:100%}
+.big-ic{width:170px;height:170px;border-radius:42px;box-shadow:0 18px 40px rgba(19,151,127,.35)}
+.bh{font:700 44px/1.12 'Space Grotesk',Inter;text-align:center;color:#0E1A3A}
+.bsub{font:600 24px/1.4 Inter;text-align:center;color:#5a5446}
+.chip{display:flex;align-items:center;gap:18px;background:#fff;border-radius:24px;padding:20px 24px;width:100%;box-shadow:0 10px 26px rgba(0,0,0,.08);font:700 26px Inter}
+.chip i{font-style:normal;font-size:40px;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:#EAF6F1}
+.chip small{display:block;font:600 19px Inter;color:#6b6457;margin-top:3px}
+.qr{width:400px;height:400px;border-radius:24px;padding:18px;background:#fff;box-shadow:0 16px 40px rgba(0,0,0,.12)}
+.qr img{width:100%;height:100%;display:block}
+.url{font:700 19px Inter;color:#13977F;text-align:center;word-break:break-all}
+.tip{display:flex;gap:18px;align-items:flex-start;background:#fff;border-radius:24px;padding:24px;width:100%;box-shadow:0 10px 26px rgba(0,0,0,.08)}
+.tip i{font-style:normal;font-size:40px;flex:none}.tip b{display:block;font:800 25px/1.25 Inter;color:#0E1A3A}.tip span{display:block;font:500 20px/1.4 Inter;color:#5a5446;margin-top:6px}
+.sig{font:700 22px Inter;color:#8a6512}
+/* ---------- overlays ---------- */
+#hl{position:absolute;border:4px solid #F2B705;border-radius:16px;box-shadow:0 0 22px rgba(242,183,5,.85),0 0 0 3px rgba(255,255,255,.7) inset;pointer-events:none;display:none;z-index:40}
+#tap{position:absolute;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:rgba(19,151,127,.32);border:4px solid #13977F;display:none;pointer-events:none;z-index:41}
+#finger{position:absolute;font-size:58px;display:none;z-index:42;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.cap{position:absolute;left:28px;right:28px;top:1080px;height:150px;border-radius:26px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.10);display:flex;flex-direction:column;justify-content:center;padding:12px 28px;z-index:30}
+.cap .st{font:800 15px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#13977F;margin-bottom:6px}
+.cap .tx{font:800 30px/1.22 Inter,sans-serif;color:#1E1B14}
+.pg{position:absolute;left:28px;right:28px;top:1250px;height:8px;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden;z-index:30}
+.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#13977F,#E9C46A)}
+#title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(247,242,231,.9);z-index:60}
+#title .c{width:620px;padding:46px 40px;border-radius:34px;background:#0E1A3A;color:#fff;text-align:center;box-shadow:0 30px 60px rgba(14,26,58,.35)}
+#title img{width:120px;height:120px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#title h1{font:700 54px/1.1 'Space Grotesk',Inter,sans-serif;margin:18px 0 12px;color:#E9C46A}
+#title p{font:600 25px/1.4 Inter,sans-serif;color:#dfe6f5}
+#title .k{display:inline-block;margin-top:22px;padding:10px 20px;border-radius:99px;background:#13977F;font:800 20px Inter,sans-serif}
+</style></head><body>
+<div class="hd"><img src="../../icon-192.png" alt=""><div class="t"><b>BAIO Learning System</b><small>by Narendra Sir</small></div><div class="tag" id="tag">📲 Install Guide</div></div>
+
+<!-- ===================== PHONE ===================== -->
+<div class="dev" id="ph"><div class="scr" id="scr">
+  <!-- Android · Chrome -->
+  <div class="os" id="android">
+    <div class="lay a-page" id="a-page"><img id="a-shot" src="shot-phone.jpg" alt=""></div>
+    <div class="lay a-prog" id="a-prog"></div>
+    <div class="lay a-status"><span>9:41</span><span class="sysic"><i class="w"></i><i></i></span></div>
+    <div class="lay a-bar"><span class="a-home">⌂</span><div class="a-url" id="a-url"></div><span class="a-tabs">1</span><span class="a-dots" id="a-dots">⋮</span></div>
+    <div class="a-menu" id="a-menu">
+      <div class="top"><span>→</span><span>☆</span><span>⤓</span><span>ⓘ</span><span>↻</span></div>
+      <div class="mi"><i>＋</i>New tab</div><div class="mi"><i>🕶</i>New Incognito tab</div><div class="mi sep"><i>🕘</i>History</div>
+      <div class="mi"><i>⤓</i>Downloads</div><div class="mi"><i>★</i>Bookmarks</div><div class="mi"><i>▭</i>Recent tabs</div>
+      <div class="mi sep"><i>⤴</i>Share…</div><div class="mi"><i>🔍</i>Find in page</div><div class="mi"><i>文</i>Translate…</div>
+      <div class="mi" id="a-mi-install"><i>📲</i>Install app</div><div class="mi"><i>🖥</i>Desktop site</div><div class="mi sep"><i>⚙</i>Settings</div>
+    </div>
+    <div class="scrim" id="a-scrim"></div>
+    <div class="a-dlg" id="a-dlg"><h4>Install app</h4>
+      <div class="app-row"><img src="../../icon-192.png" alt=""><div><b>BAIO</b><small>narendra-bio-sir.github.io</small></div></div>
+      <div class="btns"><span>Cancel</span><span id="a-dlg-ok">Install</span></div></div>
+    <div class="home a-wall" id="a-home">
+      <div class="clock"><b>9:42</b><small>Friday, 5 December</small></div>
+      <div class="grid" style="top:330px">
+        <div class="ic"><span class="g" style="background:#4285F4">📅</span>Calendar</div><div class="ic"><span class="g" style="background:#fff">📷</span>Camera</div>
+        <div class="ic"><span class="g" style="background:#FBBC04">🖼️</span>Gallery</div><div class="ic"><span class="g" style="background:#e8eaed">⏰</span>Clock</div>
+        <div class="ic"><span class="g" style="background:#34A853">🧮</span>Calculator</div><div class="ic"><span class="g" style="background:#e8eaed">⚙️</span>Settings</div>
+        <div class="ic"><span class="g" style="background:#A142F4">🎵</span>Music</div><div class="ic" id="a-baio"><img src="../../icon-192.png" alt="">BAIO</div>
+      </div>
+      <div class="dock"><span class="g" style="background:#34A853">📞</span><span class="g" style="background:#1a73e8">💬</span><span class="g" style="background:#fff">🌐</span><span class="g" style="background:#EA4335">✉️</span></div>
+    </div>
+    <div class="app" id="a-app"><div class="st"><span>9:42</span><span class="sysic"><i class="w"></i><i></i></span></div>
+      <div class="page"><img src="shot-phone.jpg" alt=""></div><div class="splash" id="a-splash"><img src="../../icon-512.png" alt=""><b>BAIO</b></div></div>
+  </div>
+
+  <!-- iPhone · Safari -->
+  <div class="os" id="iphone">
+    <div class="island"></div>
+    <div class="lay i-page" id="i-page"><img id="i-shot" src="shot-phone.jpg" alt=""></div>
+    <div class="lay i-status"><span>9:41</span><span class="sysic"><i class="w"></i><i></i></span></div>
+    <div class="lay i-bottom">
+      <div class="i-addr" id="i-addr"></div>
+      <div class="i-tools"><span>‹</span><span class="dim">›</span>
+        <span id="i-share"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#007AFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16"/><path d="M12 14V3"/><path d="M8.5 6.5 12 3l3.5 3.5"/></svg></span>
+        <span><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="#007AFF" stroke-width="1.9"><path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z"/><path d="M12 5.5V19"/></svg></span>
+        <span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#007AFF" stroke-width="1.9"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v11a2 2 0 0 0 2 2h11"/></svg></span></div>
+    </div>
+    <div class="scrim" id="i-scrim"></div>
+    <div class="i-sheet" id="i-sheet"><div class="hdl"></div>
+      <div class="head"><img src="../../icon-192.png" alt=""><div><b>BAIO Learning System</b><small>narendra-bio-sir.github.io · Options ›</small></div><span class="x">✕</span></div>
+      <div class="circles"><div><i style="background:#d8ecff">📡</i>Nearby</div><div><i style="background:#34C759">💬</i>Messages</div><div><i style="background:#1d8cf8">✉️</i>Mail</div><div><i style="background:#ffd60a">📝</i>Notes</div><div><i style="background:#e5e5ea">⋯</i>More</div></div>
+      <div class="i-list" id="i-list">
+        <div class="grp"><div class="row">Copy<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></div>
+          <div class="row">Add to Reading List<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><circle cx="7" cy="12" r="3.5"/><circle cx="17" cy="12" r="3.5"/><path d="M10.5 12h3"/></svg></div>
+          <div class="row">Add Bookmark<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z"/></svg></div>
+          <div class="row">Add to Favourites<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div></div>
+        <div class="grp"><div class="row">Find on Page<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></div>
+          <div class="row" id="i-a2hs">Add to Home Screen<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></div>
+          <div class="row">Markup<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="m9 15 1-3 5-5 2 2-5 5z"/></svg></div>
+          <div class="row">Print<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/></svg></div></div>
+      </div>
+    </div>
+    <div class="i-addpg" id="i-addpg">
+      <div class="i-nav"><span>Cancel</span><b>Add to Home Screen</b><span id="i-addbtn">Add</span></div>
+      <div class="i-card"><img src="../../icon-192.png" alt=""><div class="f"><div id="i-name">BAIO</div><small>narendra-bio-sir.github.io</small></div></div>
+      <p class="i-note">An icon will be added to your Home Screen so you can quickly access this website.</p>
+    </div>
+    <div class="home i-wall i-home" id="i-home">
+      <div class="clock"><b>9:42</b><small>Friday, 5 December</small></div>
+      <div class="grid" style="top:300px">
+        <div class="ic"><span class="g" style="background:#fff">📅</span>Calendar</div><div class="ic"><span class="g" style="background:#e5e5ea">📷</span>Camera</div>
+        <div class="ic"><span class="g" style="background:#fff">🖼️</span>Photos</div><div class="ic"><span class="g" style="background:#1c1c1e">⏰</span>Clock</div>
+        <div class="ic"><span class="g" style="background:#ffd60a">📝</span>Notes</div><div class="ic"><span class="g" style="background:#8e8e93">⚙️</span>Settings</div>
+        <div class="ic"><span class="g" style="background:#ff2d55">🎵</span>Music</div><div class="ic" id="i-baio"><img src="../../icon-192.png" alt="">BAIO</div>
+      </div>
+      <div class="dock"><span class="g" style="background:#34C759">📞</span><span class="g" style="background:#34C759">💬</span><span class="g" style="background:#fff">🧭</span><span class="g" style="background:#1d8cf8">✉️</span></div>
+      <div class="hbar" style="background:#fff"></div>
+    </div>
+    <div class="hbar"></div>
+  </div>
+</div></div>
+
+<!-- ===================== LAPTOP ===================== -->
+<div class="dev" id="lapcam"><div id="lap"><div class="lbez"><div id="lscr">
+  <div class="l-wall"></div>
+  <div class="l-win" id="l-win">
+    <div class="l-tabs"><div class="l-tab"><img src="../../icon-192.png" alt="">BAIO Learning System<span class="x">✕</span></div><span style="font:500 15px Inter;color:#5f6368;margin:0 0 4px 4px">＋</span><span class="l-ctl"><span>—</span><span>▢</span><span>✕</span></span></div>
+    <div class="l-tool"><span>←</span><span>→</span><span>↻</span>
+      <div class="l-omni"><span style="font-size:10px">🔒</span><span class="ur" id="l-url">narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/</span>
+        <span id="l-inst"><svg viewBox="0 0 24 24" fill="none" stroke="#3c4043" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M12 7v5M9.5 9.5 12 12l2.5-2.5"/></svg></span></div>
+      <span>☆</span><span>⋮</span></div>
+    <div class="l-page" id="l-page"><img src="shot-laptop.jpg" alt=""></div>
+    <div class="l-pop" id="l-pop"><h5>Install app?</h5>
+      <div class="app-row"><img src="../../icon-192.png" alt=""><div><b>BAIO</b><small>narendra-bio-sir.github.io</small></div></div>
+      <div class="btns"><span id="l-ok">Install</span><span>Cancel</span></div></div>
+  </div>
+  <div class="l-app" id="l-app"><div class="l-title"><img src="../../icon-192.png" alt="">BAIO Learning System<span class="c"><span>—</span><span>▢</span><span>✕</span></span></div>
+    <div class="l-page"><img src="shot-laptop.jpg" alt=""></div></div>
+  <div class="l-task"><span style="background:#1a73e8;color:#fff">⊞</span><span style="background:#fff">🔍</span><span style="background:#ffd166">📁</span><span style="background:#fff">🌐</span><img id="l-task-baio" src="../../icon-192.png" alt=""></div>
+</div></div><div class="lbase"></div></div></div>
+
+<!-- ===================== BOARD (cards) ===================== -->
+<div class="dev" id="board">
+  <div class="bv" id="b-intro">
+    <img class="big-ic" src="../../icon-512.png" alt="">
+    <div class="bh">Install BAIO<br>as an app</div>
+    <div class="bsub">Straight from your browser · no app store</div>
+    <div class="chip" id="bc1"><i>🤖</i><div>Android phone<small>Chrome → ⋮ → Install app</small></div></div>
+    <div class="chip" id="bc2"><i>🍎</i><div>iPhone / iPad<small>Safari → Share ⬆ → Add to Home Screen</small></div></div>
+    <div class="chip" id="bc3"><i>💻</i><div>Laptop / desktop<small>Chrome or Edge → install icon → Install</small></div></div>
+  </div>
+  <div class="bv" id="b-qr">
+    <div class="bh" style="font-size:40px">Scan to open BAIO</div>
+    <div class="qr"><img src="../../qr-code.png" alt=""></div>
+    <div class="bsub">📷 Open your camera · point · tap the link</div>
+    <div class="url">narendra-bio-sir.github.io/<br>BAIO-Learning-System-By-Narendra-Sir</div>
+  </div>
+  <div class="bv" id="b-tips">
+    <div class="bh" style="font-size:42px">Good to know</div>
+    <div class="tip" id="bt1"><i>🔄</i><div><b>No “Install app” in Chrome?</b><span>Update Chrome from the Play Store, or tap “Add to Home screen”: it gives the same app icon.</span></div></div>
+    <div class="tip" id="bt2"><i>💾</i><div><b>Only a few MB</b><span>Much smaller than an app-store app.</span></div></div>
+    <div class="tip" id="bt3"><i>📶</i><div><b>Needs internet for new content</b><span>New chapters, tests and updates load when you are online.</span></div></div>
+  </div>
+  <div class="bv" id="b-outro">
+    <img class="big-ic" src="../../icon-512.png" alt="">
+    <div class="bh">You’re ready! 🎉</div>
+    <div class="chip" id="bo1"><i>📘</i><div>Open BAIO → Student Guide<small>Learn how chapters, tests and codes work</small></div></div>
+    <div class="chip" id="bo2"><i>🆘</i><div>Stuck while installing?<small>Install Guide → Get Help</small></div></div>
+    <div class="sig" id="bo3">All the best! — Narendra Sir</div>
+  </div>
+</div>
+
+<div id="hl"></div><div id="tap"></div><div id="finger">👆</div>
+<div class="cap"><div class="st" id="st"></div><div class="tx" id="tx"></div></div>
+<div class="pg"><i id="pg"></i></div>
+<div id="title"><div class="c"><img src="../../icon-512.png" alt=""><h1>Install the BAIO app</h1><p>Android · iPhone · Laptop<br>in under a minute</p><span class="k">Step-by-step video guide</span></div></div>
+<script src="scenes.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const URL_SHORT = 'narendra-bio-sir.github.io';
+let TL = null, EV = {}, T = 0;
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const back = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const since = n => (n in EV && T >= EV[n]) ? T - EV[n] : -1;
+const K = (n, d, f) => { const s = since(n); return s < 0 ? 0 : (f || ease)(clamp(s / d)); };
+const vis = (el, o, extra) => { el.style.display = o > 0.001 ? (extra || 'block') : 'none'; el.style.opacity = o; };
+window.ready = () => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+window.setTimeline = tl => { TL = tl; EV = {};
+  tl.scenes.forEach((s, i) => { const st = i ? tl.scenes[i - 1].end : 0, d = s.end - st; SCENES[i].steps.forEach(([f, a]) => { if (typeof a === 'string') EV[a] = st + f * d; }); }); };
+
+function typed(n, text, dur){ const s = since(n); if (s < 0) return null; const c = Math.min(text.length, Math.floor(s / dur * text.length)); return text.slice(0, c) + (s < dur + .6 ? '<span class="caret"></span>' : ''); }
+function android(){
+  const tx = typed('a.url', URL_SHORT, 1.3);
+  $('a-url').innerHTML = since('a.load') >= 0 ? '<span class="lock">🔒</span>' + URL_SHORT : tx == null ? '<span class="ph">Search or type web address</span>' : tx;
+  const ld = since('a.load'); $('a-prog').style.width = ld < 0 || ld > 1.1 ? '0' : (Math.min(1, ld / .9) * 100) + '%';
+  $('a-shot').style.opacity = K('a.load', .6);
+  const mo = clamp(K('a.menu', .25) - K('a.dialog', .2));
+  vis($('a-menu'), mo); $('a-menu').style.transform = 'scale(' + (.85 + .15 * mo) + ')';
+  const dg = clamp(K('a.dialog', .3) - K('a.home', .25));
+  vis($('a-scrim'), dg); vis($('a-dlg'), dg); $('a-dlg').style.transform = 'scale(' + (.9 + .1 * dg) + ')';
+  const hm = K('a.home', .45); vis($('a-home'), hm); $('a-home').style.transform = 'scale(' + (1.06 - .06 * hm) + ')';
+  const ic = K('a.icon', .6, back); $('a-baio').style.transform = 'scale(' + ic + ')'; $('a-baio').style.opacity = clamp(ic);
+  /* app opens from the icon: zoom, splash, then the home page */
+  const op = K('a.open', .5), so = since('a.open');
+  if (op > 0){ const r = $('a-baio').getBoundingClientRect(), s = $('scr').getBoundingClientRect();
+    $('a-app').style.transformOrigin = (r.left + r.width / 2 - s.left) + 'px ' + (r.top + 34 - s.top) + 'px'; }
+  vis($('a-app'), op); $('a-app').style.transform = 'scale(' + (.12 + .88 * op) + ')';
+  $('a-splash').style.opacity = so < 0 ? 1 : 1 - clamp((so - 1.4) / .45);
+}
+function iphone(){
+  const tx = typed('i.url', URL_SHORT, 1.2), ld = since('i.load');
+  $('i-addr').innerHTML = ld >= 0 ? '<span class="aa">aA</span><span>🔒 ' + URL_SHORT + '</span><span class="rl">↻</span>' : tx == null ? '<span style="color:#8e8e93">🔍 Search or enter website</span>' : tx;
+  $('i-shot').style.opacity = K('i.load', .6);
+  const sh = clamp(K('i.sheet', .38) - K('i.addpage', .3));
+  vis($('i-scrim'), sh * .8); $('i-sheet').style.display = sh > 0.001 ? 'block' : 'none'; $('i-sheet').style.transform = 'translateY(' + (1 - sh) * 100 + '%)';
+  $('i-list').style.transform = 'translateY(' + (-150 * K('i.scroll', .8)) + 'px)';
+  const ap = clamp(K('i.addpage', .38) - K('i.home', .3));
+  $('i-addpg').style.display = ap > 0.001 ? 'block' : 'none'; $('i-addpg').style.transform = 'translateY(' + (1 - ap) * 100 + '%)';
+  const hm = K('i.home', .45); vis($('i-home'), hm); $('i-home').style.transform = 'scale(' + (1.06 - .06 * hm) + ')';
+  const ic = K('i.icon', .6, back); $('i-baio').style.transform = 'scale(' + ic + ')'; $('i-baio').style.opacity = clamp(ic);
+}
+function laptop(){
+  $('l-page').style.opacity = K('l.load', .6);
+  const pp = clamp(K('l.pop', .25) - K('l.app', .2)); vis($('l-pop'), pp); $('l-pop').style.transform = 'scale(' + (.9 + .1 * pp) + ')';
+  const ap = K('l.app', .5); vis($('l-app'), ap); $('l-app').style.transform = 'scale(' + (.9 + .1 * ap) + ')';
+  $('l-task-baio').style.display = ap > .5 ? 'block' : 'none';
+  /* camera: zoom towards the install icon, back out for the app window */
+  /* the address bar's right end and the install pop-up (about x 330-660, y 40-210 inside the laptop) move to the middle */
+  const z = clamp(K('l.zoom', .9) - K('l.unzoom', .9)), S = 1 + .8 * z, RX = 495, RY = 125;
+  const cx = (18 + RX) + (360 - (18 + RX)) * z, cy = (250 + RY) + (400 - (250 + RY)) * z;
+  const lap = $('lap'); lap.style.transformOrigin = '0 0'; lap.style.transform = 'translate(' + (cx - 18 - S * RX) + 'px,' + (cy - 250 - S * RY) + 'px) scale(' + S + ')';
+}
+function board(id){
+  ['b-intro', 'b-qr', 'b-tips', 'b-outro'].forEach(b => { $(b).style.display = b === id ? 'flex' : 'none'; });
+  const pop = (el, n, d) => { const k = K(n, d || .5, back); el.style.opacity = clamp(k); el.style.transform = 'translateY(' + (1 - k) * 30 + 'px)'; };
+  if (id === 'b-intro'){ const s = since('b.intro'); [['bc1', 3.9], ['bc2', 4.5], ['bc3', 5.1]].forEach(([e, d]) => { const k = s < 0 ? 0 : back(clamp((s - d) / .5)); $(e).style.opacity = clamp(k); $(e).style.transform = 'translateY(' + (1 - k) * 30 + 'px)'; }); }
+  if (id === 'b-tips'){ pop($('bt1'), 'b.tip1'); pop($('bt2'), 'b.tip2'); pop($('bt3'), 'b.tip3'); }
+  if (id === 'b-outro'){ const s = since('b.outro'); [['bo1', .3], ['bo2', 2.2], ['bo3', 4.2]].forEach(([e, d]) => { const k = s < 0 ? 0 : back(clamp((s - d) / .5)); $(e).style.opacity = clamp(k); $(e).style.transform = 'translateY(' + (1 - k) * 30 + 'px)'; }); }
+  if (id === 'b-qr'){ const k = K('b.qr', .6, back); document.querySelector('.qr').style.transform = 'scale(' + (.85 + .15 * k) + ')'; }
+}
+const BOARD_OF = { intro:'b-intro', qr:'b-qr', tips:'b-tips', outro:'b-outro' };
+window.frame = t => {
+  T = t;
+  const sc = TL.scenes; let i = sc.findIndex(s => t < s.end); if (i < 0) i = sc.length - 1;
+  const s0 = i ? sc[i - 1].end : 0, s1 = sc[i].end, f = (t - s0) / (s1 - s0), sd = SCENES[i];
+  /* device on screen; fade in when it changes */
+  let j = i; while (j > 0 && SCENES[j - 1].dev === sd.dev) j--;
+  const devStart = j ? sc[j - 1].end : 0, din = clamp((t - devStart) / .45);
+  const phone = sd.dev === 'android' || sd.dev === 'iphone';
+  vis($('ph'), phone ? din : 0); vis($('lapcam'), sd.dev === 'laptop' ? din : 0); vis($('board'), sd.dev === 'board' ? din : 0);
+  $('android').style.display = sd.dev === 'android' ? 'block' : 'none'; $('iphone').style.display = sd.dev === 'iphone' ? 'block' : 'none';
+  if (sd.dev === 'android') android(); if (sd.dev === 'iphone') iphone(); if (sd.dev === 'laptop') laptop();
+  if (sd.dev === 'board') board(BOARD_OF[sd.id]);
+  $('ph').style.transform = 'translateY(' + (1 - ease(din)) * 40 + 'px)';
+  $('tag').textContent = sd.tag;
+  /* highlight ring and taps from this scene's steps */
+  let hl = null, tap = null;
+  sd.steps.forEach(([sf, a]) => { if (sf > f || typeof a !== 'object') return; if ('hl' in a) hl = a.hl; if (a.tap) tap = { sel: a.tap, t: s0 + sf * (s1 - s0) }; });
+  const H = $('hl');
+  if (hl && document.querySelector(hl)){ const r = document.querySelector(hl).getBoundingClientRect(), p = 7;
+    Object.assign(H.style, { display:'block', left:(r.left - p) + 'px', top:(r.top - p) + 'px', width:(r.width + 2 * p) + 'px', height:(r.height + 2 * p) + 'px' }); H.style.opacity = .7 + .3 * Math.sin(t * 6);
+  } else H.style.display = 'none';
+  const TP = $('tap'), FG = $('finger');
+  if (tap && t - tap.t < .9 && document.querySelector(tap.sel)){ const r = document.querySelector(tap.sel).getBoundingClientRect(), k = (t - tap.t) / .9;
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    Object.assign(TP.style, { display:'block', left:x + 'px', top:y + 'px', transform:'scale(' + (.5 + k * .9) + ')', opacity:1 - k });
+    Object.assign(FG.style, { display:'block', left:(x - 18) + 'px', top:(y + 4 + (k < .25 ? (1 - k / .25) * 14 : 0)) + 'px', opacity:k > .75 ? (1 - k) / .25 : 1 });
+  } else { TP.style.display = 'none'; FG.style.display = 'none'; }
+  /* caption */
+  let ci = 0; sd.cap.forEach((c, k) => { if (c[0] <= f) ci = k; });
+  const capT = s0 + sd.cap[ci][0] * (s1 - s0), ca = clamp((t - capT) / .3);
+  $('tx').textContent = sd.cap[ci][1]; $('st').textContent = sd.tag; $('tx').style.opacity = ca; $('tx').style.transform = 'translateY(' + (1 - ca) * 10 + 'px)';
+  $('pg').style.width = (t / TL.dur * 100) + '%';
+  const ti = $('title'), to = t < 3.4 ? 1 : Math.max(0, 1 - (t - 3.4) / .5); ti.style.opacity = to; ti.style.display = to > 0 ? 'flex' : 'none';
+};
+</script>
+</body></html>
