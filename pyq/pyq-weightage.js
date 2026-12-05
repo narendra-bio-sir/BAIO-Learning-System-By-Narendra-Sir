@@ -15,7 +15,7 @@ window.PYQ_W={
  "pu1-ch10":{"t":"Cell Cycle and Cell Division","i":"🔄","c":"#1565C0","h":"pu1-ch10.html","n":[33,5,5,1],"app":42},
  "pu1-ch11":{"t":"Photosynthesis in Higher Plants","i":"☀️","c":"#2E7D32","h":"pu1-ch11.html","n":[26,0,10,2],"app":34},
  "pu1-ch12":{"t":"Respiration in Plants","i":"🍃","c":"#00838F","h":"pu1-ch12.html","n":[14,2,9,1],"app":25},
- "pu1-ch13":{"t":"Plant Growth and Development","i":"🌱","c":"#689F38","h":"","n":[26,3,4,2],"app":33},
+ "pu1-ch13":{"t":"Plant Growth and Development","i":"🌱","c":"#689F38","h":"pu1-ch13.html","n":[26,3,4,2],"app":33},
  "pu1-ch14":{"t":"Breathing and Exchange of Gases","i":"🫁","c":"#0277BD","h":"","n":[14,2,3,0],"app":18},
  "pu1-ch15":{"t":"Body Fluids and Circulation","i":"❤️","c":"#C62828","h":"","n":[19,5,8,1],"app":32},
  "pu1-ch16":{"t":"Excretory Products and their Elimination","i":"💧","c":"#00695C","h":"","n":[12,3,1,3],"app":16},

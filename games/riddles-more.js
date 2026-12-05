@@ -102,6 +102,16 @@ const MORE = {
   ['Amphibolic pathway',['I break molecules down.','I also build them up.','Respiration is my best example.'],['Catabolic pathway','C₂ pathway','Z scheme']],
   ['Tripalmitin',['I am a fat.','I need 145 O₂ to burn.','I give 102 CO₂, so my RQ is 0.7.'],['Glucose','Sucrose','Protein']],
  ],
+ 'pu1-ch13':[
+  ['Heterophylly',['I am many leaf shapes on one plant.','Cotton, coriander and larkspur show me.','Buttercup shows me in water.'],['Phyllotaxy','Apical dominance','Bolting']],
+  ['Kinetin',['I am a modified adenine.','Skoog and Miller found me.','I came from autoclaved herring sperm DNA.'],['Zeatin','IAA','GA₃']],
+  ['Zeatin',['I am a natural cytokinin.','I am found in corn kernels.','Coconut milk has me too.'],['Kinetin','Ethephon','NAA']],
+  ['2,4-D',['I am a synthetic auxin.','Farmers spray me on lawns.','I kill dicot weeds but not grasses.'],['IAA','GA₃','ABA']],
+  ['Bakanae',['I am a disease of rice.','My name means foolish seedling.','Gibberella fujikuroi causes me.'],['Rust','Blight','Smut']],
+  ['Apical dominance',['The top bud wins over the side buds.','Auxin causes me.','Pinching the tip ends me.'],['Heterophylly','Bolting','Parthenocarpy']],
+  ['Bolting',['I am sudden internode elongation.','I happen just before flowering.','Gibberellins cause me in cabbage and beet.'],['Abscission','Ripening','Dormancy']],
+  ['Respiratory climacteric',['I am a rise in respiration.','I happen while fruits ripen.','Ethylene brings me on.'],['Photorespiration','Glycolysis','Dormancy']],
+ ],
  'pu2-ch1':[
   ['Endothecium',['I am a wall layer of the microsporangium.','I lie just below the epidermis.','I help the anther split open.'],['Tapetum','Middle layer','Epidermis']],
   ['Megaspore mother cell',['I am a large cell in the nucellus.','I have dense cytoplasm and a big nucleus.','I divide by meiosis to form four megaspores.'],['Microspore mother cell','Functional megaspore','Egg cell']],
