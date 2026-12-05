@@ -284,6 +284,78 @@ s = s.replace("s['*'] || s['pu1-ch9'] || s['pu1-all']", "s['*'] || s['pu1-ch13']
      .replace('data-ch="pu1-ch9" defer></script>', 'data-ch="pu1-ch13" defer></script>')   /* NEET tricks link */
      .replace('needs to set up Chapter 9 payment here.', 'needs to set up Chapter 13 payment here.')
      .replace("Chapter 9's own 'CH13-PREMIUM'", "Chapter 13's own 'CH13-PREMIUM'");
+/* Class presentation narration: the words being spoken animate on the slide (no dimmed box).
+   Each sentence's cue lists the card(s) it is about (spot-cues.json: [x, y, w, h, [text line boxes]]);
+   the card lifts gently and a highlighter sweeps across its text lines in reading order. */
+rep('.ppt-spot.soft{box-shadow:0 0 0 3px #D4AF37,0 0 0 4000px rgba(10,16,30,.12);}', `.ppt-spot.soft{box-shadow:0 0 0 3px #D4AF37,0 0 0 4000px rgba(10,16,30,.12);}
+.ppt-hl{position:absolute;background-repeat:no-repeat;transform-origin:50% 55%;animation:pptHlIn .5s cubic-bezier(.2,.8,.2,1) both;isolation:isolate;pointer-events:none;}
+.ppt-hl.out{animation:pptHlOut .32s ease forwards;}
+@keyframes pptHlIn{from{transform:none;box-shadow:0 0 0 rgba(10,16,30,0)}to{transform:scale(1.035) translateY(-3px);box-shadow:0 12px 28px rgba(10,16,30,.26)}}
+@keyframes pptHlOut{from{transform:scale(1.035) translateY(-3px);opacity:1}to{transform:none;opacity:0}}
+.ppt-hl-mark{position:absolute;display:block;border-radius:.35em;background:linear-gradient(90deg,rgba(255,221,87,.85),rgba(255,200,40,.75));mix-blend-mode:multiply;transform:scaleX(0);transform-origin:0 50%;animation:pptMark .7s cubic-bezier(.3,.6,.3,1) forwards;}
+@keyframes pptMark{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){ .ppt-hl,.ppt-hl.out{animation:none;} .ppt-hl-mark{animation:none;transform:none;} }`);
+rep(`function pptClearSpot(){
+  pptSpotLast = null;
+  const sp = document.getElementById('pptSpot'); if(sp) sp.classList.remove('on');
+  pptUnzoom();
+}`, `function pptClearSpot(){
+  pptSpotLast = null;
+  const sp = document.getElementById('pptSpot'); if(sp) sp.classList.remove('on');
+  pptTextAnimOut(document.getElementById('pptSpotLayer'));
+  pptUnzoom();
+}
+/* fade out the animated words of the previous sentence */
+function pptTextAnimOut(layer){
+  if(!layer) return; layer._hlSig = '';
+  layer.querySelectorAll('.ppt-hl:not(.out)').forEach(e=>{ e.classList.add('out'); setTimeout(()=>e.remove(), 340); });
+}
+/* a new slide image: never leave the last slide's words floating over it */
+document.addEventListener('load', e=>{ if(e.target && e.target.id === 'pptImg') pptTextAnimOut(document.getElementById('pptSpotLayer')); }, true);
+/* lift the card(s) this sentence is about and sweep a highlighter across their words, line by line */
+function pptTextAnim(g, targets){
+  const layer = g.layer, k = g.w/1920, src = g.img.currentSrc || g.img.src;
+  const sig = src + '|' + g.w + '|' + JSON.stringify(targets.map(t=>t.slice(0,4)));
+  if(layer._hlSig === sig) return;   /* same sentence again (resize, repeat): keep it as it is */
+  pptTextAnimOut(layer); layer._hlSig = sig;
+  const rad = Math.round(22*k) + 'px';
+  let delay = 0;
+  targets.forEach((t, n)=>{
+    const x = t[0]*k, y = t[1]*k, w = t[2]*k, h = t[3]*k;
+    const lines = (t[4] && t[4].length) ? t[4] : [[t[0] + t[2]*.05, t[1] + t[3]*.25, t[2]*.9, t[3]*.5]];
+    const el = document.createElement('div'); el.className = 'ppt-hl';
+    Object.assign(el.style, {left:x+'px', top:y+'px', width:w+'px', height:h+'px', borderRadius:rad,
+      backgroundImage:'url("'+src+'")', backgroundSize:g.w+'px '+g.h+'px', backgroundPosition:(-x)+'px '+(-y)+'px', animationDelay:(n*0.12)+'s'});
+    lines.forEach(l=>{
+      const lw = l[2]*k, lh = l[3]*k, b = document.createElement('i'); b.className = 'ppt-hl-mark';
+      const dur = Math.min(1.1, 0.35 + lw/900);
+      Object.assign(b.style, {left:(l[0]*k - x - 4)+'px', top:(l[1]*k - y + lh*.08)+'px', width:(lw + 8)+'px', height:(lh*.86)+'px',
+        animationDelay:(0.3 + delay)+'s', animationDuration:dur+'s'});
+      delay += dur*0.85;
+      el.appendChild(b);
+    });
+    layer.appendChild(el);
+  });
+}`);
+cut('function pptSpotlight(i, total){', "window.addEventListener('resize', ()=>{ if(pptSpotLast && pptTalking) pptSpotlight", `function pptSpotlight(i, total){
+  pptSpotLast = [i, total];
+  pptSceneStep(i, total);   /* live diagram acts out this sentence */
+  if(!pptAnim || pptIdx === 0 || pptIdx === pptSlides().length-1){ pptClearSpot(); if(pptAnim) pptSpotLast = [i, total]; return; }  /* intro slide: no animation */
+  if(pptFsState && pptFsState.scale && pptFsState.scale !== 1){ pptClearSpot(); return; }  /* teacher is pinch-zooming */
+  const cues = PPT_CUES && PPT_CUES[pptDeck] && PPT_CUES[pptDeck][pptLang] && PPT_CUES[pptDeck][pptLang][pptIdx];
+  if(!cues || !cues.length){ pptClearSpot(); pptSpotLast = [i, total]; return; }
+  /* one cue per narration sentence (the card or cards it is about); other-length lists fall back to proportional mapping */
+  let tg = cues.length === total ? cues[i] : cues[Math.min(cues.length-1, Math.floor(i*cues.length/Math.max(1,total)))];
+  if(!tg || !tg.length) return;
+  if(typeof tg[0] === 'number') tg = [tg];   /* older single-box cues */
+  const g = pptPlaceLayer(); if(!g) return;
+  pptUnzoom();
+  pptTextAnim(g, tg);
+}
+`);
+rep("pu1-ch13-assets/narration.json?v=1'", "pu1-ch13-assets/narration.json?v=2'");
+rep("pu1-ch13-assets/spot-cues.json?v=11'", "pu1-ch13-assets/spot-cues.json?v=12'");
+rep("pu1-ch13-assets/explain.json?v=2'", "pu1-ch13-assets/explain.json?v=3'");
 /* NCERT Diagram MCQs for this chapter (diagram-mcq.html?c=1-13, added by diagram-mcq.py) */
 if (!s.includes('diagram-mcq-link')) rep('    <button onclick="dismissWhatsNew()" aria-label="Dismiss">&times;</button>\n  </div>\n  <div class="desktop-row">',
   '    <button onclick="dismissWhatsNew()" aria-label="Dismiss">&times;</button>\n  </div>\n' + DMCQ_LINK + '  <div class="desktop-row">');

@@ -45,6 +45,34 @@ function titleSplit(h){ const t = h.replace(/&mdash;/g, '—'); const i = t.inde
 /* group display sentences into at most `max` cards (merging the shortest neighbours) */
 function cardsOf(html, max){ let c = X.displaySentences(html); while (c.length > max){ let best = 0, bl = 1e9; for (let i = 0; i < c.length - 1; i++){ const l = X.plain(c[i]).length + X.plain(c[i + 1]).length; if (l < bl){ bl = l; best = i; } } c.splice(best, 2, c[best] + ' ' + c[best + 1]); } return c; }
 
+/* Which slide point(s) each narration sentence talks about. Works in any script: words are compared as
+   character trigrams, weighted so trigrams shared by every point on the slide count for little. The main point
+   of each sentence moves forward through the slide (never back); a point no sentence chose is lit with the
+   sentence that mentions it most. Returns, per sentence, a sorted list of point indexes. */
+function matchPoints(sents, pts){
+  const N = sents.length, M = pts.length; if (!N || !M) return sents.map(() => []);
+  const norm = h => ' ' + X.plain(h).toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  const tri = h => { const t = norm(h), g = new Set(); for (let i = 0; i + 3 <= t.length; i++){ const x = t.slice(i, i + 3); if (x.trim().length > 1) g.add(x); } return g; };
+  const P = pts.map(tri), S = sents.map(tri), df = {};
+  P.forEach(g => g.forEach(x => { df[x] = (df[x] || 0) + 1; }));
+  const w = x => Math.log(1 + M / (df[x] || 1));
+  const sc = S.map(sg => P.map(pg => { let a = 0, b = 0; pg.forEach(x => { const v = w(x); b += v; if (sg.has(x)) a += v; }); return b ? a / b : 0; }));
+  /* best non-decreasing assignment, with a small pull towards the even spread */
+  const best = Array.from({ length: N }, () => new Array(M).fill(-1e9)), from = Array.from({ length: N }, () => new Array(M).fill(0));
+  const val = (k, j) => sc[k][j] - 0.03 * Math.abs(j - (N > 1 ? k * (M - 1) / (N - 1) : 0));
+  for (let j = 0; j < M; j++) best[0][j] = val(0, j);
+  for (let k = 1; k < N; k++){ let m = -1e9, mi = 0; for (let j = 0; j < M; j++){ if (best[k - 1][j] > m){ m = best[k - 1][j]; mi = j; } best[k][j] = m + val(k, j); from[k][j] = mi; } }
+  let j = best[N - 1].indexOf(Math.max(...best[N - 1])); const a = new Array(N);
+  for (let k = N - 1; k >= 0; k--){ a[k] = j; j = from[k][j]; }
+  const out = a.map(j => [j]);
+  for (let j = 0; j < M; j++){
+    if (a.includes(j)) continue;
+    let k = 0; for (let q = 1; q < N; q++) if (sc[q][j] > sc[k][j]) k = q;
+    if (sc[k][j] < 0.3){ k = 0; let d = 1e9; for (let q = 0; q < N; q++){ const e = Math.abs(a[q] - j); if (e < d){ d = e; k = q; } } }
+    out[k].push(j);
+  }
+  return out.map(c => [...new Set(c)].sort((x, y) => x - y));
+}
 function deck(L, kind){
   const st = STUDY[L], u = UI[L], say = SAY[L], out = [], large = kind === 'large';
   const push = (o, narr) => { o.narr = narr.flatMap(([c, t]) => X.SPLIT(t).map(x => [c, X.endP(x, L)])); out.push(o); };
@@ -61,9 +89,9 @@ function deck(L, kind){
       const [t1, t2] = titleSplit(sec.h);
       const points = pt(P.sec[si]);
       push({ type: 'sec', title: t1, hl: t2, points, vis, topic: t.id, sec: si }, [[0, X.endP(X.speak(/[?]$/.test(X.plain(sec.h)) ? X.plain(sec.h) : say.look(X.plain(sec.h)), L), L)], ...cards.flatMap((c, i) => speakAll(c, i + 1))]);
-      /* the narration still reads the full text; its sentences walk through the short points in order */
-      const o = out[out.length - 1], body = o.narr.filter(x => x[0] > 0), N = body.length;
-      body.forEach((x, k) => { x[0] = 1 + Math.floor(k * points.length / N); });
+      /* the narration still reads the full text; each sentence lights the point(s) it is actually about */
+      const o = out[out.length - 1], body = o.narr.filter(x => x[0] > 0);
+      matchPoints(body.map(x => x[1]), points.map(x => x.t)).forEach((c, k) => { body[k][0] = c.map(j => j + 1); });
     });
     const tb = d.table;
     push({ type: 'table', title: tb.title, table: tb, topic: t.id, vs: tb.headers.length === 3 && /\bvs\b/i.test(X.plain(S.study[t.id].table.title)), vis: TABLE_VIS[t.id] === undefined ? null : TABLE_VIS[t.id] }, [[0, X.endP(X.speak(say.table(X.plain(tb.title)), L), L)], ...tb.rows.map((r, i) => [i + 1, X.endP(X.speak(r[0] + ': ' + r.slice(1).join(', '), L), L)])]);
@@ -76,6 +104,14 @@ function deck(L, kind){
 
 (async () => {
   const only = process.argv[2]; /* optional: en|kn|hi, or "preview <dir> <lang> <kind> <n,n,…>" to render a few slides elsewhere */
+  if (only === 'match'){   /* node slides.js match [lang] : print which point(s) each sentence lights */
+    for (const s of deck(process.argv[3] || 'en', 'std')) if (s.type === 'sec'){
+      console.log('\n#' + s.n, X.plain(s.title + ' ' + (s.hl || '')));
+      s.points.forEach((p, i) => console.log('   P' + (i + 1), X.plain(p.t)));
+      s.narr.forEach(([c, t]) => console.log('  ', JSON.stringify(c), t.slice(0, 110)));
+    }
+    return;
+  }
   if (only === 'preview'){
     const [dir, L, kind, list] = process.argv.slice(3); const W = kind === 'large' ? 1920 : 1600, H = kind === 'large' ? 1080 : 900;
     const b = await chromium.launch(); const p = await b.newPage({ viewport:{ width:W, height:H } }); const srv = require('./serve.js')();
@@ -107,9 +143,10 @@ function deck(L, kind){
         const rects = await p.evaluate(s => window.renderSlide(s), s);
         await p.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))));
         const k = 1920 / W;
-        /* one cue per narration sentence, in 1920-wide slide coordinates */
-        CUES[kind][L].push(s.narr.map(([c]) => { const r = rects[c] || rects[0]; return r ? r.map(v => Math.round(v * k)) : null; }));
-        await p.screenshot({ path: path.join(dir, 'slide-' + String(s.n).padStart(2, '0') + '.jpg'), type: 'jpeg', quality: 84 });
+        /* per narration sentence: the boxes it lights, each [x, y, w, h, [text line boxes]] in 1920-wide slide coordinates */
+        const R = v => Math.round(v * k), box = r => [R(r[0]), R(r[1]), R(r[2]), R(r[3]), (r[4] || []).map(l => l.map(R))];
+        CUES[kind][L].push(s.narr.map(([c]) => (Array.isArray(c) ? c : [c]).map(ci => rects[ci] || rects[0]).filter(Boolean).map(box)));
+        if (!process.env.CUES_ONLY) await p.screenshot({ path: path.join(dir, 'slide-' + String(s.n).padStart(2, '0') + '.jpg'), type: 'jpeg', quality: 84 });
       }
       /* check that the app's own sentence split gives the same count as our cue list */
       NARR[kind][L].forEach((t, i) => { const n = X.SPLIT(t).length, m = D[i].narr.length; if (n !== m) console.log('SPLIT MISMATCH', kind, L, i, n, m); });
