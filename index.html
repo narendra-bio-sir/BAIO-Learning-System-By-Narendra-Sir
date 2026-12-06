@@ -901,8 +901,24 @@ body{background:var(--bh-bg);}
 :root:not([data-theme="light"]) .bh-hero svg{opacity:.92;filter:drop-shadow(0 0 28px rgba(236,90,190,.35));}
 :root:not([data-theme="light"]) .bh-go{background:linear-gradient(135deg,#FFD25C,#F5B32E);box-shadow:0 6px 18px rgba(245,179,46,.25);}
 :root:not([data-theme="light"]) .bh-tile{color:#F1EEFF !important;background:var(--bh-card);border:1px solid var(--tc-b);box-shadow:0 10px 24px rgba(0,0,0,.35);background-image:linear-gradient(145deg,var(--tc-a),rgba(255,255,255,0) 75%);}
+/* ---- BAIO Theme picker (More tools → BAIO Theme) ---- */
+.hs-note{font-size:13px;color:var(--bh-muted);margin:-4px 2px 12px;}
+.hs-pick{display:grid;gap:10px;overflow-y:auto;padding:2px 2px 6px;}
+.hs-pick button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;cursor:pointer;border:2px solid transparent;border-radius:20px;padding:11px 14px;background:var(--bh-card);color:var(--bh-ink);box-shadow:0 3px 10px var(--bh-sh);}
+.hs-pick button.on{border-color:#7C4DFF;}
+.hs-pick .sw{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:25px;flex:none;}
+.sw-orig{background:linear-gradient(135deg,#4A1FD1,#9B6BFF);}
+.sw-auto{background:conic-gradient(#2F67D6 0 25%,#F2852E 0 50%,#11806F 0 75%,#B8323A 0);}
+.sw-winter{background:linear-gradient(140deg,#1C3F94,#6FA8FF);}
+.sw-summer{background:linear-gradient(140deg,#E2532B,#FFB648);}
+.sw-monsoon{background:linear-gradient(140deg,#0B5D57,#3DB38E);}
+.sw-festive{background:linear-gradient(140deg,#7A1838,#F08A24);}
+.hs-pick b{display:block;font-size:16px;font-weight:700;}
+.hs-pick small{display:block;font-size:12px;color:var(--bh-muted);margin-top:2px;}
+.hs-pick .ck{margin-left:auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:#7C4DFF;opacity:0;flex:none;}
+.hs-pick button.on .ck{opacity:1;}
 /* ---- seasonal hero: home-season.js sets data-season (winter|summer|monsoon|festive) and data-special (MM-DD) on <html> ---- */
-.bh-hero .hs-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.bh-hero .hs-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.28) 50%,#000 74%);mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.28) 50%,#000 74%);}
 .bh-hero > :not(.hs-layer):not(svg){position:relative;z-index:1;}
 .bh-hero > svg.hs-art{z-index:1;}
 :root[data-season] .bh-hero .bh-tag{background:rgba(255,255,255,.22);color:#fff;}
@@ -925,9 +941,6 @@ body{background:var(--bh-bg);}
 :root[data-season="summer"] body{background-image:linear-gradient(180deg,rgba(255,170,80,.20),rgba(255,170,80,0) 560px);background-repeat:no-repeat;}
 :root[data-season="monsoon"] body{background-image:linear-gradient(180deg,rgba(40,190,150,.18),rgba(40,190,150,0) 560px);background-repeat:no-repeat;}
 :root[data-season="festive"] body{background-image:linear-gradient(180deg,rgba(255,150,60,.20),rgba(255,150,60,0) 560px);background-repeat:no-repeat;}
-.hs-cd{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:9px;}
-.hs-cd span{font-size:11px;font-weight:600;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);padding:3px 9px;border-radius:99px;color:#fff;white-space:nowrap;}
-.hs-cd b{font-weight:800;}
 .hs-layer i{position:absolute;display:block;opacity:var(--o);transform:scale(var(--s));}
 .hs-snow i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.9);}
 .hs-rain i{width:2px;height:18px;border-radius:2px;background:linear-gradient(rgba(255,255,255,0),rgba(220,250,255,.9));}
@@ -1092,7 +1105,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
         <ellipse cx="74" cy="60" rx="22" ry="10" transform="rotate(-30 74 60)" fill="#fff" opacity=".35"/>
       </svg>
     </div>
-    <script src="home-season.js?v=1"></script>
+    <script src="home-season.js?v=3"></script>
 
 
     <div class="bh-sec"><h2>Study</h2><a href="#bhTools">See all</a></div>
@@ -1107,6 +1120,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     <div class="bh-sec"><h2>More tools</h2><a href="#bhTools">All 30+</a></div>
     <div class="bh-chips">
       <a class="bh-chip bh-gm" href="guru-mantra.html" id="bhGmChip" aria-label="BAIO Guru Mantra, special: Narendra Sir's daily mantra"><i>🪔</i><span>BAIO Guru Mantra</span><em class="sp">SPECIAL</em></a>
+      <button type="button" class="bh-chip" id="bhThemeChip" aria-haspopup="dialog" aria-controls="bhThemeSheet"><i style="background:#EDE6FF">🎨</i><span>BAIO Theme</span><em class="nw">NEW</em></button>
       <a class="bh-chip" href="store.html" id="bhStoreChip"><i style="background:#FFE0EC">🛍️</i><span>BAIO Store</span><em class="nw">NEW</em></a>
       <a class="bh-chip" href="biology-prep-books.html" id="bhBookChip"><i style="background:#FFE3C2">📕</i><span>Board Exam Scorer ₹50</span><em class="nw">NEW</em></a>
       <a class="bh-chip" href="#start3" id="bhPlanChip"><i style="background:#E3F4FF">🗓️</i><span>NEET Daily Plan</span><em class="nw">NEW</em></a>
@@ -4471,6 +4485,21 @@ window.indexHardRefresh = indexHardRefresh;
   document.querySelectorAll('.bh-c[data-puc]').forEach(function(card){ card.addEventListener('click',function(e){ e.preventDefault(); open(); show(card.getAttribute('data-puc')); }); });
 })();
 </script>
+<div class="bh-sheet" id="bhThemeSheet" role="dialog" aria-modal="true" aria-label="BAIO Theme" aria-hidden="true">
+  <div class="bh-sbox">
+    <div class="bh-grab"></div>
+    <div class="bh-shead"><b>🎨 BAIO Theme</b><button type="button" id="bhThemeClose" aria-label="Close">✕</button></div>
+    <p class="hs-note">Choose how your home page looks. Change it any time.</p>
+    <div class="hs-pick">
+      <button type="button" data-theme="original"><span class="sw sw-orig">🧬</span><span><b>Original</b><small>The classic BAIO look</small></span><span class="ck">✓</span></button>
+      <button type="button" data-theme="auto"><span class="sw sw-auto">🗓️</span><span><b>Auto · by season</b><small>Changes by itself with the season · special days</small></span><span class="ck">✓</span></button>
+      <button type="button" data-theme="winter"><span class="sw sw-winter">❄️</span><span><b>Winter</b><small>Icy blue · falling snow</small></span><span class="ck">✓</span></button>
+      <button type="button" data-theme="summer"><span class="sw sw-summer">☀️</span><span><b>Summer</b><small>Sunset orange · sun rays</small></span><span class="ck">✓</span></button>
+      <button type="button" data-theme="monsoon"><span class="sw sw-monsoon">🌧️</span><span><b>Monsoon</b><small>Deep green · rain</small></span><span class="ck">✓</span></button>
+      <button type="button" data-theme="festive"><span class="sw sw-festive">🪔</span><span><b>Festive</b><small>Maroon &amp; gold · diya lights</small></span><span class="ck">✓</span></button>
+    </div>
+  </div>
+</div>
 <div class="bh-sheet" id="bhMockSheet" role="dialog" aria-modal="true" aria-label="Mock Tests" aria-hidden="true">
   <div class="bh-sbox">
     <div class="bh-grab"></div>
