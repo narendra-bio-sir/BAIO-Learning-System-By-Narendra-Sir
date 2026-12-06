@@ -29,7 +29,7 @@ PACKS = [
     ('pu1', ['ch2/index.html', 'ch3/index.html', 'pu1-ch4.html', 'pu1-ch5.html', 'pu1-ch6.html',
              'pu1-ch8.html', 'pu1-ch9.html', 'pu1-ch10.html', 'pu1-ch11.html', 'pu1-ch12.html', 'pu1-ch13.html']),
     ('pu2', ['pu2-ch%d.html' % i for i in range(1, 14)]),
-    ('pcm', ['pcm.html', 'pu1-phy-ch1.html', 'pu1-che-ch1.html', 'pu1-mat-ch1.html',
+    ('pcm', ['pcm.html', 'pu1-phy-ch1.html', 'pu1-che-ch1.html', 'pu1-mat-ch1.html'] + ['pu1-%s-ch%d.html' % (s, i) for i in range(2, 6) for s in ('phy', 'che', 'mat')] + [
              'pu2-phy-ch1.html', 'pu2-che-ch1.html', 'pu2-mat-ch1.html',
              'pu2-phy-ch2.html', 'pu2-che-ch2.html', 'pu2-mat-ch2.html',
              'pu2-phy-ch3.html', 'pu2-che-ch3.html', 'pu2-mat-ch3.html', 'pu2-phy-ch4.html', 'pu2-che-ch4.html', 'pu2-mat-ch4.html', 'pu2-phy-ch5.html', 'pu2-che-ch5.html', 'pu2-mat-ch5.html', 'pu2-maths-colour-notes.html']),
