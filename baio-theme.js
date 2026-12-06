@@ -43,8 +43,15 @@
   function fromHsl(h, s, l) { h = ((h % 360) + 360) % 360 / 360; if (!s) return [l, l, l].map(function (x) { return Math.round(x * 255); });
     var q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q, f = function (t) { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
     return [f(h + 1 / 3), f(h), f(h - 1 / 3)].map(function (x) { return Math.round(x * 255); }); }
-  function shift(v, hue, minSat) {
+  /* relative luminance (WCAG): how bright a colour looks, so blue/gold/green accents keep the original's contrast */
+  function lum(r, g, b) { var f = function (x) { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); }
+  function shift(v, hue, minSat, keepLum) {
     var c = parse(v); if (!c) return null; var hsl = toHsl(c[0], c[1], c[2]);
+    if (keepLum) {   /* find the lightness at which the new hue is exactly as bright as the original */
+      var want = lum(c[0], c[1], c[2]), sat = Math.min(Math.max(hsl[1], minSat || 0), .9), lo = 0, hi = 1;
+      for (var k = 0; k < 18; k++) { var mid = (lo + hi) / 2, t = fromHsl(hue, sat, mid); if (lum(t[0], t[1], t[2]) < want) lo = mid; else hi = mid; }
+      hsl[2] = (lo + hi) / 2;
+    }
     if (hsl[1] < .04 && hsl[2] > .96) return null;            /* pure white cards stay white */
     var s = Math.max(hsl[1], minSat || 0); if (minSat && hsl[2] > .85) s = Math.max(s, .62);   /* light page backgrounds: a visible tint */
     if (hsl[2] < .06 || hsl[2] > .99) s = Math.min(s, .25);
@@ -60,9 +67,11 @@
     if (key === 'original' || !T[key]) { root.removeAttribute('data-baio-theme'); band(null); return; }
     var t = T[key], cs = getComputedStyle(root);
     root.setAttribute('data-baio-theme', key);
-    var set = function (list, hue, minSat) { list.forEach(function (n) { var v = cs.getPropertyValue(n); if (!v) return; var nv = shift(v, hue, minSat); if (nv) root.style.setProperty(n, nv); }); };
-    set(BG, t.bg, t.sat); set(GOLD, t.a, .55); set(TEAL, t.b, .45); set(LINE, t.a, .3);
+    var set = function (list, hue, minSat, keepLum) { list.forEach(function (n) { var v = cs.getPropertyValue(n); if (!v) return; var nv = shift(v, hue, minSat, keepLum); if (nv) root.style.setProperty(n, nv); }); };
+    /* accents (headings, links, "6 ways to study") keep the original's brightness, so they stay as readable on light pages as in dark */
+    set(BG, t.bg, t.sat); set(GOLD, t.a, .55, true); set(TEAL, t.b, .45, true); set(LINE, t.a, .3);
     applied = key; band(key); heroes();
+    if (document.querySelector('link[href*="chapter-ui/home-skin.css"]')) root.setAttribute('data-baio-skin', '');
   }
   /* mark the hero cards drawn with the BAIO purple gradient, so only those (never other pages' own hero designs) are recoloured */
   function heroes() {
@@ -96,7 +105,11 @@
     /* a purple BAIO hero card (chapter pages, Store, games, rapid fire) takes the theme's colours (same gradients as the Home hero) */
     [['winter', '#1C3F94', '#2F67D6', '#6FA8FF', '120,190,255', '28,63,148'], ['summer', '#C2410C', '#E2532B', '#FFB648', '255,220,120', '226,83,43'],
      ['monsoon', '#0B5D57', '#11806F', '#3DB38E', '160,240,220', '11,93,87'], ['festive', '#7A1838', '#B8323A', '#F08A24', '255,200,90', '122,24,56']].map(function (g) {
-      return 'html[data-baio-theme="' + g[0] + '"] .bt-hero{background:radial-gradient(circle at 85% 25%,rgba(' + g[4] + ',.5),transparent 45%),linear-gradient(135deg,' + g[1] + ' 0%,' + g[2] + ' 50%,' + g[3] + ' 100%)!important;box-shadow:0 18px 36px rgba(' + g[5] + ',.35)!important}';
+      var on = 'html[data-baio-theme="' + g[0] + '"][data-baio-skin] ';   /* chapter pages (chapter-ui/home-skin.css): purple buttons, active tabs */
+      return on + '.btn:not(.secondary),' + on + '.tab-btn.active,' + on + '.tabbar .tab.active,' + on + '.start-btn,' + on + '.fc-btn.primary,' + on + '.qz-next,' + on + '.opt-btn.sel,' + on + '.marks-info' +
+        '{background:linear-gradient(135deg,' + g[1] + ',' + g[2] + ')!important;box-shadow:0 6px 14px rgba(' + g[5] + ',.3)!important}' +
+        on + '.hs-tile .lk{color:' + g[1] + '!important}' + on + '.btn.secondary{border-color:rgba(' + g[5] + ',.35)!important}' +
+        'html[data-baio-theme="' + g[0] + '"] .bt-hero{background:radial-gradient(circle at 85% 25%,rgba(' + g[4] + ',.5),transparent 45%),linear-gradient(135deg,' + g[1] + ' 0%,' + g[2] + ' 50%,' + g[3] + ' 100%)!important;box-shadow:0 18px 36px rgba(' + g[5] + ',.35)!important}';
     }).join('');
   (document.head || root).appendChild(css);
 
