@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>BAIO Theme GIF stage</title>
+<!-- 600x750 stage for the BAIO Theme GIF: the real home page (iframe) in a phone, switching themes on a timeline.
+     Recorded frame by frame by gif.js. -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:600px;height:750px;overflow:hidden;font-family:Inter,sans-serif;color:#fff;
+  background:radial-gradient(360px 300px at 100% 0%,rgba(255,92,190,.42),transparent 62%),radial-gradient(380px 320px at 0% 100%,rgba(56,214,255,.22),transparent 60%),linear-gradient(160deg,#3a0f8f 0%,#24086b 50%,#14053b 100%)}
+.top{position:absolute;left:30px;right:30px;top:24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:40px;height:40px;border-radius:11px}
+.brand b{font:800 19px Poppins,Inter}
+.new{padding:7px 14px;border-radius:99px;background:#ffd84d;color:#22085c;font:900 15px Inter;letter-spacing:1px}
+h1{position:absolute;left:30px;top:80px;font:900 46px/1 Poppins,Inter;letter-spacing:-1px}
+h1 .g{background:linear-gradient(95deg,#ffd84d,#ff9ad5 55%,#9fe8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{position:absolute;left:30px;top:134px;font:700 17px Inter;color:#e3dbff}
+.ph{position:absolute;left:50%;top:172px;width:268px;height:500px;margin-left:-134px;border-radius:34px;background:#0d0a1a;padding:8px;box-shadow:0 22px 44px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.12) inset}
+.scr{position:relative;width:252px;height:484px;border-radius:27px;overflow:hidden;background:#fff}
+iframe{position:absolute;left:0;top:0;width:390px;height:749px;border:0;transform:scale(.6462);transform-origin:0 0}
+#tap{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,216,77,.45);border:3px solid #ffd84d;display:none;pointer-events:none}
+#finger{position:absolute;font-size:38px;display:none;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.lbl{position:absolute;left:50%;top:654px;transform:translateX(-50%);padding:8px 18px;border-radius:99px;background:#fff;color:#22085c;font:800 18px Inter;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.35);transition:none}
+.cta{position:absolute;left:30px;right:30px;top:704px;text-align:center;font:800 17px Inter;color:#ffe9a8}
+.side{position:absolute;top:250px;display:flex;flex-direction:column;gap:12px}
+.side.l{left:22px}.side.r{right:22px}
+.side i{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font-size:27px;font-style:normal;border:3px solid rgba(255,255,255,.18);opacity:.55;transform:scale(.9)}
+.side i.on{opacity:1;transform:scale(1.08);border-color:#ffd84d;box-shadow:0 0 0 4px rgba(255,216,77,.25)}
+.k1{background:linear-gradient(135deg,#4A1FD1,#9B6BFF)}.k2{background:conic-gradient(#2F67D6 0 25%,#F2852E 0 50%,#11806F 0 75%,#B8323A 0)}
+.k3{background:linear-gradient(140deg,#1C3F94,#6FA8FF)}.k4{background:linear-gradient(140deg,#E2532B,#FFB648)}
+.k5{background:linear-gradient(140deg,#0B5D57,#3DB38E)}.k6{background:linear-gradient(140deg,#7A1838,#F08A24)}
+</style></head><body>
+<div class="top"><div class="brand"><img src="../../icon-192.png" alt=""><b>BAIO Learning System</b></div><span class="new">NEW</span></div>
+<h1>Pick your <span class="g">BAIO Theme</span></h1>
+<div class="sub">6 looks for your home page · change it any time</div>
+<div class="side l"><i class="k1" data-k="original">🧬</i><i class="k3" data-k="winter">❄️</i><i class="k5" data-k="monsoon">🌧️</i></div>
+<div class="side r"><i class="k2" data-k="auto">🗓️</i><i class="k4" data-k="summer">☀️</i><i class="k6" data-k="festive">🪔</i></div>
+<div class="ph"><div class="scr" id="scr"><iframe id="fr"></iframe><div id="tap"></div><div id="finger">👆</div></div></div>
+<div class="lbl" id="lbl">🧬 Original</div>
+<div class="cta">More tools → 🎨 BAIO Theme</div>
+<script>
+const $ = id => document.getElementById(id), S = .6462;
+const NAMES = { original:'🧬 Original', winter:'❄️ Winter', summer:'☀️ Summer', monsoon:'🌧️ Monsoon', festive:'🪔 Festive', auto:'🗓️ Auto' };
+try { localStorage.setItem('baio_user_name', 'Student'); localStorage.setItem('baio_theme', 'light'); localStorage.setItem('baio_home_theme', 'original'); } catch (e) {}
+$('fr').src = '../../index.html';
+const W = () => $('fr').contentWindow, D = () => $('fr').contentDocument;
+window.ready = () => new Promise(r => { const ck = () => { const d = D(); if (d && d.readyState === 'complete' && W().BAIO_SEASON) {
+  setTimeout(() => { [...d.querySelectorAll('button,a')].filter(e => /Remind me later|Maybe later/.test(e.textContent)).forEach(e => e.click());
+    const st = d.createElement('style'); st.textContent = '.faq-chat-btn{display:none!important} html{scroll-behavior:auto!important}'; d.head.appendChild(st); r(); }, 1500); } else setTimeout(ck, 100); }; ck(); });
+function show(k){ $('lbl').textContent = NAMES[k]; document.querySelectorAll('.side i').forEach(i => i.classList.toggle('on', i.dataset.k === k)); }
+function tapAt(el){ const r = el.getBoundingClientRect(), x = r.left * S + r.width * S / 2, y = r.top * S + r.height * S / 2;
+  const t = $('tap'), f = $('finger'); Object.assign(t.style, { display:'block', left:x + 'px', top:y + 'px' }); Object.assign(f.style, { display:'block', left:(x - 12) + 'px', top:(y + 2) + 'px' });
+  t.animate([{ transform:'scale(.5)', opacity:1 }, { transform:'scale(1.5)', opacity:0 }], { duration:600, fill:'forwards' });
+  setTimeout(() => { t.style.display = 'none'; f.style.display = 'none'; }, 700); }
+const set = k => { W().BAIO_SEASON.set(k); show(k); };
+/* the timeline (ms): Original → picker → tap Winter → Summer → Monsoon → Festive → Auto → Original */
+window.play = () => {
+  const d = D(); show('original');
+  const T = (ms, fn) => setTimeout(fn, ms);
+  T(1100, () => d.getElementById('bhThemeChip').click());
+  T(1900, () => tapAt(d.querySelector('#bhThemeSheet button[data-theme="winter"]')));
+  T(2150, () => { d.querySelector('#bhThemeSheet button[data-theme="winter"]').click(); show('winter'); });
+  T(2600, () => W().scrollTo(0, 0));
+  T(4400, () => set('summer'));
+  T(6000, () => set('monsoon'));
+  T(7600, () => set('festive'));
+  T(9200, () => set('original'));
+};
+</script>
+</body></html>
