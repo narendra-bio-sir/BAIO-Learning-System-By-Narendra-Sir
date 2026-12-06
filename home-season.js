@@ -1,4 +1,5 @@
-/* BAIO home page themes (runs right after the hero markup, before first paint).
+/* BAIO home page themes (runs right after the hero markup, before first paint). The rest of the app follows the
+   same choice through baio-theme.js (page colours on every page).
    The student picks a theme from More tools → "BAIO Theme" (saved as localStorage 'baio_home_theme'):
      original (default: the classic purple cell) · auto (changes with the season) · winter · summer · monsoon · festive
    A theme changes only the look (hero colours, drawing, moving snow / sun / rain / lights, greeting emoji, page tint);
@@ -88,7 +89,7 @@
 
   window.BAIO_SEASON = { key: 'original', emoji: '👋',
     get: function () { return current; },
-    set: function (c) { try { localStorage.setItem(KEY, c); } catch (e) {} apply(c); } };
+    set: function (c) { try { localStorage.setItem(KEY, c); } catch (e) {} apply(c); if (window.BAIO_APP_THEME) window.BAIO_APP_THEME.refresh(); } };
   try {
     var saved = 'original'; try { saved = localStorage.getItem(KEY) || 'original'; } catch (e) {}
     var qs = q.get('season'); if (CHOICES.indexOf(qs) >= 0) saved = qs;
