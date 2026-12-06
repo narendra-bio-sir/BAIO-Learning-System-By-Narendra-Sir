@@ -1,8 +1,9 @@
-/* BAIO home page: seasonal hero theme (runs right after the hero markup, before first paint).
-   Season by month: Winter Dec–Feb · Summer Mar–May · Monsoon Jun–Sep · Festive Oct–Nov.
-   Special days (fixed dates) change the tag, emoji and sparkles for that one day.
-   Board exam countdowns show while an exam is 1–120 days away.
-   Test any day or season:  index.html?date=2027-01-26   or   index.html?season=summer
+/* BAIO home page themes (runs right after the hero markup, before first paint).
+   The student picks a theme from More tools → "BAIO Theme" (saved as localStorage 'baio_home_theme'):
+     original (default: the classic purple cell) · auto (changes with the season) · winter · summer · monsoon · festive
+   Auto season by month: Winter Dec–Feb · Summer Mar–May · Monsoon Jun–Sep · Festive Oct–Nov; in Auto, special days
+   (fixed dates) change the tag, emoji and sparkles for that one day. Seasonal themes show board exam countdowns 1–120 days ahead.
+   Test: index.html?season=auto&date=2027-01-26  (or ?season=winter|summer|monsoon|festive|original)
    Yearly upkeep: update EXAMS below when the new KSEAB timetables come out. */
 (function () {
   var EXAMS = [   /* official KSEAB 2027 timetables (exam-corner/*-timetable.pdf) */
@@ -58,24 +59,41 @@
   };
   var CD = { en: ['days', 'day', 'Tomorrow', 'Today'], kn: ['ದಿನ', 'ದಿನ', 'ನಾಳೆ', 'ಇಂದು'], hi: ['दिन', 'दिन', 'कल', 'आज'] };
 
-  try {
-    var q = new URLSearchParams(location.search), now = new Date();
-    var qd = q.get('date'); if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd)) now = new Date(qd + 'T09:00:00');
+  var KEY = 'baio_home_theme', CHOICES = ['original', 'auto', 'winter', 'summer', 'monsoon', 'festive'];
+  var hero = document.querySelector('#bhHome .bh-hero'); if (!hero) return;
+  var q = new URLSearchParams(location.search), now = new Date();
+  var qd = q.get('date'); if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd)) now = new Date(qd + 'T09:00:00');
+  var L = 'en'; try { var l = localStorage.getItem('baio_lang'); if (l === 'kn' || l === 'hi') L = l; } catch (e) {}
+  var svg = hero.querySelector(':scope > svg'), go = document.getElementById('bhGo'), greet = document.getElementById('bhGreet');
+  var ORIG = { tag: hero.querySelector('.bh-tag').textContent, p: hero.querySelector('p').innerHTML, go: go.textContent, href: go.getAttribute('href'),
+    art: svg ? svg.innerHTML : '', vb: svg ? svg.getAttribute('viewBox') : '' };
+  var current = 'original', emoji = '👋';
+
+  function clear(){
+    var r = document.documentElement; r.removeAttribute('data-season'); r.removeAttribute('data-special');
+    [].forEach.call(hero.querySelectorAll('.hs-layer, .hs-cd'), function (e) { e.remove(); });
+    hero.querySelector('.bh-tag').textContent = ORIG.tag; hero.querySelector('p').innerHTML = ORIG.p;
+    go.textContent = ORIG.go; go.setAttribute('href', ORIG.href); go.removeAttribute('data-season-lock');
+    if (svg){ svg.innerHTML = ORIG.art; svg.setAttribute('viewBox', ORIG.vb); svg.classList.remove('hs-art'); }
+  }
+  function setEmoji(e){ if (greet) greet.textContent = greet.textContent.replace(emoji, e); emoji = e; window.BAIO_SEASON.emoji = e; }
+
+  function apply(choice){
+    if (CHOICES.indexOf(choice) < 0) choice = 'original';
+    clear(); current = choice;
+    if (choice === 'original'){ setEmoji('👋'); window.BAIO_SEASON.key = 'original'; return; }
     var m = now.getMonth() + 1, md = ('0' + m).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
-    var key = (m === 12 || m <= 2) ? 'winter' : m <= 5 ? 'summer' : m <= 9 ? 'monsoon' : 'festive';
-    if (S[q.get('season')]) key = q.get('season');
-    var L = 'en'; try { var l = localStorage.getItem('baio_lang'); if (l === 'kn' || l === 'hi') L = l; } catch (e) {}
-    var se = S[key], tx = se[L], day = DAYS[md];
+    var key = choice !== 'auto' ? choice : (m === 12 || m <= 2) ? 'winter' : m <= 5 ? 'summer' : m <= 9 ? 'monsoon' : 'festive';
+    var se = S[key], tx = se[L], day = choice === 'auto' ? DAYS[md] : null;
     var root = document.documentElement; root.setAttribute('data-season', key); if (day) root.setAttribute('data-special', md);
-    var hero = document.querySelector('#bhHome .bh-hero'); if (!hero) return;
+    window.BAIO_SEASON.key = key;
 
     /* words */
     hero.querySelector('.bh-tag').textContent = day ? day.e + ' ' + day[L] : tx.tag;
     hero.querySelector('p').innerHTML = tx.p;
-    var go = document.getElementById('bhGo'); go.textContent = tx.go;
+    go.textContent = tx.go;
     if (se.href){ go.setAttribute('href', se.href); go.setAttribute('data-season-lock', '1'); }
-    var emoji = day ? day.e : se.e; window.BAIO_SEASON = { key: key, emoji: emoji };
-    var g = document.getElementById('bhGreet'); if (g) g.textContent = g.textContent.replace('👋', emoji);
+    setEmoji(day ? day.e : se.e);
 
     /* exam countdowns (1–120 days away) */
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), pills = '';
@@ -87,18 +105,46 @@
     if (pills){ var cd = document.createElement('div'); cd.className = 'hs-cd'; cd.innerHTML = pills; hero.querySelector('p').insertAdjacentElement('afterend', cd); }
 
     /* picture: the seasonal drawing replaces the cell */
-    var svg = hero.querySelector(':scope > svg'); if (svg){ svg.setAttribute('viewBox', '0 0 200 200'); svg.innerHTML = se.art; svg.classList.add('hs-art'); }
+    if (svg){ svg.setAttribute('viewBox', '0 0 200 200'); svg.innerHTML = se.art; svg.classList.add('hs-art'); }
 
-    /* moving sparkles; festive lights and confetti keep to the right so they never cover the words */
+    /* moving sparkles (faded over the words); festive lights and confetti keep to the right */
     var kind = day ? day.p : se.p, n = { snow: 26, rain: 34, sun: 14, lights: 18, confetti: 26, tricolour: 26, rajyotsava: 26 }[kind] || 20;
     var seed = 11, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
     var lay = document.createElement('div'); lay.className = 'hs-layer hs-' + kind; lay.setAttribute('aria-hidden', 'true');
     var right = kind === 'lights' || kind === 'confetti' || kind === 'tricolour' || kind === 'rajyotsava', h = '';
     var COL = { confetti: ['#FFD54A', '#FF7AB6', '#7EE0FF', '#A6F08A'], tricolour: ['#FF9933', '#FFFFFF', '#138808'], rajyotsava: ['#FFD400', '#E2231A'] }[kind];
     for (var i = 0; i < n; i++){
-      var x = right ? 52 + rnd() * 46 : rnd() * 100, y = rnd() * 100, s = (0.6 + rnd() * 0.9).toFixed(2), o = (0.45 + rnd() * 0.5).toFixed(2), d = (rnd() * 6).toFixed(2), du = (3 + rnd() * 4).toFixed(2);
-      h += '<i style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;--s:' + s + ';--o:' + o + ';animation-delay:-' + d + 's;animation-duration:' + du + 's' + (COL ? ';background:' + COL[i % COL.length] : '') + '"></i>';
+      var x = right ? 52 + rnd() * 46 : rnd() * 100, y = rnd() * 100, s2 = (0.6 + rnd() * 0.9).toFixed(2), o = (0.45 + rnd() * 0.5).toFixed(2), d = (rnd() * 6).toFixed(2), du = (3 + rnd() * 4).toFixed(2);
+      h += '<i style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;--s:' + s2 + ';--o:' + o + ';animation-delay:-' + d + 's;animation-duration:' + du + 's' + (COL ? ';background:' + COL[i % COL.length] : '') + '"></i>';
     }
     lay.innerHTML = h; hero.insertBefore(lay, hero.firstChild);
-  } catch (e) { /* the page keeps its normal look */ }
+  }
+
+  window.BAIO_SEASON = { key: 'original', emoji: '👋',
+    get: function () { return current; },
+    set: function (c) { try { localStorage.setItem(KEY, c); } catch (e) {} apply(c); } };
+  try {
+    var saved = 'original'; try { saved = localStorage.getItem(KEY) || 'original'; } catch (e) {}
+    var qs = q.get('season'); if (CHOICES.indexOf(qs) >= 0) saved = qs;
+    apply(saved);
+  } catch (e) { try { clear(); } catch (e2) {} }
+
+  /* "BAIO Theme" picker (More tools → BAIO Theme) */
+  function picker(){
+    var sh = document.getElementById('bhThemeSheet'); if (!sh) return;
+    var list = sh.querySelector('.hs-pick');
+    function mark(){ [].forEach.call(list.querySelectorAll('button'), function (b) { var on = b.getAttribute('data-theme') === current; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+    function open(){ mark(); sh.classList.add('open'); sh.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+    function close(){ sh.classList.remove('open'); sh.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+    var chip = document.getElementById('bhThemeChip'); if (chip) chip.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    document.getElementById('bhThemeClose').addEventListener('click', close);
+    sh.addEventListener('click', function (e) { if (e.target === sh) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sh.classList.contains('open')) close(); });
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-theme]'); if (!b) return;
+      window.BAIO_SEASON.set(b.getAttribute('data-theme')); mark();
+      setTimeout(function () { close(); var t = document.getElementById('bhHome'); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 260);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', picker); else picker();
 })();
