@@ -1,0 +1,112 @@
+/* BAIO Theme for the whole app. Loaded at the end of <head> on every page.
+   Reads the student's choice (localStorage 'baio_home_theme', set from Home → More tools → BAIO Theme):
+     original (default: nothing changes) · auto (by season) · winter · summer · monsoon · festive
+   How it works: each page's own colour variables (page background, cards, lines, gold and teal accents) keep their
+   lightness but take the theme's hue, so text contrast stays the same in dark and light mode on every page.
+   A few soft seasonal sparkles float at the top of the page (still when reduced motion is on).
+   Test: any page with ?season=winter (or summer, monsoon, festive, auto, original). */
+(function () {
+  var KEY = 'baio_home_theme', CHOICES = ['original', 'auto', 'winter', 'summer', 'monsoon', 'festive'];
+  /* hue for backgrounds, for the "gold" accents and for the "teal" accents; min saturation for backgrounds */
+  var T = {
+    winter:  { bg: 218, a: 212, b: 192, sat: .34, p: 'snow',   c: ['#ffffff', '#cfe4ff'] },
+    summer:  { bg: 24,  a: 26,  b: 42,  sat: .34, p: 'sun',    c: ['#ffe27a', '#ffb648'] },
+    monsoon: { bg: 168, a: 150, b: 182, sat: .30, p: 'rain',   c: ['#bff3ff', '#9fe3d0'] },
+    festive: { bg: 346, a: 38,  b: 352, sat: .34, p: 'lights', c: ['#ffe58a', '#ff9f43'] }
+  };
+  var BG = ['--navy', '--navy2', '--bg', '--bg-0', '--bg-1', '--bg-2', '--panel', '--panel2', '--panel-2', '--card', '--card2', '--bh-bg', '--bh-card'];
+  var GOLD = ['--gold', '--gold2', '--gold-2', '--p1', '--p3', '--hs-p1', '--hs-p3'], TEAL = ['--teal', '--teal2', '--teal-2', '--teal-soft', '--sel'], LINE = ['--line', '--border'];
+  var ALL = BG.concat(GOLD, TEAL, LINE), root = document.documentElement;
+
+  function choice() {
+    var c = 'original';
+    try { c = localStorage.getItem(KEY) || 'original'; } catch (e) {}
+    try { var q = new URLSearchParams(location.search).get('season'); if (CHOICES.indexOf(q) >= 0) c = q; } catch (e) {}
+    return CHOICES.indexOf(c) >= 0 ? c : 'original';
+  }
+  function season(c) {
+    if (c !== 'auto') return c;
+    var d = new Date(); try { var qd = new URLSearchParams(location.search).get('date'); if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd)) d = new Date(qd + 'T09:00:00'); } catch (e) {}
+    var m = d.getMonth() + 1; return (m === 12 || m <= 2) ? 'winter' : m <= 5 ? 'summer' : m <= 9 ? 'monsoon' : 'festive';
+  }
+  /* colour helpers */
+  function parse(v) {
+    v = (v || '').trim(); var m;
+    if ((m = v.match(/^#([0-9a-f]{3,8})$/i))) { var h = m[1]; if (h.length < 6) h = h.split('').map(function (x) { return x + x; }).join('');
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), h.length >= 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1]; }
+    if ((m = v.match(/^rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/i))) {
+      var a = m[4] == null ? 1 : /%$/.test(m[4]) ? parseFloat(m[4]) / 100 : +m[4]; return [+m[1], +m[2], +m[3], a]; }
+    return null;
+  }
+  function toHsl(r, g, b) { r /= 255; g /= 255; b /= 255; var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, s = 0, h = 0, d = mx - mn;
+    if (d) { s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s, l]; }
+  function fromHsl(h, s, l) { h = ((h % 360) + 360) % 360 / 360; if (!s) return [l, l, l].map(function (x) { return Math.round(x * 255); });
+    var q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q, f = function (t) { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+    return [f(h + 1 / 3), f(h), f(h - 1 / 3)].map(function (x) { return Math.round(x * 255); }); }
+  function shift(v, hue, minSat) {
+    var c = parse(v); if (!c) return null; var hsl = toHsl(c[0], c[1], c[2]);
+    if (hsl[1] < .04 && hsl[2] > .96) return null;            /* pure white cards stay white */
+    var s = Math.max(hsl[1], minSat || 0); if (minSat && hsl[2] > .85) s = Math.max(s, .62);   /* light page backgrounds: a visible tint */
+    if (hsl[2] < .06 || hsl[2] > .99) s = Math.min(s, .25);
+    var o = fromHsl(hue, Math.min(s, .9), hsl[2]);
+    return c[3] < 1 ? 'rgba(' + o.join(',') + ',' + (+c[3].toFixed(3)) + ')' : '#' + o.map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+  }
+
+  var applied = null;
+  function clear() { ALL.forEach(function (n) { root.style.removeProperty(n); }); }
+  function apply() {
+    var c = choice(), key = season(c);
+    clear(); applied = null;
+    if (key === 'original' || !T[key]) { root.removeAttribute('data-baio-theme'); band(null); return; }
+    var t = T[key], cs = getComputedStyle(root);
+    root.setAttribute('data-baio-theme', key);
+    var set = function (list, hue, minSat) { list.forEach(function (n) { var v = cs.getPropertyValue(n); if (!v) return; var nv = shift(v, hue, minSat); if (nv) root.style.setProperty(n, nv); }); };
+    set(BG, t.bg, t.sat); set(GOLD, t.a, .55); set(TEAL, t.b, .45); set(LINE, t.a, .3);
+    applied = key; band(key); heroes();
+  }
+  /* mark the hero cards drawn with the BAIO purple gradient, so only those (never other pages' own hero designs) are recoloured */
+  function heroes() {
+    if (!document.body) return;
+    var list = document.querySelectorAll('.app>.header,.hero');
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i]; if (el.classList.contains('bt-hero') || el.closest('#bhHome')) continue;
+      if (/rgb\(74, 31, 209\)/.test(getComputedStyle(el).backgroundImage)) el.classList.add('bt-hero');
+    }
+  }
+
+  /* a few soft sparkles at the very top of the page (scrolls away with it); not on Home, which has its own */
+  function band(key) {
+    var old = document.getElementById('baioThemeBand'); if (old) old.remove();
+    if (!key || !document.body || document.getElementById('bhHome')) return;
+    var t = T[key], d = document.createElement('div'), h = '', seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    d.id = 'baioThemeBand'; d.setAttribute('aria-hidden', 'true'); d.className = 'bt-' + t.p;
+    for (var i = 0; i < 16; i++) h += '<i style="left:' + (rnd() * 100).toFixed(1) + '%;top:' + (rnd() * 100).toFixed(1) + '%;background:' + t.c[i % 2] + ';animation-delay:-' + (rnd() * 6).toFixed(2) + 's;animation-duration:' + (4 + rnd() * 4).toFixed(2) + 's"></i>';
+    d.innerHTML = h; document.body.appendChild(d);
+  }
+  var css = document.createElement('style');
+  css.textContent = '#baioThemeBand{position:absolute;left:0;right:0;top:0;height:200px;pointer-events:none;overflow:hidden;z-index:2147483000;' +
+    '-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}' +
+    '#baioThemeBand i{position:absolute;display:block;width:5px;height:5px;border-radius:50%;opacity:.55}' +
+    '#baioThemeBand.bt-rain i{width:2px;height:12px;border-radius:2px;opacity:.45}' +
+    '#baioThemeBand.bt-lights i{box-shadow:0 0 8px 2px rgba(255,200,80,.6)}' +
+    '@media (prefers-reduced-motion:no-preference){#baioThemeBand i{animation:btFloat ease-in-out infinite}#baioThemeBand.bt-snow i,#baioThemeBand.bt-rain i{animation-name:btFall;animation-timing-function:linear}}' +
+    '@keyframes btFloat{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-10px);opacity:.15}}' +
+    '@keyframes btFall{from{transform:translateY(-30px);opacity:0}15%{opacity:.6}to{transform:translateY(180px);opacity:0}}' +
+    '@media print{#baioThemeBand{display:none}}' +
+    /* a purple BAIO hero card (chapter pages, Store, games, rapid fire) takes the theme's colours (same gradients as the Home hero) */
+    [['winter', '#1C3F94', '#2F67D6', '#6FA8FF', '120,190,255', '28,63,148'], ['summer', '#C2410C', '#E2532B', '#FFB648', '255,220,120', '226,83,43'],
+     ['monsoon', '#0B5D57', '#11806F', '#3DB38E', '160,240,220', '11,93,87'], ['festive', '#7A1838', '#B8323A', '#F08A24', '255,200,90', '122,24,56']].map(function (g) {
+      return 'html[data-baio-theme="' + g[0] + '"] .bt-hero{background:radial-gradient(circle at 85% 25%,rgba(' + g[4] + ',.5),transparent 45%),linear-gradient(135deg,' + g[1] + ' 0%,' + g[2] + ' 50%,' + g[3] + ' 100%)!important;box-shadow:0 18px 36px rgba(' + g[5] + ',.35)!important}';
+    }).join('');
+  (document.head || root).appendChild(css);
+
+  apply();
+  /* again once the body and late stylesheets are in, and whenever the page switches light/dark */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+  window.addEventListener('load', apply);
+  var busy = false, mo = new MutationObserver(function () { if (busy) return; busy = true; setTimeout(function () { busy = false; apply(); }, 0); });
+  mo.observe(root, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+  document.addEventListener('DOMContentLoaded', function () { if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['data-theme', 'class'] }); });
+  window.addEventListener('storage', function (e) { if (e.key === KEY) apply(); });
+  window.BAIO_APP_THEME = { refresh: apply, current: function () { return applied || 'original'; } };
+})();
