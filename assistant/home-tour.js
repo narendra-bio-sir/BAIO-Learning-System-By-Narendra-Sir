@@ -1,5 +1,5 @@
-/* BAIO AI Assistant — home page entry card + narrated spotlight tour of the real home page.
-   Starts from the "Tour the home page" button, or when the page is opened with #baio-tour. */
+/* BAIO AI Assistant — narrated spotlight tour of the real home page.
+   Starts from "Tour this page" in the ⋮ menu, or when the page is opened with #baio-tour. */
 (function(){
   const LANG = (() => { try { const l = localStorage.getItem('baio_lang'); return ['en','kn','hi'].includes(l) ? l : 'en'; } catch (e) { return 'en'; } })();
   const UI = {
@@ -9,29 +9,18 @@
   }[LANG];
   // [selector, en, kn, hi]
   const STEPS = [
-    ['header', 'This is BAIO — Biology All In One — your PU Biology app by Narendra Sir. Let me show you around the home page.', 'ಇದು BAIO — Biology All In One — ನರೇಂದ್ರ ಸರ್ ಅವರ PU ಜೀವಶಾಸ್ತ್ರ ಆ್ಯಪ್. ಮುಖಪುಟವನ್ನು ತೋರಿಸುತ್ತೇನೆ ಬನ್ನಿ.', 'यह है BAIO — Biology All In One — नरेंद्र सर का PU बायोलॉजी ऐप। चलो होम पेज घुमाता हूँ।'],
-    ['#pu1ChapterJumpBtn,#pu2ChapterJumpBtn', 'These two buttons jump straight to a chapter: 🎓 for I PUC and 🏆 for II PUC.', 'ಈ ಎರಡು ಬಟನ್‌ಗಳು ನೇರವಾಗಿ ಅಧ್ಯಾಯಕ್ಕೆ ಕರೆದೊಯ್ಯುತ್ತವೆ: ಪ್ರಥಮ ಪಿಯುಸಿಗೆ 🎓, ದ್ವಿತೀಯ ಪಿಯುಸಿಗೆ 🏆.', 'ये दो बटन सीधे अध्याय पर ले जाते हैं: प्रथम वर्ष PUC के लिए 🎓 और द्वितीय वर्ष के लिए 🏆।'],
-    ['#studyTimerBtn,#shareAppBtn', '⏰ opens the study timer for focused sessions, and 📤 shows the QR code to share BAIO with friends.', '⏰ ಏಕಾಗ್ರ ಓದಿಗಾಗಿ ಸ್ಟಡಿ ಟೈಮರ್ ತೆರೆಯುತ್ತದೆ; 📤 ಗೆಳೆಯರೊಂದಿಗೆ BAIO ಹಂಚಲು QR ಕೋಡ್ ತೋರಿಸುತ್ತದೆ.', '⏰ फ़ोकस पढ़ाई के लिए स्टडी टाइमर खोलता है, और 📤 दोस्तों से BAIO शेयर करने का QR कोड दिखाता है।'],
-    ['#hz', 'Every day: a fact of the day and your exam countdown with a 7 pm reminder.', 'ಪ್ರತಿದಿನ: ದಿನದ ಸಂಗತಿ ಮತ್ತು ಸಂಜೆ 7 ರ ಜ್ಞಾಪನೆಯೊಂದಿಗೆ ಪರೀಕ್ಷಾ ಕೌಂಟ್‌ಡೌನ್.', 'हर दिन: आज का तथ्य और शाम 7 बजे के रिमाइंडर के साथ परीक्षा काउंटडाउन।'],
-    ['#baioAssist', 'I live here! Tap Ask the Assistant whenever you want any feature explained with slides.', 'ನಾನು ಇಲ್ಲೇ ಇರುತ್ತೇನೆ! ಯಾವುದೇ ವೈಶಿಷ್ಟ್ಯವನ್ನು ಸ್ಲೈಡ್‌ಗಳಿಂದ ವಿವರಿಸಬೇಕಾದರೆ ಸಹಾಯಕನನ್ನು ಕೇಳಿ ಒತ್ತಿ.', 'मैं यहीं रहता हूँ! किसी भी फ़ीचर को स्लाइड से समझना हो तो असिस्टेंट से पूछो दबाओ।'],
+    ['#bhHome .bh-hero', 'This is BAIO — Biology All In One — your PU Biology app by Narendra Sir. Let me show you around the home page.', 'ಇದು BAIO — Biology All In One — ನರೇಂದ್ರ ಸರ್ ಅವರ PU ಜೀವಶಾಸ್ತ್ರ ಆ್ಯಪ್. ಮುಖಪುಟವನ್ನು ತೋರಿಸುತ್ತೇನೆ ಬನ್ನಿ.', 'यह है BAIO — Biology All In One — नरेंद्र सर का PU बायोलॉजी ऐप। चलो होम पेज घुमाता हूँ।'],
+    ['#bhMore', '⋮ opens settings and more: dark mode, theme, study timer, share BAIO, install the app and this tour.', '⋮ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯುತ್ತದೆ: ಡಾರ್ಕ್ ಮೋಡ್, ಥೀಮ್, ಸ್ಟಡಿ ಟೈಮರ್, BAIO ಹಂಚಿಕೆ, ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮತ್ತು ಈ ಪ್ರವಾಸ.', '⋮ से सेटिंग्स खुलती हैं: डार्क मोड, थीम, स्टडी टाइमर, BAIO शेयर करना, ऐप इंस्टॉल करना और यह टूर।'],
+    ['#bhPromo', 'Swipe these cards: your NEET daily plan, fact of the day, exam countdown, Narendra Sir’s quote and more.', 'ಈ ಕಾರ್ಡ್‌ಗಳನ್ನು ಸ್ವೈಪ್ ಮಾಡಿ: NEET ದೈನಂದಿನ ಯೋಜನೆ, ದಿನದ ಸಂಗತಿ, ಪರೀಕ್ಷಾ ಕೌಂಟ್‌ಡೌನ್, ನರೇಂದ್ರ ಸರ್ ಅವರ ನುಡಿ ಮತ್ತು ಇನ್ನಷ್ಟು.', 'इन कार्ड्स को स्वाइप करो: NEET डेली प्लान, आज का तथ्य, परीक्षा काउंटडाउन, नरेंद्र सर का विचार और बहुत कुछ।'],
     ['.bh-chips', 'Quick buttons to every BAIO feature: Exam Corner, Reels, Game Zone, Storybooks, Flash Cards, Notes and more.', 'ಎಲ್ಲ BAIO ವೈಶಿಷ್ಟ್ಯಗಳ ತ್ವರಿತ ಬಟನ್‌ಗಳು: Exam Corner, Reels, Game Zone, ಕಥಾ ಪುಸ್ತಕಗಳು, ಫ್ಲ್ಯಾಶ್ ಕಾರ್ಡ್‌ಗಳು, ಟಿಪ್ಪಣಿಗಳು ಮತ್ತು ಇನ್ನಷ್ಟು.', 'हर BAIO फ़ीचर के झटपट बटन: Exam Corner, Reels, Game Zone, कहानी की किताबें, फ़्लैश कार्ड, नोट्स और भी बहुत कुछ।'],
     ['#bhMyClass', 'All the chapters live here. Tap My Classes, pick I PUC or II PUC, then a chapter.', 'ಎಲ್ಲ ಅಧ್ಯಾಯಗಳು ಇಲ್ಲಿವೆ. ಓದಲು Open Chapter ಒತ್ತಿ.', 'सारे अध्याय यहाँ हैं। पढ़ाई शुरू करने के लिए Open Chapter दबाओ।'],
     ['#faqChatBtn', 'Have a quick question? This chat bubble answers common questions. That’s the tour — happy learning!', 'ತ್ವರಿತ ಪ್ರಶ್ನೆಯೇ? ಈ ಚಾಟ್ ಬಬಲ್ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುತ್ತದೆ. ಪ್ರವಾಸ ಮುಗಿಯಿತು — ಸಂತೋಷದಿಂದ ಕಲಿಯಿರಿ!', 'कोई छोटा सवाल? यह चैट बबल आम सवालों के जवाब देता है। टूर पूरा — मज़े से सीखो!']
   ];
   const LI = { en:1, kn:2, hi:3 }[LANG];
 
-  /* ---------- entry card on the home page ---------- */
+  /* ---------- tour styles ---------- */
   const css = document.createElement('style');
   css.textContent = `
-  .baio-assist{display:flex;gap:12px;align-items:center;margin:14px 0;padding:14px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(120deg,rgba(212,175,55,.16),rgba(46,230,197,.08)),var(--panel);box-shadow:0 8px 24px rgba(0,0,0,.18)}
-  .baio-assist .ow{flex:0 0 54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 35% 30%,#fff6d6,#e9c45a 60%,#b8912a);box-shadow:0 4px 12px rgba(0,0,0,.25);animation:baioBob 3s ease-in-out infinite}
-  @keyframes baioBob{50%{transform:translateY(-4px)}}
-  .baio-assist b{display:block;font-size:15px;color:var(--ink)}
-  .baio-assist p{margin:2px 0 8px;font-size:12px;line-height:1.45;color:var(--ink-dim)}
-  .baio-assist .bt{display:flex;gap:6px;flex-wrap:wrap}
-  .baio-assist a,.baio-assist button{font:700 12.5px inherit;padding:8px 12px;border-radius:10px;cursor:pointer;text-decoration:none;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
-  .baio-assist a.pri{background:linear-gradient(135deg,var(--gold),var(--gold2,#B8912A));color:#1a1406;border-color:var(--gold)}
-  .baio-assist .nw{font-size:9.5px;font-weight:800;background:#e0457b;color:#fff;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
   #baioTourMask{position:fixed;inset:0;z-index:99990;pointer-events:auto}
   #baioTourRing{position:fixed;z-index:99991;border-radius:14px;box-shadow:0 0 0 9999px rgba(5,12,9,.72),0 0 0 3px #e9c45a,0 0 22px 6px rgba(233,196,90,.7);transition:all .35s ease;pointer-events:none}
   #baioTourTip{position:fixed;z-index:99992;left:12px;right:12px;max-width:420px;margin:0 auto;background:#fffdf6;color:#14203a;border-radius:16px;padding:14px 14px 12px;box-shadow:0 14px 40px rgba(0,0,0,.4);font:500 14.5px/1.5 Inter,'Noto Sans Kannada','Noto Sans Devanagari',sans-serif;transition:top .35s ease}
@@ -43,15 +32,6 @@
   #baioTourTip .r button.p{background:linear-gradient(135deg,#e9c45a,#b8912a);color:#1a1406}
   #baioTourTip .r span{margin-right:auto;align-self:center;font:700 12px Inter;color:#8a8f99}`;
   document.head.appendChild(css);
-
-  function card(){
-    if (document.getElementById('baioAssist')) return;
-    const c = document.createElement('div'); c.className = 'baio-assist'; c.id = 'baioAssist';
-    c.innerHTML = `<div class="ow">🦉</div><div><b>${UI.title}<span class="nw">NEW</span></b><p>${UI.sub}</p><div class="bt"><a class="pri" href="assistant.html">${UI.open}</a><button type="button" id="baioTourGo">${UI.tour}</button></div></div>`;
-    const hero = document.querySelector('.hero');
-    if (hero) hero.after(c); else document.body.prepend(c);
-    c.querySelector('#baioTourGo').onclick = start;
-  }
 
   /* ---------- spotlight tour ---------- */
   let i = 0, mask, ring, tip, muted = false, steps = [];
@@ -91,6 +71,6 @@
     go(0);
   }
   window.BAIOTour = { start };
-  const boot = () => { card(); if (location.hash === '#baio-tour') setTimeout(start, 700); };
+  const boot = () => { if (location.hash === '#baio-tour') setTimeout(start, 700); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
