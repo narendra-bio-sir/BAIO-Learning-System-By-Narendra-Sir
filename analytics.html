@@ -938,7 +938,7 @@ window.addEventListener('afterprint', function(){
   .ws-cover .ws-sign-box{ flex:1; border-top:1px solid #000000; padding-top:6px; font-size:11.5px; text-align:center; color:#333333; }
 </style>
 <script>/* apply the saved theme before the first paint (the page script below does the same later); avoids a light/dark flash on refresh */(function(){try{if(localStorage.getItem('baio_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
-<link rel="stylesheet" href="analytics-skin.css?v=1">
+<link rel="stylesheet" href="analytics-skin.css?v=2">
 <script src="baio-theme.js?v=7"></script>
 </head>
 <body>
@@ -7170,11 +7170,11 @@ function pu2BioTopperList(scope){
    ================================================================ */
 function renderTopperCanvas(title, subtitle, rows, outOf){
   const dark = document.documentElement.getAttribute('data-theme')==='dark';
-  const bg = dark ? '#0B1B14' : '#F7F5EE';
-  const text = dark ? '#EAF3EE' : '#1E2A22';
-  const muted = dark ? '#9FC4B6' : '#5C6E63';
-  const gold = '#D4AF37';
-  const strongText = dark ? '#ffffff' : '#0B1B14';
+  const bg = dark ? '#120D2B' : '#F5F3FF';
+  const text = dark ? '#F1EEFF' : '#1E1B4B';
+  const muted = dark ? '#A9A3CF' : '#6B6890';
+  const gold = dark ? '#FFC93C' : '#5B2EE0';
+  const strongText = dark ? '#ffffff' : '#1E1B4B';
   const rowH = 46;
   const headerH = 156;
   const footerH = 56;
@@ -9959,11 +9959,11 @@ function downloadReportCardImage(){
   const ctx = canvas.getContext('2d');
   const W = canvas.width;
   const dark = document.documentElement.getAttribute('data-theme')==='dark';
-  const bg = dark ? '#0B1B14' : '#F7F5EE';
-  const text = dark ? '#EAF3EE' : '#1E2A22';
-  const muted = dark ? '#9FC4B6' : '#5C6E63';
-  const gold = '#D4AF37';
-  const strongText = dark ? '#ffffff' : '#0B1B14';
+  const bg = dark ? '#120D2B' : '#F5F3FF';
+  const text = dark ? '#F1EEFF' : '#1E1B4B';
+  const muted = dark ? '#A9A3CF' : '#6B6890';
+  const gold = dark ? '#FFC93C' : '#5B2EE0';
+  const strongText = dark ? '#ffffff' : '#1E1B4B';
 
   // Teacher's remark — word-wrapped AND justified (even left/right margins), shown in English,
   // Kannada, and Hindi. Defined and measured up front (measureText doesn't depend on the canvas's
@@ -10141,7 +10141,7 @@ function downloadReportCardImage(){
   // Teacher's remark box (comment/commentLines/boxH/boxX/boxW/boxPad already computed
   // above, before the canvas resize, since the box height needed to factor into it).
   ctx.textAlign='left';
-  ctx.fillStyle = 'rgba(212,175,55,0.08)';
+  ctx.fillStyle = 'rgba(124,77,255,0.10)';
   ctx.fillRect(boxX, y, boxW, boxH);
   ctx.fillStyle = gold; ctx.strokeStyle = gold; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(boxX, y); ctx.lineTo(boxX, y+boxH); ctx.stroke();
@@ -10280,14 +10280,15 @@ function shortAchievementRemark(student, cats){
   return student.name+', strong in '+best.label+' at '+best.pct+'% — bring that same focus to '+weakest.label+'.';
 }
 async function buildStudentAchievementCard(student, pu){
-  // Follows the app theme (same palettes as the report card image): dark green in dark mode,
-  // warm cream in light mode, with deeper gold/teal/red in light mode so text keeps its contrast.
+  try{ if(document.fonts && document.fonts.load) await Promise.all([document.fonts.load('bold 50px Poppins'), document.fonts.load('600 22px Poppins')]); }catch(e){}
+  // Follows the app theme in the new BAIO look: a purple header card, then deep purple (dark mode)
+  // or lavender (light mode) below, with deeper colours in light mode so text keeps its contrast.
   const dark = document.documentElement.getAttribute('data-theme')==='dark';
   const T = dark
-    ? {bg1:'#0B1B14', bg2:'#0F2419', gold:'#D4AF37', goldLine:'#D4AF37', ink:'#EAF3EE', inkDim:'#9FC4B6', name:'#EAF3EE',
-       good:'#2bb3a3', mid:'#D4AF37', warn:'#f0b429', bad:'#e0685f', tint:'rgba(212,175,55,0.08)', tintRow:'rgba(212,175,55,0.06)', plainRow:'rgba(255,255,255,0.03)', rule:'rgba(212,175,55,0.3)'}
-    : {bg1:'#F7F5EE', bg2:'#EFE9D8', gold:'#9A7614', goldLine:'#C9A227', ink:'#1E2A22', inkDim:'#5C6E63', name:'#0B1B14',
-       good:'#0F8F7A', mid:'#9A7614', warn:'#B7791F', bad:'#C0392B', tint:'rgba(212,175,55,0.14)', tintRow:'rgba(212,175,55,0.12)', plainRow:'rgba(11,27,20,0.05)', rule:'rgba(154,118,20,0.35)'};
+    ? {bg1:'#120D2B', bg2:'#1E1440', gold:'#FFC93C', goldLine:'#8A5CFF', ink:'#F1EEFF', inkDim:'#A9A3CF', name:'#FFFFFF',
+       good:'#3ED69A', mid:'#FFC93C', warn:'#FFB547', bad:'#FF6B6B', tint:'rgba(124,77,255,0.16)', tintRow:'rgba(124,77,255,0.13)', plainRow:'rgba(255,255,255,0.05)', rule:'rgba(164,123,255,0.35)'}
+    : {bg1:'#F5F3FF', bg2:'#EAE3FF', gold:'#5B2EE0', goldLine:'#A47BFF', ink:'#1E1B4B', inkDim:'#6B6890', name:'#1E1B4B',
+       good:'#14946B', mid:'#5B2EE0', warn:'#B7791F', bad:'#C0392B', tint:'rgba(124,77,255,0.10)', tintRow:'rgba(124,77,255,0.08)', plainRow:'rgba(30,27,75,0.05)', rule:'rgba(91,46,224,0.3)'};
   const navy = T.bg1, navy2 = T.bg2, gold = T.gold, ink = T.ink, inkDim = T.inkDim;
   const bandColorHex = {'Top 10%':T.good,'Top 25%':T.mid,'Top Half':T.warn,'Bottom Half':T.bad};
   const readinessColorHex = {'Strong':T.good,'Competitive':T.mid,'Needs Work':T.warn,'High Risk':T.bad};
@@ -10324,18 +10325,25 @@ async function buildStudentAchievementCard(student, pu){
   grad.addColorStop(0, navy); grad.addColorStop(1, navy2);
   ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
 
-  ctx.textAlign='center';
-  ctx.fillStyle = gold; ctx.font = 'bold 30px Arial';
-  ctx.fillText('BAIO LEARNING SYSTEM', W/2, 90);
-  ctx.fillStyle = inkDim; ctx.font = 'italic 20px Arial';
-  ctx.fillText('Learn · Analyse · Improve · Achieve', W/2, 124);
-  ctx.strokeStyle = T.goldLine; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(120,152); ctx.lineTo(W-120,152); ctx.stroke();
+  // purple header card, like the hero card at the top of the app
+  const hg = ctx.createLinearGradient(60,40,W-60,310);
+  hg.addColorStop(0,'#4A1FD1'); hg.addColorStop(0.5,'#6E3BF0'); hg.addColorStop(1,'#9B6BFF');
+  ctx.fillStyle = hg; roundRectPath(ctx, 60, 40, W-120, 270, 36); ctx.fill();
+  const glow = ctx.createRadialGradient(W-170, 90, 0, W-170, 90, 260);
+  glow.addColorStop(0,'rgba(255,120,200,0.45)'); glow.addColorStop(1,'rgba(255,120,200,0)');
+  ctx.save(); roundRectPath(ctx, 60, 40, W-120, 270, 36); ctx.clip(); ctx.fillStyle = glow; ctx.fillRect(60,40,W-120,270); ctx.restore();
 
-  ctx.fillStyle = T.name; ctx.font = 'bold 52px Georgia, serif';
-  ctx.fillText(student.name, W/2, 240);
-  ctx.fillStyle = inkDim; ctx.font = '22px Arial';
-  ctx.fillText((pu===2?'2nd':'1st')+' PUC Science · Section: '+sectionLabel(student), W/2, 278);
+  ctx.textAlign='center';
+  ctx.fillStyle = 'rgba(255,255,255,0.2)'; roundRectPath(ctx, W/2-170, 70, 340, 40, 20); ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 20px Poppins, Arial';
+  ctx.fillText('BAIO LEARNING SYSTEM', W/2, 97);
+  ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = 'italic 18px Poppins, Arial';
+  ctx.fillText('Learn · Analyse · Improve · Achieve', W/2, 142);
+
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 50px Poppins, Arial';
+  ctx.fillText(student.name, W/2, 222);
+  ctx.fillStyle = '#FFE27A'; ctx.font = '600 22px Poppins, Arial';
+  ctx.fillText((pu===2?'2nd':'1st')+' PUC Science · Section: '+sectionLabel(student), W/2, 268);
 
   let cy = headerH;
   if(trend){
@@ -10598,11 +10606,11 @@ function wrapCanvasLines(ctx, text, maxWidth){
 }
 function renderConclusionCanvas(data){
   const dark = document.documentElement.getAttribute('data-theme')==='dark';
-  const bg = dark ? '#0B1B14' : '#F7F5EE';
-  const text = dark ? '#EAF3EE' : '#1E2A22';
-  const muted = dark ? '#9FC4B6' : '#5C6E63';
-  const gold = '#D4AF37';
-  const strongText = dark ? '#ffffff' : '#0B1B14';
+  const bg = dark ? '#120D2B' : '#F5F3FF';
+  const text = dark ? '#F1EEFF' : '#1E1B4B';
+  const muted = dark ? '#A9A3CF' : '#6B6890';
+  const gold = dark ? '#FFC93C' : '#5B2EE0';
+  const strongText = dark ? '#ffffff' : '#1E1B4B';
   const green = '#1F9D6C';
   const red = '#e0685f';
   const W = 800;
