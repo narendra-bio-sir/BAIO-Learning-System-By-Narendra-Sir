@@ -32,9 +32,16 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
 .wr .n{font:800 15px 'Space Grotesk',sans-serif;color:var(--gold);text-align:right}
 .wr small{grid-column:2/4;font-size:11.5px;color:var(--ink-dim);line-height:1.4}
 .wr small em{font-style:normal;font-weight:700;color:var(--ink)}
-.bar{grid-column:2/4;height:6px;border-radius:99px;background:var(--off);overflow:hidden;display:flex}
-.bar i{display:block;height:100%}
-.bar .bn{background:var(--teal)}.bar .bk{background:var(--gold)}
+
+:root{--cn:#2EE6C5;--ck:#FF9F43}
+[data-theme="light"]{--cn:#0F8F7A;--ck:#D9640A}
+.wb{grid-column:2/4;display:grid;grid-template-columns:38px 1fr 46px;gap:5px 8px;align-items:center;margin:4px 0 2px}
+.wb .x{font:800 10.5px Inter,sans-serif;letter-spacing:.04em}
+.wb .ne{color:var(--cn)}.wb .ke{color:var(--ck)}
+.wb .t{height:9px;border-radius:99px;background:var(--off);overflow:hidden}
+.wb .t i{display:block;height:100%;border-radius:99px}
+.wb .t i.ne{background:var(--cn)}.wb .t i.ke{background:var(--ck)}
+.wb .v{font:800 12px 'Space Grotesk',sans-serif;text-align:right;white-space:nowrap}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:11.5px;color:var(--ink-dim)}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 .st{color:#F5A623;letter-spacing:1px;font-size:12px;white-space:nowrap}
@@ -144,8 +151,8 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
     <div class="tiles" id="tiles"></div>
     <a class="lk bk" href="pyq-analysis-book.html"><img src="prep-books-assets/pyq-analysis/cover.jpg" alt="" width="44" height="62"><span><b>Get it as a PDF · ₹100</b><br>All 13 chapters in one 164-page e-book with answers, to study offline and print. Sent on WhatsApp.</span>→</a>
     <h3 class="sh">Chapter weightage</h3>
-    <p class="sd">Sorted by how much each chapter is worth in a paper. Tap a chapter for its topic-by-topic analysis and questions.</p>
-    <div class="lg"><span><i style="background:var(--teal)"></i>NEET questions</span><span><i style="background:var(--gold)"></i>KCET questions</span></div>
+    <p class="sd">Sorted by how many questions each chapter gets in a paper. Each bar shows the average for one exam. Tap a chapter for its topic-by-topic analysis and questions.</p>
+    <div class="lg"><span><i style="background:var(--cn)"></i>NEET · questions a paper</span><span><i style="background:var(--ck)"></i>KCET · questions a paper</span><span>Number on the right = total questions, all years</span></div>
     <div class="wt" id="wt"></div>
     <h3 class="sh">Most asked NCERT topics</h3>
     <p class="sd">The 15 topics with the most questions across all 24 papers.</p>
@@ -194,12 +201,13 @@ function renderHome(){
   const tot = A.ch.reduce((s, c) => s + c.n, 0), nt = A.ch.reduce((s, c) => s + c.s.length, 0);
   $('#tiles').innerHTML = [[tot, 'questions'], [24, 'papers · NEET + KCET'], [13, 'chapters'], [nt, 'NCERT topics asked']].map(t => '<div class="tile"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>').join('');
   const rows = A.ch.slice().sort((a, b) => (b.nm + b.ka) - (a.nm + a.ka));
-  const mx = Math.max(...A.ch.map(c => c.n));
+  const mq = Math.max(...A.ch.map(c => Math.max(c.na, c.ka)));
   $('#wt').innerHTML = rows.map(c => {
-    const ne = c.s.reduce((s, t) => s + t[5], 0), kc = c.s.reduce((s, t) => s + t[6], 0);
     return '<a class="wr" href="#' + c.k + '"><span class="no">' + c.c + '</span><b>' + esc(c.t) + '</b><span class="n">' + c.n + '</span>'
-      + '<span class="bar" aria-hidden="true"><i class="bn" style="width:' + (ne / mx * 100).toFixed(1) + '%"></i><i class="bk" style="width:' + (kc / mx * 100).toFixed(1) + '%"></i></span>'
-      + '<small>NEET <em>~' + c.na + ' Qs (' + Math.round(c.nm) + ' marks)</em> a paper · KCET <em>~' + c.ka + ' Qs</em> a paper · top: ' + esc(c.top.join(', ')) + '</small></a>';
+      + '<span class="wb" aria-label="NEET about ' + c.na + ' questions a paper, KCET about ' + c.ka + ' questions a paper">'
+      + '<span class="x ne">NEET</span><span class="t"><i class="ne" style="width:' + (c.na / mq * 100).toFixed(1) + '%"></i></span><span class="v ne">' + c.na + ' Qs</span>'
+      + '<span class="x ke">KCET</span><span class="t"><i class="ke" style="width:' + (c.ka / mq * 100).toFixed(1) + '%"></i></span><span class="v ke">' + c.ka + ' Qs</span></span>'
+      + '<small>Questions a paper, on average · NEET <em>' + Math.round(c.nm) + ' marks</em> · top: ' + esc(c.top.join(', ')) + '</small></a>';
   }).join('');
   const all = []; A.ch.forEach(c => c.s.forEach(t => all.push([c, t])));
   all.sort((a, b) => b[1][8].length - a[1][8].length || b[1][7].length - a[1][7].length);
