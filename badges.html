@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B1B14">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Badges &amp; Rewards · BAIO Learning System</title>
+<meta name="description" content="Earn BAIO badges in every Biology chapter: Streak Scholar, Concept Crusher, BAIO Mastermind and Handwritten Notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games/game.css?v=1">
+<style>
+:root{--off:rgba(255,255,255,.08);--b1:#FF7A45;--b2:#FF4F8B;--b3:#FFC233;--b4:#A98BFF}
+[data-theme="light"]{--off:rgba(30,42,34,.09);--b1:#E0561C;--b2:#D62A6B;--b3:#B98500;--b4:#6C4CE0}
+body{font-family:Inter,sans-serif}
+.lang-switcher{display:none}
+.tro{margin-top:14px;padding:18px;border-radius:22px;color:#fff;background:radial-gradient(circle at 88% 10%,rgba(255,214,102,.45),transparent 50%),linear-gradient(135deg,#6C4CE0,#3A2399);display:flex;align-items:center;gap:16px}
+.tro .cup{font-size:52px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.tro b{display:block;font:800 30px/1 'Space Grotesk',sans-serif}
+.tro b small{font-size:16px;opacity:.75}
+.tro span{display:block;font-size:12.5px;opacity:.9;margin-top:4px;line-height:1.45}
+.tro .pg{height:8px;border-radius:99px;background:rgba(255,255,255,.2);margin-top:10px;overflow:hidden}
+.tro .pg i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFE08A,#FFC233)}
+h3.sh{font:700 17px 'Space Grotesk',sans-serif;color:var(--ink);margin:24px 0 4px}
+p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.how div{padding:12px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.how .md{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:#fff;background:var(--c);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.how b{display:block;font:700 13.5px 'Space Grotesk',sans-serif;margin-top:8px}
+.how small{display:block;font-size:11.5px;line-height:1.45;color:var(--ink-dim);margin-top:3px}
+.seg{display:flex;gap:6px;margin-top:12px;padding:4px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.seg button{flex:1;font:700 13px Inter,sans-serif;padding:9px 6px;border-radius:10px;border:0;background:transparent;color:var(--ink-dim);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.bl{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.bc{padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.bc .hd{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.bc .hd .em{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--panel2)}
+.bc .hd small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.bc .hd b{display:block;font:700 14.5px/1.25 'Space Grotesk',sans-serif;margin-top:2px}
+.bc .hd .ct{margin-left:auto;font:800 12px Inter,sans-serif;padding:4px 10px;border-radius:99px;background:var(--panel2);color:var(--ink-dim);white-space:nowrap}
+.bc .hd .ct.all{background:linear-gradient(135deg,#FFE08A,#FFC233);color:#3A2600}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.bd{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:var(--panel2);border:1px solid transparent}
+.bd .md{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:var(--off);filter:grayscale(1);opacity:.6}
+.bd.on{border-color:var(--c);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,transparent),var(--panel2))}
+.bd.on .md{background:var(--c);filter:none;opacity:1;box-shadow:0 3px 10px color-mix(in srgb,var(--c) 45%,transparent)}
+.bd .tx{min-width:0;flex:1}
+.bd b{display:block;font:700 12px/1.2 'Space Grotesk',sans-serif;color:var(--ink)}
+.bd small{display:block;font-size:10.5px;color:var(--ink-dim);margin-top:2px}
+.bd.on small{color:var(--c);font-weight:700}
+.bd .pg{display:block;height:5px;border-radius:99px;background:var(--off);margin-top:5px;overflow:hidden}
+.bd .pg i{display:block;height:100%;border-radius:99px;background:var(--c)}
+@media(max-width:360px){.bg,.how{grid-template-columns:1fr}}
+.empty{margin-top:14px;padding:24px 18px;border-radius:18px;text-align:center;background:var(--panel);border:1px dashed var(--line)}
+.empty .big{font-size:40px;margin:0}
+.empty b{display:block;font:700 17px 'Space Grotesk',sans-serif;margin-top:6px}
+.empty p{font-size:13px;color:var(--ink-dim);line-height:1.55;margin:6px 0 14px}
+.lk{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.lk .e{font-size:26px}.lk b{display:block;font:700 15px 'Space Grotesk',sans-serif}.lk small{font-size:12px;color:var(--ink-dim)}.lk .ar{margin-left:auto;font-size:18px;color:var(--teal)}
+footer{margin-top:28px;text-align:center;font-size:12px;color:var(--ink-dim)}
+</style>
+<script src="baio-theme.js?v=4"></script>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow">BAIO Learning System · Rewards</div>
+    <h1>🏆 Badges &amp; <span class="accent">Rewards</span></h1>
+    <p>Every chapter has four badges to win. Study a little every day and score well in the quizzes to collect them all.</p>
+  </section>
+  <div id="main"></div>
+  <h3 class="sh">How to earn them</h3>
+  <p class="sd">The same four badges in every chapter.</p>
+  <div class="how" id="how"></div>
+  <a class="lk" href="my-progress.html"><span class="e">📈</span><span><b>My Progress</b><small>Sessions, average scores and the last 7 days</small></span><span class="ar">→</span></a>
+  <footer>Narendra Sir · Biology Lecturer · BAIO Learning System</footer>
+</div>
+<script src="games/common.js?v=4"></script>
+<script src="baio-chapters.js?v=1"></script>
+<script>
+GZ.nav();
+(function(){
+  var CH = (window.BAIO_CHAPTERS || []).filter(function(c){ return !c.soon; }), P = window.BAIO_PROG;
+  var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var B = [
+    ['streak', '🔥', 'Streak Scholar', '--b1', 'Study this chapter 7 days in a row.', function(x){ return x.n + '/7 days'; }],
+    ['crusher', '🎯', 'Concept Crusher', '--b2', 'Score 90% or more in the topic quiz of 3 topics.', function(x){ return x.n + '/3 topics at 90%+'; }],
+    ['mastermind', '👑', 'BAIO Mastermind', '--b3', 'Score above 85% in the quiz of every topic.', function(x){ return x.n + '/' + x.of + ' topics mastered'; }],
+    ['notes', '📜', 'Handwritten Notes', '--b4', 'Unlock Narendra Sir’s handwritten notes for the chapter.', function(x){ return x.n ? 'Unlocked' : 'Locked'; }]
+  ];
+  document.getElementById('how').innerHTML = B.map(function(b){ return '<div><span class="md" style="--c:var(' + b[3] + ')">' + b[1] + '</span><b>' + b[2] + '</b><small>' + b[4] + '</small></div>'; }).join('');
+  var rows = CH.map(function(c){ var x = P.badges(c); x.c = c; x.won = B.filter(function(b){ return x[b[0]].earned; }).length; return x; });
+  var on = rows.filter(function(r){ return r.active; });
+  var main = document.getElementById('main');
+  if(!on.length){
+    main.innerHTML = '<div class="empty"><p class="big">🏅</p><b>Your badge shelf is empty</b><p>Open a chapter and take a topic quiz. Your badges for that chapter will appear here.</p><a class="btn primary" href="index.html#catalogSections">📚 Choose a chapter</a></div>';
+    return;
+  }
+  var won = on.reduce(function(s, r){ return s + r.won; }, 0), tot = on.length * B.length;
+  var h = '<div class="tro"><span class="cup">🏆</span><span style="flex:1"><b>' + won + ' <small>of ' + tot + '</small></b><span>badges earned in the ' + on.length + ' chapter' + (on.length > 1 ? 's' : '') + ' you have started</span><span class="pg"><i style="width:' + (won / tot * 100).toFixed(1) + '%"></i></span></span></div>';
+  h += '<h3 class="sh">Your chapters</h3><p class="sd">Coloured badges are won. The bar shows how close you are to the next one.</p>'
+    + '<div class="seg" role="group" aria-label="Class"><button type="button" data-f="" aria-pressed="true">All</button><button type="button" data-f="PUC-1" aria-pressed="false">I PUC</button><button type="button" data-f="PUC-2" aria-pressed="false">II PUC</button></div><div class="bl" id="bl"></div>';
+  main.innerHTML = h;
+  function draw(f){
+    var list = on.filter(function(r){ return !f || r.c.puc === f; }).sort(function(a, b){ return b.won - a.won; });
+    document.getElementById('bl').innerHTML = list.map(function(r){
+      var c = r.c;
+      return '<div class="bc"><a class="hd" href="' + esc(c.href) + '"><span class="em">' + esc(c.icon || '📘') + '</span><span><small>' + (c.puc === 'PUC-1' ? 'I PUC' : 'II PUC') + ' · ' + esc(c.num) + '</small><b>' + esc(c.title) + '</b></span>'
+        + '<span class="ct' + (r.won === B.length ? ' all' : '') + '">' + r.won + '/' + B.length + (r.won === B.length ? ' 🎉' : '') + '</span></a><div class="bg">'
+        + B.map(function(b){ var x = r[b[0]];
+            return '<div class="bd' + (x.earned ? ' on' : '') + '" style="--c:var(' + b[3] + ')"><span class="md">' + b[1] + '</span><span class="tx"><b>' + b[2] + '</b><small>' + (x.earned ? '✓ Earned' : b[5](x)) + '</small>'
+              + (x.earned ? '' : '<span class="pg"><i style="width:' + (x.of ? x.n / x.of * 100 : 0).toFixed(0) + '%"></i></span>') + '</span></div>';
+          }).join('') + '</div></div>';
+    }).join('') || '<p class="sd" style="margin-top:6px">No chapters started in this class yet.</p>';
+  }
+  var seg = main.querySelector('.seg');
+  seg.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    seg.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    draw(b.getAttribute('data-f'));
+  });
+  draw('');
+})();
+</script>
+</body>
+</html>

@@ -801,6 +801,9 @@ body{background:var(--bh-bg);}
 .bh-sol .cv.s2{left:4px;top:4px;transform:rotate(-6deg);z-index:2}
 .bh-sol .cv.s1{left:38px;top:84px;transform:rotate(5deg);z-index:1}
 .bh-sol .btns{position:relative;z-index:3}
+/* buttons sit under the two covers, never on top of them */
+.bh-book.bh-sol{min-height:300px;padding-bottom:76px}
+.bh-book.bh-sol .btns{position:absolute;left:16px;right:16px;bottom:16px;margin:0}
 .bh-sol.f1 .cv.s2{z-index:1}.bh-sol.f1 .cv.s1{z-index:2}
 .bh-sol .cv{box-shadow:-5px 9px 0 -2px #9fd8c6,0 12px 22px rgba(10,74,63,.3)}
 :root:not([data-theme="light"]) .bh-sol{background:radial-gradient(circle at 92% 8%,rgba(255,201,60,.2),transparent 52%),linear-gradient(135deg,#0B3B33,#0E5A4D);border:1px solid rgba(46,230,197,.28);color:#E8FFF8}
@@ -1062,6 +1065,7 @@ body{padding-bottom:96px;}
 </style>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "YOUR_CLOUDFLARE_TOKEN_HERE"}'></script>
 <script src="baio-theme.js?v=4"></script>
+<script src="baio-chapters.js?v=1"></script>
 </head>
 <body>
 <!-- fixed bottom bar and help button come first so they paint with the page, not after it -->
@@ -1130,6 +1134,8 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     <div class="bh-chips">
       <a class="bh-chip bh-gm" href="guru-mantra.html" id="bhGmChip" aria-label="BAIO Guru Mantra, special: Narendra Sir's daily mantra"><i>🪔</i><span>BAIO Guru Mantra</span><em class="sp">SPECIAL</em></a>
       <button type="button" class="bh-chip" id="bhThemeChip" aria-haspopup="dialog" aria-controls="bhThemeSheet"><i style="background:#EDE6FF">🎨</i><span>BAIO Theme</span><em class="nw">NEW</em></button>
+      <a class="bh-chip" href="my-progress.html" id="bhProgChip"><i style="background:#DFF3FF">📈</i><span>My Progress</span><em class="nw">NEW</em></a>
+      <a class="bh-chip" href="badges.html" id="bhBadgeChip"><i style="background:#FFF1C9">🏆</i><span>Badges &amp; Rewards</span><em class="nw">NEW</em></a>
       <a class="bh-chip" href="store.html" id="bhStoreChip"><i style="background:#FFE0EC">🛍️</i><span>BAIO Store</span><em class="nw">NEW</em></a>
       <a class="bh-chip" href="model-paper-solutions.html" id="bhSolChip"><i style="background:#D9F7EE">📗</i><span>Model Paper Solutions ₹25</span><em class="nw">NEW</em></a>
       <a class="bh-chip" href="biology-prep-books.html" id="bhBookChip"><i style="background:#FFE3C2">📕</i><span>Board Exam Scorer ₹50</span><em class="nw">NEW</em></a>
@@ -1735,11 +1741,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     </div>
   </div>
 
-  <div class="progress-strip" id="progressStrip"></div>
-
-  <div id="badgesSections"></div>
-
-  <div id="catalogSections"></div>
+  <div id="catalogSections" hidden></div>
 
   <footer>
     <div class="footer-tagline">Empowering future doctors. Crafted for PU BIOLOGY &amp; NEET Aspirants.</div>
@@ -2008,40 +2010,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     .catch(() => { /* announcements-index.json not uploaded yet, or fetch blocked \u2014 skip popup silently */ });
 })();
 
-const CHAPTERS = [
-  { num: 'Chapter 1', title: 'The Living World', href: 'pu1-ch1.html', icon: '🌍', desc: 'What is life, taxonomy, systematics & the hierarchy of classification.', progressKey: 'pu1ch1_livingworld_progress_v1', hwKey: 'pu1ch1_hw_unlock', topicCount: 8, puc: 'PUC-1' },
-  { num: 'Chapter 2', title: 'Biological Classification', href: 'ch2/', icon: '🌳', desc: 'Five Kingdom system, taxonomy, viruses, viroids & lichens.', progressKey: 'ch2_bioclass_progress_v1', hwKey: 'ch2_hw_unlock', topicCount: 8, puc: 'PUC-1', live: true },
-  { num: 'Chapter 3', title: 'Plant Kingdom', href: 'ch3/', icon: '🌿', desc: 'Algae, Bryophytes, Pteridophytes, Gymnosperms & Angiosperms.', progressKey: 'ch3_plantkingdom_progress_v1', hwKey: 'ch3_hw_unlock', topicCount: 8, puc: 'PUC-1', live: true },
-  { num: 'Chapter 4', title: 'Animal Kingdom', href: 'pu1-ch4.html', icon: '🐾', desc: 'Animal classification, phyla & the criteria used to organise them.', progressKey: 'pu1ch4_animalkingdom_progress_v1', hwKey: 'pu1ch4_hw_unlock', topicCount: 22, puc: 'PUC-1', live: true },
-  { num: 'Chapter 5', title: 'Morphology of Flowering Plants', href: 'pu1-ch5.html', icon: '🌸', desc: 'Root, stem, leaf, inflorescence, flower, fruit & seed morphology.', progressKey: 'pu1ch5_morphology_progress_v1', hwKey: 'pu1ch5_hw_unlock', topicCount: 8, puc: 'PUC-1', live: true },
-  { num: 'Chapter 6', title: 'Anatomy of Flowering Plants', href: 'pu1-ch6.html', icon: '🔬', desc: 'Internal tissue systems & anatomy of roots, stems & leaves.', progressKey: 'pu1ch6_anatomy_progress_v1', hwKey: 'pu1ch6_hw_unlock', topicCount: 8, puc: 'PUC-1', live: true },
-  { num: 'Chapter 7', title: 'Structural Organisation in Animals', href: 'pu1-ch7.html', icon: '🐛', desc: 'Animal tissues & organ-level organisation, using the frog as a model.', progressKey: 'pu1ch7_animalorg_progress_v1', hwKey: 'pu1ch7_hw_unlock', topicCount: 8, puc: 'PUC-1' },
-  { num: 'Chapter 8', title: 'Cell: The Unit of Life', href: 'pu1-ch8.html', icon: '🧫', desc: 'Cell theory, prokaryotic vs eukaryotic cells & cell organelles.', progressKey: 'pu1ch8_cell_progress_v1', hwKey: 'pu1ch8_hw_unlock', topicCount: 8, puc: 'PUC-1', live: true },
-  { num: 'Chapter 9', title: 'Biomolecules', href: 'pu1-ch9.html', icon: '🧪', desc: 'Carbohydrates, proteins, lipids, nucleic acids & enzymes.', progressKey: 'pu1ch9_biomolecules_progress_v1', hwKey: 'pu1ch9_hw_unlock', topicCount: 8, puc: 'PUC-1', live: true },
-  { num: 'Chapter 10', title: 'Cell Cycle and Cell Division', href: 'pu1-ch10.html', icon: '🔄', desc: 'Cell cycle phases, mitosis & meiosis.', progressKey: 'pu1ch10_cellcycle_progress_v1', hwKey: 'pu1ch10_hw_unlock', topicCount: 8, puc: 'PUC-1', live: true },
-  { num: 'Chapter 11', title: 'Photosynthesis in Higher Plants', href: 'pu1-ch11.html', icon: '☀️', desc: 'Light & dark reactions, C3/C4 pathways & photorespiration.', progressKey: 'pu1ch11_photosynthesis_progress_v1', hwKey: 'pu1ch11_hw_unlock', topicCount: 9, puc: 'PUC-1', live: true },
-  { num: 'Chapter 12', title: 'Respiration in Plants', href: 'pu1-ch12.html', icon: '🍃', desc: 'Glycolysis, fermentation, Krebs cycle & electron transport.', progressKey: 'pu1ch12_respiration_progress_v1', hwKey: 'pu1ch12_hw_unlock', topicCount: 8, puc: 'PUC-1', live: true },
-  { num: 'Chapter 13', title: 'Plant Growth and Development', href: 'pu1-ch13.html', icon: '🌱', desc: 'Growth, phases & growth rates, differentiation and the five plant hormones.', progressKey: 'pu1ch13_growth_progress_v1', hwKey: 'pu1ch13_hw_unlock', topicCount: 8, puc: 'PUC-1', live: true },
-  { num: 'Chapter 14', title: 'Breathing and Exchange of Gases', href: 'pu1-ch14.html', icon: '🫁', desc: 'Respiratory organs, mechanism of breathing & gas transport.', progressKey: 'pu1ch14_breathing_progress_v1', hwKey: 'pu1ch14_hw_unlock', topicCount: 8, puc: 'PUC-1' },
-  { num: 'Chapter 15', title: 'Body Fluids and Circulation', href: 'pu1-ch15.html', icon: '❤️', desc: 'Blood, lymph, the heart & the cardiac cycle.', progressKey: 'pu1ch15_circulation_progress_v1', hwKey: 'pu1ch15_hw_unlock', topicCount: 8, puc: 'PUC-1' },
-  { num: 'Chapter 16', title: 'Excretory Products and their Elimination', href: 'pu1-ch16.html', icon: '💧', desc: 'Kidney structure, urine formation & osmoregulation.', progressKey: 'pu1ch16_excretion_progress_v1', hwKey: 'pu1ch16_hw_unlock', topicCount: 8, puc: 'PUC-1' },
-  { num: 'Chapter 17', title: 'Locomotion and Movement', href: 'pu1-ch17.html', icon: '🦴', desc: 'Muscles, the skeletal system & types of movement.', progressKey: 'pu1ch17_locomotion_progress_v1', hwKey: 'pu1ch17_hw_unlock', topicCount: 8, puc: 'PUC-1' },
-  { num: 'Chapter 18', title: 'Neural Control and Coordination', href: 'pu1-ch18.html', icon: '🧠', desc: 'Neurons, the nervous system & the reflex arc.', progressKey: 'pu1ch18_neural_progress_v1', hwKey: 'pu1ch18_hw_unlock', topicCount: 8, puc: 'PUC-1' },
-  { num: 'Chapter 19', title: 'Chemical Coordination and Integration', href: 'pu1-ch19.html', icon: '⚗️', desc: 'Endocrine glands, hormones & their mechanism of action.', progressKey: 'pu1ch19_hormones_progress_v1', hwKey: 'pu1ch19_hw_unlock', topicCount: 8, puc: 'PUC-1' },
-  { num: 'Chapter 1', title: 'Sexual Reproduction in Flowering Plants', href: 'pu2-ch1.html', icon: '🌸', desc: 'Flower structure, pollination, fertilisation & seed formation.', progressKey: 'pu2ch1_plantrepro_progress_v1', hwKey: 'pu2ch1_hw_unlock', topicCount: 8, puc: 'PUC-2', live: true },
-  { num: 'Chapter 2', title: 'Human Reproduction', href: 'pu2-ch2.html', icon: '👶', desc: 'Male & female reproductive systems, gametogenesis & the menstrual cycle.', progressKey: 'pu2ch2_humanrepro_progress_v1', hwKey: 'pu2ch2_hw_unlock', topicCount: 6, puc: 'PUC-2', live: true },
-  { num: 'Chapter 3', title: 'Reproductive Health', href: 'pu2-ch3.html', icon: '🏥', desc: 'Reproductive health, birth control, STIs & infertility.', progressKey: 'pu2ch3_reprohealth_progress_v1', hwKey: 'pu2ch3_hw_unlock', topicCount: 8, puc: 'PUC-2', live: true },
-  { num: 'Chapter 4', title: 'Principles of Inheritance and Variation', href: 'pu2-ch4.html', icon: '🧬', desc: 'Mendelian inheritance, chromosomal theory & genetic disorders.', progressKey: 'pu2ch4_inheritance_progress_v1', hwKey: 'pu2ch4_hw_unlock', topicCount: 8, puc: 'PUC-2', live: true },
-  { num: 'Chapter 5', title: 'Molecular Basis of Inheritance', href: 'pu2-ch5.html', icon: '🔬', desc: 'DNA structure, replication, transcription & translation.', progressKey: 'pu2ch5_molecinherit_progress_v1', hwKey: 'pu2ch5_hw_unlock', topicCount: 8, puc: 'PUC-2', live: true },
-  { num: 'Chapter 6', title: 'Evolution', href: 'pu2-ch6.html', icon: '🐒', desc: 'Origin of life, evidence for evolution & mechanisms of natural selection.', progressKey: 'pu2ch6_evolution_progress_v1', hwKey: 'pu2ch6_hw_unlock', topicCount: 8, puc: 'PUC-2', live: true },
-  { num: 'Chapter 7', title: 'Human Health and Disease', href: 'pu2-ch7.html', icon: '🦠', desc: 'Common diseases, immunity, AIDS, cancer & substance abuse.', progressKey: 'pu2ch7_healthdisease_progress_v1', hwKey: 'pu2ch7_hw_unlock', topicCount: 8, puc: 'PUC-2', live: true },
-  { num: 'Chapter 8', title: 'Microbes in Human Welfare', href: 'pu2-ch8.html', icon: '🧫', desc: 'Fermented foods, antibiotics, sewage treatment & biogas.', progressKey: 'pu2ch8_microbeswelfare_progress_v1', hwKey: 'pu2ch8_hw_unlock', topicCount: 6, puc: 'PUC-2', live: true },
-  { num: 'Chapter 9', title: 'Biotechnology: Principles and Processes', href: 'ch9/', icon: '🧬', desc: 'Recombinant DNA technology, PCR, vectors, bioreactors.', progressKey: 'ch9_biotech_progress_v1', hwKey: 'ch9_hw_unlock', topicCount: 8, puc: 'PUC-2', live: true },
-  { num: 'Chapter 10', title: 'Biotechnology and its Applications', href: 'pu2-ch10.html', icon: '💉', desc: 'GM crops, Bt cotton, gene therapy & transgenic animals.', progressKey: 'pu2ch10_biotechapps_progress_v1', hwKey: 'pu2ch10_hw_unlock', topicCount: 6, puc: 'PUC-2', live: true },
-  { num: 'Chapter 11', title: 'Organisms and Populations', href: 'pu2-ch11.html', icon: '🦁', desc: 'Populations, species interactions & adaptations to habitats.', progressKey: 'pu2ch11_organisms_progress_v1', hwKey: 'pu2ch11_hw_unlock', topicCount: 6, puc: 'PUC-2', live: true },
-  { num: 'Chapter 12', title: 'Ecosystem', href: 'pu2-ch12.html', icon: '🌳', desc: 'Energy flow, food chains, nutrient cycling & ecological pyramids.', progressKey: 'pu2ch12_ecosystem_progress_v1', hwKey: 'pu2ch12_hw_unlock', topicCount: 5, puc: 'PUC-2', live: true },
-  { num: 'Chapter 13', title: 'Biodiversity and Conservation', href: 'pu2-ch13.html', icon: '🦋', desc: 'Biodiversity patterns, loss & conservation strategies.', progressKey: 'pu2ch13_biodiversity_progress_v1', hwKey: 'pu2ch13_hw_unlock', topicCount: 6, puc: 'PUC-2', live: true }
-];
+const CHAPTERS = window.BAIO_CHAPTERS || [];
 
 /* ---- Chapter jump menu: two icon buttons (PU-I / PU-II) that list only the
    live chapters for that PU level, so students can jump straight to a chapter
@@ -2146,53 +2115,7 @@ function getTopicMasteryFromLog(log){
   });
   return mastery;
 }
-function computeChapterBadges(ch){
-  const log = getRawLog(ch.progressKey);
-  const streak = getStreakDaysFromLog(log);
-  const mastery = getTopicMasteryFromLog(log);
-  const masteryVals = Object.values(mastery);
-  const above90 = masteryVals.filter(p => p >= 90).length;
-  const masteredCount = masteryVals.filter(p => p > 85).length;
-  const topicCount = ch.topicCount || 8;
-  let hwUnlocked = false;
-  try{
-    const hw = ch.hwKey ? JSON.parse(localStorage.getItem(ch.hwKey) || 'null') : null;
-    hwUnlocked = !!(hw && hw.unlocked);
-  }catch(e){}
-  return {
-    hasActivity: log.length > 0,
-    streak: { earned: streak >= 7, label: streak + '/7 day streak' },
-    crusher: { earned: above90 >= 3, label: above90 + '/3 topics 90%+' },
-    mastermind: { earned: topicCount > 0 && masteredCount >= topicCount, label: masteredCount + '/' + topicCount + ' mastered' },
-    notes: { earned: hwUnlocked, label: hwUnlocked ? 'Unlocked' : 'Locked' }
-  };
-}
-
-const badgesSectionsEl = document.getElementById('badgesSections');
-const realChapters = CHAPTERS.filter(ch => !ch.soon);
-const anyBadgeActivity = realChapters.some(ch => getRawLog(ch.progressKey).length > 0);
-if(anyBadgeActivity){
-  const label = document.createElement('div');
-  label.className = 'section-label';
-  label.textContent = '\uD83C\uDFC6 Badges & Rewards';
-  badgesSectionsEl.appendChild(label);
-
-  realChapters.forEach(ch => {
-    const badges = computeChapterBadges(ch);
-    if(!badges.hasActivity) return;
-    const card = document.createElement('div');
-    card.className = 'badges-chapter-card';
-    card.innerHTML = `
-      <div class="bc-head"><span class="bc-icon">${ch.icon || '\uD83D\uDCD8'}</span> ${ch.num}: ${ch.title}</div>
-      <div class="badge-chip-row">
-        <span class="badge-chip${badges.streak.earned ? ' earned' : ''}"><span class="bicon">\uD83D\uDD25</span> Streak Scholar &middot; ${badges.streak.label}</span>
-        <span class="badge-chip${badges.crusher.earned ? ' earned' : ''}"><span class="bicon">\uD83C\uDFAF</span> Concept Crusher &middot; ${badges.crusher.label}</span>
-        <span class="badge-chip${badges.mastermind.earned ? ' earned' : ''}"><span class="bicon">\uD83D\uDC51</span> BAIO Mastermind &middot; ${badges.mastermind.label}</span>
-        <span class="badge-chip${badges.notes.earned ? ' earned' : ''}"><span class="bicon">\uD83D\uDCDC</span> Handwritten Notes &middot; ${badges.notes.label}</span>
-      </div>`;
-    badgesSectionsEl.appendChild(card);
-  });
-}
+/* Badges & Rewards moved to badges.html (More tools). */
 
 /* A short line from Narendra Sir, rotated once per calendar day so it stays
    stable through repeat visits but changes daily rather than every reload. */
@@ -3283,70 +3206,13 @@ function checkStreakMilestone(streakDays){
   }catch(e){}
 }
 
-const catalogSectionsEl = document.getElementById('catalogSections');
+/* Chapter list, progress at a glance and badges now live in the My Classes
+   sheet, my-progress.html and badges.html. Only the header totals stay here. */
 let totalSessions = 0;
-let stripRows = '';
-const PUC_ORDER = ['PUC-1', 'PUC-2'];
-const groups = {};
-CHAPTERS.forEach(ch => {
-  const key = ch.puc || 'Other';
-  if(!groups[key]) groups[key] = [];
-  groups[key].push(ch);
-});
-
+CHAPTERS.forEach(ch => { const p = readProgress(ch.progressKey); if(p) totalSessions += p.sessions; });
 const liveChapterCount = CHAPTERS.filter(ch => ch.live).length;
 document.getElementById('statChapters').textContent = liveChapterCount;
-
-function buildCard(ch){
-  const prog = readProgress(ch.progressKey);
-  if(prog){
-    totalSessions += prog.sessions;
-    stripRows += `<div class="row"><span>${ch.num}: ${ch.title}</span><b>${prog.sessions} sessions &middot; ${prog.avg}% avg</b></div>`;
-  }
-  const card = document.createElement('a');
-  card.className = ch.live ? 'slide-card' : 'slide-card soon';
-  if(ch.live) card.href = ch.href;
-  card.innerHTML = `
-    <div class="tab">${ch.live ? 'Open' : 'Soon'}</div>
-    <div class="card-icon">${ch.icon || '\uD83D\uDCD8'}</div>
-    <div class="num">${ch.num}</div>
-    <h3>${ch.title}</h3>
-    <p>${ch.desc}</p>
-    <div class="meta-row">
-      <span class="prog-mini">${prog ? `<span class="prog-dot"></span> ${prog.sessions} sessions logged` : 'Not started yet'}</span>
-      <span class="go" style="${ch.live ? '' : 'display:none;'}">Open Chapter &rarr;</span>
-    </div>`;
-  return card;
-}
-
-PUC_ORDER.filter(k => groups[k]).forEach(puc => {
-  const sectionLabel = document.createElement('div');
-  sectionLabel.className = 'section-label';
-  sectionLabel.textContent = puc + ' Chapters';
-  catalogSectionsEl.appendChild(sectionLabel);
-
-  const catalogGrid = document.createElement('div');
-  catalogGrid.className = 'catalog';
-  groups[puc].forEach(ch => catalogGrid.appendChild(buildCard(ch)));
-  catalogSectionsEl.appendChild(catalogGrid);
-});
-// Any chapters without a recognized PUC value still get shown, grouped last
-Object.keys(groups).filter(k => !PUC_ORDER.includes(k)).forEach(other => {
-  const sectionLabel = document.createElement('div');
-  sectionLabel.className = 'section-label';
-  sectionLabel.textContent = other;
-  catalogSectionsEl.appendChild(sectionLabel);
-  const catalogGrid = document.createElement('div');
-  catalogGrid.className = 'catalog';
-  groups[other].forEach(ch => catalogGrid.appendChild(buildCard(ch)));
-  catalogSectionsEl.appendChild(catalogGrid);
-});
-
 document.getElementById('statSessions').textContent = totalSessions > 0 ? totalSessions : '\u2013';
-if(stripRows){
-  document.getElementById('progressStrip').innerHTML = '<b style="color:var(--gold);">Your Progress at a Glance</b><div style="margin-top:8px;">' + stripRows + '</div>';
-  document.getElementById('progressStrip').classList.add('show');
-}
 
 (function(){
   const allEntries = [];
@@ -3895,7 +3761,7 @@ window.indexHardRefresh = indexHardRefresh;
   ui();
 })();
 </script>
-<script src="assistant/home-tour.js?v=1"></script>
+<script src="assistant/home-tour.js?v=2"></script>
 <script src="assistant/greet.js?v=3" defer></script>
 <script src="zone/content.js?v=c13"></script>
 <script src="zone/fact-card.js?v=c13" defer></script>
@@ -4518,6 +4384,9 @@ window.indexHardRefresh = indexHardRefresh;
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sh.classList.contains('open')) close(); });
   sh.querySelectorAll('.bh-opt[data-puc]').forEach(function(o){ o.addEventListener('click',function(){ show(o.getAttribute('data-puc')); }); });
   document.querySelectorAll('.bh-c[data-puc]').forEach(function(card){ card.addEventListener('click',function(e){ e.preventDefault(); open(); show(card.getAttribute('data-puc')); }); });
+  /* the chapter list is no longer on the home page: every "Chapters" link opens this sheet */
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href="#catalogSections"]'); if(!a||a.closest('.bh-c[data-puc]')) return; e.preventDefault(); open(); });
+  if(location.hash==='#catalogSections'){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} open(); }
 })();
 </script>
 <div class="bh-sheet" id="bhThemeSheet" role="dialog" aria-modal="true" aria-label="BAIO Theme" aria-hidden="true">
