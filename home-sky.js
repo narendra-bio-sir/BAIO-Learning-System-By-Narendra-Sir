@@ -1,8 +1,8 @@
 /* BAIO home hero: a live sky that follows the time of day (runs right after home-season.js, before first paint).
      morning 5:00–11:59 · afternoon 12:00–16:59 · evening 17:00–19:59 · night 20:00–4:59
    It sets data-tod on <html>, paints the hero sky, swaps the hero drawing for the sun / moon scene and adds moving
-   clouds, birds, stars and shooting stars. The season theme (BAIO Theme) still sets the page tint and greeting
-   emoji on the rest of the page; only the hero card follows the clock. Re-checks every minute.
+   clouds, birds, stars and shooting stars. The season theme (BAIO Theme) still adds its snow / rain / lights over
+   the sky and tints the rest of the page. Re-checks every minute.
    Test: index.html?tod=morning|afternoon|evening|night */
 (function () {
   var hero = document.querySelector('#bhHome .bh-hero'); if (!hero) return;
@@ -24,8 +24,7 @@
     'html[data-tod] #bhHome .bh-go{background:#fff;color:#1B2559 !important}',
     'html[data-tod="evening"] #bhHome .bh-go{color:#5B2387 !important}',
     'html[data-tod="night"] #bhHome .bh-go{background:#FFE9A8;color:#121A4A !important}',
-    /* the season's snow / rain layer gives way to the sky's own layer */
-    'html[data-tod] #bhHome .bh-hero .hs-layer:not(.tod-layer){display:none}',
+    /* the season's snow / sun sparkles / rain / lights (BAIO Theme) keep moving across the sky, behind the words */
     'html[data-tod] #bhHome .bh-hero > svg{opacity:1;filter:drop-shadow(0 12px 18px rgba(0,0,0,.28));animation:bhFloat 7s ease-in-out infinite}',
     '.bh-hero .tod-layer{-webkit-mask-image:none;mask-image:none}',
     '.tod-layer span{position:absolute;display:block}',
