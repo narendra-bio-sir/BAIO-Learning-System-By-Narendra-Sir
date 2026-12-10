@@ -94,8 +94,7 @@
     return '<defs><linearGradient id="' + id + 'S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + top + '"/><stop offset="1" stop-color="' + bot + '"/></linearGradient>' +
       '<clipPath id="' + id + 'C"><circle cx="100" cy="100" r="80"/></clipPath></defs>' +
       '<circle cx="100" cy="100" r="80" fill="url(#' + id + 'S)"/><g clip-path="url(#' + id + 'C)">' + inner + '</g>' +
-      '<circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5"/>' +
-      '<path d="M48 52a68 68 0 0 1 40-26" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" fill="none"/>';
+      '<circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5"/>';
   }
   var bird = function (x, y, k, c) { return '<path class="t-fly" style="animation-delay:-' + k + 's" d="M' + x + ' ' + y + 'q5-6 10 0q5-6 10 0" stroke="' + c + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>'; };
   var cloud = function (x, y, sc, op, cls, col) { return '<g class="' + cls + '" opacity="' + op + '"><path transform="translate(' + x + ' ' + y + ') scale(' + sc + ')" d="M0 24a12 12 0 0 1 16-14 18 18 0 0 1 34 2 11 11 0 0 1 4 22H6a8 8 0 0 1-6-10z" fill="' + (col || '#fff') + '"/></g>'; };
