@@ -29,7 +29,7 @@
     'html[data-tod="evening"] #bhHome .bh-go{color:#5B2387 !important}',
     'html[data-tod="night"] #bhHome .bh-go{background:#FFE9A8;color:#121A4A !important}',
     /* the season's snow / sun sparkles / rain / lights (BAIO Theme) keep moving across the sky, behind the words */
-    'html[data-tod] #bhHome .bh-hero > svg{opacity:1;filter:drop-shadow(0 12px 18px rgba(0,0,0,.28));animation:bhFloat 7s ease-in-out infinite}',
+    'html[data-tod] #bhHome .bh-hero > svg{opacity:1;filter:drop-shadow(0 12px 18px rgba(0,0,0,.28));animation:none}',
     '.bh-hero .tod-layer{-webkit-mask-image:none;mask-image:none}',
     '.tod-layer span{position:absolute;display:block}',
     /* stars */
@@ -53,8 +53,8 @@
     /* drawing parts */
     '.bh-hero svg .t-spin{transform-box:fill-box;transform-origin:center;animation:todSpin 40s linear infinite}',
     '.bh-hero svg .t-glow{transform-box:fill-box;transform-origin:center;animation:todGlow 4s ease-in-out infinite}',
-    '.bh-hero svg .t-rise{animation:todRise 7s ease-in-out infinite}',
-    '.bh-hero svg .t-sink{animation:todSink 7s ease-in-out infinite}',
+    '.bh-hero svg .t-rise{animation:none}',
+    '.bh-hero svg .t-sink{animation:none}',
     '.bh-hero svg .t-wave{animation:todWave 3s ease-in-out infinite}',
     '.bh-hero svg .t-tw{animation:todTw 3s ease-in-out infinite}',
     '.bh-hero svg .t-tw2{animation:todTw 4.4s ease-in-out 1.2s infinite}',
