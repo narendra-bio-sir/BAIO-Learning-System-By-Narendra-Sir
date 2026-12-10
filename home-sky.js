@@ -1,4 +1,4 @@
-/* BAIO home hero (and chapter page hero headers): a live sky that follows the time of day (runs right after home-season.js, before first paint).
+/* BAIO home hero (and chapter page / Performance Analytics hero headers): a live sky that follows the time of day (runs right after home-season.js, before first paint).
      morning 5:00–11:59 · afternoon 12:00–16:59 · evening 17:00–19:59 · night 20:00–4:59
    It sets data-tod on <html>, paints the hero sky, swaps the hero drawing for the sun / moon scene and adds moving
    clouds, birds, stars and shooting stars. The season theme (BAIO Theme) still adds its snow / rain / lights over
@@ -7,9 +7,9 @@
 (function () {
   /* Home hero card, or a chapter page's hero header (chapter-ui/home-skin.js loads this file there) */
   var hero = document.querySelector('#bhHome .bh-hero'), chap = false;
-  if (!hero) { hero = document.querySelector('.app > .header'); chap = !!hero; }
+  if (!hero) { hero = document.querySelector('.app > .header, header.an-hero'); chap = !!hero; }
   if (!hero || hero.hasAttribute('data-sky')) return;
-  hero.setAttribute('data-sky', '1');
+  hero.setAttribute('data-sky', chap ? 'c' : '1');
   var svg = chap ? null : hero.querySelector(':scope > svg'), greet = chap ? null : document.getElementById('bhGreet');
   var q = new URLSearchParams(location.search), force = q.get('tod');
   var root = document.documentElement;
@@ -69,11 +69,11 @@
     '@keyframes todWave{50%{transform:translateX(5px);opacity:.55}}',
     '@keyframes todDrift{50%{transform:translateX(-10px)}}',
     /* chapter pages: the same skies on the hero header; the chapter's own icon stays as it is */
-    'html[data-tod="morning"] .app > .header[data-sky]{background:radial-gradient(circle at 84% 70%,rgba(255,214,140,.85),transparent 42%),linear-gradient(150deg,#27407E 0%,#4F6FC0 38%,#E48A8C 74%,#FFC58A 100%)!important;box-shadow:0 18px 36px rgba(230,120,110,.32)!important}',
-    'html[data-tod="afternoon"] .app > .header[data-sky]{background:radial-gradient(circle at 84% 24%,rgba(255,246,190,.75),transparent 40%),linear-gradient(150deg,#0F4FA8 0%,#1E7BDB 48%,#5FB4F5 82%,#A9DBFF 100%)!important;box-shadow:0 18px 36px rgba(30,123,219,.32)!important}',
-    'html[data-tod="evening"] .app > .header[data-sky]{background:radial-gradient(circle at 84% 70%,rgba(255,170,90,.8),transparent 40%),linear-gradient(160deg,#241052 0%,#5B2387 36%,#C2457E 68%,#FF8E5E 100%)!important;box-shadow:0 18px 36px rgba(194,69,126,.34)!important}',
-    'html[data-tod="night"] .app > .header[data-sky]{background:radial-gradient(circle at 84% 26%,rgba(160,180,255,.35),transparent 40%),linear-gradient(160deg,#070B26 0%,#121A4A 50%,#22296E 100%)!important;box-shadow:0 18px 36px rgba(10,14,50,.5)!important}',
-    '.app > .header[data-sky] > .tod-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;border-radius:inherit}',
+    'html[data-tod="morning"] [data-sky="c"]{background:radial-gradient(circle at 84% 70%,rgba(255,214,140,.85),transparent 42%),linear-gradient(150deg,#27407E 0%,#4F6FC0 38%,#E48A8C 74%,#FFC58A 100%)!important;box-shadow:0 18px 36px rgba(230,120,110,.32)!important}',
+    'html[data-tod="afternoon"] [data-sky="c"]{background:radial-gradient(circle at 84% 24%,rgba(255,246,190,.75),transparent 40%),linear-gradient(150deg,#0F4FA8 0%,#1E7BDB 48%,#5FB4F5 82%,#A9DBFF 100%)!important;box-shadow:0 18px 36px rgba(30,123,219,.32)!important}',
+    'html[data-tod="evening"] [data-sky="c"]{background:radial-gradient(circle at 84% 70%,rgba(255,170,90,.8),transparent 40%),linear-gradient(160deg,#241052 0%,#5B2387 36%,#C2457E 68%,#FF8E5E 100%)!important;box-shadow:0 18px 36px rgba(194,69,126,.34)!important}',
+    'html[data-tod="night"] [data-sky="c"]{background:radial-gradient(circle at 84% 26%,rgba(160,180,255,.35),transparent 40%),linear-gradient(160deg,#070B26 0%,#121A4A 50%,#22296E 100%)!important;box-shadow:0 18px 36px rgba(10,14,50,.5)!important}',
+    '[data-sky="c"] > .tod-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;border-radius:inherit}',
     '.tod-layer .orb{right:6%;top:10%;width:96px;height:96px;border-radius:50%;filter:blur(2px);animation:todGlow 4s ease-in-out infinite}',
     'html[data-tod="morning"] .tod-layer .orb{top:auto;bottom:-30px;background:radial-gradient(circle,#FFE9A0 0%,#FFC94A 45%,rgba(255,170,80,0) 70%)}',
     'html[data-tod="afternoon"] .tod-layer .orb{background:radial-gradient(circle,#FFFBD0 0%,#FFE45C 42%,rgba(255,220,90,0) 70%)}',
