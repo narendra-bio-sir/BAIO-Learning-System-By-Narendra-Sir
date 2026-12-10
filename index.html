@@ -1028,6 +1028,21 @@ button.bh-tile{border:0;text-align:left;font:inherit;cursor:pointer;width:100%;}
 .bh-ch.locked{opacity:.62;cursor:default;}
 .bh-ch.locked .st{color:var(--bh-muted);}
 .bh-mfoot{display:block;text-align:center;font-weight:700;font-size:13.5px;color:#5B2EE0 !important;padding:12px 0 2px;text-decoration:none;}
+/* ⋮ More menu (Home header, after the bell) */
+.bh-ib.bh-dots{font-size:24px;font-weight:800;line-height:1;}
+#bhMenuSheet .bh-sbox{display:flex;flex-direction:column;}
+.bh-mlist{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:4px;}
+.bh-mrow{display:flex;align-items:center;gap:12px;width:100%;border:0;font:inherit;text-align:left;cursor:pointer;background:var(--bh-card);border-radius:16px;padding:10px 12px;box-shadow:0 3px 10px var(--bh-sh);color:var(--bh-ink) !important;text-decoration:none;}
+.bh-mrow .e{width:40px;height:40px;border-radius:12px;background:rgba(124,77,255,.12);display:grid;place-items:center;font-size:20px;flex:none;}
+.bh-mrow .t{flex:1;min-width:0;}
+.bh-mrow .t b{display:block;font-size:14px;font-weight:600;line-height:1.25;}
+.bh-mrow .t small{display:block;font-size:11.5px;color:var(--bh-muted);font-weight:500;}
+.bh-mrow .ar{font-size:20px;font-weight:700;color:#7C4DFF;}
+.bh-mrow .sw{width:42px;height:24px;border-radius:99px;background:rgba(124,77,255,.25);position:relative;flex:none;transition:background .2s;}
+.bh-mrow .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .2s;}
+.bh-mrow[aria-checked="true"] .sw{background:#5B2EE0;}
+.bh-mrow[aria-checked="true"] .sw::after{transform:translateX(18px);}
+.bh-mrow:focus-visible{outline:3px solid #B39BFF;outline-offset:2px;}
 .bh-ch.soon{opacity:.5;pointer-events:none;}.bh-ch.soon .st{color:var(--bh-muted);}
 /* Free Notes: downloads pill + chapter list with download pills */
 button.bh-chip{font:inherit;color:inherit;cursor:pointer}
@@ -1094,6 +1109,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
       <div class="bh-ibs">
         <button type="button" class="bh-ib" id="bhTheme" aria-label="Switch light or dark theme">🌗</button>
         <a class="bh-ib" id="bhBell" href="announcements.html" aria-label="Announcements">🔔<i></i></a>
+        <button type="button" class="bh-ib bh-dots" id="bhMore" aria-label="More options and settings" aria-haspopup="dialog" aria-controls="bhMenuSheet">⋮</button>
       </div>
     </div>
     <div class="bh-hero">
@@ -4393,6 +4409,78 @@ window.indexHardRefresh = indexHardRefresh;
     </div>
   </div>
 </div>
+<div class="bh-sheet" id="bhMenuSheet" role="dialog" aria-modal="true" aria-label="More options" aria-hidden="true">
+  <div class="bh-sbox">
+    <div class="bh-grab"></div>
+    <div class="bh-shead"><b>⋮ More</b><button type="button" id="bhMenuClose" aria-label="Close">✕</button></div>
+    <div class="bh-mlist">
+      <div class="bh-grp">Settings</div>
+      <button class="bh-mrow" type="button" data-act="dark" role="switch" aria-checked="false"><span class="e">🌗</span><span class="t"><b>Dark mode</b><small>Easy on the eyes at night</small></span><span class="sw" aria-hidden="true"></span></button>
+      <button class="bh-mrow" type="button" data-act="theme"><span class="e">🎨</span><span class="t"><b>BAIO Theme</b><small>Original · season · festive looks</small></span><span class="ar">›</span></button>
+      <button class="bh-mrow" type="button" data-act="notify"><span class="e">🔔</span><span class="t"><b>Notifications</b><small>Get alerts for new announcements</small></span><span class="ar">›</span></button>
+      <a class="bh-mrow" href="install-guide.html"><span class="e">📲</span><span class="t"><b>Install the app</b><small>Add BAIO to your home screen</small></span><span class="ar">›</span></a>
+      <a class="bh-mrow" href="offline.html"><span class="e">📴</span><span class="t"><b>Use offline</b><small>Save chapters to study without internet</small></span><span class="ar">›</span></a>
+      <button class="bh-mrow" type="button" data-act="update"><span class="e">🔄</span><span class="t"><b>Check for updates</b><small>Load the newest version of BAIO</small></span><span class="ar">›</span></button>
+      <div class="bh-grp">My study</div>
+      <a class="bh-mrow" href="my-progress.html"><span class="e">📈</span><span class="t"><b>My Progress</b><small>Chapters done, scores and streaks</small></span><span class="ar">›</span></a>
+      <a class="bh-mrow" href="analytics.html"><span class="e">📊</span><span class="t"><b>Performance Analysis</b><small>Your test results and reports</small></span><span class="ar">›</span></a>
+      <a class="bh-mrow" href="badges.html"><span class="e">🏅</span><span class="t"><b>Badges &amp; Rewards</b><small>See what you have earned</small></span><span class="ar">›</span></a>
+      <button class="bh-mrow" type="button" data-act="timer"><span class="e">⏰</span><span class="t"><b>Study Timer</b><small>Focus with Pomodoro sessions</small></span><span class="ar">›</span></button>
+      <a class="bh-mrow" href="announcements.html"><span class="e">📢</span><span class="t"><b>Announcements</b><small>News and updates from Narendra Sir</small></span><span class="ar">›</span></a>
+      <div class="bh-grp">Help &amp; more</div>
+      <button class="bh-mrow" type="button" data-act="share"><span class="e">📤</span><span class="t"><b>Share BAIO</b><small>QR code and link for friends</small></span><span class="ar">›</span></button>
+      <a class="bh-mrow" href="app-walkthrough.html"><span class="e">🧭</span><span class="t"><b>App Walkthrough</b><small>A quick tour of every feature</small></span><span class="ar">›</span></a>
+      <a class="bh-mrow" href="guide.html"><span class="e">📖</span><span class="t"><b>Your BAIO Guide</b><small>How to study with BAIO</small></span><span class="ar">›</span></a>
+      <a class="bh-mrow" href="call-whatsapp-help.html"><span class="e">💬</span><span class="t"><b>Call &amp; WhatsApp Help</b><small>Talk to us if you are stuck</small></span><span class="ar">›</span></a>
+      <a class="bh-mrow" href="student-feedback.html"><span class="e">✍️</span><span class="t"><b>Send Feedback</b><small>Tell us what to improve</small></span><span class="ar">›</span></a>
+      <a class="bh-mrow" href="about.html"><span class="e">ℹ️</span><span class="t"><b>About BAIO</b><small>The app and Narendra Sir</small></span><span class="ar">›</span></a>
+    </div>
+  </div>
+</div>
+<script>
+/* ⋮ More menu: settings and features in one sheet */
+(function(){
+  var sh=document.getElementById('bhMenuSheet'), btn=document.getElementById('bhMore'); if(!sh||!btn) return;
+  var dk=sh.querySelector('[data-act="dark"]'), nt=sh.querySelector('[data-act="notify"]');
+  function isDark(){ return document.documentElement.getAttribute('data-theme')!=='light'; }
+  function sync(){
+    dk.setAttribute('aria-checked', isDark()?'true':'false');
+    var s='Get alerts for new announcements';
+    if(!('Notification' in window)) s='Not supported on this browser';
+    else if(Notification.permission==='granted') s='On · you will get alerts';
+    else if(Notification.permission==='denied') s='Blocked · allow in browser settings';
+    nt.querySelector('small').textContent=s;
+  }
+  function open(){ sync(); sh.classList.add('open'); sh.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; setTimeout(function(){ var c=document.getElementById('bhMenuClose'); if(c) c.focus(); },60); }
+  function close(){ sh.classList.remove('open'); sh.setAttribute('aria-hidden','true'); document.body.style.overflow=''; btn.focus(); }
+  function tap(id){ var b=document.getElementById(id); if(b) b.click(); }
+  btn.addEventListener('click',open);
+  document.getElementById('bhMenuClose').addEventListener('click',close);
+  sh.addEventListener('click',function(e){ if(e.target===sh) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sh.classList.contains('open')) close(); });
+  sh.addEventListener('click',function(e){
+    var r=e.target.closest('[data-act]'); if(!r) return;
+    var a=r.getAttribute('data-act');
+    if(a==='dark'){ tap('themeToggleBtn'); setTimeout(sync,30); return; }
+    if(a==='notify'){
+      if(!('Notification' in window)||Notification.permission!=='default'){ sync(); return; }
+      Notification.requestPermission().then(sync).catch(sync); return;
+    }
+    if(a==='update'){
+      r.querySelector('small').textContent='Checking…';
+      var go=function(){ location.reload(); };
+      if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistration().then(function(g){ return g&&g.update(); }).then(go,go); } else go();
+      return;
+    }
+    close();
+    setTimeout(function(){
+      if(a==='theme') tap('bhThemeChip');
+      else if(a==='timer') tap('studyTimerBtn');
+      else if(a==='share') tap('shareAppBtn');
+    },220);
+  });
+})();
+</script>
 <div class="bh-sheet" id="bhMockSheet" role="dialog" aria-modal="true" aria-label="Mock Tests" aria-hidden="true">
   <div class="bh-sbox">
     <div class="bh-grab"></div>
