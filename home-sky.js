@@ -1,12 +1,16 @@
-/* BAIO home hero: a live sky that follows the time of day (runs right after home-season.js, before first paint).
+/* BAIO home hero (and chapter page hero headers): a live sky that follows the time of day (runs right after home-season.js, before first paint).
      morning 5:00–11:59 · afternoon 12:00–16:59 · evening 17:00–19:59 · night 20:00–4:59
    It sets data-tod on <html>, paints the hero sky, swaps the hero drawing for the sun / moon scene and adds moving
    clouds, birds, stars and shooting stars. The season theme (BAIO Theme) still adds its snow / rain / lights over
    the sky and tints the rest of the page. Re-checks every minute.
    Test: index.html?tod=morning|afternoon|evening|night */
 (function () {
-  var hero = document.querySelector('#bhHome .bh-hero'); if (!hero) return;
-  var svg = hero.querySelector(':scope > svg'), greet = document.getElementById('bhGreet');
+  /* Home hero card, or a chapter page's hero header (chapter-ui/home-skin.js loads this file there) */
+  var hero = document.querySelector('#bhHome .bh-hero'), chap = false;
+  if (!hero) { hero = document.querySelector('.app > .header'); chap = !!hero; }
+  if (!hero || hero.hasAttribute('data-sky')) return;
+  hero.setAttribute('data-sky', '1');
+  var svg = chap ? null : hero.querySelector(':scope > svg'), greet = chap ? null : document.getElementById('bhGreet');
   var q = new URLSearchParams(location.search), force = q.get('tod');
   var root = document.documentElement;
 
@@ -64,6 +68,17 @@
     '@keyframes todSink{50%{transform:translateY(6px)}}',
     '@keyframes todWave{50%{transform:translateX(5px);opacity:.55}}',
     '@keyframes todDrift{50%{transform:translateX(-10px)}}',
+    /* chapter pages: the same skies on the hero header; the chapter's own icon stays as it is */
+    'html[data-tod="morning"] .app > .header[data-sky]{background:radial-gradient(circle at 84% 70%,rgba(255,214,140,.85),transparent 42%),linear-gradient(150deg,#27407E 0%,#4F6FC0 38%,#E48A8C 74%,#FFC58A 100%)!important;box-shadow:0 18px 36px rgba(230,120,110,.32)!important}',
+    'html[data-tod="afternoon"] .app > .header[data-sky]{background:radial-gradient(circle at 84% 24%,rgba(255,246,190,.75),transparent 40%),linear-gradient(150deg,#0F4FA8 0%,#1E7BDB 48%,#5FB4F5 82%,#A9DBFF 100%)!important;box-shadow:0 18px 36px rgba(30,123,219,.32)!important}',
+    'html[data-tod="evening"] .app > .header[data-sky]{background:radial-gradient(circle at 84% 70%,rgba(255,170,90,.8),transparent 40%),linear-gradient(160deg,#241052 0%,#5B2387 36%,#C2457E 68%,#FF8E5E 100%)!important;box-shadow:0 18px 36px rgba(194,69,126,.34)!important}',
+    'html[data-tod="night"] .app > .header[data-sky]{background:radial-gradient(circle at 84% 26%,rgba(160,180,255,.35),transparent 40%),linear-gradient(160deg,#070B26 0%,#121A4A 50%,#22296E 100%)!important;box-shadow:0 18px 36px rgba(10,14,50,.5)!important}',
+    '.app > .header[data-sky] > .tod-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;border-radius:inherit}',
+    '.tod-layer .orb{right:6%;top:10%;width:96px;height:96px;border-radius:50%;filter:blur(2px);animation:todGlow 4s ease-in-out infinite}',
+    'html[data-tod="morning"] .tod-layer .orb{top:auto;bottom:-30px;background:radial-gradient(circle,#FFE9A0 0%,#FFC94A 45%,rgba(255,170,80,0) 70%)}',
+    'html[data-tod="afternoon"] .tod-layer .orb{background:radial-gradient(circle,#FFFBD0 0%,#FFE45C 42%,rgba(255,220,90,0) 70%)}',
+    'html[data-tod="evening"] .tod-layer .orb{top:auto;bottom:-34px;background:radial-gradient(circle,#FFD08A 0%,#FF7A45 45%,rgba(255,110,70,0) 70%)}',
+    'html[data-tod="night"] .tod-layer .orb{width:70px;height:70px;right:24%;top:8%;filter:none;background:radial-gradient(circle at 70% 30%,transparent 34%,#FFF1B8 35%,#FFE39A 60%,rgba(255,227,154,0) 61%);box-shadow:0 0 30px rgba(200,210,255,.25);border-radius:50%}',
     '@media (prefers-reduced-motion:reduce){.tod-layer span,.tod-layer span::before,.tod-layer span::after,.bh-hero svg *{animation:none!important}.tod-layer .sh,.tod-layer .cl,.tod-layer .bd{display:none}}'
   ].join('\n');
   document.head.appendChild(css);
@@ -123,7 +138,8 @@
     clouds.forEach(function (c) { h += '<span class="cl" style="--w:' + c[0] + 'px;--t:' + c[1] + ';--a:' + c[2] + ';--d:' + c[3] + 's;--l:' + c[4] + 's"></span>'; });
     var birds = { morning: 3, afternoon: 0, evening: 2, night: 0 }[t], bc = t === 'evening' ? '#2A0F3F' : '#24365E';
     for (i = 0; i < birds; i++) h += '<span class="bd" style="--t:' + (14 + i * 9 + rnd() * 6).toFixed(0) + '%;--d:' + (16 + i * 4) + 's;--l:-' + (i * 5 + 2) + 's;--c:' + bc + ';scale:' + (1 - i * .18).toFixed(2) + '"></span>';
-    var lay = document.createElement('div'); lay.className = 'hs-layer tod-layer'; lay.setAttribute('aria-hidden', 'true'); lay.innerHTML = h;
+    if (chap) h = '<span class="orb"></span>' + h;
+    var lay = document.createElement('div'); lay.className = (chap ? '' : 'hs-layer ') + 'tod-layer'; lay.setAttribute('aria-hidden', 'true'); lay.innerHTML = h;
     return lay;
   }
 
