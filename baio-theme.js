@@ -97,7 +97,7 @@
   var BOLT = '<path d="M27 0 11 50h12L6 118l30-76H23L36 0z"/>';
   function storm(key) {
     if (!document.body) return;
-    var hosts = document.querySelectorAll('#bhHome .bh-hero,.app>.header,.bt-hero');
+    var hosts = document.querySelectorAll('#bhHome .bh-hero,.app>.header,header.an-hero,.bt-hero');
     for (var i = 0; i < hosts.length; i++) {
       var h = hosts[i], s = h.querySelector(':scope>.bt-storm');
       if (key !== 'monsoon') { if (s) s.remove(); h.classList.remove('bt-thunder'); continue; }
