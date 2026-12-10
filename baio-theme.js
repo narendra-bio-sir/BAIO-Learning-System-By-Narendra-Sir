@@ -93,7 +93,7 @@
     d.innerHTML = h; document.body.appendChild(d);
   }
   /* monsoon: thunder and lightning on the hero card (Home hero, chapter headers, purple BAIO heroes) —
-     a soft flash, a zig-zag bolt and a small rumble every few seconds; nothing moves with reduced motion */
+     a soft flash and a zig-zag bolt every few seconds (the card itself never moves); nothing moves with reduced motion */
   var BOLT = '<path d="M27 0 11 50h12L6 118l30-76H23L36 0z"/>';
   function storm(key) {
     if (!document.body) return;
@@ -124,11 +124,10 @@
     '.bt-storm .bo{position:absolute;width:34px;height:102px;top:-6px;right:32%;opacity:0;fill:#FFF8D6;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgba(180,215,255,.95))}' +
     '.bt-storm .b2{width:22px;height:66px;right:auto;left:42%;top:-4px;transform:rotate(14deg)}' +
     '@media (prefers-reduced-motion:no-preference){.bt-storm .fl{animation:btFlash 9s linear infinite}.bt-storm .b1{animation:btBolt 9s linear infinite}' +
-      '.bt-storm .b2{animation:btBolt2 9s linear infinite}.bt-thunder{animation:btRumble 9s linear infinite}}' +
+      '.bt-storm .b2{animation:btBolt2 9s linear infinite}}' +
     '@keyframes btFlash{0%,22%{opacity:0}23%{opacity:.35}24%{opacity:0}60%{opacity:0}61%{opacity:.9}62%{opacity:.15}63.5%{opacity:.75}66%{opacity:0}100%{opacity:0}}' +
     '@keyframes btBolt{0%,60.5%{opacity:0}61%{opacity:1}62%{opacity:.2}63.5%{opacity:1}65.5%{opacity:0}100%{opacity:0}}' +
     '@keyframes btBolt2{0%,22.5%{opacity:0}23%{opacity:.8}24.5%{opacity:0}100%{opacity:0}}' +
-    '@keyframes btRumble{0%,67%{transform:none}67.6%{transform:translateX(-1.5px)}68.2%{transform:translateX(1.5px)}68.8%{transform:translateX(-1px)}69.4%{transform:translateX(1px)}70%,100%{transform:none}}' +
     '@media print{.bt-storm{display:none}}' +
     '@media print{#baioThemeBand{display:none}}' +
     /* a purple BAIO hero card (chapter pages, Store, games, rapid fire) takes the theme's colours (same gradients as the Home hero) */
