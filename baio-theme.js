@@ -64,13 +64,13 @@
   function apply() {
     var c = choice(), key = season(c);
     clear(); applied = null;
-    if (key === 'original' || !T[key]) { root.removeAttribute('data-baio-theme'); band(null); return; }
+    if (key === 'original' || !T[key]) { root.removeAttribute('data-baio-theme'); band(null); storm(null); return; }
     var t = T[key], cs = getComputedStyle(root);
     root.setAttribute('data-baio-theme', key);
     var set = function (list, hue, minSat, keepLum) { list.forEach(function (n) { var v = cs.getPropertyValue(n); if (!v) return; var nv = shift(v, hue, minSat, keepLum); if (nv) root.style.setProperty(n, nv); }); };
     /* accents (headings, links, "6 ways to study") keep the original's brightness, so they stay as readable on light pages as in dark */
     set(BG, t.bg, t.sat); set(GOLD, t.a, .55, true); set(TEAL, t.b, .45, true); set(LINE, t.a, .3);
-    applied = key; band(key); heroes();
+    applied = key; band(key); heroes(); storm(key);
     if (document.querySelector('link[href*="chapter-ui/home-skin.css"]')) root.setAttribute('data-baio-skin', '');
   }
   /* mark the hero cards drawn with the BAIO purple gradient, so only those (never other pages' own hero designs) are recoloured */
@@ -92,6 +92,23 @@
     for (var i = 0; i < 16; i++) h += '<i style="left:' + (rnd() * 100).toFixed(1) + '%;top:' + (rnd() * 100).toFixed(1) + '%;background:' + t.c[i % 2] + ';animation-delay:-' + (rnd() * 6).toFixed(2) + 's;animation-duration:' + (4 + rnd() * 4).toFixed(2) + 's"></i>';
     d.innerHTML = h; document.body.appendChild(d);
   }
+  /* monsoon: thunder and lightning on the hero card (Home hero, chapter headers, purple BAIO heroes) —
+     a soft flash, a zig-zag bolt and a small rumble every few seconds; nothing moves with reduced motion */
+  var BOLT = '<path d="M27 0 11 50h12L6 118l30-76H23L36 0z"/>';
+  function storm(key) {
+    if (!document.body) return;
+    var hosts = document.querySelectorAll('#bhHome .bh-hero,.app>.header,.bt-hero');
+    for (var i = 0; i < hosts.length; i++) {
+      var h = hosts[i], s = h.querySelector(':scope>.bt-storm');
+      if (key !== 'monsoon') { if (s) s.remove(); h.classList.remove('bt-thunder'); continue; }
+      h.classList.add('bt-thunder');
+      if (s) continue;
+      if (getComputedStyle(h).position === 'static') h.style.position = 'relative';
+      s = document.createElement('div'); s.className = 'bt-storm'; s.setAttribute('aria-hidden', 'true');
+      s.innerHTML = '<span class="fl"></span><svg class="bo b1" viewBox="0 0 40 120">' + BOLT + '</svg><svg class="bo b2" viewBox="0 0 40 120">' + BOLT + '</svg>';
+      h.appendChild(s);
+    }
+  }
   var css = document.createElement('style');
   css.textContent = '#baioThemeBand{position:absolute;left:0;right:0;top:0;height:200px;pointer-events:none;overflow:hidden;z-index:2147483000;' +
     '-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}' +
@@ -101,6 +118,18 @@
     '@media (prefers-reduced-motion:no-preference){#baioThemeBand i{animation:btFloat ease-in-out infinite}#baioThemeBand.bt-snow i,#baioThemeBand.bt-rain i{animation-name:btFall;animation-timing-function:linear}}' +
     '@keyframes btFloat{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-10px);opacity:.15}}' +
     '@keyframes btFall{from{transform:translateY(-30px);opacity:0}15%{opacity:.6}to{transform:translateY(180px);opacity:0}}' +
+    '.bt-thunder{isolation:isolate}' +
+    '.bt-storm{position:absolute!important;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:-1!important}' +
+    '.bt-storm .fl{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 66% 0%,rgba(255,255,255,.95),rgba(215,232,255,.5) 50%,rgba(215,232,255,.12) 90%)}' +
+    '.bt-storm .bo{position:absolute;width:34px;height:102px;top:-6px;right:32%;opacity:0;fill:#FFF8D6;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgba(180,215,255,.95))}' +
+    '.bt-storm .b2{width:22px;height:66px;right:auto;left:42%;top:-4px;transform:rotate(14deg)}' +
+    '@media (prefers-reduced-motion:no-preference){.bt-storm .fl{animation:btFlash 9s linear infinite}.bt-storm .b1{animation:btBolt 9s linear infinite}' +
+      '.bt-storm .b2{animation:btBolt2 9s linear infinite}.bt-thunder{animation:btRumble 9s linear infinite}}' +
+    '@keyframes btFlash{0%,22%{opacity:0}23%{opacity:.35}24%{opacity:0}60%{opacity:0}61%{opacity:.9}62%{opacity:.15}63.5%{opacity:.75}66%{opacity:0}100%{opacity:0}}' +
+    '@keyframes btBolt{0%,60.5%{opacity:0}61%{opacity:1}62%{opacity:.2}63.5%{opacity:1}65.5%{opacity:0}100%{opacity:0}}' +
+    '@keyframes btBolt2{0%,22.5%{opacity:0}23%{opacity:.8}24.5%{opacity:0}100%{opacity:0}}' +
+    '@keyframes btRumble{0%,67%{transform:none}67.6%{transform:translateX(-1.5px)}68.2%{transform:translateX(1.5px)}68.8%{transform:translateX(-1px)}69.4%{transform:translateX(1px)}70%,100%{transform:none}}' +
+    '@media print{.bt-storm{display:none}}' +
     '@media print{#baioThemeBand{display:none}}' +
     /* a purple BAIO hero card (chapter pages, Store, games, rapid fire) takes the theme's colours (same gradients as the Home hero) */
     [['winter', '#1C3F94', '#2F67D6', '#6FA8FF', '120,190,255', '28,63,148'], ['summer', '#C2410C', '#E2532B', '#FFB648', '255,220,120', '226,83,43'],
