@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#F5F3FF">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>BAIO Gallery | BAIO Learning System</title>
+<meta name="description" content="BAIO Gallery: the BAIO theme song, songs dedicated to Narendra Sir and video songs. Listen and watch in the BAIO Learning System app.">
+<script>
+(function(){ try{ var t = localStorage.getItem('baio_theme') || 'light'; if(t === 'light'){ document.documentElement.setAttribute('data-theme', 'light'); } else { var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', '#120D2B'); } }catch(e){ document.documentElement.setAttribute('data-theme', 'light'); } })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@600;700&family=Noto+Sans+Kannada:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120D2B;--ink:#F1EEFF;--muted:#A9A3CF;--card:#1E1742;--card2:#271F55;--line:rgba(124,77,255,.22);--acc:#B39BFF;--soft:rgba(179,155,255,.10);--sh:rgba(0,0,0,.35);--btn:linear-gradient(135deg,#6E3BF0,#9B6BFF)}
+[data-theme="light"]{--bg:#F5F3FF;--ink:#1E1B4B;--muted:#6B6890;--card:#FFFFFF;--card2:#F1EDFF;--line:rgba(91,46,224,.12);--acc:#5B2EE0;--soft:rgba(91,46,224,.07);--sh:rgba(30,27,75,.09)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Poppins','Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 4px}
+.top .t{flex:1;margin-left:12px}
+.top .t small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.top .t b{font-size:19px;font-weight:700}
+.ib{width:42px;height:42px;border-radius:14px;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 14px var(--sh);font-size:18px;border:0;cursor:pointer;color:var(--ink)}
+.hero{margin-top:12px;border-radius:26px;padding:22px 20px 20px;color:#fff;position:relative;overflow:hidden;min-height:170px;
+ background:radial-gradient(circle at 85% 30%,rgba(255,120,200,.55),transparent 45%),linear-gradient(135deg,#4A1FD1 0%,#6E3BF0 50%,#9B6BFF 100%);box-shadow:0 18px 36px rgba(91,46,224,.35)}
+.hero .tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px}
+.hero h1{font-size:26px;line-height:1.1;font-weight:800;margin:10px 0 0;max-width:62%}
+.hero p{font-size:12px;opacity:.9;margin:6px 0 0;max-width:60%;line-height:1.5}
+.hero .art{position:absolute;right:6px;top:40px;font-size:84px;line-height:1;filter:drop-shadow(0 12px 18px rgba(40,0,90,.45))}
+/* Audio / Video switch */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:18px;background:var(--card);box-shadow:0 6px 18px var(--sh);margin:18px 0 6px}
+.seg button{border:0;border-radius:14px;padding:11px 8px;background:transparent;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--btn);color:#fff;box-shadow:0 6px 14px rgba(110,59,240,.3)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:18px 2px 10px}
+.sec h2{font-size:17px;font-weight:700;margin:0}
+.sec span{font-size:12px;color:var(--muted);font-weight:500}
+.card{background:var(--card);border-radius:24px;box-shadow:0 10px 26px var(--sh);overflow:hidden}
+/* now playing */
+.np{display:flex;align-items:center;gap:14px;padding:16px;background:radial-gradient(circle at 100% 0,rgba(124,77,255,.18),transparent 50%),var(--card)}
+.np .cv{flex:none;width:76px;height:76px;border-radius:18px;display:grid;place-items:center;font-size:36px;background:var(--btn);overflow:hidden;box-shadow:0 8px 18px rgba(110,59,240,.3)}
+.np .cv img{width:100%;height:100%;object-fit:cover}
+.np .bd{flex:1;min-width:0}
+.np .k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.np .tt{font:700 17px 'Noto Sans Devanagari','Noto Sans Kannada','Poppins',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.np .en{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{position:relative;height:6px;border-radius:6px;background:var(--soft);margin-top:10px;cursor:pointer;touch-action:none}
+.fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:var(--btn)}
+.tm{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+.ctl{display:flex;align-items:center;justify-content:center;gap:18px;padding:4px 16px 16px}
+.ctl button{border:0;cursor:pointer;display:grid;place-items:center;color:var(--ink);background:var(--soft);width:46px;height:46px;border-radius:50%;font-size:16px}
+.ctl .pp{width:62px;height:62px;font-size:22px;color:#fff;background:var(--btn);box-shadow:0 8px 18px rgba(110,59,240,.35)}
+.ctl button:focus-visible,.trk:focus-visible,.seg button:focus-visible,.vpick button:focus-visible{outline:3px solid #B39BFF;outline-offset:2px}
+/* track list */
+.list{display:flex;flex-direction:column;gap:8px}
+.trk{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;cursor:pointer;background:var(--card);border-radius:18px;padding:10px 12px;box-shadow:0 3px 10px var(--sh);color:var(--ink)}
+.trk .n{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--soft);color:var(--acc);overflow:hidden}
+.trk .n img{width:100%;height:100%;object-fit:cover}
+.trk .t{flex:1;min-width:0}
+.trk .t b{display:block;font:700 14.5px 'Noto Sans Devanagari','Noto Sans Kannada','Poppins',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk .t small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk .d{flex:none;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.trk.on{box-shadow:0 0 0 2px var(--acc) inset,0 3px 10px var(--sh)}
+.trk.on .n{background:var(--btn);color:#fff}
+/* video */
+.vhead{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+.vhead .k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.vhead .tt{font:700 16px 'Noto Sans Devanagari','Noto Sans Kannada','Poppins',sans-serif;margin-top:2px}
+.vhead .nw{margin-left:auto;flex:none;font-size:10px;font-weight:800;letter-spacing:.06em;color:#fff;background:#E7417A;border-radius:99px;padding:3px 9px}
+.vpick{display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
+.vpick::-webkit-scrollbar{display:none}
+.vpick button{flex:none;border:0;border-radius:99px;padding:8px 14px;background:var(--soft);color:var(--ink);font:600 13px 'Noto Sans Kannada','Noto Sans Devanagari','Poppins',sans-serif;cursor:pointer}
+.vpick button.on{background:var(--btn);color:#fff}
+.frame{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame .vplay{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border:0;border-radius:14px;background:#ff0033;color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer}
+.vacts{display:flex;gap:8px;padding:12px 16px 16px;flex-wrap:wrap}
+.vacts a,.vacts button{flex:1 1 140px;text-align:center;border:0;border-radius:99px;padding:10px 12px;background:var(--soft);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
+.vacts .yt{background:var(--btn);color:#fff}
+.foot{text-align:center;font-size:12px;color:var(--muted);margin-top:26px}
+[hidden]{display:none !important}
+@media(max-width:380px){.hero h1{font-size:23px}.hero .art{font-size:70px}.np .cv{width:64px;height:64px}}
+</style>
+<script src="baio-theme.js?v=7"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="ib" href="index.html" aria-label="Back to BAIO home">🏠</a>
+    <div class="t"><small>BAIO Learning System</small><b>BAIO Gallery</b></div>
+    <button type="button" class="ib" id="theme" aria-label="Toggle dark or light theme"></button>
+  </header>
+
+  <section class="hero">
+    <span class="tag">🎨 Gallery · Songs &amp; videos</span>
+    <h1>Listen, watch and feel the BAIO spirit</h1>
+    <p>The BAIO theme song, songs dedicated to Narendra Sir and video songs.</p>
+    <span class="art" aria-hidden="true">🎧</span>
+  </section>
+
+  <div class="seg" role="tablist" aria-label="Gallery">
+    <button type="button" role="tab" id="tabA" aria-controls="audio" aria-selected="true" data-tab="audio">🎵 Audio</button>
+    <button type="button" role="tab" id="tabV" aria-controls="video" aria-selected="false" data-tab="video">🎬 Video</button>
+  </div>
+
+  <section id="audio" role="tabpanel" aria-labelledby="tabA">
+    <div class="sec"><h2>Now playing</h2><span>Tap play · plays the next song when one ends</span></div>
+    <div class="card" id="player">
+      <div class="np">
+        <div class="cv" id="cv">🎵</div>
+        <div class="bd">
+          <div class="k" id="kick">BAIO Theme Song</div>
+          <div class="tt" id="ttl">सीखो, समझो, सुधारो, पाओ</div>
+          <div class="en" id="en">Seekho, Samjho, Sudhaaro, Paao</div>
+          <div class="bar" id="bar" role="slider" aria-label="Song position" tabindex="0"><div class="fill" id="fill"></div></div>
+          <div class="tm"><span id="cur">0:00</span><span id="dur">2:22</span></div>
+        </div>
+      </div>
+      <div class="ctl">
+        <button type="button" id="prev" aria-label="Previous song">⏮</button>
+        <button type="button" class="pp" id="pp" aria-label="Play">▶</button>
+        <button type="button" id="next" aria-label="Next song">⏭</button>
+      </div>
+      <audio id="au" preload="none"></audio>
+    </div>
+    <div class="sec"><h2>BAIO Songs</h2><span id="nTracks"></span></div>
+    <div class="list" id="tracks"></div>
+  </section>
+
+  <section id="video" role="tabpanel" aria-labelledby="tabV" hidden>
+    <div class="sec"><h2>Video songs</h2><span>Dedicated to Narendra Sir</span></div>
+    <div class="card">
+      <div class="vhead"><div><div class="k">🎬 Video song</div><div class="tt" id="vTitle"></div></div><span class="nw">NEW</span></div>
+      <div class="vpick" id="vPick" role="tablist" aria-label="Choose a video song"></div>
+      <div class="frame" id="frame" role="button" tabindex="0"></div>
+      <div class="vacts">
+        <a class="yt" id="vYt" href="#" target="_blank" rel="noopener">▶️ Open in YouTube</a>
+        <button type="button" id="vShare">📤 Share with friends</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Narendra Sir · Biology Lecturer · BAIO Learning System</p>
+</div>
+<script>
+(function(){
+  var root = document.documentElement, tb = document.getElementById('theme');
+  function paintT(){ tb.textContent = root.getAttribute('data-theme') === 'light' ? '🌙' : '☀️'; }
+  tb.addEventListener('click', function(){ var l = root.getAttribute('data-theme') !== 'light'; if(l) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+    var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', l ? '#F5F3FF' : '#120D2B');
+    try{ localStorage.setItem('baio_theme', l ? 'light' : 'dark'); }catch(e){} paintT(); });
+  paintT();
+
+  var TRACKS = [
+    {src:'audio/baio-theme-song.mp3', kick:'BAIO Theme Song', title:'सीखो, समझो, सुधारो, पाओ', en:'Seekho, Samjho, Sudhaaro, Paao', dur:'2:22'},
+    {src:'audio/har-student-ki-jeet.mp3', kick:'Dedicated to Narendra Sir', title:'स्टूडेंट्स की जीत', en:'Students Ki Jeeth · Male vocals', dur:'3:00', cover:'audio/covers/students-ki-jeeth.jpg'},
+    {src:'audio/har-student-ki-jeet-female.mp3', kick:'Dedicated to Narendra Sir', title:'स्टूडेंट्स की जीत', en:'Students Ki Jeeth · Female vocals', dur:'2:59', cover:'audio/covers/students-ki-jeeth.jpg'},
+    {src:'audio/har-jeet-narendra-sir-ke-naam-duet.mp3', kick:'Dedicated to Narendra Sir', title:'हर जीत नरेंद्र सर के नाम', en:'Har Jeet Narendra Sir Ke Naam · Duet', dur:'2:58'},
+    {src:'audio/kanasina-harikara.mp3', kick:'Dedicated to Narendra Sir', title:'ಕನಸಿನ ಹರಿಕಾರ', en:'Kanasina Harikara · Kannada', dur:'3:03', cover:'audio/covers/kanasina-harikara.jpg'},
+    {src:'audio/geluvina-sarathi.mp3', kick:'Dedicated to Narendra Sir', title:'ಗೆಲುವಿನ ಸಾರಥಿ', en:'Geluvina Sarathi · Kannada', dur:'3:02'},
+    {src:'audio/cell-ki-kahani.mp3', kick:'BAIO Song', title:'सेल की कहानी', en:'Cell Ki Kahani', dur:'2:50'},
+    {src:'audio/zindagi-ka-system.mp3', kick:'BAIO Song', title:'ज़िंदगी का सिस्टम', en:'Zindagi Ka System', dur:'2:46'},
+    {src:'audio/life-ka-logic.mp3', kick:'BAIO Song', title:'लाइफ़ का लॉजिक', en:'Life Ka Logic', dur:'2:45', cover:'audio/covers/life-ka-logic.jpg'},
+    {src:'audio/sapno-ki-udaan.mp3', kick:'BAIO Song', title:'सपनों की उड़ान', en:'Sapno Ki Udaan', dur:'2:27'}
+  ];
+  var VIDEOS = [
+    {id:'TblguxqWbfw', label:'स्टूडेंट्स की जीत', title:'स्टूडेंट्स की जीत · Students Ki Jeeth', cover:'audio/covers/students-ki-jeeth.jpg',
+     share:'🎵 Students Ki Jeeth — a song dedicated to Narendra Sir (BAIO Learning System). Watch it!'},
+    {id:'iwng_9nNvH0', label:'ಕನಸಿನ ಹರಿಕಾರ', title:'ಕನಸಿನ ಹರಿಕಾರ · Kanasina Harikara', cover:'audio/covers/kanasina-harikara.jpg',
+     share:'🎵 ಕನಸಿನ ಹರಿಕಾರ (Kanasina Harikara) — a Kannada song dedicated to Narendra Sir (BAIO Learning System). Watch it!'}
+  ];
+  function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+  function $(id){ return document.getElementById(id); }
+
+  /* tabs (#video opens the Video tab) */
+  var tabs = document.querySelectorAll('.seg button');
+  function tab(name){
+    tabs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'); });
+    $('audio').hidden = name !== 'audio'; $('video').hidden = name !== 'video';
+    if(name === 'audio') stopVideo();
+    if(history.replaceState) history.replaceState(null, '', name === 'video' ? '#video' : '#audio');
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ tab(b.dataset.tab); }); });
+
+  /* audio player: never autoplays; plays the next song when one ends */
+  var a = $('au'), idx = 0, list = $('tracks');
+  $('nTracks').textContent = TRACKS.length + ' tracks';
+  list.innerHTML = TRACKS.map(function(t, i){
+    return '<button class="trk" type="button" data-i="' + i + '"><span class="n">' + (t.cover ? '<img src="' + esc(t.cover) + '" alt="" loading="lazy">' : (i + 1)) + '</span>'
+      + '<span class="t"><b>' + esc(t.title) + '</b><small>' + esc(t.en) + '</small></span><span class="d">' + esc(t.dur) + '</span></button>';
+  }).join('');
+  function fmt(t){ t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+  function ui(){
+    var p = !a.paused; $('pp').textContent = p ? '❚❚' : '▶'; $('pp').setAttribute('aria-label', (p ? 'Pause ' : 'Play ') + TRACKS[idx].en);
+    [].forEach.call(list.children, function(el, i){ el.classList.toggle('on', i === idx); el.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+  }
+  function load(i, play){
+    idx = (i + TRACKS.length) % TRACKS.length; var t = TRACKS[idx];
+    a.src = t.src; $('kick').textContent = t.kick; $('ttl').textContent = t.title; $('en').textContent = t.en;
+    $('dur').textContent = t.dur; $('cur').textContent = '0:00'; $('fill').style.width = '0%';
+    $('cv').innerHTML = t.cover ? '<img src="' + esc(t.cover) + '" alt="">' : '🎵';
+    if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title: t.title + ' · ' + t.en.split(' · ')[0], artist: 'BAIO Learning System', album: t.kick,
+      artwork: t.cover ? [{src: t.cover, sizes: '512x512', type: 'image/jpeg'}] : [{src: 'apple-touch-icon.png', sizes: '180x180', type: 'image/png'}]}); }catch(e){} }
+    if(play){ stopVideo(); a.play().catch(function(){}); }
+    ui();
+  }
+  $('pp').addEventListener('click', function(){ if(!a.currentSrc) load(idx, true); else if(a.paused){ stopVideo(); a.play().catch(function(){}); } else a.pause(); });
+  $('prev').addEventListener('click', function(){ load(a.currentTime > 3 ? idx : idx - 1, true); });
+  $('next').addEventListener('click', function(){ load(idx + 1, true); });
+  list.addEventListener('click', function(e){ var b = e.target.closest('.trk'); if(!b) return; var i = +b.dataset.i;
+    if(i === idx && a.currentSrc){ if(a.paused){ stopVideo(); a.play().catch(function(){}); } else a.pause(); } else load(i, true);
+    $('player').scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
+  a.addEventListener('play', ui); a.addEventListener('pause', ui);
+  a.addEventListener('ended', function(){ if(idx < TRACKS.length - 1) load(idx + 1, true); else load(0, false); });
+  a.addEventListener('loadedmetadata', function(){ if(isFinite(a.duration)) $('dur').textContent = fmt(a.duration); });
+  a.addEventListener('timeupdate', function(){ $('cur').textContent = fmt(a.currentTime);
+    if(a.duration) $('fill').style.width = (a.currentTime / a.duration * 100) + '%'; $('bar').setAttribute('aria-valuenow', Math.round(a.currentTime)); });
+  var bar = $('bar');
+  function seek(e){ var r = bar.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+    if(!a.duration){ if(!a.currentSrc) load(idx, true); else a.play().catch(function(){}); return; } a.currentTime = Math.min(1, Math.max(0, x)) * a.duration; }
+  bar.addEventListener('pointerdown', function(e){ seek(e); bar.setPointerCapture(e.pointerId); });
+  bar.addEventListener('pointermove', function(e){ if(bar.hasPointerCapture && bar.hasPointerCapture(e.pointerId)) seek(e); });
+  bar.addEventListener('keydown', function(e){ if(!a.duration) return;
+    if(e.key === 'ArrowRight') a.currentTime = Math.min(a.duration, a.currentTime + 5);
+    if(e.key === 'ArrowLeft') a.currentTime = Math.max(0, a.currentTime - 5); });
+
+  /* video songs: the YouTube player loads only when tapped */
+  var fr = $('frame'), pick = $('vPick'), cur = 0;
+  pick.innerHTML = VIDEOS.map(function(v, i){ return '<button type="button" role="tab" data-i="' + i + '">' + esc(v.label) + '</button>'; }).join('');
+  function stopVideo(){ if(fr.querySelector('iframe')) show(cur); }
+  function show(i){
+    cur = i; var v = VIDEOS[i];
+    pick.querySelectorAll('button').forEach(function(b){ var on = +b.dataset.i === i; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    $('vTitle').textContent = v.title; $('vYt').href = 'https://youtu.be/' + v.id;
+    fr.innerHTML = '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + esc(v.title) + '" loading="lazy"><button class="vplay" type="button" tabindex="-1" aria-hidden="true">▶</button>';
+    var img = fr.querySelector('img'); img.onerror = function(){ img.onerror = null; img.src = v.cover; };
+    fr.style.cursor = 'pointer'; fr.setAttribute('role', 'button'); fr.setAttribute('tabindex', '0'); fr.setAttribute('aria-label', 'Play ' + v.title);
+  }
+  function play(){
+    if(fr.querySelector('iframe')) return;
+    if(!a.paused) a.pause();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + VIDEOS[cur].id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+    f.title = VIDEOS[cur].title;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    fr.innerHTML = ''; fr.appendChild(f); fr.style.cursor = 'default'; fr.removeAttribute('role'); fr.removeAttribute('tabindex');
+  }
+  pick.addEventListener('click', function(e){ var b = e.target.closest('button'); if(b && +b.dataset.i !== cur) show(+b.dataset.i); });
+  fr.addEventListener('click', play);
+  fr.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); play(); } });
+  $('vShare').addEventListener('click', function(){
+    var v = VIDEOS[cur], url = 'https://youtu.be/' + v.id;
+    if(navigator.share){ navigator.share({title: v.title, text: v.share, url: url}).catch(function(){}); return; }
+    window.open('https://wa.me/?text=' + encodeURIComponent(v.share + '\n' + url), '_blank', 'noopener');
+  });
+
+  show(0); load(0, false);
+  tab(location.hash === '#video' ? 'video' : 'audio');
+})();
+</script>
+</body>
+</html>
