@@ -1,10 +1,11 @@
 /* Year-wise KCET PYQ PDFs from the PYQ hub data (the same questions, chapter tags and answers as pyq.html).
-   usage (repo root): node scripts/kcet-pyq/make-pdfs.js
-   writes exam-corner/kcet-papers/kcet-<year>-<subject>.pdf  (Biology 2015–2026, Physics/Chemistry/Maths 2019–2026) */
+   usage (repo root): KCET_PDF_OUT=../BAIO-Media/exam-corner/kcet-papers node scripts/kcet-pyq/make-pdfs.js
+   writes <KCET_PDF_OUT>/kcet-<year>-<subject>.pdf  (Biology 2015–2026, Physics/Chemistry/Maths 2019–2026). The PDFs are
+   served from the BAIO-Media repo, so point KCET_PDF_OUT at its exam-corner/kcet-papers folder. */
 const fs = require('fs'), path = require('path');
 const {chromium} = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
-const OUT = path.join(ROOT, 'exam-corner', 'kcet-papers');
+const OUT = path.resolve(process.env.KCET_PDF_OUT || path.join(ROOT, 'exam-corner', 'kcet-papers'));
 
 global.window = {};
 require(path.join(ROOT, 'pyq/pyq-kcet.js'));
@@ -39,6 +40,14 @@ ol.o{list-style:none;margin:4px 0 0;padding:0;font-weight:400}
 ol.o li{margin:1px 0;padding-left:22px;text-indent:-22px}
 table.ml{border-collapse:collapse;width:100%;margin:4px 0;font-size:9pt}
 table.ml th,table.ml td{border:1px solid #bbb;padding:2px 4px;text-align:left;vertical-align:top}
+table.ml.tt2 td{border-color:transparent}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.2;margin:0 2px}
+.fr>span{display:block;padding:0 2px;text-indent:0}
+.fr>span:first-child{border-bottom:1px solid currentColor}
+.rt{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
+.vec{position:relative;display:inline-block}
+.vec::after{content:'\\2192';position:absolute;left:0;right:0;top:-.72em;text-align:center;font-size:.72em;line-height:1}
+.qt img.qm{display:inline-block;vertical-align:middle;margin:1px 0}
 h2{font-size:13pt;color:#8a6a12;margin:0 0 6px;border-bottom:2px solid #D4AF37;padding-bottom:3px}
 .key{display:grid;grid-template-columns:repeat(6,1fr);gap:3px 8px;font-size:9pt;margin-bottom:10px}
 .key span{border:1px solid #e0e0e0;border-radius:4px;padding:2px 5px}
@@ -67,7 +76,7 @@ const PACK = `(${function () {
   const newPage = first => { const pg = div('page'); if (first) pg.appendChild(hd); const row = div('row'); cols = [div('col'), div('col')]; row.append(...cols); pg.append(row); host.append(pg); ci = 0; };
   const fits = c => !c.lastElementChild || c.lastElementChild.getBoundingClientRect().bottom <= c.getBoundingClientRect().bottom + 0.5;
   const shrink = (el, c) => {
-    const img = el.querySelector('img'); if (!img) return false;
+    const img = el.querySelector('img:not(.qm)'); if (!img) return false;
     const over = el.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom, r = img.getBoundingClientRect();
     const k = (r.height - over - 2) / r.height;
     if (k < 0.75) return false;
@@ -88,7 +97,7 @@ const PACK = `(${function () {
       const c = cols[ci]; c.appendChild(el);
       if (fits(c) || shrink(el, c)) return;
       if (c.children.length > 1) { const rest = split(el, c); if (rest) { el.style.borderBottom = 'none'; return place(rest); } }
-      if (c.children.length === 1) { const img = el.querySelector('img'); if (img) img.style.maxHeight = (c.getBoundingClientRect().height - 60) + 'px'; return; }
+      if (c.children.length === 1) { const img = el.querySelector('img:not(.qm)'); if (img) img.style.maxHeight = (c.getBoundingClientRect().height - 60) + 'px'; return; }
       c.removeChild(el); ci++; if (ci > 1) newPage(false);
     }
   };
@@ -97,25 +106,27 @@ const PACK = `(${function () {
   window.__packed = true;
 }})();`;
 
+const eager = h => String(h).replace(/ loading="lazy"/g, '');  // off-screen lazy images never load while packing
+
 function paperHtml(list, y, s) {
-  const typed = !list[0].qi;
+  const fromPaper = list.some(q => q.qi || q.xi);  // typed from the solved paper (or its crop), with worked solutions
   const ans = q => q.a.length === 4 ? 'any (bonus)' : q.a.map(i => lab(q, i)).join(' & ');
   const qs = list.map(q => {
     let body = q.qi ? `<img src="${KI}${q.qi}.webp" width="${q.qw}" alt="">`
-      : `${q.q}${q.img ? `<img class="qf" src="${esc(q.img)}" alt="">` : ''}<ol class="o">${q.o.map((o, i) => `<li><b>${lab(q, i)}</b> ${o}</li>`).join('')}</ol>`;
+      : `${eager(q.q)}${q.img ? `<img class="qf" src="${esc(q.img)}" alt="">` : ''}<ol class="o">${q.o.map((o, i) => `<li><b>${lab(q, i)}</b> ${eager(o)}</li>`).join('')}</ol>`;
     const tg = `<div class="tg"><b>Q${q.n}</b>${esc(chTag(q.ch))}</div>`;
     return `<div class="q" data-n="${q.n}">${tg}<div class="qt">${body}</div></div>`;
   }).join('');
   const key = list.map(q => `<span><b>Q${q.n}</b> ${ans(q)}</span>`).join('');
-  const sols = list.filter(q => q.x || q.xw).map(q => `<div class="sol"><span class="a">Q${q.n} · Answer ${ans(q)}</span>${q.x ? ' — ' + q.x : ''}${q.xw ? `<img src="${KI}${q.qi}-s.webp" width="${q.xw}" alt="">` : ''}</div>`).join('');
-  const src = typed ? 'From the official KEA question paper; answers from KEA\'s answer key.' : 'Questions as printed in the KCET paper; answers and worked solutions from the solved paper.';
+  const sols = list.filter(q => q.x || q.xw).map(q => `<div class="sol"><span class="a">Q${q.n} · Answer ${ans(q)}</span>${q.x ? ' — ' + q.x : ''}${q.xw ? `<img src="${KI}${q.xi || q.qi}-s.webp" width="${q.xw}" alt="">` : ''}</div>`).join('');
+  const src = fromPaper ? 'Typed from the solved KCET paper, with its answers and worked solutions.' : 'From the official KEA question paper; answers from KEA\'s answer key.';
   return `<!doctype html><html><head><meta charset="utf-8"><base href="file://${ROOT}/"><style>${CSS}</style></head><body>
   <div class="hd" id="hd"><div><div class="b">BAIO Learning System · KCET PYQs</div><h1>KCET ${y} · ${SUB[s][1]}</h1>
   <p>${list.length} questions in paper order, each tagged with its NCERT chapter. Answer key${sols ? ' and solutions' : ''} at the end.</p>
   <p class="note">${src} Questions on topics no longer in the NCERT syllabus and grace-mark questions are left out. Practise these online: BAIO app → NEET &amp; KCET PYQs.</p></div><div class="yr">${y}</div></div>
   <div id="qsrc">${qs}</div><div id="host"></div><script>${PACK}</script>
   <div class="pb"><h2>Answer key</h2><div class="key">${key}</div>
-  ${sols ? `<h2>${typed ? 'Explanations' : 'Worked solutions'}</h2><div class="cols">${sols}</div>` : ''}</div>
+  ${sols ? `<h2>${fromPaper ? 'Worked solutions' : 'Explanations'}</h2><div class="cols">${sols}</div>` : ''}</div>
   </body></html>`;
 }
 
@@ -134,7 +145,7 @@ function paperHtml(list, y, s) {
       await p.goto('file://' + tmp, {waitUntil: 'load'});
       await p.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))));
       await p.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))));
-      await p.waitForFunction(() => window.__packed === true);
+      await p.waitForFunction(() => window.__packed === true, null, {timeout: 120000});
       const broken = await p.evaluate(() => [...document.images].filter(i => !i.naturalWidth).map(i => i.getAttribute('src')));
       if (broken.length) console.log('BROKEN', s, y, broken);
       const f = path.join(OUT, `kcet-${y}-${SUB[s][0]}.pdf`);
