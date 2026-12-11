@@ -34,6 +34,7 @@ body{font:10.5pt/1.45 Inter,'Segoe UI',Arial,sans-serif;color:#1d2420;margin:0}
 .qt{font-weight:600}
 .qt img,.sol img{display:block;max-width:100%;height:auto;margin:2px 0}
 img.qf{max-height:55mm;margin:4px auto}
+img.qf[src*="k2019-q36"]{max-height:none;width:100%}
 ol.o{list-style:none;margin:4px 0 0;padding:0;font-weight:400}
 ol.o li{margin:1px 0;padding-left:22px;text-indent:-22px}
 table.ml{border-collapse:collapse;width:100%;margin:4px 0;font-size:9pt}
