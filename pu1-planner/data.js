@@ -1,6 +1,6 @@
 /* I PUC Biology Board Exam Planner 2027 (pu1-board-planner.html).
    Blueprint: Department of School Education (Pre-University), I PUC Biology (36) Blue Print 2026-27
-   (exam-corner/pu-board-2026-27/biology-i-puc-blueprint.pdf). Exam: Mon 22 Feb 2027, 10:00 AM – 1:00 PM, 70 marks
+   (https://narendra-bio-sir.github.io/BAIO-Media/exam-corner/pu-board-2026-27/biology-i-puc-blueprint.pdf). Exam: Mon 22 Feb 2027, 10:00 AM – 1:00 PM, 70 marks
    (2027 First PUC Annual Exam Time Table). Chapter "what to prepare" lists are in English, like the question bank. */
 window.PU1_PLAN = {
   exam: '2027-02-22', examTime: '10:00 AM – 1:00 PM',
