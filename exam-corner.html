@@ -483,10 +483,10 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
       <button type="button" class="vt-btn" data-vt="light" data-i18n="vt_light">☀️ Light video</button>
       <button type="button" class="vt-btn" data-vt="dark" data-i18n="vt_dark">🌙 Dark video</button>
     </div>
-    <div class="vframe"><video id="practiceVideo" controls preload="metadata" playsinline poster="exam-corner/pu1-midterm-2026-video-poster.jpg" src="exam-corner/pu1-midterm-2026-chapterwise-practice-r8.mp4"></video></div>
+    <div class="vframe"><video id="practiceVideo" controls preload="metadata" playsinline poster="exam-corner/pu1-midterm-2026-video-poster.jpg" src="https://narendra-bio-sir.github.io/BAIO---Videos/exam-corner/pu1-midterm-2026-chapterwise-practice-r8.mp4"></video></div>
     <div class="actions">
       <a class="act primary" href="exam-corner/pu1-midterm-2026-practice-talk.html" data-i18n="talk">🎧 Explained slides · English · ಕನ್ನಡ · हिंदी</a>
-      <a class="act" id="practiceMp4" href="exam-corner/pu1-midterm-2026-chapterwise-practice-r8.mp4" download data-i18n="dl_mp4">⬇ Download video (MP4)</a>
+      <a class="act" id="practiceMp4" href="https://narendra-bio-sir.github.io/BAIO---Videos/exam-corner/pu1-midterm-2026-chapterwise-practice-r8.mp4" download data-i18n="dl_mp4">⬇ Download video (MP4)</a>
       <a class="act" id="practicePdf" href="exam-corner/pu1-midterm-2026-chapterwise-slides-r8.pdf" target="_blank" rel="noopener" data-i18n="dl_pdf">📄 Slides (PDF)</a>
       <button class="act share" type="button" data-share="video" data-i18n="share">📤 Share with friends</button>
     </div>
@@ -1206,8 +1206,8 @@ if('serviceWorker' in navigator){ window.addEventListener('load',function(){ nav
 /* Practice video — light / dark version. Starts in the page's current theme; the choice is remembered. */
 (function(){
   var V={
-    dark:{src:'exam-corner/pu1-midterm-2026-chapterwise-practice-r8.mp4',poster:'exam-corner/pu1-midterm-2026-video-poster.jpg',pdf:'exam-corner/pu1-midterm-2026-chapterwise-slides-r8.pdf'},
-    light:{src:'exam-corner/pu1-midterm-2026-chapterwise-practice-light-r8.mp4',poster:'exam-corner/pu1-midterm-2026-video-poster-light.jpg',pdf:'exam-corner/pu1-midterm-2026-chapterwise-slides-light-r8.pdf'}
+    dark:{src:'https://narendra-bio-sir.github.io/BAIO---Videos/exam-corner/pu1-midterm-2026-chapterwise-practice-r8.mp4',poster:'exam-corner/pu1-midterm-2026-video-poster.jpg',pdf:'exam-corner/pu1-midterm-2026-chapterwise-slides-r8.pdf'},
+    light:{src:'https://narendra-bio-sir.github.io/BAIO---Videos/exam-corner/pu1-midterm-2026-chapterwise-practice-light-r8.mp4',poster:'exam-corner/pu1-midterm-2026-video-poster-light.jpg',pdf:'exam-corner/pu1-midterm-2026-chapterwise-slides-light-r8.pdf'}
   };
   var vid=document.getElementById('practiceVideo'), mp4=document.getElementById('practiceMp4'), pdf=document.getElementById('practicePdf');
   if(!vid) return;
@@ -1225,5 +1225,19 @@ if('serviceWorker' in navigator){ window.addEventListener('load',function(){ nav
 })();
 </script>
 <script src="exam-corner/pu2-report-data.js?v=1"></script>
+<script>
+/* Videos are served from the BAIO---Videos site. Browsers ignore "download" on links to another site,
+   so fetch the file and save it here; if that fails, open the video instead. */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[download][href*="/BAIO---Videos/"]'); if(!a||!window.fetch||!window.URL) return;
+  e.preventDefault(); if(a.dataset.busy) return; a.dataset.busy='1';
+  var href=a.href, name=a.getAttribute('download')||href.split('/').pop().split('?')[0], old=a.innerHTML;
+  a.innerHTML='⏳ Downloading…';
+  fetch(href).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
+    var u=URL.createObjectURL(b), t=document.createElement('a'); t.href=u; t.download=name; document.body.appendChild(t); t.click(); t.remove();
+    setTimeout(function(){ URL.revokeObjectURL(u); },60000);
+  }).catch(function(){ window.open(href,'_blank','noopener'); }).then(function(){ a.innerHTML=old; delete a.dataset.busy; });
+});
+</script>
 </body>
 </html>
