@@ -16,13 +16,14 @@
     'pu2-ch7':'Human Health and Disease','pu2-ch8':'Microbes in Human Welfare','pu2-ch10':'Biotechnology and its Applications',
     'pu2-ch11':'Organisms and Populations','pu2-ch12':'Ecosystem','pu2-ch13':'Biodiversity and Conservation'
   };
+  /* new BAIO look: lavender / deep-indigo page, purple hero card for the fact, yellow call-to-action tile */
   var THEMES = {
-    dark: { bg:['#0c2a22','#0a1f1a','#071612'], glowA:'rgba(232,186,72,0.28)', glowB:'rgba(32,190,150,0.30)', dots:'rgba(255,255,255,0.06)',
-      ink:'#ffffff', sub:'#9fe3cf', dim:'#cfe9e0', gold:'#f2c14e', accent:'#7ee0c3', cardFill:'rgba(255,255,255,0.07)', cardLine:'rgba(242,193,78,0.55)',
-      chipBg:'#7ee0c3', chipInk:'#0a1f1a', sirFill:'rgba(0,0,0,0.28)', sirLine:'rgba(255,255,255,0.10)', ring:'#e8ba48' },
-    light: { bg:['#fffaf0','#f4fbf8','#e7f6f0'], glowA:'rgba(242,193,78,0.35)', glowB:'rgba(32,190,150,0.22)', dots:'rgba(10,60,45,0.07)',
-      ink:'#0d2b23', sub:'#11806a', dim:'#3d5a52', gold:'#c98a00', accent:'#0f8f72', cardFill:'rgba(255,255,255,0.85)', cardLine:'rgba(201,138,0,0.55)',
-      chipBg:'#d6f5ea', chipInk:'#0b5e4b', sirFill:'rgba(13,43,35,0.05)', sirLine:'rgba(13,43,35,0.12)', ring:'#e8ba48' }
+    dark: { bg:['#120D2B','#1A1240','#241760'], glowA:'rgba(236,90,190,0.24)', glowB:'rgba(124,77,255,0.30)', dots:'rgba(255,255,255,0.05)',
+      ink:'#F1EEFF', brand:'#B39BFF', sub:'#A9A3CF', dim:'#C9C3EA', card:'#1E1742', cardLine:'rgba(164,123,255,0.30)', shadow:'rgba(0,0,0,0.45)',
+      hero:['#3B1CB0','#5B2EE0','#8A5CFF'], heroGlow:'rgba(236,90,190,0.40)', dateFill:'rgba(255,255,255,0.08)' },
+    light: { bg:['#F7F5FF','#F1ECFF','#E9E1FF'], glowA:'rgba(255,120,200,0.20)', glowB:'rgba(124,77,255,0.18)', dots:'rgba(91,46,224,0.06)',
+      ink:'#1E1B4B', brand:'#5B2EE0', sub:'#6B6890', dim:'#4A4770', card:'#FFFFFF', cardLine:'rgba(91,46,224,0.10)', shadow:'rgba(30,27,75,0.12)',
+      hero:['#4A1FD1','#6E3BF0','#9B6BFF'], heroGlow:'rgba(255,120,200,0.55)', dateFill:'#FFFFFF' }
   };
   var FONT = "Poppins, 'Segoe UI', Roboto, system-ui, sans-serif";
   var logoP = null, fontP = null;
@@ -61,63 +62,76 @@
     x.fill(path);
     x.restore();
   }
+  function card(x,X,Y,W,H,R,T){ x.save(); x.shadowColor=T.shadow; x.shadowBlur=30; x.shadowOffsetY=10; rr(x,X,Y,W,H,R); x.fillStyle=T.card; x.fill(); x.restore(); rr(x,X,Y,W,H,R); x.lineWidth=1.5; x.strokeStyle=T.cardLine; x.stroke(); }
   function draw(fact, theme, im){
     var logo=im&&im.logo, T=THEMES[theme], W=1080, H=1350, c=document.createElement('canvas'); c.width=W; c.height=H;
     var x=c.getContext('2d');
     var g=x.createLinearGradient(0,0,W*0.55,H); g.addColorStop(0,T.bg[0]); g.addColorStop(0.55,T.bg[1]); g.addColorStop(1,T.bg[2]); x.fillStyle=g; x.fillRect(0,0,W,H);
-    var r1=x.createRadialGradient(W*0.85,-H*0.08,0,W*0.85,-H*0.08,820); r1.addColorStop(0,T.glowA); r1.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=r1; x.fillRect(0,0,W,H);
-    var r2=x.createRadialGradient(-W*0.1,H*1.1,0,-W*0.1,H*1.1,820); r2.addColorStop(0,T.glowB); r2.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=r2; x.fillRect(0,0,W,H);
+    var r1=x.createRadialGradient(W*0.9,-H*0.05,0,W*0.9,-H*0.05,800); r1.addColorStop(0,T.glowA); r1.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=r1; x.fillRect(0,0,W,H);
+    var r2=x.createRadialGradient(-W*0.1,H*1.05,0,-W*0.1,H*1.05,820); r2.addColorStop(0,T.glowB); r2.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=r2; x.fillRect(0,0,W,H);
     x.fillStyle=T.dots; for(var dy=18;dy<H;dy+=36) for(var dx=18;dx<W;dx+=36){ x.beginPath(); x.arc(dx,dy,2,0,7); x.fill(); }
-    var L=70, R=W-70;
-    /* header: logo + brand */
-    x.save(); x.shadowColor='rgba(0,0,0,0.30)'; x.shadowBlur=22; x.shadowOffsetY=8; rr(x,L+2,54,146,146,36); x.fillStyle='#ffffff'; x.fill(); x.restore();
-    if(logo){ x.save(); rr(x,L+8,60,134,134,30); x.clip(); x.drawImage(logo,L+8,60,134,134); x.restore(); }
-    else { rr(x,L+8,60,134,134,30); x.fillStyle='#118c75'; x.fill(); x.fillStyle='#fff'; x.font='800 84px Georgia, serif'; x.textAlign='center'; x.fillText('B',L+75,157); x.textAlign='left'; }
+    var L=64, R=W-64;
     x.textBaseline='alphabetic';
-    x.font='800 50px '+FONT; x.fillStyle=T.ink; x.fillText('BAIO',L+176,124); var bw=x.measureText('BAIO ').width; x.fillStyle=T.gold; x.fillText('Learning System',L+176+bw,124);
-    x.font='500 23px '+FONT; x.fillStyle=T.sub; x.fillText('Biology All In One · Learn. Analyse. Improve. Achieve.',L+176,165);
-    /* tag + date */
-    var tg=x.createLinearGradient(L,0,L+480,0); tg.addColorStop(0,'#f2c14e'); tg.addColorStop(1,'#ff9f43');
-    rr(x,L,242,482,74,37); x.fillStyle=tg; x.fill();
-    x.font='800 30px '+FONT; x.fillStyle='#1b1300'; if('letterSpacing' in x) x.letterSpacing='3px'; x.fillText('💡 BIO FACT OF THE DAY',L+30,290); if('letterSpacing' in x) x.letterSpacing='0px';
-    x.font='500 24px '+FONT; x.fillStyle=T.dim; x.textAlign='right'; x.fillText(dateStr(),R,288); x.textAlign='left';
-    /* fact card */
-    var cy=344, ch=440;
-    rr(x,L,cy,R-L,ch,40); x.fillStyle=T.cardFill; x.fill(); x.lineWidth=2; x.strokeStyle=T.cardLine; x.stroke();
-    x.font='700 30px '+FONT; x.fillStyle=T.accent; x.fillText('DID YOU KNOW?',L+66,cy+92);
-    var text=plain(fact.t), chap=CH[fact.c]||'', maxW=R-L-132, top=cy+118, bottom=cy+ch-(chap?100:44), size=56, lines, lh;
+    /* header: logo tile + brand */
+    x.save(); x.shadowColor=T.shadow; x.shadowBlur=24; x.shadowOffsetY=8; rr(x,L,52,140,140,38); x.fillStyle='#ffffff'; x.fill(); x.restore();
+    if(logo){ x.save(); rr(x,L+7,59,126,126,32); x.clip(); x.drawImage(logo,L+7,59,126,126); x.restore(); }
+    else { rr(x,L+7,59,126,126,32); x.fillStyle='#5B2EE0'; x.fill(); x.fillStyle='#fff'; x.font='800 80px '+FONT; x.textAlign='center'; x.fillText('B',L+70,150); x.textAlign='left'; }
+    x.font='800 50px '+FONT; x.fillStyle=T.ink; x.fillText('BAIO',L+170,118); var bw=x.measureText('BAIO ').width; x.fillStyle=T.brand; x.fillText('Learning System',L+170+bw,118);
+    x.font='500 23px '+FONT; x.fillStyle=T.sub; x.fillText('Biology All In One · Learn. Analyse. Improve. Achieve.',L+170,160);
+    /* tag (yellow pill, like the Continue learning button) + date pill */
+    var tg=x.createLinearGradient(L,0,L+470,0); tg.addColorStop(0,'#FFD25C'); tg.addColorStop(1,'#F5B32E');
+    x.save(); x.shadowColor='rgba(245,179,46,0.35)'; x.shadowBlur=18; x.shadowOffsetY=6; rr(x,L,228,470,72,36); x.fillStyle=tg; x.fill(); x.restore();
+    x.font='800 29px '+FONT; x.fillStyle='#3A2600'; if('letterSpacing' in x) x.letterSpacing='2px'; x.fillText('💡 BIO FACT OF THE DAY',L+28,275); if('letterSpacing' in x) x.letterSpacing='0px';
+    x.font='600 24px '+FONT; var ds=dateStr(), dw=x.measureText(ds).width+48;
+    rr(x,R-dw,234,dw,60,30); x.fillStyle=T.dateFill; x.fill(); x.lineWidth=1.5; x.strokeStyle=T.cardLine; x.stroke();
+    x.fillStyle=T.dim; x.textAlign='center'; x.fillText(ds,R-dw/2,273); x.textAlign='left';
+    /* fact: purple hero card */
+    var cy=330, ch=440;
+    x.save(); x.shadowColor='rgba(91,46,224,0.40)'; x.shadowBlur=40; x.shadowOffsetY=16;
+    var hg=x.createLinearGradient(L,cy,R,cy+ch); hg.addColorStop(0,T.hero[0]); hg.addColorStop(0.5,T.hero[1]); hg.addColorStop(1,T.hero[2]);
+    rr(x,L,cy,R-L,ch,44); x.fillStyle=hg; x.fill(); x.restore();
+    x.save(); rr(x,L,cy,R-L,ch,44); x.clip();
+    var hr=x.createRadialGradient(R-120,cy+120,0,R-120,cy+120,420); hr.addColorStop(0,T.heroGlow); hr.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=hr; x.fillRect(L,cy,R-L,ch);
+    x.fillStyle='rgba(255,255,255,0.10)'; x.beginPath(); x.arc(R-30,cy+20,150,0,7); x.fill();
+    x.fillStyle='rgba(255,255,255,0.07)'; x.beginPath(); x.arc(L+20,cy+ch+30,130,0,7); x.fill();
+    x.fillStyle='rgba(255,255,255,0.18)'; x.beginPath(); x.arc(R-190,cy+56,14,0,7); x.fill(); x.beginPath(); x.arc(R-90,cy+200,9,0,7); x.fill();
+    x.restore();
+    x.font='700 25px '+FONT; if('letterSpacing' in x) x.letterSpacing='2px'; var dk='DID YOU KNOW?', kw=x.measureText(dk).width+44;
+    rr(x,L+56,cy+50,kw,54,27); x.fillStyle='rgba(255,255,255,0.18)'; x.fill(); x.fillStyle='#ffffff'; x.fillText(dk,L+78,cy+86); if('letterSpacing' in x) x.letterSpacing='0px';
+    var text=plain(fact.t), chap=CH[fact.c]||'', maxW=R-L-122, top=cy+128, bottom=cy+ch-(chap?104:48), size=56, lines, lh;
     for(;size>=28;size-=2){ x.font='700 '+size+'px '+FONT; lines=wrap(x,text,maxW); lh=Math.round(size*1.26); if(lines.length*lh<=bottom-top) break; }
-    x.fillStyle=T.ink; var ty=top+size; lines.forEach(function(ln,i){ x.fillText(ln,L+66,ty+i*lh); });
+    x.fillStyle='#ffffff'; var ty=top+size; lines.forEach(function(ln,i){ x.fillText(ln,L+60,ty+i*lh); });
     if(chap){
       var label=(fact.c.indexOf('pu1')===0?'I PUC':'II PUC')+' · '+chap; x.font='600 24px '+FONT; var lw=x.measureText(label).width+44;
-      rr(x,L+66,cy+ch-84,Math.min(lw,R-L-132),50,25); x.fillStyle=T.chipBg; x.fill(); x.fillStyle=T.chipInk; x.fillText(label,L+88,cy+ch-50);
+      rr(x,L+56,cy+ch-86,Math.min(lw,R-L-112),50,25); x.fillStyle='#ffffff'; x.fill(); x.fillStyle='#5B2EE0'; x.fillText(label,L+78,cy+ch-52);
     }
     /* Narendra Sir with photo */
-    var sy=cy+ch+22, sh=176, pr=66, pcx=L+24+pr, pcy=sy+sh/2;
-    rr(x,L,sy,R-L,sh,28); x.fillStyle=T.sirFill; x.fill(); x.lineWidth=1.5; x.strokeStyle=T.sirLine; x.stroke();
-    var av=x.createLinearGradient(pcx-pr,pcy-pr,pcx+pr,pcy+pr); av.addColorStop(0,'#f2c14e'); av.addColorStop(1,'#ff9f43');
-    x.beginPath(); x.arc(pcx,pcy,pr+5,0,7); x.fillStyle=av; x.fill();
+    var sy=cy+ch+26, sh=172, pr=64, pcx=L+26+pr, pcy=sy+sh/2;
+    card(x,L,sy,R-L,sh,32,T);
+    var av=x.createLinearGradient(pcx-pr,pcy-pr,pcx+pr,pcy+pr); av.addColorStop(0,'#7C4DFF'); av.addColorStop(1,'#FF78C8');
+    x.beginPath(); x.arc(pcx,pcy,pr+6,0,7); x.fillStyle=av; x.fill();
     if(im&&im.sir){ x.save(); x.beginPath(); x.arc(pcx,pcy,pr,0,7); x.clip(); x.drawImage(im.sir,pcx-pr,pcy-pr,pr*2,pr*2); x.restore(); }
     else { x.font='60px '+FONT; x.textAlign='center'; x.fillText('🧬',pcx,pcy+20); x.textAlign='left'; }
     var tx=pcx+pr+28;
     x.font='800 38px '+FONT; x.fillStyle=T.ink; x.fillText('Narendra Sir',tx,sy+62);
-    x.font='500 23px '+FONT; x.fillStyle=T.dim; x.fillText('M.Sc Biochemistry · B.Ed · KSET (Life Science)',tx,sy+104); x.fillText('Biology Educator · Founder & CEO, BAIO Learning System',tx,sy+138);
-    /* call to action + QR */
-    var ay=sy+sh+20, ah=194, qw=194, cw=R-L-qw-18, ag=x.createLinearGradient(L,0,L+cw,0); ag.addColorStop(0,'#20be96'); ag.addColorStop(1,'#13a37f');
-    rr(x,L,ay,cw,ah,28); x.fillStyle=ag; x.fill();
-    /* fill the whole green box: each line is sized to the box width */
+    x.font='500 23px '+FONT; x.fillStyle=T.sub; x.fillText('M.Sc Biochemistry · B.Ed · KSET (Life Science)',tx,sy+102); x.fillText('Biology Educator · Founder & CEO, BAIO Learning System',tx,sy+136);
+    /* call to action (yellow tile) + QR */
+    var ay=sy+sh+22, ah=222, qw=196, cw=R-L-qw-18, ag=x.createLinearGradient(L,ay,L+cw,ay+ah); ag.addColorStop(0,'#FFE7A0'); ag.addColorStop(1,'#FFC93C');
+    x.save(); x.shadowColor='rgba(245,179,46,0.30)'; x.shadowBlur=24; x.shadowOffsetY=8; rr(x,L,ay,cw,ah,32); x.fillStyle=ag; x.fill(); x.restore();
+    x.save(); rr(x,L,ay,cw,ah,32); x.clip(); x.fillStyle='rgba(255,255,255,0.35)'; x.beginPath(); x.arc(L+cw-10,ay+ah+10,120,0,7); x.fill(); x.restore();
     function fit(t,w,max,min){ var z=max; for(;z>min;z--){ x.font=w+' '+z+'px '+FONT; if(x.measureText(t).width<=cw-60) break; } return z; }
-    fit('🚀 Join BAIO today!','800',52,36); x.fillStyle='#ffffff'; x.fillText('🚀 Join BAIO today!',L+30,ay+60);
-    fit('Learn Biology the smart way','700',38,26); x.fillStyle='#fff6d6'; x.fillText('Learn Biology the smart way',L+30,ay+110);
-    fit('Daily challenges · NEET/KCET practice · notes','500',26,18); x.fillStyle='#e6fff7'; x.fillText('Daily challenges · NEET/KCET practice · notes',L+30,ay+148);
-    fit('reels – free to start  👉 scan the QR','700',26,18); x.fillStyle='#ffffff'; x.fillText('reels – free to start  👉 scan the QR',L+30,ay+180);
-    var qx=R-qw; rr(x,qx,ay,qw,ah,24); x.fillStyle='#ffffff'; x.fill(); x.lineWidth=3; x.strokeStyle='#f2c14e'; x.stroke();
-    if(im&&im.qr){ x.save(); rr(x,qx+4,ay+4,qw-8,qw-30,20); x.clip(); x.drawImage(im.qr,qx+12,ay+2,qw-24,qw-24); x.restore(); }
-    x.font='800 19px '+FONT; x.fillStyle='#0d2b23'; x.textAlign='center'; x.fillText('SCAN TO JOIN',qx+qw/2,ay+186); x.textAlign='left';
+    fit('🚀 Join BAIO today!','800',52,36); x.fillStyle='#1E1B4B'; x.fillText('🚀 Join BAIO today!',L+30,ay+64);
+    fit('Learn Biology the smart way','700',38,26); x.fillStyle='#5B2EE0'; x.fillText('Learn Biology the smart way',L+30,ay+114);
+    fit('Daily challenges · NEET/KCET practice · notes','500',25,18); x.fillStyle='#4A3A10'; x.fillText('Daily challenges · NEET/KCET practice · notes',L+30,ay+156);
+    fit('reels – free to start  👉 scan the QR','700',25,18); x.fillStyle='#3A2600'; x.fillText('reels – free to start  👉 scan the QR',L+30,ay+192);
+    var qx=R-qw; x.save(); x.shadowColor=T.shadow; x.shadowBlur=24; x.shadowOffsetY=8; rr(x,qx,ay,qw,ah,28); x.fillStyle='#ffffff'; x.fill(); x.restore();
+    rr(x,qx,ay,qw,ah,28); x.lineWidth=3; x.strokeStyle='#7C4DFF'; x.stroke();
+    if(im&&im.qr){ x.save(); rr(x,qx+4,ay+4,qw-8,ah-44,24); x.clip(); x.drawImage(im.qr,qx+10,ay+8,qw-20,qw-20); x.restore(); }
+    x.font='800 19px '+FONT; x.fillStyle='#5B2EE0'; x.textAlign='center'; x.fillText('SCAN TO JOIN',qx+qw/2,ay+ah-16); x.textAlign='left';
     /* socials */
     var so=[['ig','@new_gen_bioguru'],['yt','@biogurunarendrasir'],['tg','t.me/BAIO_Learning_System'],['wa','BioGuru Narendra Sir']];
     so.forEach(function(s,i){
-      var sx=L+(i%2)*483, syy=ay+ah+18+Math.floor(i/2)*54;
+      var sx=L+(i%2)*486, syy=ay+ah+18+Math.floor(i/2)*52;
       drawIcon(x,s[0],sx,syy,44);
       x.font='600 24px '+FONT; x.fillStyle=T.ink; x.fillText(s[1],sx+58,syy+31);
     });
@@ -128,17 +142,20 @@
   function css(){
     if(document.getElementById('fcCss')) return;
     var s=document.createElement('style'); s.id='fcCss';
-    s.textContent='.fc-ov{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center}'+
-      '.fc-sh{width:100%;max-width:560px;max-height:94vh;overflow:auto;background:#10261f;color:#fff;border-radius:22px 22px 0 0;padding:18px 16px 22px;font-family:system-ui,sans-serif}'+
-      '[data-theme="light"] .fc-sh{background:#fffdf7;color:#14302a}'+
-      '.fc-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:17px;margin-bottom:12px}'+
-      '.fc-x{background:none;border:0;color:inherit;font-size:26px;cursor:pointer;line-height:1}'+
+    /* sheet in the new BAIO look (deep indigo by default, lavender in light mode) */
+    s.textContent='.fc-ov{position:fixed;inset:0;z-index:100000;background:rgba(12,6,40,.55);display:flex;align-items:flex-end;justify-content:center}'+
+      '.fc-sh{--fc-bg:#120D2B;--fc-card:#1E1742;--fc-ink:#F1EEFF;--fc-sh:rgba(0,0,0,.35);--fc-line:rgba(124,77,255,.22);width:100%;max-width:560px;max-height:94vh;overflow:auto;background:var(--fc-bg);color:var(--fc-ink);border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));font-family:Poppins,Inter,system-ui,sans-serif}'+
+      '[data-theme="light"] .fc-sh{--fc-bg:#F5F3FF;--fc-card:#FFFFFF;--fc-ink:#1E1B4B;--fc-sh:rgba(30,27,75,.08);--fc-line:rgba(91,46,224,.10)}'+
+      '.fc-sh:before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:rgba(124,77,255,.3);margin:0 auto 12px}'+
+      '.fc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-bottom:14px}'+
+      '.fc-x{width:38px;height:38px;flex:none;border-radius:12px;border:0;background:var(--fc-card);color:inherit;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 3px 10px var(--fc-sh)}'+
       '.fc-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}'+
-      '.fc-opt{border:3px solid transparent;border-radius:14px;padding:0;background:none;cursor:pointer;color:inherit;font:inherit;text-align:center}'+
-      '.fc-opt.on{border-color:#f2c14e}.fc-opt img{display:block;width:100%;border-radius:11px}.fc-opt span{display:block;font-size:13px;font-weight:700;padding:6px 0 4px}'+
+      '.fc-opt{border:3px solid transparent;border-radius:20px;padding:6px 6px 0;background:var(--fc-card);box-shadow:0 6px 16px var(--fc-sh);cursor:pointer;color:inherit;font:inherit;text-align:center}'+
+      '.fc-opt.on{border-color:#7C4DFF;box-shadow:0 8px 22px rgba(124,77,255,.30)}.fc-opt img{display:block;width:100%;border-radius:14px}.fc-opt span{display:block;font-size:14px;font-weight:700;padding:8px 0 9px}'+
       '.fc-load{grid-column:1/-1;text-align:center;padding:40px 0;opacity:.8}'+
-      '.fc-btns{display:flex;gap:10px;margin-top:14px}.fc-btns button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:700;font-size:15px;cursor:pointer}'+
-      '.fc-go{background:linear-gradient(90deg,#f2c14e,#ff9f43);color:#1b1300}.fc-dl{background:rgba(127,127,127,.18);color:inherit}';
+      '.fc-btns{display:flex;gap:10px;margin-top:16px}.fc-btns button{flex:1;padding:14px;border-radius:16px;border:0;font:700 15px Poppins,Inter,system-ui,sans-serif;cursor:pointer}'+
+      '.fc-btns button:disabled{opacity:.55}'+
+      '.fc-go{background:#FFC93C;color:#3A2600;box-shadow:0 6px 14px rgba(245,179,46,.30)}.fc-dl{background:var(--fc-card);color:inherit;border:1px solid var(--fc-line)!important;box-shadow:0 3px 10px var(--fc-sh)}';
     document.head.appendChild(s);
   }
   /* shared drawing kit for the other BAIO share cards (quote card) */
