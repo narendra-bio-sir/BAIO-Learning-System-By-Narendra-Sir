@@ -33,8 +33,6 @@
   function build(){
     var header = document.querySelector('.app > .header'); if(!header) return;
     if(!header.querySelector('.hs-art')){ var a = document.createElement('span'); a.className = 'hs-art'; a.setAttribute('aria-hidden', 'true'); a.textContent = icon; header.appendChild(a); }
-    /* time-of-day sky on the hero header (morning / afternoon / evening / night), same as the Home hero */
-    if(!document.getElementById('hsSkyJs')){ var sk = document.createElement('script'); sk.id = 'hsSkyJs'; sk.src = ROOT + 'home-sky.js?v=8'; document.head.appendChild(sk); }
     RENDERED = !document.querySelector('.tab-btn[data-tab]') && typeof window.switchTab === 'function';
     var app = document.querySelector('.app');
     if(app && parseFloat(getComputedStyle(app).paddingLeft) < 4) document.documentElement.classList.add('hs-pad');
