@@ -24,10 +24,10 @@
   const TXT = {
     en:{bio:'BIOLOGY', ch:'CHAPTER', part:'PART', of:'of', recap:'Quick recap', inThis:'In this chapter', cont:'contd.',
         endT:'Thank you', endS:'Revise the notes · Draw the diagrams · Practise MCQs in the BAIO app', topics:'topics',
-        prev:'Prev', next:'Next', fs:'Fullscreen', theme:{auto:'Auto', light:'Light', dark:'Dark'}, jump:'Jump to topic', by:'Narendra Sir · Biology Lecturer'},
+        prev:'Prev', next:'Next', fs:'Fullscreen', theme:{auto:'Auto', light:'Light', dark:'Dark'}, jump:'Jump to topic', by:'Narendra Sir · Biology Educator'},
     kn:{bio:'ಜೀವಶಾಸ್ತ್ರ', ch:'ಅಧ್ಯಾಯ', part:'ಭಾಗ', of:'/', recap:'ತ್ವರಿತ ಪುನರಾವಲೋಕನ', inThis:'ಈ ಅಧ್ಯಾಯದಲ್ಲಿ', cont:'ಮುಂದುವರಿದಿದೆ',
         endT:'ಧನ್ಯವಾದಗಳು', endS:'ಟಿಪ್ಪಣಿ ಓದಿ · ಚಿತ್ರಗಳನ್ನು ಬಿಡಿಸಿ · BAIO ಆ್ಯಪ್‌ನಲ್ಲಿ MCQ ಅಭ್ಯಾಸ ಮಾಡಿ', topics:'ವಿಷಯಗಳು',
-        prev:'ಹಿಂದೆ', next:'ಮುಂದೆ', fs:'ಪೂರ್ಣ ಪರದೆ', theme:{auto:'ಸ್ವಯಂ', light:'ಬೆಳಕು', dark:'ಕತ್ತಲು'}, jump:'ವಿಷಯಕ್ಕೆ ಹೋಗಿ', by:'ನರೇಂದ್ರ ಸರ್ · ಜೀವಶಾಸ್ತ್ರ ಉಪನ್ಯಾಸಕರು'},
+        prev:'ಹಿಂದೆ', next:'ಮುಂದೆ', fs:'ಪೂರ್ಣ ಪರದೆ', theme:{auto:'ಸ್ವಯಂ', light:'ಬೆಳಕು', dark:'ಕತ್ತಲು'}, jump:'ವಿಷಯಕ್ಕೆ ಹೋಗಿ', by:'ನರೇಂದ್ರ ಸರ್ · ಜೀವಶಾಸ್ತ್ರ ಶಿಕ್ಷಕರು'},
     hi:{bio:'जीवविज्ञान', ch:'अध्याय', part:'भाग', of:'/', recap:'झटपट दोहराव', inThis:'इस अध्याय में', cont:'जारी',
         endT:'धन्यवाद', endS:'नोट्स दोहराएँ · चित्र बनाएँ · BAIO ऐप में MCQ का अभ्यास करें', topics:'विषय',
         prev:'पिछला', next:'अगला', fs:'फ़ुल स्क्रीन', theme:{auto:'ऑटो', light:'लाइट', dark:'डार्क'}, jump:'विषय पर जाएँ', by:'नरेंद्र सर · जीवविज्ञान व्याख्याता'}

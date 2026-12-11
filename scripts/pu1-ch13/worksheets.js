@@ -21,7 +21,7 @@ const header = (t, i) => `
         <div class="ws-brand">
           <div class="name">Biology <span class="baio">All In One</span> (BAIO)</div>
           <div class="tagline">Learning System &middot; NEET / KCET Aligned</div>
-          <div class="cred">Narendra Sir <span class="cred-sub">&ndash; Lecturer in Biology, M.Sc, B.Ed, KSET</span></div>
+          <div class="cred">Narendra Sir <span class="cred-sub">&ndash; Biology Educator, M.Sc, B.Ed, KSET</span></div>
           <div class="cred2">Founder &amp; CEO, Biology All In One (BAIO) Learning System</div>
         </div>
         ${qr}
@@ -40,7 +40,7 @@ const header = (t, i) => `
     </div>`;
 const footer = n => `
     <div class="ws-footer">
-      Biology All In One (BAIO) Learning System &middot; Worksheet by Narendra Sir &ndash; Lecturer in Biology
+      Biology All In One (BAIO) Learning System &middot; Worksheet by Narendra Sir &ndash; Biology Educator
       &middot; <a href="https://whatsapp.com/channel/0029Vb6CCEO5vKADDySvN90X"><img class="soc-ic" src="https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/assets/social/wa.png" alt="" style="width:1.15em;height:1.15em;vertical-align:-0.22em;margin-right:5px;border:0;">WhatsApp</a>
       &middot; <a href="https://www.instagram.com/new_gen_bioguru?igsh=YTMyMXB4YjA3OXhw"><img class="soc-ic" src="https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/assets/social/ig.png" alt="" style="width:1.15em;height:1.15em;vertical-align:-0.22em;margin-right:5px;border:0;">Instagram</a>
       &middot; <a href="https://youtube.com/@biogurunarendrasir?si=sQXOrNWk3EnIL7Y0"><img class="soc-ic" src="https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/assets/social/yt.png" alt="" style="width:1.15em;height:1.15em;vertical-align:-0.22em;margin-right:5px;border:0;">YouTube</a>

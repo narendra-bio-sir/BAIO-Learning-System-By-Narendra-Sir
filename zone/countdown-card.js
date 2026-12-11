@@ -20,7 +20,7 @@
       exam:['Biology exam','I PUC Biology exam','II PUC Biology exam'], prov:['','Mon 22 Feb 2027 · official timetable','Mon 15 Mar 2027 · official timetable'],
       plan:['Today: revise ',' → Daily 5 → Quick card'],
       feats:[['Picks your weak chapter',' from your Daily 5 scores'],['7 pm reminder',' so you never miss a day'],['Daily 5 + Quick card',': 3 minutes a day'],['Chapter tests',', Guess It & Memes']],
-      free:'Free on the BAIO app', how:'Open the app → Home → Exam Countdown', sir:'Narendra Sir', role:'Biology Lecturer · Founder & CEO, BAIO',
+      free:'Free on the BAIO app', how:'Open the app → Home → Exam Countdown', sir:'Narendra Sir', role:'Biology Educator · Founder & CEO, BAIO',
       sIn:'BIOLOGY EXAM IN', sQ:['Is your plan','ready?'], steps:['Set your exam date',"Follow today's plan: chapter → Daily 5 → Quick card",'Turn on the 7 pm reminder'],
       cap:function(s){ return (s.days!=null?'📅 '+s.days+' days to my '+((s.examName&&s.examName.en)?s.examName.en:(s.cls===2?'II PUC':'I PUC')+' Biology exam')+', and I have a plan for every day!':'📅 Biology exam coming up? Get a plan for every day!')+
         ' BAIO\'s Exam Countdown picks my weak chapter → Daily 5 → Quick card, with a 7 pm reminder. Free for all I PUC & II PUC students. Try it 👇\n'+APP_URL+'\n— Narendra Sir, BAIO Learning System'; },
@@ -30,7 +30,7 @@
       exam:['ಜೀವಶಾಸ್ತ್ರ ಪರೀಕ್ಷೆ','ಪ್ರಥಮ ಪಿಯುಸಿ ಜೀವಶಾಸ್ತ್ರ ಪರೀಕ್ಷೆ','ದ್ವಿತೀಯ ಪಿಯುಸಿ ಜೀವಶಾಸ್ತ್ರ ಪರೀಕ್ಷೆ'], prov:['','ಸೋಮ 22 ಫೆಬ್ರ 2027 · ಅಧಿಕೃತ ವೇಳಾಪಟ್ಟಿ','ಸೋಮ 15 ಮಾರ್ಚ್ 2027 · ಅಧಿಕೃತ ವೇಳಾಪಟ್ಟಿ'],
       plan:['ಇಂದು: ',' ಪುನರಾವರ್ತಿಸಿ → Daily 5 → Quick card'],
       feats:[['ದುರ್ಬಲ ಅಧ್ಯಾಯ','ವನ್ನು ನಿಮ್ಮ Daily 5 ಅಂಕಗಳಿಂದ ಆರಿಸುತ್ತದೆ'],['ಸಂಜೆ 7 ಗಂಟೆಗೆ ನೆನಪೋಲೆ',': ಒಂದು ದಿನವೂ ತಪ್ಪದು'],['Daily 5 + Quick card',': ದಿನಕ್ಕೆ ಕೇವಲ 3 ನಿಮಿಷ'],['ಅಧ್ಯಾಯ ಪರೀಕ್ಷೆಗಳು',', Guess It ಮತ್ತು Memes']],
-      free:'BAIO ಆ್ಯಪ್‌ನಲ್ಲಿ ಉಚಿತ', how:'ಆ್ಯಪ್ ತೆರೆಯಿರಿ → Home → Exam Countdown', sir:'ನರೇಂದ್ರ ಸರ್', role:'ಜೀವಶಾಸ್ತ್ರ ಉಪನ್ಯಾಸಕರು · Founder & CEO, BAIO',
+      free:'BAIO ಆ್ಯಪ್‌ನಲ್ಲಿ ಉಚಿತ', how:'ಆ್ಯಪ್ ತೆರೆಯಿರಿ → Home → Exam Countdown', sir:'ನರೇಂದ್ರ ಸರ್', role:'ಜೀವಶಾಸ್ತ್ರ ಶಿಕ್ಷಕರು · Founder & CEO, BAIO',
       sIn:'ಜೀವಶಾಸ್ತ್ರ ಪರೀಕ್ಷೆಗೆ', sQ:['ನಿಮ್ಮ ಯೋಜನೆ','ಸಿದ್ಧವೇ?'], steps:['ಪರೀಕ್ಷೆಯ ದಿನಾಂಕ ಆರಿಸಿ','ಇಂದಿನ ಯೋಜನೆ: ಅಧ್ಯಾಯ → Daily 5 → Quick card','ಸಂಜೆ 7 ಗಂಟೆಯ ನೆನಪೋಲೆ ಆನ್ ಮಾಡಿ'],
       cap:function(s){ return (s.days!=null?'📅 '+((s.examName&&s.examName.kn)?s.examName.kn+'ಗೆ':'ನನ್ನ '+(s.cls===2?'II PUC':'I PUC')+' ಜೀವಶಾಸ್ತ್ರ ಪರೀಕ್ಷೆಗೆ')+' ಇನ್ನು '+s.days+' ದಿನ, ಪ್ರತಿದಿನಕ್ಕೂ ಯೋಜನೆ ಸಿದ್ಧ!':'📅 ಜೀವಶಾಸ್ತ್ರ ಪರೀಕ್ಷೆ ಹತ್ತಿರವಿದೆಯೇ? ಪ್ರತಿದಿನಕ್ಕೂ ಯೋಜನೆ ಪಡೆಯಿರಿ!')+
         ' BAIO ಆ್ಯಪ್‌ನ Exam Countdown ದುರ್ಬಲ ಅಧ್ಯಾಯ → Daily 5 → Quick card ತೋರಿಸುತ್ತದೆ, ಜೊತೆಗೆ ಸಂಜೆ 7 ಗಂಟೆಗೆ ನೆನಪೋಲೆ. ಎಲ್ಲಾ I PUC ಮತ್ತು II PUC ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಉಚಿತ. ಪ್ರಯತ್ನಿಸಿ 👇\n'+APP_URL+'\n— ನರೇಂದ್ರ ಸರ್, BAIO Learning System'; },
@@ -40,7 +40,7 @@
       exam:['बायोलॉजी परीक्षा','I PUC बायोलॉजी परीक्षा','II PUC बायोलॉजी परीक्षा'], prov:['','सोम 22 फ़र 2027 · आधिकारिक समय-सारिणी','सोम 15 मार्च 2027 · आधिकारिक समय-सारिणी'],
       plan:['आज: ',' दोहराओ → Daily 5 → Quick card'],
       feats:[['कमज़ोर अध्याय',' तुम्हारे Daily 5 स्कोर से चुनता है'],['शाम 7 बजे रिमाइंडर',': एक भी दिन मत छोड़ो'],['Daily 5 + Quick card',': रोज़ सिर्फ़ 3 मिनट'],['अध्याय टेस्ट',', Guess It और Memes']],
-      free:'BAIO ऐप पर मुफ़्त', how:'ऐप खोलो → Home → Exam Countdown', sir:'नरेंद्र सर', role:'बायोलॉजी लेक्चरर · Founder & CEO, BAIO',
+      free:'BAIO ऐप पर मुफ़्त', how:'ऐप खोलो → Home → Exam Countdown', sir:'नरेंद्र सर', role:'बायोलॉजी एजुकेटर · Founder & CEO, BAIO',
       sIn:'बायोलॉजी परीक्षा में', sQ:['तुम्हारा प्लान','तैयार है?'], steps:['अपनी परीक्षा की तारीख़ चुनो','आज का प्लान: अध्याय → Daily 5 → Quick card','शाम 7 बजे का रिमाइंडर चालू करो'],
       cap:function(s){ return (s.days!=null?'📅 '+((s.examName&&s.examName.hi)?s.examName.hi:'मेरी '+(s.cls===2?'II PUC':'I PUC')+' बायोलॉजी परीक्षा')+' में '+s.days+' दिन बाकी हैं, और हर दिन का प्लान तैयार है!':'📅 बायोलॉजी परीक्षा नज़दीक है? हर दिन का प्लान पाओ!')+
         ' BAIO ऐप का Exam Countdown कमज़ोर अध्याय → Daily 5 → Quick card बताता है, साथ में शाम 7 बजे रिमाइंडर। सभी I PUC और II PUC छात्रों के लिए मुफ़्त। आज़माओ 👇\n'+APP_URL+'\n— नरेंद्र सर, BAIO Learning System'; },

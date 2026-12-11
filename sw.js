@@ -6,7 +6,7 @@ const APP_SHELL = [
   'index.html',
   'offline.html',
   'offline-sync.js',
-  'subject-apps/app.css?v=1',
+  'subject-apps/app.css?v=4',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',

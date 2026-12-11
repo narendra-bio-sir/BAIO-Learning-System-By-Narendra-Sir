@@ -81,7 +81,7 @@ svg{position:absolute;left:0;top:0;z-index:1;overflow:visible}
 .ft{position:absolute;bottom:30px;font:500 21px Inter;color:#6b7280}.ft.l{left:60px}.ft.r{right:60px;color:#9a7417;font-weight:700}.ft.r span{color:#6b7280;font-weight:500}
 </style></head><body>
 <div class="kick">PU-II BIOLOGY · CHAPTER ${n} · ONE-PAGE MIND MAP</div>
-<div class="top"><h1>${name} — <em>the whole chapter at a glance</em></h1><div class="by">Narendra Sir<span>Biology Lecturer · Founder/CEO, BAIO</span></div></div>
+<div class="top"><h1>${name} — <em>the whole chapter at a glance</em></h1><div class="by">Narendra Sir<span>Biology Educator · Founder/CEO, BAIO</span></div></div>
 <div class="grid" id="grid"><svg id="lines"></svg>${cells.join('')}</div>
 <div class="ft l">BAIO Learning System · PU-II Ch ${n} (NCERT Class XII)</div><div class="ft r">BAIO Learning System <span>· Narendra Sir</span></div>
 <script>

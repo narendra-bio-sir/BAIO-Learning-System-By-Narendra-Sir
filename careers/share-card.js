@@ -31,13 +31,13 @@
     { k:'scope', ic:'🚀', col:'#A78BFA' }
   ];
   var TX = {
-    en:{ kick:'CAREER GUIDANCE', free:'Free career guidance on the BAIO app', how:'Open BAIO → Career Guidance', sir:'Narendra Sir', role:'Biology Lecturer · Founder & CEO, BAIO',
+    en:{ kick:'CAREER GUIDANCE', free:'Free career guidance on the BAIO app', how:'Open BAIO → Career Guidance', sir:'Narendra Sir', role:'Biology Educator · Founder & CEO, BAIO',
       ui:{ title:'📤 Share this career', post:'Post 4:5', status:'Status 9:16', sq:'Square 1:1', caption:'Caption with link (you can edit it)', share:'Share picture + link', save:'⬇ Save picture', copy:'📋 Copy caption', wa:'💬 WhatsApp text', copied:'✅ Copied', making:'Making your picture…', light:'Light', dark:'Dark' },
       cap:function(c, L, lb, url){ return '🎓 ' + c.name + ' — ' + L(c.sub) + '\n\n' + L(c.what) + '\n\n⏱️ ' + lb.dur + ': ' + L(c.dur) + '\n📝 ' + lb.exam + ': ' + L(c.exam) + '\n💼 ' + lb.pay + ': ' + L(c.pay) + '\n\n👉 Full details, fees and future scope:\n' + url + '\n\n— BAIO Learning System · Narendra Sir'; } },
-    kn:{ kick:'ವೃತ್ತಿ ಮಾರ್ಗದರ್ಶನ', free:'BAIO ಆ್ಯಪ್‌ನಲ್ಲಿ ಉಚಿತ ವೃತ್ತಿ ಮಾರ್ಗದರ್ಶನ', how:'BAIO ತೆರೆಯಿರಿ → Career Guidance', sir:'ನರೇಂದ್ರ ಸರ್', role:'ಜೀವಶಾಸ್ತ್ರ ಉಪನ್ಯಾಸಕರು · Founder & CEO, BAIO',
+    kn:{ kick:'ವೃತ್ತಿ ಮಾರ್ಗದರ್ಶನ', free:'BAIO ಆ್ಯಪ್‌ನಲ್ಲಿ ಉಚಿತ ವೃತ್ತಿ ಮಾರ್ಗದರ್ಶನ', how:'BAIO ತೆರೆಯಿರಿ → Career Guidance', sir:'ನರೇಂದ್ರ ಸರ್', role:'ಜೀವಶಾಸ್ತ್ರ ಶಿಕ್ಷಕರು · Founder & CEO, BAIO',
       ui:{ title:'📤 ಈ ವೃತ್ತಿ ಹಂಚಿ', post:'ಪೋಸ್ಟ್ 4:5', status:'ಸ್ಟೇಟಸ್ 9:16', sq:'ಚೌಕ 1:1', caption:'ಲಿಂಕ್ ಸಹಿತ ಶೀರ್ಷಿಕೆ (ಬದಲಾಯಿಸಬಹುದು)', share:'ಚಿತ್ರ + ಲಿಂಕ್ ಹಂಚಿ', save:'⬇ ಚಿತ್ರ ಉಳಿಸಿ', copy:'📋 ಶೀರ್ಷಿಕೆ ಕಾಪಿ', wa:'💬 WhatsApp ಪಠ್ಯ', copied:'✅ ಕಾಪಿ ಆಯಿತು', making:'ಚಿತ್ರ ತಯಾರಾಗುತ್ತಿದೆ…', light:'ಬೆಳಕು', dark:'ಗಾಢ' },
       cap:function(c, L, lb, url){ return '🎓 ' + c.name + ' — ' + L(c.sub) + '\n\n' + L(c.what) + '\n\n⏱️ ' + lb.dur + ': ' + L(c.dur) + '\n📝 ' + lb.exam + ': ' + L(c.exam) + '\n💼 ' + lb.pay + ': ' + L(c.pay) + '\n\n👉 ಪೂರ್ಣ ವಿವರ, ಶುಲ್ಕ ಮತ್ತು ಭವಿಷ್ಯ:\n' + url + '\n\n— BAIO Learning System · ನರೇಂದ್ರ ಸರ್'; } },
-    hi:{ kick:'करियर मार्गदर्शन', free:'BAIO ऐप पर मुफ़्त करियर मार्गदर्शन', how:'BAIO खोलें → Career Guidance', sir:'नरेंद्र सर', role:'बायोलॉजी लेक्चरर · Founder & CEO, BAIO',
+    hi:{ kick:'करियर मार्गदर्शन', free:'BAIO ऐप पर मुफ़्त करियर मार्गदर्शन', how:'BAIO खोलें → Career Guidance', sir:'नरेंद्र सर', role:'बायोलॉजी एजुकेटर · Founder & CEO, BAIO',
       ui:{ title:'📤 यह करियर शेयर करें', post:'पोस्ट 4:5', status:'स्टेटस 9:16', sq:'स्क्वेयर 1:1', caption:'लिंक सहित कैप्शन (बदल सकते हैं)', share:'चित्र + लिंक शेयर करें', save:'⬇ चित्र सेव करें', copy:'📋 कैप्शन कॉपी', wa:'💬 WhatsApp टेक्स्ट', copied:'✅ कॉपी हो गया', making:'चित्र बन रहा है…', light:'लाइट', dark:'डार्क' },
       cap:function(c, L, lb, url){ return '🎓 ' + c.name + ' — ' + L(c.sub) + '\n\n' + L(c.what) + '\n\n⏱️ ' + lb.dur + ': ' + L(c.dur) + '\n📝 ' + lb.exam + ': ' + L(c.exam) + '\n💼 ' + lb.pay + ': ' + L(c.pay) + '\n\n👉 पूरी जानकारी, फ़ीस और भविष्य:\n' + url + '\n\n— BAIO Learning System · नरेंद्र सर'; } }
   };
