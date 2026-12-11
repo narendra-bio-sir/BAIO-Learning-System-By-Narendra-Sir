@@ -137,7 +137,7 @@
     gr = g.createLinearGradient(40, H - 104, 120, H - 24); gr.addColorStop(0, '#e9c45a'); gr.addColorStop(1, '#c99a2e'); g.fillStyle = gr; rr(g, 40, H - 104, 80, 80, 18); g.fill();
     g.fillStyle = '#14203a'; g.font = '800 44px ' + FT; g.fillText('B', 80, H - 48);
     g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = '800 34px ' + FI; g.fillText('Narendra Sir', 142, H - 72);
-    g.fillStyle = '#b9c3d6'; g.font = '500 22px ' + FI; g.fillText('Biology Lecturer · Founder & CEO, BAIO Learning System', 142, H - 36);
+    g.fillStyle = '#b9c3d6'; g.font = '500 22px ' + FI; g.fillText('Biology Educator · Founder & CEO, BAIO Learning System', 142, H - 36);
     g.textAlign = 'right'; g.fillStyle = '#e9c45a'; fitText(g, '📲 ' + bt('free'), 190, '800 {s}px ' + FI, 24); g.fillText('📲 ' + bt('free'), W - 40, H - 72);
     g.fillStyle = '#b9c3d6'; g.font = '500 20px ' + FI; g.fillText(bt('app'), W - 40, H - 38);
     g.fillStyle = '#9aa3b2'; g.textAlign = 'right'; g.font = '600 20px ' + FI; g.fillText(new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }), W - 100, 1032);

@@ -17,7 +17,7 @@ h1{font:900 54px/1.12 Inter;margin-top:12px}.b{margin-top:16px;display:flex;gap:
 <div class="top"><div class="k">PU-I BIOLOGY · CHAPTER 13 · IMPORTANT DIAGRAMS · ${SEC[d.key] || ''}</div><h1>${i + 1}. ${d.fig}</h1><div class="b"><span>${d.marks}</span><span>${d.prLabel}</span><span>📗 NCERT Class XI ${d.ncert}</span></div></div>
 <div class="fig"><img src="${srv.url}pu1-ch13-assets/${d.src}"></div>
 <div class="lab"><b>Labels to mark:</b> ${d.labels}</div>
-<div class="ft"><span>Narendra Sir · Lecturer in Biology · BAIO Learning System</span><span>${i + 1} / ${M.diagrams.length}</span></div></body></html>`;
+<div class="ft"><span>Narendra Sir · Biology Educator · BAIO Learning System</span><span>${i + 1} / ${M.diagrams.length}</span></div></body></html>`;
     await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.waitForFunction(() => [...document.images].every(im => im.complete)); await p.waitForTimeout(100);
     const f = path.join(tmp, 'd' + String(i + 1).padStart(2, '0') + '.jpg'); await p.screenshot({ path: f, type: 'jpeg', quality: 84 }); files.push(f);
   }

@@ -120,7 +120,7 @@ html[lang=kn] .story,html[lang=hi] .story{line-height:1.75}
     </div>
   </section>
   <div id="printArea"></div>
-  <footer>Narendra Sir · Biology Lecturer · BAIO Learning System</footer>
+  <footer>Narendra Sir · Biology Educator · BAIO Learning System</footer>
 </div>
 <script src="games/common.js?v=4"></script>
 <script src="stories/books-pu1.js?v=c13"></script>
@@ -237,9 +237,9 @@ $('#prev').onclick=()=>{ auto=false; $('#tAuto').classList.remove('on'); stopSpe
 $('#next').onclick=()=>{ stopSpeak(); go(pi+1,1); };
 $('#back').onclick=()=>{ auto=false; stopSpeak(); $('#reader').hidden=true; $('#library').hidden=false; $('#hero').hidden=false; drawLibrary(); try{ history.replaceState(null,'',location.pathname); }catch(e){} };
 /* Share = a 1080×1350 story card image (cover, title, chapter, cast, first-page teaser, BAIO branding) + text + link */
-const SC={en:{tag:'BAIO STORYBOOK',pages:'{n} illustrated pages · Read-aloud · Quiz',read:'Read free on the BAIO app',role:'Biology Lecturer · Founder & CEO, BAIO',cast:'Starring Bindu & Prof. BAIO',teaser:'Page 1',sheet:'Share this storybook',dl:'⬇ Download story card'},
- kn:{tag:'BAIO ಕಥಾ ಪುಸ್ತಕ',pages:'{n} ಚಿತ್ರ ಪುಟಗಳು · ಓದಿ ಹೇಳು · ರಸಪ್ರಶ್ನೆ',read:'BAIO ಆ್ಯಪ್‌ನಲ್ಲಿ ಉಚಿತವಾಗಿ ಓದಿ',role:'ಜೀವಶಾಸ್ತ್ರ ಉಪನ್ಯಾಸಕರು · Founder & CEO, BAIO',cast:'ಬಿಂದು & ಪ್ರೊ. BAIO ಅವರ ಕಥೆ',teaser:'ಪುಟ 1',sheet:'ಈ ಕಥಾ ಪುಸ್ತಕ ಹಂಚಿ',dl:'⬇ ಕಥೆ ಕಾರ್ಡ್ ಡೌನ್‌ಲೋಡ್'},
- hi:{tag:'BAIO कहानी की किताब',pages:'{n} चित्र पेज · पढ़कर सुनाओ · क्विज़',read:'BAIO ऐप पर मुफ़्त पढ़ो',role:'बायोलॉजी लेक्चरर · Founder & CEO, BAIO',cast:'बिंदु और प्रो. BAIO की कहानी',teaser:'पेज 1',sheet:'यह कहानी की किताब शेयर करो',dl:'⬇ कहानी कार्ड डाउनलोड करो'}};
+const SC={en:{tag:'BAIO STORYBOOK',pages:'{n} illustrated pages · Read-aloud · Quiz',read:'Read free on the BAIO app',role:'Biology Educator · Founder & CEO, BAIO',cast:'Starring Bindu & Prof. BAIO',teaser:'Page 1',sheet:'Share this storybook',dl:'⬇ Download story card'},
+ kn:{tag:'BAIO ಕಥಾ ಪುಸ್ತಕ',pages:'{n} ಚಿತ್ರ ಪುಟಗಳು · ಓದಿ ಹೇಳು · ರಸಪ್ರಶ್ನೆ',read:'BAIO ಆ್ಯಪ್‌ನಲ್ಲಿ ಉಚಿತವಾಗಿ ಓದಿ',role:'ಜೀವಶಾಸ್ತ್ರ ಶಿಕ್ಷಕರು · Founder & CEO, BAIO',cast:'ಬಿಂದು & ಪ್ರೊ. BAIO ಅವರ ಕಥೆ',teaser:'ಪುಟ 1',sheet:'ಈ ಕಥಾ ಪುಸ್ತಕ ಹಂಚಿ',dl:'⬇ ಕಥೆ ಕಾರ್ಡ್ ಡೌನ್‌ಲೋಡ್'},
+ hi:{tag:'BAIO कहानी की किताब',pages:'{n} चित्र पेज · पढ़कर सुनाओ · क्विज़',read:'BAIO ऐप पर मुफ़्त पढ़ो',role:'बायोलॉजी एजुकेटर · Founder & CEO, BAIO',cast:'बिंदु और प्रो. BAIO की कहानी',teaser:'पेज 1',sheet:'यह कहानी की किताब शेयर करो',dl:'⬇ कहानी कार्ड डाउनलोड करो'}};
 const SCt=k=>(SC[GZ.lang]||SC.en)[k]||SC.en[k];
 const S_SANS="Inter,'Noto Sans Kannada','Noto Sans Devanagari',sans-serif", S_HEAD="'Space Grotesk','Noto Sans Kannada','Noto Sans Devanagari',sans-serif", S_SERIF="Lora,'Noto Sans Kannada','Noto Sans Devanagari',Georgia,serif", S_EMO="'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif";
 function scWrap(g,text,maxW){ const words=String(text).split(/\s+/); const lines=[]; let cur=''; words.forEach(w=>{ const t=cur?cur+' '+w:w; if(g.measureText(t).width>maxW&&cur){ lines.push(cur); cur=w; } else cur=t; }); if(cur) lines.push(cur); return lines; }
@@ -288,7 +288,7 @@ document.addEventListener('keydown',e=>{ if($('#reader').hidden) return; if(e.ke
 /* ---------- print view (used to make the PDF books) ---------- */
 function printBook(id){
   const B=loc(id), foot=n=>`<div class="foot">${GZ.esc(B.title)} · ${B.ch} · BAIO Learning System · page ${n}</div>`;
-  let h=`<div class="pp cov" style="background:linear-gradient(160deg,${B.color},#0b1b14)"><div class="ce">${B.cover}</div><h2>${GZ.esc(B.title)}</h2><p style="font:700 13px Inter">${B.ch}</p><p style="font:600 15px Lora,sans-serif;margin-top:8mm">${starOf(B)}</p><p style="font:600 11px Inter,sans-serif;margin-top:14mm;opacity:.85">${T('by')} · Biology Lecturer</p></div>`;
+  let h=`<div class="pp cov" style="background:linear-gradient(160deg,${B.color},#0b1b14)"><div class="ce">${B.cover}</div><h2>${GZ.esc(B.title)}</h2><p style="font:700 13px Inter">${B.ch}</p><p style="font:600 15px Lora,sans-serif;margin-top:8mm">${starOf(B)}</p><p style="font:600 11px Inter,sans-serif;margin-top:14mm;opacity:.85">${T('by')} · Biology Educator</p></div>`;
   B.pages.forEach((p,i)=>{ h+=`<div class="pp">${pageHtml(B,i)}${foot(i+1)}</div>`; });
   h+=`<div class="pp">${termsHtml(B,true)}${foot(B.pages.length+1)}</div><div class="pp pq">${quizHtml(B,true)}${foot(B.pages.length+2)}</div>`;
   $('#printArea').innerHTML=h; document.body.classList.add('printing');

@@ -118,7 +118,7 @@ body{margin:0!important;padding:0!important;-webkit-print-color-adjust:exact;pri
         document.body.innerHTML = '';
         const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
         const w = document.createElement('div'); w.className = 'fn';
-        w.innerHTML = '<div class="fn-top"><b>BAIO Learning System<small>Narendra Sir · Biology Lecturer · Founder/CEO</small></b><span>FREE NOTES</span></div>'
+        w.innerHTML = '<div class="fn-top"><b>BAIO Learning System<small>Narendra Sir · Biology Educator · Founder/CEO</small></b><span>FREE NOTES</span></div>'
           + '<div class="fn-k">' + cls + ' · Chapter ' + ch.n + ' · Revision Notes</div><h1></h1>';
         w.querySelector('h1').textContent = ch.name;
         nodes.forEach((n) => w.appendChild(n));
