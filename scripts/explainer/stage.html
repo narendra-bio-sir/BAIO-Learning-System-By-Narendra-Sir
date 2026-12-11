@@ -1,0 +1,230 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- BAIO chapter explainer stage (1080x1920). stage.html?c=pu1-ch11[&t=seconds]
+     frame(t) draws the picture for time t (pure, so render.js can step through it). Timing comes from
+     window.TIMELINE = [beat durations] (set by render.js from the voice clips) or is estimated from the caption length. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=block">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#2A1580}
+body{font-family:Poppins,Inter,'Noto Color Emoji',sans-serif;color:#fff}
+.ab{position:absolute}
+em{font-style:normal;color:#FFC93C}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 85% 18%,rgba(255,120,200,.45),transparent 42%),radial-gradient(circle at 10% 85%,rgba(46,230,197,.18),transparent 40%),linear-gradient(160deg,#2A1580 0%,#4A1FD1 45%,#6E3BF0 80%,#8A5CFF 100%)}
+#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 2.5px,transparent 2.5px);background-size:44px 44px}
+.blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.06)}
+#mq{position:absolute;top:44px;left:0;white-space:nowrap;font:900 96px Poppins;letter-spacing:2px;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.16)}
+#brand{position:absolute;left:48px;right:48px;top:176px;display:flex;align-items:center;gap:22px;padding-bottom:22px;border-bottom:3px solid rgba(255,255,255,.85)}
+#brand .lg{width:92px;height:92px;border-radius:26px;background:#fff;padding:6px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+#brand .lg img{width:100%;height:100%;border-radius:20px;display:block}
+#brand b{display:block;font:800 34px Poppins;letter-spacing:1px}
+#brand span{display:inline-block;margin-top:4px;font:700 19px Poppins;letter-spacing:2px;color:#FFE9A8}
+#brand i{font-style:normal;background:#FFC93C;color:#3A2600;border-radius:99px;padding:3px 14px;margin-right:12px;letter-spacing:1px}
+.sec{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.hd{position:absolute;left:48px;right:48px;top:318px;height:190px}
+.hd .num{position:absolute;left:-4px;top:-30px;font:900 120px Poppins;color:rgba(255,255,255,.16)}
+.hd h2{position:absolute;left:0;top:26px;font:900 92px/1 Poppins;letter-spacing:-1px;text-shadow:0 6px 20px rgba(30,0,90,.35)}
+.hd h2.two{font-size:64px;line-height:.98;top:-12px}
+.hd p{position:absolute;left:4px;top:132px;font:600 28px Poppins;color:#E7DEFF}
+.hd .ic{position:absolute;right:0;top:0;font-size:110px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
+.vis{position:absolute;left:60px;top:540px;width:960px;height:840px}
+.card{background:#fff;color:#1E1B4B;border-radius:34px;box-shadow:0 16px 36px rgba(20,0,80,.35)}
+.pill{display:inline-block;background:#fff;color:#5B2EE0;font:800 30px Poppins;letter-spacing:2px;border-radius:99px;padding:12px 30px;box-shadow:0 10px 24px rgba(20,0,80,.3)}
+.ypill{background:#FFC93C;color:#3A2600}
+/* caption */
+#cap{position:absolute;left:70px;right:70px;top:1430px;min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px 40px;font:800 46px/1.32 Poppins}
+#cap>div{display:block}
+#cap .hl{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(#FFC93C,#FFC93C) no-repeat 0 100%/var(--w,0%) 100%;border-radius:10px;padding:0 8px;color:#1E1B4B}
+/* progress */
+#prog{position:absolute;left:60px;right:60px;top:1676px;height:60px}
+#prog .ln{position:absolute;left:30px;right:30px;top:29px;height:4px;background:rgba(255,255,255,.35);border-radius:4px}
+#prog .fl{position:absolute;left:30px;top:29px;height:4px;background:#FFC93C;border-radius:4px}
+#prog .d{position:absolute;top:0;width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,255,255,.7);background:#3B1CB0;display:flex;align-items:center;justify-content:center;font:800 22px Poppins}
+#prog .d.on{background:#fff;color:#5B2EE0;border-color:#fff;box-shadow:0 0 0 8px rgba(255,201,60,.45)}
+#prog .d.done{background:#FFC93C;color:#3A2600;border-color:#FFC93C}
+#foot{position:absolute;left:48px;right:48px;top:1790px;font:600 27px Poppins;color:#E7DEFF;display:flex;justify-content:space-between}
+/* intro */
+.intro .big{position:absolute;left:0;right:0;top:400px;text-align:center;font:900 150px/1 Poppins;letter-spacing:-2px;text-shadow:0 10px 30px rgba(20,0,80,.4)}
+.intro .leaf{position:absolute;left:390px;top:760px;font-size:260px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.3))}
+.intro .sun{position:absolute;left:340px;top:700px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,140,.55),rgba(255,201,60,.0) 70%)}
+.intro .tag{position:absolute;left:0;right:0;top:1140px;text-align:center}
+.intro .k2{position:absolute;left:0;right:0;top:420px;text-align:center}
+.intro .t2{position:absolute;left:0;right:0;top:530px;text-align:center;font:900 92px/1.08 Poppins}
+.intro .chips{position:absolute;left:70px;right:70px;top:790px;display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.intro .chips span{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.4);border-radius:99px;padding:14px 28px;font:700 34px Poppins}
+.intro .chips span b{color:#FFC93C;margin-right:10px}
+/* cards */
+.cl{display:flex;flex-direction:column;gap:22px}
+.cd{display:flex;align-items:center;gap:26px;padding:24px 30px}
+.cd .sw{flex:none;width:86px;height:86px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:52px;background:#F1ECFF}
+.cd .sw.c{border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.cd small{display:block;font:800 21px Poppins;letter-spacing:2px;color:#E7417A}
+.cd b{display:block;font:800 44px/1.15 Poppins}
+.cd span{display:block;font:600 25px Poppins;color:#6B6890;margin-top:4px}
+.chipsrow{display:flex;gap:18px;justify-content:center;margin-bottom:8px}
+.chipsrow span{background:#fff;color:#1E1B4B;border-radius:99px;padding:14px 28px;font:800 34px Poppins;box-shadow:0 10px 24px rgba(20,0,80,.3)}
+.banner{align-self:center}
+.spec{padding:24px 30px}
+.spec b{font:800 30px Poppins}
+/* big / trick / trap / outro */
+.ctr{position:absolute;left:0;right:0;text-align:center}
+.bigtxt{font:900 78px/1.1 Poppins;text-shadow:0 8px 24px rgba(20,0,80,.35)}
+.rows{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;align-items:center;gap:22px;padding:18px 26px}
+.row i{flex:none;width:58px;height:58px;border-radius:50%;background:#5B2EE0;color:#fff;font:800 30px Poppins;font-style:normal;display:flex;align-items:center;justify-content:center}
+.row b{font:700 34px Poppins}
+.stat{display:inline-block;width:380px;padding:30px 0 26px;margin:0 16px;text-align:center}
+.stat b{display:block;font:900 120px/1 Poppins;color:#5B2EE0}
+.stat span{font:800 40px Poppins;letter-spacing:3px}
+.opt{display:inline-flex;align-items:center;justify-content:center;gap:16px;width:380px;height:170px;margin:0 18px;font:900 72px Poppins;position:relative}
+.opt .mk{position:absolute;right:-20px;top:-24px;font-size:70px}
+svg text{font-family:Poppins,Inter,sans-serif}
+</style></head><body>
+<div id="bg"></div><div id="dots"></div>
+<div class="blob" id="b1" style="width:420px;height:420px;left:-140px;top:1180px"></div>
+<div class="blob" id="b2" style="width:300px;height:300px;left:820px;top:520px"></div>
+<div id="mq"></div>
+<div id="brand"><div class="lg"><img src="../../zone/baio-logo.png?v=2" alt=""></div><div><b>BAIO LEARNING SYSTEM</b><span><i>BIOLOGY</i>I PUC · NEET · KCET</span></div></div>
+<div id="secs"></div>
+<div id="cap" class="card"></div>
+<div id="prog"><div class="ln"></div><div class="fl"></div></div>
+<div id="foot"><span></span><span>Narendra Sir</span></div>
+<script>document.write('<script src="' + (new URLSearchParams(location.search).get('c') || 'pu1-ch11').replace(/[^a-z0-9-]/g, '') + '.js"><\/script>');</script>
+<script>
+var Q = new URLSearchParams(location.search), E = window.EXPLAINER;
+var clamp = function(x){ return Math.max(0, Math.min(1, x)); };
+var ease = function(x){ x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+var back = function(x){ x = clamp(x); var c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function hl(s){ return s.replace(/\*([^*]+)\*/g, '<span class="hl">$1</span>'); }
+function el(h){ var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; }
+/* SVG arc helper (degrees, 0 = up, clockwise) */
+function pt(cx, cy, r, a){ a = (a - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+function arc(cx, cy, r, a0, a1){ var p = pt(cx, cy, r, a0), q = pt(cx, cy, r, a1); return 'M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 ' + ((a1 - a0) > 180 ? 1 : 0) + ' 1 ' + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }
+
+/* ---------- visuals per section kind; elements carry data-s (beat) and optional data-d (delay), data-a (pop|draw|fade|wipe) ---------- */
+var V = {
+  intro: function(s){ var I = s.intro; return '<div class="intro">'
+    + '<div data-s="1" data-a="pop"><div class="sun"></div><div class="big">' + I.big + '</div><div class="leaf">' + I.icon + '</div><div class="tag"><span class="pill ypill">' + I.tag + '</span></div></div>'
+    + '<div data-s="2" data-a="fade" data-out="1"><div class="k2"><span class="pill">' + I.kick + '</span></div><div class="t2">' + I.title + '</div>'
+    + '<div class="chips">' + I.chips.map(function(c, i){ return '<span data-s="2" data-d="' + (0.5 + i * 0.22) + '" data-a="pop"><b>' + String(i + 1).padStart(2, '0') + '</b>' + c + '</span>'; }).join('') + '</div></div></div>'; },
+  chloro: function(){ var g = '', xs = [190, 300, 410, 550, 660, 770];
+    xs.forEach(function(x, i){ var cy = 420 + (i % 2 ? 34 : -34); for(var k = 0; k < 5; k++) g += '<rect x="' + (x - 40) + '" y="' + (cy - 70 + k * 28) + '" width="80" height="22" rx="11" fill="#16804A" stroke="#D6FBE3" stroke-width="3"/>'; });
+    var lam = xs.slice(1).map(function(x, i){ return '<path d="M' + (xs[i] + 38) + ' ' + (420 + (i % 2 ? 34 : -34)) + ' L' + (x - 38) + ' ' + (420 + ((i + 1) % 2 ? 34 : -34)) + '" stroke="#16804A" stroke-width="7" stroke-linecap="round"/>'; }).join('');
+    return '<svg class="ab" width="960" height="840" viewBox="0 0 960 840">'
+      + '<g data-s="1" data-a="pop"><ellipse cx="480" cy="420" rx="410" ry="235" fill="#D6FBE3"/><ellipse cx="480" cy="420" rx="396" ry="221" fill="#2FA866"/><ellipse cx="480" cy="420" rx="378" ry="203" fill="#9BE3AE"/>' + lam + g + '</g>'
+      + '<g data-s="2" data-a="pop"><ellipse cx="480" cy="420" rx="330" ry="120" fill="none" stroke="#FFC93C" stroke-width="8" stroke-dasharray="18 14"/><rect x="150" y="70" width="660" height="72" rx="36" fill="#FFC93C"/><text x="480" y="118" text-anchor="middle" font-size="30" font-weight="800" fill="#3A2600">GRANA (thylakoids) = LIGHT REACTION</text><text x="96" y="128" font-size="74">☀️</text><path d="M300 142 L300 300" stroke="#FFC93C" stroke-width="6" stroke-dasharray="10 10"/></g>'
+      + '<g data-s="3" data-a="pop"><rect x="210" y="700" width="540" height="72" rx="36" fill="#fff"/><text x="480" y="748" text-anchor="middle" font-size="30" font-weight="800" fill="#5B2EE0">STROMA = CALVIN CYCLE</text><path d="M480 700 L480 600" stroke="#fff" stroke-width="6" stroke-dasharray="10 10"/><text x="300" y="590" font-size="30" font-weight="800" fill="#1E1B4B">CO₂ → sugar</text><text x="700" y="290" font-size="34" font-weight="800" fill="#1E1B4B">🍬</text></g>'
+      + '</svg>'; },
+  cards: function(s){ var h = '<div class="cl ab" style="left:0;right:0;top:0">';
+    if(s.chips) h += '<div class="chipsrow" data-s="' + s.chips.s + '" data-a="pop">' + s.chips.items.map(function(c){ return '<span>' + c + '</span>'; }).join('') + '</div>';
+    s.cards.forEach(function(c){ h += '<div class="card cd" data-s="' + c.s + '" data-d="' + (c.d || 0) + '" data-a="pop"><div class="sw' + (c.sw ? ' c' : '') + '" style="' + (c.sw ? 'background:' + c.sw : '') + '">' + (c.icon || '') + '</div><div><small>' + c.k + '</small><b>' + c.t + '</b><span>' + c.sub + '</span></div></div>'; });
+    if(s.banner) h += '<div class="banner" data-s="' + s.banner.s + '" data-a="pop"><span class="pill ypill" style="font-size:34px">' + s.banner.t + '</span></div>';
+    if(s.spectrum) h += '<div class="card spec" data-s="' + s.spectrum + '" data-a="pop"><b>Absorption peaks</b><svg width="900" height="150" viewBox="0 0 900 150" style="display:block;margin-top:8px"><defs><linearGradient id="sp"><stop offset="0" stop-color="#7B3FE4"/><stop offset=".2" stop-color="#2F6BFF"/><stop offset=".4" stop-color="#22B573"/><stop offset=".6" stop-color="#F2D02A"/><stop offset=".8" stop-color="#F29A1E"/><stop offset="1" stop-color="#E5323B"/></linearGradient></defs><rect x="0" y="112" width="900" height="30" rx="15" fill="url(#sp)"/><path data-s="' + s.spectrum + '" data-a="draw" data-len="1.6" d="M10 100 C80 100 120 8 200 10 C280 12 300 95 400 98 C520 100 560 96 620 80 C690 60 700 14 760 12 C820 12 840 96 890 100" fill="none" stroke="#1E1B4B" stroke-width="7" stroke-linecap="round"/><text x="150" y="40" font-size="26" font-weight="800" fill="#2F6BFF">BLUE</text><text x="790" y="40" font-size="26" font-weight="800" fill="#E5323B">RED</text></svg></div>';
+    return h + '</div>'; },
+  z: function(){ return '<svg class="ab" width="960" height="840" viewBox="0 0 960 840">'
+      + '<g data-s="1" data-a="fade"><path d="M60 800 L60 40" stroke="#fff" stroke-width="5"/><path d="M48 60 L60 36 L72 60" fill="#fff"/><text x="80" y="60" font-size="26" font-weight="700" fill="#fff">Energy ↑</text></g>'
+      + '<g data-s="1" data-d=".3" data-a="pop"><rect x="150" y="606" width="210" height="58" rx="29" fill="#fff"/><text x="255" y="645" text-anchor="middle" font-size="26" font-weight="800" fill="#5B2EE0">PS II · P680</text></g>'
+      + '<g data-s="1" data-d=".9" data-a="pop"><rect x="470" y="526" width="200" height="58" rx="29" fill="#fff"/><text x="570" y="565" text-anchor="middle" font-size="26" font-weight="800" fill="#5B2EE0">PS I · P700</text></g>'
+      + '<g data-s="1" data-d="1.4" data-a="pop"><text x="150" y="470" font-size="60">☀️</text><text x="460" y="400" font-size="60">☀️</text></g>'
+      + '<path data-s="2" data-a="draw" data-len="3" d="M255 606 L300 170 L360 250 L430 330 L500 410 L570 526 L640 100 L760 200 L860 270" fill="none" stroke="#FFC93C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>'
+      + '<g data-s="2" data-d="1.4" data-a="pop"><rect x="360" y="250" width="110" height="50" rx="25" fill="rgba(255,255,255,.2)"/><text x="415" y="285" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">ETS</text></g>'
+      + '<g data-s="2" data-d="2.8" data-a="pop"><rect x="760" y="280" width="170" height="60" rx="30" fill="#FFC93C"/><text x="845" y="320" text-anchor="middle" font-size="28" font-weight="900" fill="#3A2600">NADPH</text></g>'
+      + '<g data-s="3" data-a="pop"><path d="M150 740 L240 670" stroke="#9EE6FF" stroke-width="8" stroke-dasharray="14 10"/><rect x="40" y="740" width="540" height="64" rx="32" fill="#fff"/><text x="310" y="783" text-anchor="middle" font-size="28" font-weight="800" fill="#1E1B4B">2H₂O → 4H⁺ + O₂ + 4e⁻</text><text x="600" y="790" font-size="56">💧</text></g>'
+      + '<g data-s="4" data-a="pop"><path d="M640 110 C760 120 780 420 600 520" fill="none" stroke="#FF8FC7" stroke-width="7" stroke-dasharray="16 12"/><rect x="640" y="430" width="300" height="60" rx="30" fill="#FF8FC7"/><text x="790" y="470" text-anchor="middle" font-size="25" font-weight="800" fill="#3A0A2D">Cyclic: only ATP</text></g>'
+      + '</svg>'; },
+  output: function(){ return '<div class="ctr" style="top:0" data-s="1" data-a="pop"><div style="font-size:150px;line-height:1">🔋</div><div class="bigtxt" style="margin-top:10px">ATP + NADPH + O₂</div></div>'
+      + '<div class="ab" style="left:0;right:0;top:330px"><div class="ctr" style="position:static;margin-bottom:18px" data-s="2" data-a="pop"><span class="pill ypill">ATP: CHEMIOSMOSIS · ATP SYNTHASE</span></div>'
+      + '<div class="rows">' + [['1', 'H⁺ pile up in the <em style="color:#5B2EE0">lumen</em>'], ['2', 'Flow back to stroma through <em style="color:#5B2EE0">CF₀</em>'], ['3', '<em style="color:#5B2EE0">CF₁</em> makes ATP']].map(function(r, i){ return '<div class="card row" data-s="2" data-d="' + (0.6 + i * 0.9) + '" data-a="pop"><i>' + r[0] + '</i><b>' + r[1] + '</b></div>'; }).join('') + '</div>'
+      + '<div style="display:flex;gap:18px;justify-content:center;margin-top:24px"><span class="pill" data-s="3" data-a="pop">O₂ → atmosphere 🫧</span><span class="pill ypill" data-s="3" data-d=".5" data-a="pop">ATP + NADPH → stroma</span></div></div>'; },
+  cycle: function(){ var C = [480, 420], R = 250;
+    var lab = function(a, r, t, fill, ink, w){ var p = pt(C[0], C[1], r, a); return '<rect x="' + (p[0] - w / 2) + '" y="' + (p[1] - 30) + '" width="' + w + '" height="60" rx="30" fill="' + fill + '"/><text x="' + p[0] + '" y="' + (p[1] + 10) + '" text-anchor="middle" font-size="25" font-weight="800" fill="' + ink + '">' + t + '</text>'; };
+    return '<svg class="ab" width="960" height="840" viewBox="0 0 960 840"><circle cx="480" cy="420" r="250" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="16"/>'
+      + '<path data-s="1" data-a="draw" data-len="1.6" d="' + arc(C[0], C[1], R, 4, 116) + '" fill="none" stroke="#FFC93C" stroke-width="16" stroke-linecap="round"/>'
+      + '<path data-s="3" data-a="draw" data-len="1.6" d="' + arc(C[0], C[1], R, 124, 236) + '" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>'
+      + '<path data-s="4" data-a="draw" data-len="1.6" d="' + arc(C[0], C[1], R, 244, 356) + '" fill="none" stroke="#FF8FC7" stroke-width="16" stroke-linecap="round"/>'
+      + '<g data-s="1" data-a="pop">' + lab(0, R, 'RuBP (5C)', '#fff', '#5B2EE0', 190) + '<path d="M860 60 L720 210" stroke="#fff" stroke-width="7"/><path d="M712 186 L716 220 L748 206" fill="#fff"/><rect x="790" y="20" width="130" height="62" rx="31" fill="#fff"/><text x="855" y="62" text-anchor="middle" font-size="30" font-weight="900" fill="#1E1B4B">CO₂</text><rect x="760" y="230" width="180" height="56" rx="28" fill="#22B573"/><text x="850" y="268" text-anchor="middle" font-size="25" font-weight="800" fill="#fff">RuBisCO</text>' + lab(60, R + 105, '1 CARBOXYLATION', '#FFC93C', '#3A2600', 270) + '</g>'
+      + '<g data-s="2" data-a="pop">' + lab(120, R, '3-PGA (3C)', '#FFC93C', '#3A2600', 200) + '<circle cx="480" cy="420" r="92" fill="#fff"/><text x="480" y="410" text-anchor="middle" font-size="58" font-weight="900" fill="#5B2EE0">C₃</text><text x="480" y="454" text-anchor="middle" font-size="22" font-weight="800" fill="#6B6890">CYCLE</text></g>'
+      + '<g data-s="3" data-a="pop">' + lab(180, R + 95, '2 REDUCTION', '#fff', '#1E1B4B', 230) + '<rect x="120" y="610" width="200" height="56" rx="28" fill="#fff"/><text x="220" y="647" text-anchor="middle" font-size="23" font-weight="800" fill="#5B2EE0">ATP + NADPH</text><path d="M320 638 L390 610" stroke="#fff" stroke-width="6"/><rect x="560" y="740" width="260" height="56" rx="28" fill="#22B573"/><text x="690" y="777" text-anchor="middle" font-size="25" font-weight="800" fill="#fff">🍬 Sugar (CH₂O)n</text></g>'
+      + '<g data-s="4" data-a="pop">' + lab(300, R + 90, '3 REGENERATION', '#FF8FC7', '#3A0A2D', 270) + '<rect x="40" y="180" width="110" height="52" rx="26" fill="#fff"/><text x="95" y="215" text-anchor="middle" font-size="24" font-weight="800" fill="#5B2EE0">ATP</text></g>'
+      + '</svg>'; },
+  trick: function(s){ return '<div class="ctr" style="top:-180px" data-s="1" data-a="pop"><span class="pill ypill" style="font-size:34px">' + s.pill + '</span></div>'
+      + '<div class="ctr" style="top:-60px" data-s="1" data-d=".3" data-a="pop"><div style="font-size:210px;line-height:1.1">' + s.icon + '</div><div class="bigtxt" style="font-size:92px">' + s.big + '</div></div>'
+      + '<div class="ctr" style="top:470px">' + s.stats.map(function(x, i){ return '<div class="card stat" data-s="2" data-d="' + (i * 0.5) + '" data-a="pop"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '<div style="margin-top:26px" data-s="2" data-d="1.2" data-a="pop"><span class="pill">' + s.note + '</span></div></div>'; },
+  trap: function(s){ return '<div class="ctr" style="top:-180px" data-s="1" data-a="pop"><span class="pill" style="font-size:36px;color:#E7417A">' + s.pill + '</span></div>'
+      + '<div class="ctr" style="top:-60px" data-s="1" data-d=".3" data-a="pop"><div style="font-size:200px;line-height:1.1">' + s.icon + '<span style="font-size:110px;color:#FFC93C;font-weight:900;vertical-align:top">?</span></div><div class="bigtxt" style="font-size:76px">' + s.q + '</div></div>'
+      + '<div class="ctr" style="top:500px">' + s.opts.map(function(o, i){ return '<div class="card opt" data-s="1" data-d="' + (1 + i * 0.4) + '" data-a="pop" data-opt="' + i + '">' + o + ' ?<span class="mk" data-s="2" data-d="' + (i === s.ans ? 0.3 : 0) + '" data-a="pop">' + (i === s.ans ? '✅' : '❌') + '</span></div>'; }).join('')
+      + '<div style="margin-top:30px" data-s="2" data-d=".8" data-a="pop"><span class="pill ypill">' + s.note + '</span></div></div>'; },
+  outro: function(){ return '<div class="ctr" style="top:-200px" data-s="1" data-a="pop"><div class="card" style="display:inline-block;width:250px;height:250px;padding:14px;border-radius:64px"><img src="../../zone/baio-logo.png?v=2" style="width:100%;height:100%;border-radius:52px"></div>'
+      + '<div class="bigtxt" style="font-size:84px;margin-top:20px">BAIO<br><em>Learning System</em></div><div style="font:600 32px Poppins;color:#E7DEFF;margin-top:10px">Biology All In One · I PUC · II PUC · NEET · KCET</div></div>'
+      + '<div class="ctr" style="top:500px;display:flex;justify-content:center;gap:16px" data-s="1" data-d=".8" data-a="pop">' + ['📒 Notes', '✅ MCQs', '📝 PYQs', '🎬 Reels'].map(function(c){ return '<span class="pill" style="font-size:30px;letter-spacing:0;padding:12px 22px">' + c + '</span>'; }).join('') + '</div>'
+      + '<div class="card ab" style="left:20px;right:20px;top:620px;display:flex;align-items:center;gap:26px;padding:24px" data-s="2" data-a="pop"><img src="../../zone/narendra-sir.jpg?v=1" style="width:150px;height:150px;border-radius:50%;border:6px solid #7C4DFF;object-fit:cover"><div style="flex:1"><b style="display:block;font:900 46px Poppins">Narendra Sir</b><span style="display:block;font:600 25px Poppins;color:#6B6890">M.Sc Biochemistry · B.Ed · KSET<br>Biology Educator · Founder & CEO, BAIO</span></div><img src="../../zone/baio-qr.png?v=2" style="width:170px;height:170px;border-radius:18px;border:4px solid #7C4DFF"></div>'; }
+};
+
+/* ---------- build ---------- */
+var SECS = document.getElementById('secs'), NUMS = E.sections.filter(function(s){ return s.n; }).map(function(s){ return s.n; });
+document.getElementById('mq').textContent = (E.marquee).repeat(8);
+document.querySelector('#foot span').textContent = E.foot;
+NUMS.forEach(function(n, i){ var d = el('<div class="d" style="left:' + (i * (900 / (NUMS.length - 1))) + 'px">' + n + '</div>'); document.getElementById('prog').appendChild(d); });
+E.sections.forEach(function(s, si){
+  var h = '<div class="sec ' + s.kind + '">';
+  if(s.n) h += '<div class="hd"><div class="num">' + s.n + '</div><h2' + (/<br>/.test(s.title) ? ' class="two"' : '') + '>' + s.title + '</h2><p>' + s.sub + '</p><div class="ic">' + s.icon + '</div></div>';
+  h += (s.kind === 'intro' ? '<div class="ab" style="inset:0">' : '<div class="vis">') + V[s.kind](s) + '</div></div>';
+  var node = el(h); SECS.appendChild(node); s.node = node;
+  s.els = [].slice.call(node.querySelectorAll('[data-s]')).map(function(e){ return { e: e, s: +e.dataset.s, d: +(e.dataset.d || 0), a: e.dataset.a || 'pop', out: e.dataset.out ? +e.dataset.out : 0, len: +(e.dataset.len || 1.2), L: e.getTotalLength ? e.getTotalLength() : 0 }; });
+  s.els.forEach(function(o){ if(o.a === 'draw'){ o.e.style.strokeDasharray = o.L; o.e.style.strokeDashoffset = o.L; } });
+});
+
+/* ---------- timeline: beat durations (voice) → absolute times ---------- */
+function estimate(b){ return Math.max(3.2, b.say.split(/\s+/).length / 2.5 + 0.7); }
+var BEATS = [], T = 0.6, TL = window.TIMELINE || null, bi = 0;
+E.sections.forEach(function(s, si){ s.t0 = T; s.bt = [];
+  s.beats.forEach(function(b, k){ var d = TL ? TL[bi] : estimate(b); BEATS.push({ s: si, k: k, t: T, d: d, cap: b.cap }); s.bt.push(T); T += d; bi++; });
+  s.t1 = T; T += 0.5; });
+var DUR = T + 1.2; window.DUR = DUR; window.BEATS = BEATS;
+window.SECTION_STARTS = E.sections.map(function(s){ return s.t0; });
+
+/* ---------- frame(t) ---------- */
+var capEl = document.getElementById('cap'), lastCap = -1;
+function frame(t){
+  document.getElementById('mq').style.transform = 'translateX(' + (-(t * 70) % 2400) + 'px)';
+  document.getElementById('b1').style.transform = 'translate(' + Math.sin(t * .4) * 30 + 'px,' + Math.cos(t * .3) * 24 + 'px)';
+  document.getElementById('b2').style.transform = 'translate(' + Math.cos(t * .35) * 26 + 'px,' + Math.sin(t * .5) * 30 + 'px)';
+  var cur = 0; E.sections.forEach(function(s, si){ if(t >= s.t0 - 0.35) cur = si; });
+  E.sections.forEach(function(s, si){
+    var vis = si === cur, n = s.node;
+    if(!vis){ n.style.opacity = 0; return; }
+    var a = ease((t - s.t0 + 0.35) / 0.5); n.style.opacity = a; n.style.transform = 'translateX(' + ((1 - a) * 80) + 'px)';
+    s.els.forEach(function(o){
+      var t0 = s.bt[o.s - 1] + o.d + 0.15, x = (t - t0);
+      if(o.a === 'draw'){ o.e.style.strokeDashoffset = o.L * (1 - ease(x / o.len)); return; }
+      var p = o.a === 'fade' ? ease(x / 0.5) : back(x / 0.55), op = clamp(x / 0.3);
+      if(o.out && o.out === 1 && s.kind === 'intro'){}
+      o.e.style.opacity = op;
+      o.e.style.transform = o.a === 'fade' ? 'none' : 'translateY(' + ((1 - p) * 40) + 'px) scale(' + (0.86 + 0.14 * p) + ')';
+    });
+    if(s.kind === 'intro'){ /* first beat's title leaves when the chapter card arrives */
+      var b2 = s.bt[1], first = n.querySelector('[data-s="1"]'), q = ease((t - b2) / 0.4);
+      if(t >= b2){ first.style.opacity = 1 - q; first.style.transform = 'scale(' + (1 - 0.1 * q) + ')'; }
+      var leaf = n.querySelector('.leaf'); if(leaf) leaf.style.transform = 'rotate(' + Math.sin(t * 1.6) * 6 + 'deg)';
+      var sun = n.querySelector('.sun'); if(sun) sun.style.transform = 'scale(' + (1 + Math.sin(t * 2) * 0.08) + ')';
+    }
+    if(s.kind === 'trap'){ var b = s.bt[1] + 0.2; n.querySelectorAll('[data-opt]').forEach(function(o){ var right = +o.dataset.opt === s.ans, q = ease((t - b) / 0.4);
+      if(t >= b){ o.style.background = right ? 'rgb(' + Math.round(255 - 221 * q) + ',' + Math.round(255 - 74 * q) + ',' + Math.round(255 - 140 * q) + ')' : '#fff'; o.style.color = right && q > .5 ? '#fff' : '#1E1B4B'; if(!right) o.style.opacity = Math.min(+o.style.opacity, 1 - 0.5 * q); } }); }
+  });
+  /* hide the shared header area for intro/outro (no brand overlap) */
+  var k = E.sections[cur].kind; document.getElementById('brand').style.opacity = 1;
+  /* caption */
+  var bi = 0; BEATS.forEach(function(b, i){ if(t >= b.t - 0.05) bi = i; });
+  var B = BEATS[bi]; if(lastCap !== bi){ capEl.innerHTML = '<div>' + hl(B.cap) + '</div>'; lastCap = bi; }
+  var x = t - B.t; capEl.style.transform = 'scale(' + (0.92 + 0.08 * back(x / 0.4)) + ')'; capEl.style.opacity = clamp(x / 0.2 + 0.05);
+  capEl.querySelectorAll('.hl').forEach(function(h, i){ h.style.setProperty('--w', (ease((x - 0.35 - i * 0.25) / 0.45) * 100) + '%'); });
+  /* progress dots: current numbered section (trick/trap keep the last one) */
+  var ni = -1, done = false; E.sections.forEach(function(s, si){ if(si <= cur && s.n) ni = NUMS.indexOf(s.n); });
+  if(k === 'outro') done = true;
+  document.querySelectorAll('#prog .d').forEach(function(d, i){ d.className = 'd' + (done || i < ni ? ' done' : i === ni ? ' on' : ''); });
+  document.querySelector('#prog .fl').style.width = (ni < 0 ? 0 : (done ? 900 : ni * 900 / (NUMS.length - 1))) + 'px';
+  /* fade everything out at the very end */
+  document.body.style.opacity = 1 - clamp((t - (DUR - 0.6)) / 0.6);
+}
+window.frame = frame;
+frame(+(Q.get('t') || 0));
+</script></body></html>
