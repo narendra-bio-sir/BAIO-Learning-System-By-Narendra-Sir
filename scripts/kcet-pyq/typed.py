@@ -80,6 +80,25 @@ class E:
     def __repr__(s): return '%s(%r %.0f,%.0f)' % (s.k, s.t, s.x0, s.by)
 
 
+def join_rules(sg):
+    """table rules are often drawn one cell edge at a time (with tiny squares at the joints):
+    join collinear thin segments that touch, so a row / column rule is one long segment"""
+    out = []
+    for horiz in (True, False):
+        a, b = (1, 0) if horiz else (0, 1)      # a: the thin axis, b: the long axis
+        thin = [g for g in sg if g[a + 2] - g[a] < 1.6 and (g[b + 2] - g[b] >= g[a + 2] - g[a])]
+        thin.sort(key=lambda g: (round(g[a] * 2), g[b]))
+        cur = None
+        for g in thin:
+            if cur and abs(g[a] - cur[a]) < 0.6 and g[b] <= cur[b + 2] + 1.5:
+                cur[b + 2] = max(cur[b + 2], g[b + 2]); cur[a + 2] = max(cur[a + 2], g[a + 2])
+            else:
+                if cur: out.append(tuple(cur))
+                cur = list(g[:4])
+        if cur: out.append(tuple(cur))
+    return out
+
+
 def page_model(page):
     """chars and graphics of a page"""
     chars = []
@@ -428,8 +447,10 @@ def fix_lim(s):
                lambda m: 'lim<sub>%s%s%s/%s</sub>' % (m.group(1) or '', m.group(2), m.group(3), m.group(4)), s)
     s = _LIM.sub(rep, s)
     # limits like a−6 / b−6 typeset as two stacks after the integral sign
-    return re.sub(r'∫<sub>([^<]*)</sub><sup>([^<]*)</sup> ?<sub>([^<]*)</sub><sup>([^<]*)</sup>',
-                  r'∫<sub>\1\3</sub><sup>\2\4</sup>', s)
+    s = re.sub(r'∫<sub>([^<]*)</sub><sup>([^<]*)</sup> ?<sub>([^<]*)</sub><sup>([^<]*)</sup>',
+               r'∫<sub>\1\3</sub><sup>\2\4</sup>', s)
+    # unit-vector hats come out as a raised ˆ before i / j and after k: make them î ĵ k̂
+    return re.sub(r'<sup>ˆ</sup>([ij])', '\\1\u0302', s).replace('k<sup>ˆ</sup>', 'k\u0302')
 
 
 # ---------------------------------------------------------------- per question
@@ -597,8 +618,9 @@ class Q:
                     if g in sg: sg.remove(g)
             els += rads
             # tables: long rules forming a grid
-            hs = [g for g in sg if g[3] - g[1] < 1.6 and g[2] - g[0] > 50]
-            vs = [g for g in sg if g[2] - g[0] < 1.6 and g[3] - g[1] > 8]
+            rl = join_rules(sg)
+            hs = [g for g in rl if g[3] - g[1] < 1.6 and g[2] - g[0] > 50]
+            vs = [g for g in rl if g[2] - g[0] < 1.6 and g[3] - g[1] > 8]
             tabs = []
             if len(hs) >= 3 and len(vs) >= 2:
                 tx0 = min(g[0] for g in hs); tx1 = max(g[2] for g in hs); ty0 = min(g[1] for g in hs); ty1 = max(g[3] for g in hs)
@@ -629,9 +651,19 @@ class Q:
                     for c0, c1 in zip(cx_, cx_[1:]):
                         ce = [e for e in inside if c0 <= e.xc <= c1 and r0 <= e.by - 0.3 * e.sz <= r1]
                         txt = []
-                        for bd in bands_of(ce, key=vext):
-                            try: txt.append(emit(bd))
-                            except Complex: raise
+                        ix0, iy0, ix1, iy1 = c0 + 1.2, r0 + 1.2, c1 - 1.2, r1 - 1.2
+                        hit = lambda a, b, c, d: a < ix1 and c > ix0 and b < iy1 and d > iy0
+                        # fraction bars, radicals, arrows, drawn structures: their rules were taken as table
+                        # lines or have no text, so such a cell is shown as an image of itself
+                        ink = any(hit(*g[:4]) for g in sg) or any(hit(q.x0, q.y0, q.x1, q.y1) for q in pl) or \
+                            any(hit(*c[:4]) for c in cv)
+                        try:
+                            if ink: raise Complex('cell graphics')
+                            for bd in bands_of(ce, key=vext): txt.append(emit(bd))
+                        except Complex:
+                            # a cell this script cannot type (a structure, odd glyph): that cell alone as an image
+                            fn, w, h = s.render(pi, (c0 + 0.8, r0 + 0.8, c1 - 0.8, r1 - 0.8), 'm', pad=0)
+                            txt = [] if w * h == 0 else ['<img class="qm" src="pyq-assets/kcet/%s" width="%d" height="%d" alt="" loading="lazy">' % (fn, w, h)]
                         row.append((' '.join(t_ for t_ in txt if t_), all('b' in e.st for e in ce if e.k == 'c' and e.t.strip()) and ce))
                     cells.append(row)
                 for e in inside:
