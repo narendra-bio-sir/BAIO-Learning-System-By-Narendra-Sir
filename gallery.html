@@ -79,6 +79,9 @@ button{font-family:inherit}
 .vpick button.on{background:var(--btn);color:#fff}
 .frame{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame.nocov{background:radial-gradient(circle at 80% 25%,rgba(255,120,200,.5),transparent 45%),linear-gradient(135deg,#4A1FD1,#6E3BF0 55%,#9B6BFF)}
+.frame.nocov img{display:none}
+.vcard + .sec{margin-top:22px}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .frame .vplay{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border:0;border-radius:14px;background:#ff0033;color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer}
 .vacts{display:flex;gap:8px;padding:12px 16px 16px;flex-wrap:wrap}
@@ -100,9 +103,9 @@ button{font-family:inherit}
   </header>
 
   <section class="hero">
-    <span class="tag">🎨 BAIO Gallery · Songs &amp; videos</span>
+    <span class="tag">🎨 BAIO Gallery · Songs, videos &amp; films</span>
     <h1>Listen, watch and feel the BAIO spirit</h1>
-    <p>The BAIO theme song, songs dedicated to Narendra Sir and video songs.</p>
+    <p>The BAIO theme song, songs dedicated to Narendra Sir, video songs and BAIO short films.</p>
     <span class="art" aria-hidden="true">🎧</span>
   </section>
 
@@ -136,16 +139,10 @@ button{font-family:inherit}
   </section>
 
   <section id="video" role="tabpanel" aria-labelledby="tabV" hidden>
+    <div class="sec"><h2>BAIO Short Films</h2><span>Made by BAIO Learning System</span></div>
+    <div class="card vcard" data-list="FILMS" data-kick="🎞️ Short film"></div>
     <div class="sec"><h2>Video songs</h2><span>Dedicated to Narendra Sir</span></div>
-    <div class="card">
-      <div class="vhead"><div><div class="k">🎬 Video song</div><div class="tt" id="vTitle"></div></div><span class="nw">NEW</span></div>
-      <div class="vpick" id="vPick" role="tablist" aria-label="Choose a video song"></div>
-      <div class="frame" id="frame" role="button" tabindex="0"></div>
-      <div class="vacts">
-        <a class="yt" id="vYt" href="#" target="_blank" rel="noopener" aria-label="Open in YouTube">▶️ YouTube</a>
-        <button type="button" id="vShare" aria-label="Share with friends">📤 Share</button>
-      </div>
-    </div>
+    <div class="card vcard" data-list="VIDEOS" data-kick="🎬 Video song"></div>
   </section>
 
   <p class="foot">Narendra Sir · Biology Educator · BAIO Learning System</p>
@@ -170,6 +167,11 @@ button{font-family:inherit}
     {src:'https://narendra-bio-sir.github.io/BAIO-Media/audio/zindagi-ka-system.mp3', kick:'BAIO Song', title:'ज़िंदगी का सिस्टम', en:'Zindagi Ka System', dur:'2:46'},
     {src:'https://narendra-bio-sir.github.io/BAIO-Media/audio/life-ka-logic.mp3', kick:'BAIO Song', title:'लाइफ़ का लॉजिक', en:'Life Ka Logic', dur:'2:45', cover:'audio/covers/life-ka-logic.jpg'},
     {src:'https://narendra-bio-sir.github.io/BAIO-Media/audio/sapno-ki-udaan.mp3', kick:'BAIO Song', title:'सपनों की उड़ान', en:'Sapno Ki Udaan', dur:'2:27'}
+  ];
+  /* BAIO short films (YouTube). Add a new film at the top of this list. */
+  var FILMS = [
+    {id:'42vGNBFo4VM', label:'BAIO Short Film', title:'BAIO Short Film',
+     share:'🎞️ A BAIO short film from Narendra Sir (BAIO Learning System). Watch it!'}
   ];
   var VIDEOS = [
     {id:'TblguxqWbfw', label:'स्टूडेंट्स की जीत', title:'स्टूडेंट्स की जीत · Students Ki Jeeth', cover:'audio/covers/students-ki-jeeth.jpg',
@@ -232,38 +234,51 @@ button{font-family:inherit}
     if(e.key === 'ArrowRight') a.currentTime = Math.min(a.duration, a.currentTime + 5);
     if(e.key === 'ArrowLeft') a.currentTime = Math.max(0, a.currentTime - 5); });
 
-  /* video songs: the YouTube player loads only when tapped */
-  var fr = $('frame'), pick = $('vPick'), cur = 0;
-  pick.innerHTML = VIDEOS.map(function(v, i){ return '<button type="button" role="tab" data-i="' + i + '">' + esc(v.label) + '</button>'; }).join('');
-  function stopVideo(){ if(fr.querySelector('iframe')) show(cur); }
-  function show(i){
-    cur = i; var v = VIDEOS[i];
-    pick.querySelectorAll('button').forEach(function(b){ var on = +b.dataset.i === i; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
-    $('vTitle').textContent = v.title; $('vYt').href = 'https://youtu.be/' + v.id;
-    fr.innerHTML = '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + esc(v.title) + '" loading="lazy"><button class="vplay" type="button" tabindex="-1" aria-hidden="true">▶</button>';
-    var img = fr.querySelector('img'); img.onerror = function(){ img.onerror = null; img.src = v.cover; };
-    fr.style.cursor = 'pointer'; fr.setAttribute('role', 'button'); fr.setAttribute('tabindex', '0'); fr.setAttribute('aria-label', 'Play ' + v.title);
-  }
-  function play(){
-    if(fr.querySelector('iframe')) return;
-    if(!a.paused) a.pause();
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + VIDEOS[cur].id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
-    f.title = VIDEOS[cur].title;
-    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    fr.innerHTML = ''; fr.appendChild(f); fr.style.cursor = 'default'; fr.removeAttribute('role'); fr.removeAttribute('tabindex');
-  }
-  pick.addEventListener('click', function(e){ var b = e.target.closest('button'); if(b && +b.dataset.i !== cur) show(+b.dataset.i); });
-  fr.addEventListener('click', play);
-  fr.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); play(); } });
-  $('vShare').addEventListener('click', function(){
-    var v = VIDEOS[cur], url = 'https://youtu.be/' + v.id;
-    if(navigator.share){ navigator.share({title: v.title, text: v.share, url: url}).catch(function(){}); return; }
-    window.open('https://wa.me/?text=' + encodeURIComponent(v.share + '\n' + url), '_blank', 'noopener');
+  /* video cards (short films, video songs): the YouTube player loads only when tapped */
+  var players = [];
+  function stopVideo(){ players.forEach(function(p){ p.stop(); }); }
+  [].forEach.call(document.querySelectorAll('.vcard'), function(card){
+    var LIST = card.dataset.list === 'FILMS' ? FILMS : VIDEOS, cur = 0;
+    card.innerHTML = '<div class="vhead"><div><div class="k">' + esc(card.dataset.kick) + '</div><div class="tt"></div></div><span class="nw">NEW</span></div>'
+      + (LIST.length > 1 ? '<div class="vpick" role="tablist" aria-label="Choose a video"></div>' : '')
+      + '<div class="frame" role="button" tabindex="0"></div>'
+      + '<div class="vacts"><a class="yt" href="#" target="_blank" rel="noopener" aria-label="Open in YouTube">▶️ YouTube</a>'
+      + '<button type="button" class="vsh" aria-label="Share with friends">📤 Share</button></div>';
+    var fr = card.querySelector('.frame'), pick = card.querySelector('.vpick');
+    if(pick) pick.innerHTML = LIST.map(function(v, i){ return '<button type="button" role="tab" data-i="' + i + '">' + esc(v.label) + '</button>'; }).join('');
+    function show(i){
+      cur = i; var v = LIST[i];
+      if(pick) pick.querySelectorAll('button').forEach(function(b){ var on = +b.dataset.i === i; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      card.querySelector('.tt').textContent = v.title; card.querySelector('.yt').href = 'https://youtu.be/' + v.id;
+      fr.classList.remove('nocov');
+      fr.innerHTML = '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + esc(v.title) + '" loading="lazy"><button class="vplay" type="button" tabindex="-1" aria-hidden="true">▶</button>';
+      var img = fr.querySelector('img'); img.onerror = function(){ img.onerror = null; if(v.cover) img.src = v.cover; else fr.classList.add('nocov'); };
+      fr.style.cursor = 'pointer'; fr.setAttribute('role', 'button'); fr.setAttribute('tabindex', '0'); fr.setAttribute('aria-label', 'Play ' + v.title);
+    }
+    function play(){
+      if(fr.querySelector('iframe')) return;
+      if(!a.paused) a.pause();
+      players.forEach(function(p){ if(p.fr !== fr) p.stop(); });
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + LIST[cur].id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+      f.title = LIST[cur].title;
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+      f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+      fr.classList.remove('nocov'); fr.innerHTML = ''; fr.appendChild(f); fr.style.cursor = 'default'; fr.removeAttribute('role'); fr.removeAttribute('tabindex');
+    }
+    if(pick) pick.addEventListener('click', function(e){ var b = e.target.closest('button'); if(b && +b.dataset.i !== cur) show(+b.dataset.i); });
+    fr.addEventListener('click', play);
+    fr.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); play(); } });
+    card.querySelector('.vsh').addEventListener('click', function(){
+      var v = LIST[cur], url = 'https://youtu.be/' + v.id;
+      if(navigator.share){ navigator.share({title: v.title, text: v.share, url: url}).catch(function(){}); return; }
+      window.open('https://wa.me/?text=' + encodeURIComponent(v.share + '\n' + url), '_blank', 'noopener');
+    });
+    players.push({fr: fr, stop: function(){ if(fr.querySelector('iframe')) show(cur); }});
+    show(0);
   });
 
-  show(0); load(0, false);
+  load(0, false);
   tab(location.hash === '#video' ? 'video' : 'audio');
 })();
 </script>
