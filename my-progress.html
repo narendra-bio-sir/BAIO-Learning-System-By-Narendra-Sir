@@ -63,6 +63,13 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
 .empty p{font-size:13px;color:var(--ink-dim);line-height:1.55;margin:6px 0 14px}
 .lk{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#6C4CE0,#4B2FB8);color:#fff;text-decoration:none}
 .lk .e{font-size:26px}.lk b{display:block;font:700 15px 'Space Grotesk',sans-serif}.lk small{font-size:12px;opacity:.85}.lk .ar{margin-left:auto;font-size:18px}
+/* mastery across live chapters (moved here from Home) */
+.mst{margin-top:14px;padding:14px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.mst .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 14px 'Space Grotesk',sans-serif;color:var(--ink)}
+.mst .hd b{font:800 22px/1 'Space Grotesk',sans-serif;color:var(--good)}
+.mst .tr{height:10px;border-radius:99px;background:var(--off);overflow:hidden;margin-top:10px}
+.mst .tr i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--good));transition:width .8s ease}
+.mst p{font-size:12px;color:var(--ink-dim);line-height:1.5;margin:8px 0 0}
 footer{margin-top:28px;text-align:center;font-size:12px;color:var(--ink-dim)}
 </style>
 <script src="baio-theme.js?v=7"></script>
@@ -74,6 +81,11 @@ footer{margin-top:28px;text-align:center;font-size:12px;color:var(--ink-dim)}
     <h1>📈 My <span class="accent">Progress</span></h1>
     <p>Every quiz and study session you finish in a chapter is saved on this phone. Here is how you are doing.</p>
   </section>
+  <div class="mst" id="mastery" hidden>
+    <div class="hd"><span>📈 Mastery Across Live Chapters</span><b id="mstPct">0%</b></div>
+    <div class="tr" role="progressbar" aria-label="Mastery across live chapters" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mstBar"><i id="mstFill"></i></div>
+    <p id="mstSub"></p>
+  </div>
   <div id="main"></div>
   <a class="lk" href="badges.html"><span class="e">🏆</span><span><b>Badges &amp; Rewards</b><small>Streaks, 90%+ topics and mastered chapters</small></span><span class="ar">→</span></a>
   <footer>Narendra Sir · Biology Lecturer · BAIO Learning System</footer>
@@ -86,6 +98,22 @@ GZ.nav();
   var CH = window.BAIO_CHAPTERS || [], P = window.BAIO_PROG;
   var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var cls = function(c){ return c.puc === 'PUC-1' ? 'I PUC' : 'II PUC'; };
+  /* mastery: topics scored above 85% at least once, across LIVE chapters only */
+  (function(){
+    var done = 0, total = 0;
+    CH.filter(function(c){ return c.live; }).forEach(function(c){
+      var m = P.mastery(P.log(c.progressKey));
+      done += Object.keys(m).filter(function(k){ return m[k] > 85; }).length;
+      total += (c.topicCount || 8);
+    });
+    if(!total) return;
+    var pct = Math.round(done / total * 100);
+    document.getElementById('mstPct').textContent = pct + '%';
+    document.getElementById('mstBar').setAttribute('aria-valuenow', pct);
+    document.getElementById('mstSub').textContent = done + ' of ' + total + ' topics mastered (90%+ scores) across live chapters';
+    document.getElementById('mastery').hidden = false;
+    setTimeout(function(){ document.getElementById('mstFill').style.width = pct + '%'; }, 60);
+  })();
   var col = function(p){ return p >= 70 ? 'var(--good)' : p >= 40 ? 'var(--mid)' : 'var(--low)'; };
   var ago = function(d){
     var t = new Date(); t.setHours(0,0,0,0); var x = new Date(d); x.setHours(0,0,0,0);

@@ -645,16 +645,6 @@ body{background:var(--bh-bg);}
 .bh-sscroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -6px;padding:0 6px 4px}
 .bh-xsheet #start3.start3{margin-top:0}
 .bh-xsheet .hz{margin-top:0}
-/* Mastery across live chapters, under the Study grid */
-#bhHome .syllabus-progress{margin-top:14px;border:0;border-radius:22px;padding:14px 16px;background:radial-gradient(circle at 100% 0,rgba(124,77,255,.14),transparent 50%),var(--bh-card);box-shadow:0 8px 22px var(--bh-sh);font-family:'Poppins','Inter',sans-serif}
-#bhHome .sp-head{font:600 13.5px 'Poppins',sans-serif;color:var(--bh-ink)}
-#bhHome .sp-head span:last-child{font:800 17px 'Poppins',sans-serif;color:#6E3BF0}
-:root:not([data-theme="light"]) #bhHome .sp-head span:last-child{color:#B79BFF}
-#bhHome .sp-track{height:10px;border-radius:99px;background:rgba(124,77,255,.15)}
-#bhHome .sp-fill{border-radius:99px;background:linear-gradient(90deg,#5B2EE0,#A47BFF)}
-#bhHome .sp-sub{font-size:11.5px;color:var(--bh-muted);margin-top:7px}
-#bhHome .sp-more{display:inline-block;margin-top:8px;font:600 12.5px 'Poppins',sans-serif;color:#6E3BF0;text-decoration:none}
-:root:not([data-theme="light"]) #bhHome .sp-more{color:#B79BFF}
 .bh-nt{position:relative;display:block;border-radius:24px;padding:16px 16px 14px;overflow:hidden;color:#fff;font-family:inherit;
  background:radial-gradient(circle at 92% 8%,rgba(255,214,102,.5),transparent 48%),linear-gradient(135deg,#0D3B32,#0F5A4B 50%,#A8740E)}
 .bh-nt a{text-decoration:none}
@@ -1179,14 +1169,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     </div>
     <button type="button" class="bh-dlpill" id="bhFreeNotes" aria-haspopup="dialog"><span class="ic">⬇️</span><span class="tx"><b>Free Notes · Downloads</b><small>Every chapter · I PUC &amp; II PUC · PDF</small></span><span class="fr">FREE</span><span class="ar">›</span></button>
 
-    <div id="syllabusProgress" class="syllabus-progress" style="display:none;">
-      <div class="sp-head"><span>📈 Mastery Across Live Chapters</span><span id="spPct">0%</span></div>
-      <div class="sp-track"><div class="sp-fill" id="spFill" style="width:0%;"></div></div>
-      <div class="sp-sub" id="spSub"></div>
-      <a class="sp-more" href="my-progress.html">See my progress →</a>
-    </div>
-
-    <div class="bh-sec" id="bhTools"><h2>More tools</h2><a href="#bhTools">All 50+</a></div>
+      <div class="bh-sec" id="bhTools"><h2>More tools</h2><a href="#bhTools">All 50+</a></div>
     <div class="bh-chips">
       <a class="bh-chip bh-gm" href="guru-mantra.html" id="bhGmChip" aria-label="BAIO Guru Mantra, special: Narendra Sir's daily mantra"><i>🪔</i><span>BAIO Guru Mantra</span><em class="sp">SPECIAL</em></a>
       <a class="bh-chip" href="gallery.html" id="bhGalChip"><i style="background:#EDE6FF">🎶</i><span>BAIO Gallery</span><em class="nw">NEW</em></a>
@@ -3146,26 +3129,6 @@ const MOTIVATION_QUOTES = [
   const localDayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
   const dayIdx = localDayNum % MOTIVATION_QUOTES.length;
   el.textContent = MOTIVATION_QUOTES[dayIdx];
-})();
-
-/* Syllabus mastery bar: % of topics across LIVE chapters only (not the full
-   28-chapter syllabus, which would look discouragingly small right now)
-   scored 90%+ at least once — same threshold as the "BAIO Mastermind" badge. */
-(function(){
-  const liveChapters = CHAPTERS.filter(ch => ch.live);
-  let totalMastered = 0, totalTopics = 0;
-  liveChapters.forEach(ch => {
-    const log = getRawLog(ch.progressKey);
-    const mastery = getTopicMasteryFromLog(log);
-    totalMastered += Object.values(mastery).filter(p => p > 85).length;
-    totalTopics += (ch.topicCount || 8);
-  });
-  if(totalTopics === 0) return;
-  const pct = Math.round((totalMastered / totalTopics) * 100);
-  document.getElementById('spFill').style.width = pct + '%';
-  document.getElementById('spPct').textContent = pct + '%';
-  document.getElementById('spSub').textContent = totalMastered + ' of ' + totalTopics + ' topics mastered (90%+ scores) across live chapters';
-  document.getElementById('syllabusProgress').style.display = 'block';
 })();
 
 /* Streak-milestone celebration: fires once per newly reached milestone,
