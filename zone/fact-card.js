@@ -141,6 +141,8 @@
       '.fc-go{background:linear-gradient(90deg,#f2c14e,#ff9f43);color:#1b1300}.fc-dl{background:rgba(127,127,127,.18);color:inherit}';
     document.head.appendChild(s);
   }
+  /* shared drawing kit for the other BAIO share cards (quote card) */
+  window.baioCardKit = { loadImgs:loadLogo, loadFont:loadFont, rr:rr, wrap:wrap, drawIcon:drawIcon, dateStr:dateStr, css:css, toBlob:toBlob, APP_URL:APP_URL, FONT:FONT };
   window.baioFactCanvas = function(fact, theme){ return Promise.all([loadLogo(),loadFont()]).then(function(r){ return draw(fact, theme, r[0]); }); };
   window.baioFactShare = function(fact){
     css();
