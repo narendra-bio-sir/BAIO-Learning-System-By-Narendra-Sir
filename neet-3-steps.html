@@ -15,8 +15,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Prepare for NEET in 3 simple steps — BAIO Learning System">
-<meta property="og:video" content="https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/reels/baio-start-3-steps.mp4">
-<meta property="og:video:secure_url" content="https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/reels/baio-start-3-steps.mp4">
+<meta property="og:video" content="https://narendra-bio-sir.github.io/BAIO---Videos/reels/baio-start-3-steps.mp4">
+<meta property="og:video:secure_url" content="https://narendra-bio-sir.github.io/BAIO---Videos/reels/baio-start-3-steps.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="720">
 <meta property="og:video:height" content="1280">
@@ -72,7 +72,7 @@ body, body *:not(svg):not(svg *):not(code):not(pre):not(canvas){font-family:'Pop
   <h1>Prepare for NEET in <span>3 simple steps</span></h1>
   <p class="sub">A 4-minute guide to the BAIO app — chapter study, NEET mock tests, KCET practice, revision and progress.</p>
   <video controls playsinline preload="metadata" poster="reels/baio-start-3-steps-cover.jpg">
-    <source src="reels/baio-start-3-steps.mp4" type="video/mp4">
+    <source src="https://narendra-bio-sir.github.io/BAIO---Videos/reels/baio-start-3-steps.mp4" type="video/mp4">
   </video>
   <div class="steps">
     <div class="st"><b>1</b><span>Learn · 45 min<small>Study Mode or One-Shot Revision — Pacing tells you today's topic</small></span></div>
@@ -83,7 +83,7 @@ body, body *:not(svg):not(svg *):not(code):not(pre):not(canvas){font-family:'Pop
     <a class="btn b1" href="index.html">🚀 Open the BAIO app</a>
     <div class="row">
       <button class="btn b2" type="button" id="shareBtn">📤 Share</button>
-      <a class="btn b3" href="reels/baio-start-3-steps.mp4" download="BAIO-NEET-3-steps.mp4">⬇️ Download</a>
+      <a class="btn b3" href="https://narendra-bio-sir.github.io/BAIO---Videos/reels/baio-start-3-steps.mp4" download="BAIO-NEET-3-steps.mp4">⬇️ Download</a>
     </div>
     <button class="btn b3" type="button" id="copyBtn">🔗 Copy link</button>
   </div>
@@ -107,6 +107,20 @@ body, body *:not(svg):not(svg *):not(code):not(pre):not(canvas){font-family:'Pop
   var t='light';try{t=localStorage.getItem('baio_theme')||'light';}catch(e){}
   set(t);b.addEventListener('click',function(){set(r.getAttribute('data-theme')==='dark'?'light':'dark',true);});
 })();
+</script>
+<script>
+/* Videos are served from the BAIO---Videos site. Browsers ignore "download" on links to another site,
+   so fetch the file and save it here; if that fails, open the video instead. */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[download][href*="/BAIO---Videos/"]'); if(!a||!window.fetch||!window.URL) return;
+  e.preventDefault(); if(a.dataset.busy) return; a.dataset.busy='1';
+  var href=a.href, name=a.getAttribute('download')||href.split('/').pop().split('?')[0], old=a.innerHTML;
+  a.innerHTML='⏳ Downloading…';
+  fetch(href).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
+    var u=URL.createObjectURL(b), t=document.createElement('a'); t.href=u; t.download=name; document.body.appendChild(t); t.click(); t.remove();
+    setTimeout(function(){ URL.revokeObjectURL(u); },60000);
+  }).catch(function(){ window.open(href,'_blank','noopener'); }).then(function(){ a.innerHTML=old; delete a.dataset.busy; });
+});
 </script>
 </body>
 </html>
