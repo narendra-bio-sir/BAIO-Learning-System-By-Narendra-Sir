@@ -21,7 +21,7 @@ const KI = 'pyq-assets/kcet/';
 const CSS = `
 @page{size:A4;margin:14mm 12mm 16mm}
 *{box-sizing:border-box}
-body{font:10.5pt/1.45 Inter,'Segoe UI',Arial,sans-serif;color:#1d2420;margin:0}
+body{font:10.5pt/1.45 Inter,'Segoe UI',Arial,sans-serif;color:#1d2420;margin:0;width:186mm}
 .hd{border:1.5px solid #13977F;border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .hd .b{font-size:8.5pt;font-weight:800;letter-spacing:.08em;color:#13977F;text-transform:uppercase}
 .hd h1{margin:2px 0 2px;font-size:19pt;color:#8a6a12}
@@ -34,6 +34,7 @@ body{font:10.5pt/1.45 Inter,'Segoe UI',Arial,sans-serif;color:#1d2420;margin:0}
 .qt{font-weight:600}
 .qt img,.sol img{display:block;max-width:100%;height:auto;margin:2px 0}
 img.qf{max-height:55mm;margin:4px auto}
+img.qf[src*="k2019-q36"]{max-height:none;width:100%}
 ol.o{list-style:none;margin:4px 0 0;padding:0;font-weight:400}
 ol.o li{margin:1px 0;padding-left:22px;text-indent:-22px}
 table.ml{border-collapse:collapse;width:100%;margin:4px 0;font-size:9pt}
@@ -45,8 +46,56 @@ h2{font-size:13pt;color:#8a6a12;margin:0 0 6px;border-bottom:2px solid #D4AF37;p
 .sol{break-inside:avoid;margin:0 0 7px;padding-bottom:5px;border-bottom:1px dashed #ddd;font-size:9.4pt}
 .sol .a{font-weight:800;color:#13977F}
 .pb{break-before:page}
+.page{height:266mm;display:flex;flex-direction:column;break-after:page;overflow:hidden}
+.row{flex:1;display:flex;min-height:0}
+.col{flex:1;min-width:0;overflow:hidden}
+.col+.col{border-left:1px solid #e3e3e3;margin-left:3.5mm;padding-left:3.5mm}
+.col:first-child{margin-right:0;padding-right:3.5mm}
+.q.cont .tg{color:#999}
+#qsrc{position:absolute;left:-9999px;width:89mm}
 .note{font-size:8pt;color:#667;margin:6px 0 0}
 `;
+
+/* Lays the questions out page by page in two columns, in paper order. A question that does not fit the space left in a
+   column is first tried with its picture shrunk (down to 75%), then (typed questions) split between the question and its
+   options; only then does it move to the next column. This keeps tall figures from leaving half-empty columns. */
+const PACK = `(${function () {
+  const hd = document.getElementById('hd'), host = document.getElementById('host');
+  const items = [...document.getElementById('qsrc').children];
+  let cols, ci;
+  const div = c => { const d = document.createElement('div'); d.className = c; return d; };
+  const newPage = first => { const pg = div('page'); if (first) pg.appendChild(hd); const row = div('row'); cols = [div('col'), div('col')]; row.append(...cols); pg.append(row); host.append(pg); ci = 0; };
+  const fits = c => !c.lastElementChild || c.lastElementChild.getBoundingClientRect().bottom <= c.getBoundingClientRect().bottom + 0.5;
+  const shrink = (el, c) => {
+    const img = el.querySelector('img'); if (!img) return false;
+    const over = el.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom, r = img.getBoundingClientRect();
+    const k = (r.height - over - 2) / r.height;
+    if (k < 0.75) return false;
+    img.style.width = (r.width * k) + 'px'; img.style.height = 'auto';
+    if (fits(c)) return true;
+    img.style.width = ''; img.style.height = ''; return false;
+  };
+  const split = (el, c) => {
+    const ol = el.querySelector('ol.o'); if (!ol || el.classList.contains('cont')) return null;
+    const rest = div('q cont'); const tg = el.querySelector('.tg').cloneNode(true); tg.lastChild.textContent = ' (contd.)';
+    const qt = div('qt'); rest.append(tg, qt); qt.append(ol);
+    if (fits(c) && el.querySelector('.qt').textContent.trim()) return rest;
+    el.querySelector('.qt').append(ol); return null;
+  };
+  newPage(true);
+  const place = el => {
+    for (;;) {
+      const c = cols[ci]; c.appendChild(el);
+      if (fits(c) || shrink(el, c)) return;
+      if (c.children.length > 1) { const rest = split(el, c); if (rest) { el.style.borderBottom = 'none'; return place(rest); } }
+      if (c.children.length === 1) { const img = el.querySelector('img'); if (img) img.style.maxHeight = (c.getBoundingClientRect().height - 60) + 'px'; return; }
+      c.removeChild(el); ci++; if (ci > 1) newPage(false);
+    }
+  };
+  items.forEach(place);
+  document.getElementById('qsrc').remove();
+  window.__packed = true;
+}})();`;
 
 function paperHtml(list, y, s) {
   const typed = !list[0].qi;
@@ -54,16 +103,17 @@ function paperHtml(list, y, s) {
   const qs = list.map(q => {
     let body = q.qi ? `<img src="${KI}${q.qi}.webp" width="${q.qw}" alt="">`
       : `${q.q}${q.img ? `<img class="qf" src="${esc(q.img)}" alt="">` : ''}<ol class="o">${q.o.map((o, i) => `<li><b>${lab(q, i)}</b> ${o}</li>`).join('')}</ol>`;
-    return `<div class="q"><div class="tg"><b>Q${q.n}</b>${esc(chTag(q.ch))}</div><div class="qt">${body}</div></div>`;
+    const tg = `<div class="tg"><b>Q${q.n}</b>${esc(chTag(q.ch))}</div>`;
+    return `<div class="q" data-n="${q.n}">${tg}<div class="qt">${body}</div></div>`;
   }).join('');
   const key = list.map(q => `<span><b>Q${q.n}</b> ${ans(q)}</span>`).join('');
   const sols = list.filter(q => q.x || q.xw).map(q => `<div class="sol"><span class="a">Q${q.n} · Answer ${ans(q)}</span>${q.x ? ' — ' + q.x : ''}${q.xw ? `<img src="${KI}${q.qi}-s.webp" width="${q.xw}" alt="">` : ''}</div>`).join('');
   const src = typed ? 'From the official KEA question paper; answers from KEA\'s answer key.' : 'Questions as printed in the KCET paper; answers and worked solutions from the solved paper.';
   return `<!doctype html><html><head><meta charset="utf-8"><base href="file://${ROOT}/"><style>${CSS}</style></head><body>
-  <div class="hd"><div><div class="b">BAIO Learning System · KCET PYQs</div><h1>KCET ${y} · ${SUB[s][1]}</h1>
+  <div class="hd" id="hd"><div><div class="b">BAIO Learning System · KCET PYQs</div><h1>KCET ${y} · ${SUB[s][1]}</h1>
   <p>${list.length} questions in paper order, each tagged with its NCERT chapter. Answer key${sols ? ' and solutions' : ''} at the end.</p>
   <p class="note">${src} Questions on topics no longer in the NCERT syllabus and grace-mark questions are left out. Practise these online: BAIO app → NEET &amp; KCET PYQs.</p></div><div class="yr">${y}</div></div>
-  <div class="cols">${qs}</div>
+  <div id="qsrc">${qs}</div><div id="host"></div><script>${PACK}</script>
   <div class="pb"><h2>Answer key</h2><div class="key">${key}</div>
   ${sols ? `<h2>${typed ? 'Explanations' : 'Worked solutions'}</h2><div class="cols">${sols}</div>` : ''}</div>
   </body></html>`;
@@ -73,6 +123,7 @@ function paperHtml(list, y, s) {
   fs.mkdirSync(OUT, {recursive: true});
   const b = await chromium.launch();
   const p = await b.newPage();
+  await p.emulateMedia({media: 'print'});
   const tmp = path.join(OUT, '.tmp.html');
   let n = 0;
   for (const s of ['phy', 'che', 'mat', 'bio']) {
@@ -82,6 +133,8 @@ function paperHtml(list, y, s) {
       fs.writeFileSync(tmp, paperHtml(list, y, s));
       await p.goto('file://' + tmp, {waitUntil: 'load'});
       await p.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))));
+      await p.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))));
+      await p.waitForFunction(() => window.__packed === true);
       const broken = await p.evaluate(() => [...document.images].filter(i => !i.naturalWidth).map(i => i.getAttribute('src')));
       if (broken.length) console.log('BROKEN', s, y, broken);
       const f = path.join(OUT, `kcet-${y}-${SUB[s][0]}.pdf`);
