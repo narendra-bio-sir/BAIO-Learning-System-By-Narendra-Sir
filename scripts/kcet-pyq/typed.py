@@ -287,6 +287,9 @@ def vext(e):
 class Complex(Exception): pass
 
 
+BIGOP = '∫∑∏∮'
+
+
 def emit(els):
     """lay out one line of elements (no figures / tables) as HTML; raise Complex if it can't be typed"""
     els = [e for e in els if e.k != 'sp'] + [e for e in els if e.k == 'sp']
@@ -328,6 +331,7 @@ def emit(els):
             raise Complex('acc')
         if a.t == '̂':
             u = min(under, key=lambda e: abs(e.xc - a.xc))
+            if u.t in ('î', 'ĵ') or u.t.endswith('̂') or (u.k == 'cmp' and u.h.endswith('̂')): continue
             u.t = {'i': 'î', 'j': 'ĵ'}.get(u.t, u.t + '̂')
             if u.k == 'cmp': u.h += '̂'
         else:
@@ -335,10 +339,16 @@ def emit(els):
     real = [e for e in els if e.k in ('c', 'cmp', 'blank')]
     if not real: return ''
     # main baseline: the baseline carrying most normal-size glyph width
-    msz = max(e.sz for e in real if e.k != 'blank') if any(e.k != 'blank' for e in real) else 10
+    # body size: the size carrying most glyph width (big delimiters and the integral sign would otherwise
+    # push ordinary words into sub/sup)
+    sw = collections.Counter()
+    for e in real:
+        if e.k == 'c' and not is_delim(e) and e.t not in BIGOP: sw[round(e.sz * 2) / 2] += max(e.x1 - e.x0, 1)
+    msz = next(z for z in sorted(sw, reverse=True) if sw[z] >= 0.25 * sum(sw.values())) if sw else (max(e.sz for e in real if e.k != 'blank') if any(e.k != 'blank' for e in real) else 10)
     w = collections.Counter()
     for e in real:
-        if e.sz >= 0.78 * msz and not is_delim(e): w[round(e.by * 2) / 2] += max(e.x1 - e.x0, 1)
+        if e.sz >= 0.78 * msz and not is_delim(e) and e.t not in BIGOP:
+            w[round(e.by * 2) / 2] += max(e.x1 - e.x0, 1) * (0.3 if e.k == 'cmp' else 1)
     if not w: w[round(real[0].by)] = 1
     bl = max(w, key=w.get)
     cand = [b for b in w if abs(b - bl) <= 1.0]
@@ -351,7 +361,7 @@ def emit(els):
         if e.k == 'sp':
             out.append(('sp', ' ')); i += 1; continue
         d = e.by - B
-        if (abs(d) <= max(1.3, 0.13 * Bsz) and not (e.k == 'c' and e.sz < 0.8 * Bsz and abs(d) > 0.45)) or (is_delim(e) and e.sz > Bsz * 1.15) or e.k == 'blank' or (e.k == 'cmp' and e.y0 - 1 <= B <= e.y1 + 1):
+        if (abs(d) <= max(1.3, 0.13 * Bsz) and not (e.k == 'c' and e.sz < 0.8 * Bsz and abs(d) > 0.45)) or (is_delim(e) and e.sz > Bsz * 1.15) or (e.k == 'c' and e.t in BIGOP) or e.k == 'blank' or (e.k == 'cmp' and e.y0 - 1 <= B <= e.y1 + 1):
             if prev is not None and e.x0 - prev.x1 > 0.3 * Bsz: out.append(('sp', ' '))
             out.append(('m', e)); prev = e; i += 1; continue
         if abs(d) > 0.75 * Bsz and e.sz >= 0.9 * Bsz:
@@ -362,7 +372,7 @@ def emit(els):
             f = order[i]
             if f.k == 'sp': break
             fd = f.by - B
-            if (abs(fd) <= max(1.3, 0.13 * Bsz) and not (f.k == 'c' and f.sz < 0.8 * Bsz and abs(fd) > 0.45)) or (is_delim(f) and f.sz > Bsz * 1.15) or f.k == 'blank' or f.k == 'cmp': break
+            if (abs(fd) <= max(1.3, 0.13 * Bsz) and not (f.k == 'c' and f.sz < 0.8 * Bsz and abs(fd) > 0.45)) or (is_delim(f) and f.sz > Bsz * 1.15) or (f.k == 'c' and f.t in BIGOP) or f.k == 'blank' or f.k == 'cmp': break
             if abs(fd) > 0.75 * Bsz and f.sz >= 0.9 * Bsz: raise Complex('rows')
             run.append(f); i += 1
         if not run:
@@ -398,8 +408,28 @@ def emit(els):
     s = ''.join(h)
     s = re.sub(r'</i><i>', '', s); s = re.sub(r'</b><b>', '', s); s = re.sub(r'</i>(\s+)<i>', r'\1', s); s = re.sub(r'</b>(\s+)<b>', r'\1', s)
     s = re.sub(r'</sup><sup>', '', s); s = re.sub(r'</sub><sub>', '', s)
+    s = re.sub(r'</i><i>', '', s)  # again: bold runs merged above can leave italic runs side by side
     s = re.sub(r'  +', ' ', s)
-    return s.strip()
+    return fix_lim(s).strip()
+
+
+_S = r'(?:<sub>((?:(?!</?sub>).)*)</sub>)?'
+_LIM = re.compile(_S + r'([lL])' + _S + r'i' + _S + r'm' + _S)
+
+
+def fix_lim(s):
+    """'x→0' set under 'lim' comes out interleaved with its letters (<sub>x</sub>li<sub>→</sub>m<sub>0</sub>)"""
+    def rep(m):
+        subs = [m.group(i) for i in (1, 3, 4, 5)]
+        if not any(subs): return m.group(0)
+        return m.group(2) + 'im<sub>' + ''.join(x or '' for x in subs).strip() + '</sub>'
+    # lim with x→π/4 underneath: the small fraction's bar also takes the 'm'
+    s = re.sub(r'(?:<sub>([^<]*)</sub>)?li<sub>([^<]*)</sub><span class="fr"><span>m<sub>([^<]*)</sub></span><span>([^<]*)</span></span>',
+               lambda m: 'lim<sub>%s%s%s/%s</sub>' % (m.group(1) or '', m.group(2), m.group(3), m.group(4)), s)
+    s = _LIM.sub(rep, s)
+    # limits like a−6 / b−6 typeset as two stacks after the integral sign
+    return re.sub(r'∫<sub>([^<]*)</sub><sup>([^<]*)</sup> ?<sub>([^<]*)</sub><sup>([^<]*)</sup>',
+                  r'∫<sub>\1\3</sub><sup>\2\4</sup>', s)
 
 
 # ---------------------------------------------------------------- per question
@@ -461,11 +491,24 @@ def merge_floating(bands, indent):
     def ext(bd):
         v = [vext(e) for e in bd if e.k != 'sp']
         return (min(a for a, b in v), max(b for a, b in v)) if v else (0, 0)
+
+    def short(bd):
+        real = [e for e in bd if e.k not in ('sp', 'acc')]
+        return real and len(real) <= 4 and all(e.k in ('c', 'cx') for e in real) and min(e.x0 for e in real) > indent + 25
+    # stacked floating runs (an O over a ||) first join each other
+    k = 0
+    while k + 1 < len(bands):
+        a, b = bands[k], bands[k + 1]
+        if short(a) and short(b):
+            ra = [e for e in a if e.k != 'sp']; rb = [e for e in b if e.k != 'sp']
+            if min(e.x1 for e in ra) > max(e.x0 for e in rb) - 3 and min(e.x1 for e in rb) > max(e.x0 for e in ra) - 3 and ext(b)[0] - ext(a)[1] < 4:
+                bands[k] = a + b; bands.pop(k + 1); continue
+        k += 1
     k = 0
     while k < len(bands):
         bd = bands[k]
         real = [e for e in bd if e.k not in ('sp', 'acc')]
-        if real and len(bands) > 1 and len(real) <= 4 and all(e.k in ('c', 'cx') for e in real) and min(e.x0 for e in real) > indent + 25:
+        if real and len(bands) > 1 and len(real) <= 6 and all(e.k in ('c', 'cx') for e in real) and min(e.x0 for e in real) > indent + 25:
             y0, y1 = ext(bd)
             nb = []
             for j in (k - 1, k + 1):
@@ -473,7 +516,11 @@ def merge_floating(bands, indent):
                     a, b = ext(bands[j])
                     gap = y0 - b if j < k else a - y1
                     xs = [e for e in bands[j] if e.k != 'sp']
-                    if gap < 5 and xs and min(e.x0 for e in xs) < min(e.x0 for e in real) and max(e.x1 for e in xs) > max(e.x1 for e in real): nb.append((gap, j))
+                    if gap < 5 and xs and min(e.x0 for e in xs) < min(e.x0 for e in real) and max(e.x1 for e in xs) > max(e.x1 for e in real):
+                        rx0, rx1 = min(e.x0 for e in real), max(e.x1 for e in real)
+                        ov = [vext(e) for e in xs if e.x1 > rx0 - 1 and e.x0 < rx1 + 1]
+                        d = min([(y0 - b2) if j < k else (a2 - y1) for a2, b2 in ov] or [gap + 10])
+                        nb.append((d, j))
             if nb:
                 j = min(nb)[1]
                 bands[j] = bands[j] + bd; bands.pop(k); k = max(0, k - 1); continue
@@ -655,6 +702,9 @@ class Q:
                     lab = [e for e in els if e.k in ('c', 'cx', 'acc', 'sp') and c[0] - 5 <= e.xc <= c[2] + 5 and c[1] - 5 <= e.yc <= c[3] + 5]
                     lab = whole_words(lab, els)
                     if lab: c = [min([c[0]] + [e.x0 for e in lab]), min([c[1]] + [vext(e)[0] for e in lab]), max([c[2]] + [e.x1 for e in lab]), max([c[3]] + [vext(e)[1] for e in lab])]
+                side = [e for e in els if e.k == 'c' and c[1] - 2 <= e.yc <= c[3] + 2 and (0 < c[0] - e.x1 < 14 or 0 < e.x0 - c[2] < 14)]
+                side = [e for e in side if len(whole_words([e], els)) <= 2]
+                for e in side: c = [min(c[0], e.x0), min(c[1], vext(e)[0]), max(c[2], e.x1), max(c[3], vext(e)[1])]
                 lab = [e for e in els if e.k in ('c', 'cx', 'acc', 'sp') and c[0] - 1 <= e.xc <= c[2] + 1 and c[1] - 1 <= e.yc <= c[3] + 1]
                 # a "figure" that is just a long line under / over text (e.g. an arrow with conditions) is maths
                 for e in lab: els.remove(e)
@@ -679,35 +729,94 @@ class Q:
                 allbands.append((pi, bd))
         return allbands
 
+    @staticmethod
+    def cells(ln):
+        """split a line at wide gaps (a borderless two-column list)"""
+        real = sorted([e for e in ln if e.k != 'sp'], key=lambda e: e.x0)
+        out = [[real[0]]]
+        for e in real[1:]:
+            if e.x0 - max(f.x1 for f in out[-1]) > 18: out.append([e])
+            else: out[-1].append(e)
+        sp = [e for e in ln if e.k == 'sp']
+        res = []
+        for c in out:
+            x0, x1 = min(e.x0 for e in c), max(e.x1 for e in c)
+            res.append((x0, c + [e for e in sp if x0 <= e.xc <= x1]))
+        return res
+
+    def columns(s, lines, k):
+        """rows of a List-I / List-II layout from line k on -> (table html, lines used) or None"""
+        first = s.cells(lines[k])
+        if len(first) < 2 or len(first) > 4: return None
+        cols = [x for x, _ in first]
+        rows = [[c for _, c in first]]
+        n = 1
+        while k + n < len(lines):
+            cs = s.cells(lines[k + n])
+            idx = [min(range(len(cols)), key=lambda i: abs(cols[i] - x)) for x, _ in cs]
+            if any(abs(cols[i] - x) > 10 for i, (x, _) in zip(idx, cs)) or len(set(idx)) != len(idx): break
+            if len(cs) >= 2 or (len(cs) == 1 and idx[0] > 0):
+                if len(cs) >= 2 and idx[0] == 0:
+                    rows.append([[] for _ in cols])
+                for i, (_, c) in zip(idx, cs):
+                    while len(rows[-1]) < len(cols): rows[-1].append([])
+                    rows[-1][i] = rows[-1][i] + c
+                n += 1
+            else: break
+        if len(rows) < 2: return None
+        try:
+            hh = '<table class="ml tt2">'
+            for r in rows:
+                cellh = []
+                for c in r:
+                    parts = [emit(list(ln)) for ln in bands_of(c, key=vext) if [e for e in ln if e.k != 'sp']] if c else []
+                    cellh.append(' '.join(parts))
+                hh += '<tr>' + ''.join('<td>%s</td>' % c for c in cellh) + '</tr>'
+            return hh + '</table>', n
+        except Complex:
+            return None
+
     def html_of(s, bands, joiner, col_right):
         """bands -> html; figures / tables as blocks; untypeable lines as images"""
         parts = []
         mixed = False
         prev_end = None
+        seq = []
         for pi, bd in bands:
             blocks = [e for e in bd if e.k in ('fig', 'tab')]
             rest = [e for e in bd if e.k not in ('fig', 'tab')]
             if blocks:
                 for b in sorted(blocks, key=lambda e: e.y0):
-                    if b.k == 'tab': parts.append(('blk', b.h))
+                    if b.k == 'tab': seq.append(('blk', b.h))
                     else:
                         fn, w, h = s.render(pi, (b.x0, b.y0, b.x1, b.y1), 'f', pad=3)
-                        parts.append(('blk', '<img class="qf" src="pyq-assets/kcet/%s" width="%d" height="%d" alt="Figure" loading="lazy">' % (fn, w, h)))
+                        seq.append(('blk', '<img class="qf" src="pyq-assets/kcet/%s" width="%d" height="%d" alt="Figure" loading="lazy">' % (fn, w, h)))
                 sub = bands_of(rest, key=vext) if rest else []
             else:
                 sub = [rest]
-            for ln in sub:
-                if not [e for e in ln if e.k != 'sp']: continue
-                try:
-                    t = emit(list(ln))
-                    real = [e for e in ln if e.k != 'sp']
-                    parts.append(('txt', t, min(e.x0 for e in real), max(e.x1 for e in real)))
-                except Complex:
-                    real = [e for e in ln if e.k != 'sp']
-                    yy0 = min(vext(e)[0] if e.k not in ('acc',) else e.y0 for e in real); yy1 = max(vext(e)[1] for e in real)
-                    fn, w, h = s.render(pi, (min(e.x0 for e in real), yy0 - 1, max(e.x1 for e in real), yy1 + 1), 'm', pad=1.5)
-                    mixed = True
-                    parts.append(('img', '<img class="qm" src="pyq-assets/kcet/%s" width="%d" height="%d" alt="" loading="lazy">' % (fn, w, h), min(e.x0 for e in real), max(e.x1 for e in real)))
+            seq += [('ln', pi, ln) for ln in sub if [e for e in ln if e.k != 'sp']]
+        k = 0
+        while k < len(seq):
+            it = seq[k]
+            if it[0] == 'blk':
+                parts.append(it); k += 1; continue
+            run = []
+            j = k
+            while j < len(seq) and seq[j][0] == 'ln' and seq[j][1] == it[1]: run.append(seq[j][2]); j += 1
+            tb = s.columns(run, 0) if joiner == 'flow' else None
+            if tb:
+                parts.append(('blk', tb[0])); k += tb[1]; continue
+            pi, ln = it[1], it[2]; k += 1
+            try:
+                t = emit(list(ln))
+                real = [e for e in ln if e.k != 'sp']
+                parts.append(('txt', t, min(e.x0 for e in real), max(e.x1 for e in real)))
+            except Complex:
+                real = [e for e in ln if e.k != 'sp']
+                yy0 = min(vext(e)[0] if e.k not in ('acc',) else e.y0 for e in real); yy1 = max(vext(e)[1] for e in real)
+                fn, w, h = s.render(pi, (min(e.x0 for e in real), yy0 - 1, max(e.x1 for e in real), yy1 + 1), 'm', pad=1.5)
+                mixed = True
+                parts.append(('img', '<img class="qm" src="pyq-assets/kcet/%s" width="%d" height="%d" alt="" loading="lazy">' % (fn, w, h), min(e.x0 for e in real), max(e.x1 for e in real)))
         out = ''
         last = None
         for p in parts:

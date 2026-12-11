@@ -81,6 +81,14 @@ body{font-family:Inter,sans-serif}
 .q .ex img.kq{margin-top:8px}
 .q img.qf{display:block;max-width:100%;max-height:340px;height:auto;margin:8px auto;padding:4px;border-radius:8px;background:#fff;border:1px solid var(--line)}
 .q .os img.qf{margin:0;max-height:180px}
+.q .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.2;margin:0 2px}
+.q .fr>span{display:block;padding:0 2px}
+.q .fr>span:first-child{border-bottom:1px solid currentColor}
+.q .rt{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
+.q .vec{position:relative;display:inline-block}
+.q .vec::after{content:'\2192';position:absolute;left:0;right:0;top:-.72em;text-align:center;font-size:.72em;line-height:1}
+.q img.qm{display:inline-block;vertical-align:middle;max-width:100%;height:auto;filter:invert(.9)}
+.q table.ml.tt2 td{border-color:transparent}
 .q table.ml{border-collapse:collapse;width:100%;margin:8px 0;font-weight:500;font-size:13.5px}
 .q table.ml th,.q table.ml td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
 .q table.ml th{background:var(--panel2);font-weight:700}
@@ -116,7 +124,7 @@ body{font-family:Inter,sans-serif}
 </div>
 <script src="games/common.js?v=4"></script>
 <script src="pyq/pyq-kcet.js?v=5"></script>
-<script src="pyq/pyq-kcet-papers.js?v=2"></script>
+<script src="pyq/pyq-kcet-papers.js?v=3"></script>
 <script src="pyq/pyq-neet.js?v=3"></script>
 <script src="pyq/pyq-neet-papers.js?v=6"></script>
 <script>
@@ -253,7 +261,7 @@ function qCard(q, showCh){
   const all4 = q.a.length === 4;
   h += '<div class="ex"><b>' + (q.src === 'baio' ? 'BAIO answer' : 'Answer') + ': ' + (all4 ? 'any option (bonus)' : q.a.map(i => q.ol ? lab(q, i) : '(' + lab(q, i) + ')').join(' and ')) + '</b>'
     + (q.a.length > 1 && !all4 ? (q.ex === 'KCET' && !q.qi ? ' (KEA accepted both)' : ' (both accepted)') : '') + (q.x ? ' — ' + q.x : '')
-    + (q.xw ? '<img class="kq" src="' + KI + q.qi + '-s.webp" width="' + q.xw + '" height="' + q.xh + '" loading="lazy" alt="Worked solution for ' + esc(q.pl + ' ' + SUB[q.s] + ' question ' + q.n) + '">' : '') + '</div></div>';
+    + (q.xw ? '<img class="kq" src="' + KI + (q.xi || q.qi) + '-s.webp" width="' + q.xw + '" height="' + q.xh + '" loading="lazy" alt="Worked solution for ' + esc(q.pl + ' ' + SUB[q.s] + ' question ' + q.n) + '">' : '') + '</div></div>';
   return h;
 }
 function renderView(){
@@ -269,7 +277,7 @@ function renderView(){
   } else {
     const P = PAPERS[PIDX[cur.pk]];
     list = Q.filter(q => q.pk === cur.pk && q.s === sub);
-    const note = P.ex === 'KCET' ? (sub === 'bio' && P.y <= 2021 ? ' From the official KEA paper, answers from KEA\'s key.' : ' Shown as in the solved paper, with its answer and worked solution. Questions on topics no longer in the syllabus are left out.') : P.y < 2021 && P.ex === 'NEET' ? ' Answers worked out by BAIO from NCERT (no official key for this year).' : P.y === 2024 ? ' Test Booklet code T3. Answers worked out by BAIO.' : P.y === 2025 ? ' Test Booklet code 45, answers from the key supplied with the paper.' : P.y === 2026 ? ' Answers from the key supplied with the paper.' : P.y >= 2021 ? ' Answers from the solved-paper answer key. Questions on topics no longer in the syllabus are left out.' : '';
+    const note = P.ex === 'KCET' ? (sub === 'bio' && P.y <= 2021 ? ' From the official KEA paper, answers from KEA\'s key.' : ' Typed from the solved paper, with its answer and worked solution. Questions on topics no longer in the syllabus are left out.') : P.y < 2021 && P.ex === 'NEET' ? ' Answers worked out by BAIO from NCERT (no official key for this year).' : P.y === 2024 ? ' Test Booklet code T3. Answers worked out by BAIO.' : P.y === 2025 ? ' Test Booklet code 45, answers from the key supplied with the paper.' : P.y === 2026 ? ' Answers from the key supplied with the paper.' : P.y >= 2021 ? ' Answers from the solved-paper answer key. Questions on topics no longer in the syllabus are left out.' : '';
     head = '<div class="ph"><span class="ic" style="background:rgba(212,175,55,.2)">📅</span><span><span class="k">' + P.ex + ' ' + SUB[sub] + '</span><h2>' + esc(P.pl) + '</h2><p>' + list.length + ' questions in paper order, each tagged with its chapter.' + note + '</p></span></div>';
   }
   const t = tally(list);
