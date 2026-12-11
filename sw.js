@@ -76,9 +76,20 @@ const NET_TIMEOUT_MS = 3500;
 const SLOW_WINDOW_MS = 30000;
 let slowUntil = 0;
 
+// PDFs, audio and slide decks live in the BAIO-Media repo (its own GitHub Pages site) to keep
+// this site small. Any old same-origin link to one is redirected there.
+const MEDIA_BASE = 'https://narendra-bio-sir.github.io/BAIO-Media/';
+const MEDIA_RE = /\.(pdf|mp3|pptx)$/i;
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  const u = new URL(req.url);
+  const scopePath = new URL(self.registration.scope).pathname;
+  if (u.origin === self.location.origin && MEDIA_RE.test(u.pathname) && u.pathname.startsWith(scopePath)) {
+    event.respondWith(Response.redirect(MEDIA_BASE + u.pathname.slice(scopePath.length) + u.search, 302));
+    return;
+  }
   // Audio/video stream in byte ranges (206 responses can't be cached) — let the browser handle them.
   if (req.headers.has('range') || req.destination === 'audio' || req.destination === 'video') return;
   // offline-sync.js downloads packs itself and wants the real network answer.

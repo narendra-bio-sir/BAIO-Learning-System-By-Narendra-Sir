@@ -151,3 +151,39 @@
   window.addEventListener('storage', function (e) { if (e.key === KEY) apply(); });
   window.BAIO_APP_THEME = { refresh: apply, current: function () { return applied || 'original'; } };
 })();
+
+/* PDFs, audio and slide decks are served from the BAIO-Media site (kept out of this repo so the
+   site stays small). Browsers ignore `download` on links to another site, so for those links fetch
+   the file and save it under its name; if that fails, open it in a new tab. Links without
+   `download` open in a new tab so the app itself stays open. */
+(function () {
+  var MEDIA = 'https://narendra-bio-sir.github.io/BAIO-Media/';
+  if (window.__baioMediaLinks) return;
+  window.__baioMediaLinks = true;
+  function isMedia(a) { return a && typeof a.href === 'string' && a.href.indexOf(MEDIA) === 0; }
+  function save(a) {
+    var url = a.href;
+    var name = a.getAttribute('download') || decodeURIComponent(url.split(/[?#]/)[0].split('/').pop());
+    fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+      var u = URL.createObjectURL(b), x = document.createElement('a');
+      x.href = u; x.download = name; x.style.display = 'none';
+      document.body.appendChild(x); x.click(); x.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+    }).catch(function () { window.open(url, '_blank', 'noopener'); });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!isMedia(a) || e.defaultPrevented) return;
+    if (a.hasAttribute('download')) { e.preventDefault(); save(a); }
+    else if (!a.target) { a.target = '_blank'; a.rel = 'noopener'; }
+  }, true);
+  /* Scripts that build a link and call .click() without adding it to the page. */
+  var click = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    if (isMedia(this) && !this.isConnected) {
+      if (this.hasAttribute('download')) return save(this);
+      if (!this.target) return void window.open(this.href, '_blank', 'noopener');
+    }
+    return click.apply(this, arguments);
+  };
+})();

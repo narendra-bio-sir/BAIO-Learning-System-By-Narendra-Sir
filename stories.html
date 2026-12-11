@@ -96,7 +96,7 @@ html[lang=kn] .story,html[lang=hi] .story{line-height:1.75}
 .pp .qz .o{grid-template-columns:1fr 1fr}.pp .qz .q{font-size:14px}.pp .qz .o button{min-height:0;padding:1.6mm;font-size:11px}
 .pp .terms button{font-size:12.5px;padding:1.2mm 2.6mm}
 </style>
-<script src="baio-theme.js?v=7"></script>
+<script src="baio-theme.js?v=8"></script>
 </head>
 <body>
 <div class="wrap">
@@ -187,7 +187,7 @@ let B=null, bid=null, pi=0, total=0, auto=false, speaking=false, answered={};
 function openBook(id,n){
   bid=id; B=loc(id); total=B.pages.length+3; answered={}; stopSpeak();
   $('#library').hidden=true; $('#hero').hidden=true; $('#reader').hidden=false;
-  $('#rch').textContent=B.ch; $('#tPdf').href='stories/pdf/'+(GZ.lang==='en'?'':GZ.lang+'/')+id+'.pdf'; $('#tCh').href=B.page||'#'; $('#tCh').hidden=!B.page; drawSwap();
+  $('#rch').textContent=B.ch; $('#tPdf').href='https://narendra-bio-sir.github.io/BAIO-Media/stories/pdf/'+(GZ.lang==='en'?'':GZ.lang+'/')+id+'.pdf'; $('#tCh').href=B.page||'#'; $('#tCh').hidden=!B.page; drawSwap();
   go(n||0,0); window.scrollTo(0,0);
 }
 function go(n,dir){
@@ -300,7 +300,7 @@ function printBook(id){
 const QL=(location.search.match(/[?&]lang=(kn|hi|en)/)||[])[1];
 if(QL){ try{ localStorage.setItem('baio_lang',QL); }catch(e){} }
 GZ.startLang(); if(QL&&GZ.lang!==QL) GZ.setLang(QL);
-GZ.onLang(l=>{ needLang(l,()=>{ if('speechSynthesis' in window) pickVoice(); if(PRINT) return; if(!$('#reader').hidden&&bid){ stopSpeak(); B=loc(bid); $('#rch').textContent=B.ch; $('#tPdf').href='stories/pdf/'+(l==='en'?'':l+'/')+bid+'.pdf'; drawSwap(); render(); } else drawLibrary(); }); });
+GZ.onLang(l=>{ needLang(l,()=>{ if('speechSynthesis' in window) pickVoice(); if(PRINT) return; if(!$('#reader').hidden&&bid){ stopSpeak(); B=loc(bid); $('#rch').textContent=B.ch; $('#tPdf').href='https://narendra-bio-sir.github.io/BAIO-Media/stories/pdf/'+(l==='en'?'':l+'/')+bid+'.pdf'; drawSwap(); render(); } else drawLibrary(); }); });
 needLang(GZ.lang,()=>{ const [id,n]=location.hash.slice(1).split('/');
   if(PRINT&&BOOKS[id]){ printBook(id); window.__ready=true; document.querySelector('.wrap').style.maxWidth='none'; document.querySelector('.wrap').style.padding='0'; ['#hero','#library','#reader','footer'].forEach(s=>$(s).hidden=true); $('#printArea').style.display='block'; return; }
   drawLibrary(); if(BOOKS[id]) openBook(id,+n||0); });
