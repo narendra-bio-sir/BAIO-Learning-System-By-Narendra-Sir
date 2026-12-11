@@ -24,9 +24,11 @@ FIGS = {
  '1-13-8': (8, 'Sequence of the developmental process in a plant cell', [('A', [(384, 256, 640, 287)], 'Plasmatic growth'), ('B', [(751, 253, 966, 283)], 'Differentiation'),
             ('C', [(577, 400, 735, 430), (567, 435, 745, 466)], 'Expansion (elongation)'), ('D', [(1077, 117, 1294, 147)], 'Senescence')]),
 }
+# badge centres on the end of each leader line (in source pixels); without one the badge sits on the erased label
+AT = {('1-13-2', 'A'): (395, 80.5), ('1-13-2', 'B'): (395, 404), ('1-13-2', 'C'): (393, 757.5), ('1-13-2', 'D'): (393, 1083.5)}
 for key, (n, title, labs) in FIGS.items():
     im = Image.open(os.path.join(HERE, 'ncert-figs', 'fig-13-%d.jpg' % n)).convert('RGB')
-    for L, boxes, _ in labs: label(im, boxes, L)
+    for L, boxes, _ in labs: label(im, boxes, L, AT.get((key, L)))
     if im.width > 820: im = im.resize((820, round(im.height * 820 / im.width)), Image.LANCZOS)
     im.save('diagram-mcq-assets/%s.jpg' % key, quality=86, optimize=True)
 
