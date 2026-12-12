@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- BAIO II PUC monthly plan banners. Render: node scripts/monthly-plan-banner/render.js -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#E9E1D4}
+body{font-family:'Inter Display','Inter',sans-serif;color:#1F160C}
+/* palette from the reference ad: cream, ink brown, crimson, yellow underline, NEET green ticks, dark-brown bar with gold */
+.b{position:relative;overflow:hidden;width:1080px;background:
+  radial-gradient(900px 620px at 95% -5%,rgba(243,184,66,.28),transparent 62%),
+  radial-gradient(700px 520px at -10% 105%,rgba(201,25,48,.07),transparent 60%),
+  linear-gradient(170deg,#FDF6EC 0%,#FBEFD9 55%,#F6ECDD 100%)}
+.sq{height:1080px;padding:64px 70px}
+.st{height:1920px;padding:120px 76px 110px}
+.helix{position:absolute;right:-40px;top:0;height:100%;opacity:.10}
+.brand{display:flex;align-items:center;gap:18px}
+.brand img{width:68px;height:68px;border-radius:18px;box-shadow:0 6px 16px rgba(36,26,17,.18)}
+.brand b{display:block;font-size:30px;letter-spacing:.02em;color:#1F160C}
+.brand span{display:block;font-size:20px;color:#8B7B6B;font-weight:500}
+.tag{display:inline-flex;align-items:center;gap:16px;margin-top:34px;color:#C91930;font-weight:800;font-size:22px;letter-spacing:.12em}
+.tag:before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:#C91930}
+h1{font-weight:900;line-height:1.02;letter-spacing:-.02em;color:#1F160C}
+h1 em{font-style:normal;color:#D3122D;background:linear-gradient(#F3B842,#F3B842) 0 92%/100% .11em no-repeat;padding-bottom:.04em}
+.sub{color:#54442D;font-weight:500}
+.sub b{color:#9A0F2E;font-weight:800}
+.price{display:flex;align-items:flex-end;gap:18px}
+.amt{font-weight:900;letter-spacing:-.02em;line-height:1;color:#1F160C}
+.amt small{font-size:.42em;font-weight:700;color:#9A0F2E;margin-left:6px}
+.pill{background:#D6122A;border-radius:16px;padding:10px 18px;font-weight:800;color:#fff;box-shadow:0 8px 18px rgba(214,18,42,.25)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+.f{display:flex;align-items:center;gap:14px;font-weight:700;color:#1F160C}
+.f i{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#197D3D}
+.f i svg{display:block}
+.cta{display:flex;align-items:center;gap:26px;background:#241A11;color:#fff;border-radius:28px;box-shadow:0 18px 40px rgba(36,26,17,.3)}
+.cta img{border-radius:14px;background:#fff;padding:6px}
+.cta b{display:block;font-weight:900;color:#F3D37E}
+.cta span{display:block;font-weight:600;color:#F2EEE5}
+/* square */
+.sq h1{font-size:86px;margin-top:22px}
+.sq .sub{font-size:30px;margin-top:16px}
+.sq .price{margin-top:30px}
+.sq .amt{font-size:96px}
+.sq .pill{font-size:22px;margin-bottom:12px}
+.sq .grid{margin-top:28px}
+.sq .f{font-size:25px}
+.sq .f i{width:34px;height:34px}
+.sq .cta{position:absolute;left:70px;right:70px;bottom:44px;padding:14px 24px 14px 18px}
+.sq .cta img{width:176px;height:176px}
+.sq .cta b{font-size:34px}
+.sq .cta span{font-size:22px;margin-top:4px}
+/* story: keep the bottom ~200px clear of the app's reply bar */
+.st{padding-top:150px}
+.st .brand img{width:88px;height:88px;border-radius:22px}
+.st .brand b{font-size:38px}.st .brand span{font-size:26px}
+.st .tag{font-size:28px;margin-top:64px}
+.st h1{font-size:122px;margin-top:30px}
+.st .sub{font-size:38px;margin-top:24px;line-height:1.35}
+.st .price{margin-top:40px;flex-wrap:wrap;row-gap:10px}
+.st .amt{font-size:140px}
+.st .pill{font-size:30px;margin-bottom:0}
+.st .grid{margin-top:46px;gap:22px 24px}
+.st .f{font-size:33px}
+.st .f i{width:46px;height:46px}
+.st .f i svg{width:26px;height:26px}
+.st .cta{position:absolute;left:76px;right:76px;bottom:200px;padding:24px 30px}
+.st .cta img{width:170px;height:170px}
+.st .cta b{font-size:44px;line-height:1.12}
+.st .cta span{font-size:29px;margin-top:10px;line-height:1.35}
+/* portrait 4:5 (announcements page, Instagram portrait) */
+.pt{height:1350px;padding:84px 70px}
+.pt h1{font-size:94px;margin-top:26px}
+.pt .tag{margin-top:44px}
+.pt .sub{font-size:32px;margin-top:20px}
+.pt .price{margin-top:54px}
+.pt .amt{font-size:108px}
+.pt .pill{font-size:23px;margin-bottom:14px}
+.pt .grid{margin-top:60px;gap:28px 22px}
+.pt .f{font-size:27px}
+.pt .f i{width:38px;height:38px}
+.pt .cta{position:absolute;left:70px;right:70px;bottom:64px;padding:16px 26px 16px 18px}
+.pt .cta img{width:196px;height:196px}
+.pt .cta b{font-size:36px}
+.pt .cta span{font-size:23px;margin-top:6px}
+/* green palette (the app's own colours; used for the dark theme) */
+.g{color:#fff;background:
+  radial-gradient(900px 600px at 85% -10%,rgba(31,179,148,.55),transparent 60%),
+  radial-gradient(700px 520px at -10% 110%,rgba(255,210,63,.18),transparent 60%),
+  linear-gradient(160deg,#06352D 0%,#0B5D4E 48%,#0E7A66 100%)}
+.g .helix{opacity:.16}
+.g .helix g{stroke:#BDEFE2}
+.g .brand b,.g h1,.g .amt,.g .f{color:#fff}
+.g .brand span{color:#BDEFE2}
+.g .tag{color:#FFD23F}.g .tag:before{background:#FFD23F}
+.g h1 em{color:#FFD23F;background:none}
+.g .sub{color:#DDF7F0}.g .sub b{color:#fff}
+.g .amt small{color:#BDEFE2}
+.g .pill{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);box-shadow:none}
+.g .f i{background:#FFD23F}
+.g .f i path{stroke:#0B5D4E}
+.g .cta{background:#fff;color:#0B3D34}
+.g .cta b{color:#0B5D4E}.g .cta span{color:#36584F}
+</style></head><body>
+
+<template id="helix"><svg class="helix" viewBox="0 0 300 1920" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#9A0F2E" stroke-width="6" stroke-linecap="round" id="h"></g></svg></template>
+
+<template id="content">
+  <div class="brand"><img src="../../icon-512.png" alt=""><div><b>BAIO Learning System</b><span>Biology All In One · by Narendra Sir</span></div></div>
+  <div class="tag">NEET 2027 · II PUC</div>
+  <h1>A Great Opportunity<br>to <em>Crack NEET</em></h1>
+  <p class="sub"><b>II PUC Biology Premium</b>: all 13 chapters unlocked, every month.</p>
+  <div class="price"><div class="amt">₹2,760<small>/month</small></div><div class="pill">UPI AutoPay · cancel anytime</div></div>
+  <div class="grid">
+    <div class="f"><i>✓</i>Mind Maps</div>
+    <div class="f"><i>✓</i>Class Presentations</div>
+    <div class="f"><i>✓</i>MCQ Quizzes</div>
+    <div class="f"><i>✓</i>NEET &amp; KCET Practice</div>
+    <div class="f"><i>✓</i>Board Important Qs</div>
+    <div class="f"><i>✓</i>Answer Practice</div>
+    <div class="f"><i>✓</i>Paper Generator</div>
+    <div class="f"><i>✓</i>Audio Podcasts</div>
+  </div>
+  <div class="cta"><img src="../../qr-code.png" alt=""><div><b>Scan &amp; subscribe in the BAIO app</b><span>Store → Monthly plan · WhatsApp 90089 68389</span></div></div>
+</template>
+
+<div id="frames"></div>
+
+<script>
+var tick='<svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function helix(){
+  var t=document.getElementById('helix').content.cloneNode(true), g=t.querySelector('g'), a='',b='',rungs='';
+  for(var y=0;y<=1920;y+=8){var x1=150+95*Math.sin(y/95), x2=150-95*Math.sin(y/95); a+=(y?'L':'M')+x1.toFixed(1)+' '+y; b+=(y?'L':'M')+x2.toFixed(1)+' '+y;}
+  for(var y=24;y<1920;y+=48){var x1=150+95*Math.sin(y/95), x2=150-95*Math.sin(y/95); rungs+='M'+x1.toFixed(1)+' '+y+'L'+x2.toFixed(1)+' '+y;}
+  g.innerHTML='<path d="'+a+'"/><path d="'+b+'"/><path d="'+rungs+'" stroke-width="3" opacity=".7"/>';
+  return t;
+}
+var FR=[['post','sq'],['portrait','pt'],['story','st']], PAL=['cream','green'], box=document.getElementById('frames');
+PAL.forEach(function(pal){ FR.forEach(function(f){
+  var el=document.createElement('div'); el.className='b '+f[1]+(pal==='green'?' g':''); el.id=f[0]+'-'+pal; el.style.marginBottom='40px'; box.appendChild(el);
+  var id=f[1];
+  el.appendChild(helix());
+  el.appendChild(document.getElementById('content').content.cloneNode(true));
+  if(id==='st'){el.querySelector('.cta b').innerHTML='Scan &amp; subscribe<br>in the BAIO app';el.querySelector('.cta span').innerHTML='Store → Monthly plan<br>WhatsApp 90089 68389';}
+  el.querySelectorAll('.f i').forEach(function(i){i.innerHTML=tick});
+}); });
+</script>
+</body></html>
