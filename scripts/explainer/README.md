@@ -8,6 +8,7 @@ These are vertical videos (1080×1920, 30 fps, about 3 to 5 minutes) that walk t
 | `stage.html` | Draws any frame: `stage.html?c=pu1-ch11&t=12.5` |
 | `render.js` | Writes `<out>.mp4` and a cover image. |
 | `mix.py` | Makes the soundtrack: music bed, whooshes and the voice clips. The music ducks under the voice. |
+| `music/` | Background track: `<id>.mp3` for one chapter, or `default.mp3` for all. Not in git (MP3s are ignored); get it from BAIO-Media `explainer-music/`. Without it, a lo-fi bed is synthesised. |
 
 ## Script rules
 
@@ -26,6 +27,9 @@ These are vertical videos (1080×1920, 30 fps, about 3 to 5 minutes) that walk t
 ```
 python3 -m http.server 8785 --bind 127.0.0.1      # from the repo root
 node scripts/explainer/render.js pu1-ch11 /path/to/out
+node scripts/explainer/render.js pu1-ch11 /path/to/out --remix   # only rebuild the soundtrack of an existing render
 ```
+
+`--remix` keeps the frames and swaps in a new soundtrack in under a minute. Use it after changing the music or a voice clip of the same length.
 
 Upload the MP4 and its cover to the `BAIO---Videos` repo under `reels/`. Then add a card to `reels.html` that links to the chapter page.
