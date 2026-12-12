@@ -1,7 +1,8 @@
 /* BAIO · II PUC Premium monthly plan (all 13 chapters)
    ------------------------------------------------------------------
-   A student pays ₹3,250 a month by auto-debit: a Paytm for Business subscription link, paid with
-   UPI AutoPay (one-time mandate approved in Paytm / GPay / PhonePe / any UPI app). After each payment
+   A student pays ₹3,250 a month by auto-debit: a Razorpay subscription link (plan ₹3,250 every
+   1 month). The student approves a one-time UPI AutoPay mandate (GPay / PhonePe / Paytm / any UPI
+   app) or a card / e-NACH mandate, and Razorpay charges it every month until cancelled. After each payment
    Narendra Sir makes a monthly code in ns-gen.html ("PU2 All 13 Chapters — Monthly plan"), which
    is tied to the student's name, roll, section and the day it was issued. Entered on any II PUC
    chapter, the code unlocks Premium on all 13 chapters for 30 days from that day.
@@ -16,7 +17,7 @@
   var S = window.BAIOSub = {
     PRICE: 3250,
     DAYS: DAYS,
-    /* Paytm for Business subscription link (₹3,250, every 1 month, UPI AutoPay). Paste the
+    /* Razorpay subscription link (plan ₹3,250, every 1 month, UPI AutoPay). Paste the
        https:// link here. Until it is set, "Subscribe" opens WhatsApp to Narendra Sir instead. */
     LINK: '',
     WHATSAPP: 'https://wa.me/919008968389?text=' + encodeURIComponent('Hi Narendra Sir, I want the II PUC Biology Premium monthly plan (all 13 chapters, ₹3,250/month). Please send the payment link.'),
