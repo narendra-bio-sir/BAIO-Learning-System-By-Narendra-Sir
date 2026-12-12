@@ -147,7 +147,10 @@
     /* no greeting pop-up; only a student with no name yet is asked for it (at most once a day) */
     if (getName()) return;
     var seen = false; try { seen = sessionStorage.getItem(SEEN_KEY) === '1' || localStorage.getItem(DAY_KEY) === today(); } catch (e) {}
-    if (!seen) ask();
+    if (seen) return;
+    /* wait for the app's launch animation to finish before asking */
+    if (document.documentElement.classList.contains('baio-launch')) document.addEventListener('baio-launch-done', function(){ ask(); }, { once: true });
+    else ask();
   }
   window.BAIOGreet = { ask: function(){ ask({ edit: !!getName() }); }, greet: function(){ greet(false); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
