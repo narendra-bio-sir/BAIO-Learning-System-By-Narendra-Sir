@@ -1,7 +1,7 @@
 /* BAIO · II PUC Premium monthly plan (all 13 chapters)
    ------------------------------------------------------------------
-   A student pays ₹2,760 a month by auto-debit: a Razorpay subscription link (plan ₹2,760 every
-   1 month). The student approves a one-time UPI AutoPay mandate (GPay / PhonePe / Paytm / any UPI
+   A student pays ₹2,760 a month by auto-debit: a Razorpay Subscription Button on pay/pu2-monthly.html
+   (plan ₹2,760 every 1 month). The student approves a one-time UPI AutoPay mandate (GPay / PhonePe / Paytm / any UPI
    app) or a card / e-NACH mandate, and Razorpay charges it every month until cancelled. After each payment
    Narendra Sir makes a monthly code in ns-gen.html ("PU2 All 13 Chapters — Monthly plan"), which
    is tied to the student's name, roll, section and the day it was issued. Entered on any II PUC
@@ -17,11 +17,14 @@
   var S = window.BAIOSub = {
     PRICE: 2760,
     DAYS: DAYS,
-    /* Razorpay subscription link (plan ₹2,760, every 1 month, UPI AutoPay). Paste the
-       https:// link here. Until it is set, "Subscribe" opens WhatsApp to Narendra Sir instead. */
-    LINK: '',
+    /* The Razorpay Subscription Button (plan ₹2,760, every 1 month, UPI AutoPay) lives on
+       pay/pu2-monthly.html, next to this file. Every "Subscribe" / "Renew" button opens it.
+       WHATSAPP stays as the fallback if that page cannot be worked out. */
+    LINK: (function(){ try { var c = document.currentScript; return c && c.src ? new URL('pu2-monthly.html', c.src).href : ''; } catch (e) { return ''; } })(),
     WHATSAPP: 'https://wa.me/919008968389?text=' + encodeURIComponent('Hi Narendra Sir, I want the II PUC Biology Premium monthly plan (all 13 chapters, ₹2,760/month). Please send the payment link.'),
-    payUrl: function(){ return S.LINK || S.WHATSAPP; }
+    payUrl: function(){ return S.LINK || S.WHATSAPP; },
+    /* the app's own page opens in the same tab; WhatsApp opens outside */
+    payTarget: function(){ return S.LINK ? '' : ' target="_blank" rel="noopener"'; }
   };
   function read(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   /* the IST calendar day of a time, as YYYYMMDD, and the IST midnight that starts it */
@@ -58,7 +61,7 @@
       + '<div style="font-size:11px;font-weight:800;letter-spacing:.06em;color:#13977F">🆕 OR GO MONTHLY</div>'
       + '<div style="font-size:16px;font-weight:800;margin:4px 0 2px">₹' + S.PRICE.toLocaleString('en-IN') + ' <span style="font-size:12px;font-weight:600;opacity:.8">/ month</span></div>'
       + '<div style="font-size:11.5px;opacity:.85;margin-bottom:9px">All 13 PU-II chapters · auto-debit every month by UPI AutoPay · cancel anytime in your UPI app</div>'
-      + '<a href="' + S.payUrl() + '" target="_blank" rel="noopener" style="display:inline-block;background:#13977F;color:#fff;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;text-decoration:none">📲 Subscribe with UPI AutoPay</a>'
+      + '<a href="' + S.payUrl() + '"' + S.payTarget() + ' style="display:inline-block;background:#13977F;color:#fff;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;text-decoration:none">📲 Subscribe with UPI AutoPay</a>'
       + '<div style="font-size:10.5px;opacity:.75;margin-top:7px">After each monthly payment, Narendra Sir sends your monthly code on WhatsApp. Enter it with your name, section and roll number on any chapter: all 13 open for 30 days.</div>'
       + '</div>';
   };
@@ -74,7 +77,7 @@
     b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:84px;z-index:99990;max-width:460px;margin:0 auto;padding:12px 14px;border-radius:16px;'
       + 'background:linear-gradient(135deg,#0F6E5C,#13977F);color:#fff;font:600 13.5px/1.4 Poppins,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center';
     b.innerHTML = '<span style="font-size:22px">⏳</span><span style="flex:1">Your II PUC monthly plan ends in <b>' + left + ' day' + (left === 1 ? '' : 's') + '</b> (' + S.untilText(s.until) + '). Renew to keep all 13 chapters open.</span>'
-      + '<a href="' + S.payUrl() + '" target="_blank" rel="noopener" style="background:#FFD23F;color:#123B33;border-radius:999px;padding:7px 12px;text-decoration:none;font-weight:800;white-space:nowrap">Renew</a>'
+      + '<a href="' + S.payUrl() + '"' + S.payTarget() + ' style="background:#FFD23F;color:#123B33;border-radius:999px;padding:7px 12px;text-decoration:none;font-weight:800;white-space:nowrap">Renew</a>'
       + '<button type="button" aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer">×</button>';
     b.querySelector('button').onclick = function(){ b.remove(); };
     document.body.appendChild(b);
