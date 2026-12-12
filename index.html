@@ -1989,21 +1989,55 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if(!Ctx) return;
       const ctx = new Ctx();
+      /* Announcement chime. Three are built in: 'marimba' (three soft notes going up),
+         'crystal' (two shimmering bell strikes) and 'pop' (a quick bloop and sparkle).
+         Change CHIME to switch. */
+      const CHIME = 'marimba';
+      const CHIMES = {
+        /* 1. Marimba rise: three soft mallet notes going up (C6 E6 G6) */
+        marimba: function(ctx, out, t){
+          [[1046.5,0,.45],[1318.5,.11,.45],[1568,.22,1.0]].forEach(function(n){
+            var at=t+n[1];
+            [[1,.22],[3.93,.05]].forEach(function(p){
+              var o=ctx.createOscillator(), g=ctx.createGain();
+              o.type='sine'; o.frequency.value=n[0]*p[0];
+              g.gain.setValueAtTime(0,at); g.gain.linearRampToValueAtTime(p[1],at+.006);
+              g.gain.exponentialRampToValueAtTime(.0008,at+(p[0]>1?.12:n[2]));
+              o.connect(g).connect(out); o.start(at); o.stop(at+n[2]+.05);
+            });
+          });
+          return 1.3;
+        },
+        /* 2. Crystal bell: two shimmering bell strikes (G5 then D6) */
+        crystal: function(ctx, out, t){
+          [[784,0,.2],[1174.7,.16,.16]].forEach(function(n){
+            var at=t+n[1], c=ctx.createOscillator(), m=ctx.createOscillator(), mg=ctx.createGain(), g=ctx.createGain();
+            c.type='sine'; c.frequency.value=n[0]; m.type='sine'; m.frequency.value=n[0]*3.5;
+            mg.gain.setValueAtTime(n[0]*1.2,at); mg.gain.exponentialRampToValueAtTime(n[0]*.02,at+1.2);
+            m.connect(mg).connect(c.frequency);
+            g.gain.setValueAtTime(0,at); g.gain.linearRampToValueAtTime(n[2],at+.004); g.gain.exponentialRampToValueAtTime(.0008,at+1.5);
+            c.connect(g).connect(out); c.start(at); m.start(at); c.stop(at+1.55); m.stop(at+1.55);
+          });
+          return 1.8;
+        },
+        /* 3. Bright pop: a quick upward "bloop" and a sparkle */
+        pop: function(ctx, out, t){
+          var o=ctx.createOscillator(), g=ctx.createGain();
+          o.type='triangle'; o.frequency.setValueAtTime(520,t); o.frequency.exponentialRampToValueAtTime(1250,t+.09);
+          g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.28,t+.01); g.gain.exponentialRampToValueAtTime(.001,t+.22);
+          o.connect(g).connect(out); o.start(t); o.stop(t+.25);
+          [[2093,.1,.12],[2637,.17,.08]].forEach(function(n){
+            var s=ctx.createOscillator(), h=ctx.createGain(), at=t+n[1];
+            s.type='sine'; s.frequency.value=n[0];
+            h.gain.setValueAtTime(0,at); h.gain.linearRampToValueAtTime(n[2],at+.005); h.gain.exponentialRampToValueAtTime(.0008,at+.55);
+            s.connect(h).connect(out); s.start(at); s.stop(at+.6);
+          });
+          return .9;
+        }
+      };
       function ding(){
-        const now = ctx.currentTime;
-        [880, 1318.5].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0, now);
-          gain.gain.linearRampToValueAtTime(i === 0 ? 0.22 : 0.1, now + 0.01);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
-          osc.connect(gain).connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.9);
-        });
-        setTimeout(() => ctx.close(), 1200);
+        const len = (CHIMES[CHIME] || CHIMES.marimba)(ctx, ctx.destination, ctx.currentTime + 0.02);
+        setTimeout(() => ctx.close(), len * 1000 + 300);
       }
       if(ctx.state === 'suspended'){
         // Mobile browsers block audio until the page has been touched at
