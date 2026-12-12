@@ -1,6 +1,6 @@
 # BAIO chapter explainer videos
 
-These are vertical videos (1080×1920, 30 fps, about 3 minutes) that walk through a chapter in 7 numbered sections. They use animated diagrams, captions with highlighted words, an exam trick, a trap question and a BAIO outro. The voice-over is Hinglish, recorded with ElevenLabs.
+These are vertical videos (1080×1920, 30 fps, about 3 to 5 minutes) that walk through a chapter in 7 numbered sections. They use animated diagrams, captions with highlighted words, an exam trick, a trap question and a BAIO outro. The voice-over is Hinglish, recorded with ElevenLabs.
 
 | File | What it is |
 |---|---|
@@ -17,7 +17,7 @@ These are vertical videos (1080×1920, 30 fps, about 3 minutes) that walk throug
 
 ## Voice-over (ElevenLabs)
 
-1. Make one clip per beat, in order across the whole video (beat 0 is the first intro line). Use the same voice for every clip, and the `eleven_v3` or `eleven_multilingual_v2` model.
+1. Make one clip per beat, in order across the whole video (beat 0 is the first intro line). Use the same voice for every clip. The Photosynthesis pilot uses the voice "Akash – Warm Hindi Storyteller" with the `eleven_v4` model. A delivery tag such as `[excited]`, `[curious]` or `[warmly]` at the start of a prompt sets the tone; put it in the prompt only, not in `say`.
 2. Save the clips as `voice/<id>/b00.mp3`, `b01.mp3`, … (32 clips for `pu1-ch11`).
 3. Render. Each beat lasts as long as its clip plus 0.55 s. If any clip is missing, the timing is estimated and the video has music only; this is the preview.
 
