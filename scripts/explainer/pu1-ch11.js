@@ -4,14 +4,14 @@
 window.EXPLAINER = {
   id: 'pu1-ch11', out: 'pu1-ch11-photosynthesis-explainer',
   chapter: 'pu1-ch11.html', topic: 'PHOTOSYNTHESIS', marquee: 'PHOTOSYNTHESIS • NCERT CLASS 11 • KCET • NEET • BOARD • ',
-  foot: '🌿 PHOTOSYNTHESIS · pura chapter, 3 minute mein',
+  foot: '🌿 PHOTOSYNTHESIS · pura chapter, 5 minute mein',
   sections: [
     { kind: 'intro',
       intro: { big: 'PHOTO-<br>SYNTHESIS', icon: '🌿', tag: '⚠️ NEET · KCET · BOARD', kick: 'NCERT · CLASS 11 · CHAPTER 11', title: 'PHOTOSYNTHESIS<br>IN HIGHER PLANTS',
         chips: ['Chloroplast', 'Pigments', 'Z scheme', 'ATP + NADPH', 'Calvin cycle', 'C₄ plants', 'Photorespiration'] },
       beats: [
         { cap: '*NEET* aur *KCET* mein har saal *photosynthesis* se questions', say: 'NEET और KCET में हर साल photosynthesis से questions आते हैं।' },
-        { cap: 'Pura chapter, *3 minute* mein. Chalo shuru karein!', say: 'आज पूरा chapter तीन minute में समझते हैं। चलो, शुरू करते हैं!' }
+        { cap: 'Pura chapter, *5 minute* mein. Chalo shuru karein!', say: 'आज पूरा chapter पाँच minute में समझते हैं। चलो, शुरू करते हैं!' }
       ] },
     { n: '01', kind: 'chloro', title: 'Chloroplast', sub: 'Site of photosynthesis', icon: '🍃',
       beats: [
