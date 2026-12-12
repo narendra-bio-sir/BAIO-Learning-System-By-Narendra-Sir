@@ -47,6 +47,7 @@
       'box-shadow:0 24px 60px rgba(20,0,70,.55);transform:translateY(24px) scale(.94);transition:transform .45s cubic-bezier(.2,1.4,.4,1);font-family:Poppins,Inter,-apple-system,sans-serif}' +
     '.bg-ov.in .bg-card{transform:none}' +
     '.bg-wave{display:inline-block;font-size:54px;line-height:1;transform-origin:70% 70%;animation:bgWave 1.6s ease-in-out 2}' +
+    '.bg-wave.bg-still{animation:none}' +
     '@keyframes bgWave{0%,100%{transform:rotate(0)}15%,45%{transform:rotate(16deg)}30%,60%{transform:rotate(-10deg)}}' +
     '.bg-k{font-size:13px;font-weight:600;letter-spacing:.06em;opacity:.85;margin-top:10px}' +
     '.bg-h{font-size:27px;font-weight:800;line-height:1.15;margin-top:4px;word-break:break-word}' +
@@ -111,7 +112,7 @@
     var o = overlay();
     o.ov.setAttribute('aria-label', T.ask);
     if (opts.edit) { var x = el('button', 'bg-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = function(){ o.close(); }; o.card.appendChild(x); }
-    o.card.appendChild(el('div', 'bg-wave', '🦉'));
+    o.card.appendChild(el('div', 'bg-wave bg-still', '🦉'));
     o.card.appendChild(el('div', 'bg-h', opts.edit ? T.edit : T.welcome));
     o.card.appendChild(el('div', 'bg-s', T.ask));
     var inp = el('input', 'bg-in'); inp.type = 'text'; inp.maxLength = 30; inp.placeholder = T.ph; inp.autocomplete = 'given-name'; inp.setAttribute('aria-label', T.ask); inp.setAttribute('enterkeyhint', 'go');
