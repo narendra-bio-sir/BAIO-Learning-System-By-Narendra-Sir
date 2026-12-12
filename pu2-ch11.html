@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script src="baio-speak.js?v=4"></script>
+<script src="pay/pu2-sub.js?v=4"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0B1B14">
@@ -3859,6 +3860,7 @@ function setPremiumUnlock(method, extra){
   try{ localStorage.setItem(PREMIUM_KEY, JSON.stringify(Object.assign({unlocked:true, method:method, ts:Date.now()}, extra||{}))); }catch(e){}
 }
 function premiumQualifies(){
+  if(window.BAIOSub && BAIOSub.active()) return true;
   const u = getPremiumUnlock();
   if(!u || !u.unlocked) return false;
   if((u.method === 'demo' || u.method === 'masterdemo') && (!u.ts || (Date.now() - u.ts) > PREMIUM_DEMO_DURATION_MS)){
@@ -3872,6 +3874,7 @@ function premiumQualifies(){
   return true;
 }
 function reLockPremium(){
+  try{ if(window.BAIOSub) BAIOSub.clear(); }catch(e){}
   try{ localStorage.removeItem(PREMIUM_KEY); }catch(e){}
   applyPremiumGates();
   const revContainer = document.getElementById('premiumStatusRowContainer');
@@ -3973,6 +3976,11 @@ function premiumSubmitUnlock(tabId){
     applyPremiumGates();
     return;
   }
+  if(name && window.BAIOSub){
+    const sub = BAIOSub.tryCode(name, roll, section, code, computeStudentCode);
+    if(sub && sub.active){ applyPremiumGates(); return; }
+    if(sub && sub.expired){ msgEl.textContent = 'This monthly code ended on ' + BAIOSub.untilText(sub.until) + '. Renew the monthly plan to get a new code.'; msgEl.className = 'hw-msg bad'; return; }
+  }
   if(name && computeStudentCode(name, roll, section, 'PU2-ALL-PREMIUM') === code){
     unlockAllPu2Premium('code', {roll:roll, section:section, name:name});
     applyPremiumGates();
@@ -4059,6 +4067,7 @@ function renderPremiumLockScreenCh2(tabId){
     + '<div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;">unlocks every PU-II chapter</div>'
     + '<div id="premBundleRzpContainer_' + tabId + '" style="display:flex; justify-content:center;"></div>'
     + '<div style="font-size:10.5px; color:var(--text-dim); margin-top:6px;">Same process &mdash; pay, then message Narendra Sir for your one bundle unlock code.</div>'
+    + (window.BAIOSub ? BAIOSub.offerHtml() : '')
     + '</div>'
     + '</div>';
   overlay.classList.add('show');

@@ -83,6 +83,7 @@ button{font-family:inherit}
 .deal small{font-size:12px;opacity:.92}
 .deal .pr{font-size:24px;font-weight:900;margin-top:auto;padding-top:6px}
 .deal .pr s{font-size:13px;font-weight:600;opacity:.75;margin-right:6px}
+.pr small.per,.p small.per,.price small.per{font-size:.55em;font-weight:700;opacity:.8;margin-left:2px}
 .deal .sv{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.25);margin-left:6px;vertical-align:4px}
 .deal button{font-weight:800;font-size:13.5px;padding:11px;border-radius:99px;border:0;background:#fff;color:#3B1FA8;cursor:pointer;margin-top:6px;box-shadow:0 6px 14px rgba(0,0,0,.2)}
 /* product cards */
@@ -186,6 +187,7 @@ button{font-family:inherit}
   <p class="foot">Narendra Sir · Biology Educator · BAIO Learning System</p>
 </div>
 <script src="store/store-data.js?v=4"></script>
+<script src="pay/pu2-sub.js?v=4"></script>
 <script src="premium/preview-data.js?v=1"></script>
 <script src="premium/preview.js?v=4"></script>
 <script>
@@ -234,6 +236,7 @@ D.nt.slice().sort((a, b) => ord(a) - ord(b)).forEach(id => { const c = D.ch[id];
 /* bundles (best value) */
 const B = [
   {id: 'b-prem2', cat: 'prem', c: 'pu2', ic: '🎁', grad: 'linear-gradient(135deg,#0F6E5C,#13977F)', tag: 'BEST VALUE · 15% OFF', k: 'II PUC · All 13 chapters', t: 'All PU-II Premium', inc: 'Premium for all 13 II PUC chapters with one unlock code. ' + PREMIUM_INC, p: D.bundle[0], was: D.bundle[2], pay: D.bundle[1], open: 'pu2-cart.html', own: () => false, note: 'All 13 PU-II chapters Premium'},
+  {id: 'b-sub2', cat: 'prem', c: 'pu2', ic: '📅', grad: 'linear-gradient(135deg,#0B5D4E,#1FB394)', tag: 'NEW · MONTHLY · UPI AUTOPAY', k: 'II PUC · All 13 chapters · monthly', t: 'All PU-II Premium · Monthly plan', inc: 'Premium for all 13 II PUC chapters, paid monthly by UPI AutoPay (auto-debit). Each monthly code opens all 13 chapters for 30 days; cancel anytime in your UPI app. ' + PREMIUM_INC, p: 2760, per: '/month', sub: true, pay: '', open: 'pu2-ch1.html', own: () => !!(window.BAIOSub && BAIOSub.active()), note: 'II PUC Premium monthly plan (all 13 chapters)'},
   {id: 'b-pod1', cat: 'pod', c: 'pu1', ic: '🎧', grad: 'linear-gradient(135deg,#5A1E4A,#9C3A6B)', tag: 'ALL I PUC PODCASTS', k: 'I PUC · every chapter', t: 'All PU-I Podcasts', inc: 'Audio podcasts for every I PUC chapter in the app, one payment.', p: D.podB['pu1-all'], was: D.pod.filter(i => i.startsWith('pu1')).length * D.podPrice, pay: '', open: 'audio-podcasts.html#pu1-all', own: () => inStore('baio_pod_unlock', 'pu1-all'), note: 'Podcasts PU-I all chapters'},
   {id: 'b-pod2', cat: 'pod', c: 'pu2', ic: '🎧', grad: 'linear-gradient(135deg,#3B1F6E,#6A3FB5)', tag: 'ALL II PUC PODCASTS', k: 'II PUC · every chapter', t: 'All PU-II Podcasts', inc: 'Audio podcasts for all 13 II PUC chapters, one payment.', p: D.podB['pu2-all'], was: D.pod.filter(i => i.startsWith('pu2')).length * D.podPrice, pay: '', open: 'audio-podcasts.html#pu2-all', own: () => inStore('baio_pod_unlock', 'pu2-all'), note: 'Podcasts PU-II all chapters'},
   {id: 'b-nt1', cat: 'nt', c: 'pu1', ic: '🎯', grad: 'linear-gradient(135deg,#7A4A00,#C07A12)', tag: 'ALL I PUC NEET TRICKS', k: 'I PUC · every chapter', t: 'All PU-I NEET Tricks', inc: 'NEET Tricks for every I PUC chapter in the app, one payment.', p: D.ntB['pu1-all'], was: D.nt.filter(i => i.startsWith('pu1')).length * D.ntPrice, pay: '', open: 'neet-tricks.html#pu1-all', own: () => inStore('baio_neettricks_unlock', 'pu1-all'), note: 'NEET Tricks PU-I all chapters'},
@@ -264,7 +267,7 @@ const GRAD = {prem: 'linear-gradient(145deg,#FFE9A8,#FFD166)', book: 'linear-gra
 GRAD.notes = 'linear-gradient(145deg,#FFE0B2,#FDBA74)';
 GRAD.bi = 'linear-gradient(145deg,#FFE0E0,#FF9B9B)';
 const SOFT = {bi: '#FFE6E6', prem: '#FFF1C9', book: '#FFE3F1', pdf: '#DDF6E7', pod: '#ECE6FF', fc: '#E1EFFF', nt: '#FFE8DA', mm: '#DDF5EE'};
-const DEALG = {'b-bi1': 'radial-gradient(circle at 90% 10%,rgba(255,220,120,.45),transparent 50%),linear-gradient(135deg,#8A1C1C,#C0392B)', 'b-bi2': 'radial-gradient(circle at 90% 10%,rgba(190,160,255,.5),transparent 50%),linear-gradient(135deg,#5B1A6E,#A3326B)', 'b-hw1': 'radial-gradient(circle at 90% 10%,rgba(255,220,120,.45),transparent 50%),linear-gradient(135deg,#7A3E0E,#C2782A)', 'b-hw2': 'radial-gradient(circle at 90% 10%,rgba(190,160,255,.5),transparent 50%),linear-gradient(135deg,#3B1FA8,#7C4DFF)', 'b-hwall': 'radial-gradient(circle at 90% 10%,rgba(255,200,120,.5),transparent 50%),linear-gradient(135deg,#5A2E0E,#B8912A)', 'b-mm1': 'radial-gradient(circle at 90% 10%,rgba(255,220,120,.45),transparent 50%),linear-gradient(135deg,#0F6E5C,#13977F)', 'b-mm2': 'radial-gradient(circle at 90% 10%,rgba(190,160,255,.5),transparent 50%),linear-gradient(135deg,#1F4FA8,#3F7DE0)', 'b-mmall': 'radial-gradient(circle at 90% 10%,rgba(255,200,120,.5),transparent 50%),linear-gradient(135deg,#0B5D4B,#C79A2A)', 'b-prem2': 'radial-gradient(circle at 90% 10%,rgba(255,220,120,.45),transparent 50%),linear-gradient(135deg,#0F6E5C,#13977F)', 'b-pod1': 'radial-gradient(circle at 90% 10%,rgba(255,150,210,.45),transparent 50%),linear-gradient(135deg,#7A1E5A,#C2407F)', 'b-pod2': 'radial-gradient(circle at 90% 10%,rgba(190,160,255,.5),transparent 50%),linear-gradient(135deg,#3B1FA8,#7C4DFF)', 'b-nt1': 'radial-gradient(circle at 90% 10%,rgba(255,230,140,.45),transparent 50%),linear-gradient(135deg,#B85C00,#F08A24)', 'b-nt2': 'radial-gradient(circle at 90% 10%,rgba(255,180,140,.45),transparent 50%),linear-gradient(135deg,#A3361A,#E8612F)'};
+const DEALG = {'b-sub2': 'radial-gradient(circle at 90% 10%,rgba(255,210,63,.45),transparent 50%),linear-gradient(135deg,#0B5D4E,#1FB394)', 'b-bi1': 'radial-gradient(circle at 90% 10%,rgba(255,220,120,.45),transparent 50%),linear-gradient(135deg,#8A1C1C,#C0392B)', 'b-bi2': 'radial-gradient(circle at 90% 10%,rgba(190,160,255,.5),transparent 50%),linear-gradient(135deg,#5B1A6E,#A3326B)', 'b-hw1': 'radial-gradient(circle at 90% 10%,rgba(255,220,120,.45),transparent 50%),linear-gradient(135deg,#7A3E0E,#C2782A)', 'b-hw2': 'radial-gradient(circle at 90% 10%,rgba(190,160,255,.5),transparent 50%),linear-gradient(135deg,#3B1FA8,#7C4DFF)', 'b-hwall': 'radial-gradient(circle at 90% 10%,rgba(255,200,120,.5),transparent 50%),linear-gradient(135deg,#5A2E0E,#B8912A)', 'b-mm1': 'radial-gradient(circle at 90% 10%,rgba(255,220,120,.45),transparent 50%),linear-gradient(135deg,#0F6E5C,#13977F)', 'b-mm2': 'radial-gradient(circle at 90% 10%,rgba(190,160,255,.5),transparent 50%),linear-gradient(135deg,#1F4FA8,#3F7DE0)', 'b-mmall': 'radial-gradient(circle at 90% 10%,rgba(255,200,120,.5),transparent 50%),linear-gradient(135deg,#0B5D4B,#C79A2A)', 'b-prem2': 'radial-gradient(circle at 90% 10%,rgba(255,220,120,.45),transparent 50%),linear-gradient(135deg,#0F6E5C,#13977F)', 'b-pod1': 'radial-gradient(circle at 90% 10%,rgba(255,150,210,.45),transparent 50%),linear-gradient(135deg,#7A1E5A,#C2407F)', 'b-pod2': 'radial-gradient(circle at 90% 10%,rgba(190,160,255,.5),transparent 50%),linear-gradient(135deg,#3B1FA8,#7C4DFF)', 'b-nt1': 'radial-gradient(circle at 90% 10%,rgba(255,230,140,.45),transparent 50%),linear-gradient(135deg,#B85C00,#F08A24)', 'b-nt2': 'radial-gradient(circle at 90% 10%,rgba(255,180,140,.45),transparent 50%),linear-gradient(135deg,#A3361A,#E8612F)'};
 
 let cat = 'all', only = '';
 try{ const z = JSON.parse(localStorage.getItem('baio_zone') || '{}'); if(z.cls === 1) only = 'pu1'; else if(z.cls === 2) only = 'pu2'; }catch(e){}
@@ -310,7 +313,7 @@ function chips(){
   $('#cls').innerHTML = [['', 'Both classes'], ['pu1', 'I PUC'], ['pu2', 'II PUC']].map(([k, n]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (k === only) + '">' + n + '</button>').join('');
   $('#catNote').textContent = cat === 'all' ? 'Tap to filter' : CAT[cat].n;
 }
-const price = x => (x.was ? '<s>₹' + x.was + '</s>' : '') + '₹' + x.p;
+const price = x => (x.was ? '<s>₹' + x.was + '</s>' : '') + '₹' + (x.per ? x.p.toLocaleString('en-IN') + '<small class="per">' + x.per + '</small>' : x.p);
 function row(x){
   const ic = x.img ? '<img src="' + x.img + '" alt="" loading="lazy">' : x.ic;
   const r = x.own() ? '<a class="own" href="' + esc(x.open) + '">✓ Unlocked</a>' : '<button type="button" class="buy" data-b="' + x.id + '">Buy</button>';
@@ -358,7 +361,8 @@ function buy(x){
   const wa = 'https://wa.me/919008968389?text=' + encodeURIComponent(msg);
   const upi = window.BAIO_UPI ? BAIO_UPI.link(x.p, x.note) : '';
   const rzp = /^https:\/\//.test(x.pay);
-  const payBtn = rzp ? '<a class="pay" href="' + esc(x.pay) + '" data-upi-note="' + esc(x.note) + '" target="_blank" rel="noopener">💳 Pay ₹' + x.p + ' online</a>'
+  const payBtn = x.sub ? '<a class="pay" href="' + esc(BAIOSub.payUrl()) + '"' + BAIOSub.payTarget() + '>📲 Subscribe · ₹' + x.p.toLocaleString('en-IN') + '/month with UPI AutoPay</a>'
+    : rzp ? '<a class="pay" href="' + esc(x.pay) + '" data-upi-note="' + esc(x.note) + '" target="_blank" rel="noopener">💳 Pay ₹' + x.p + ' online</a>'
     : '<a class="pay" href="' + esc(upi || x.pay) + '">📲 Pay ₹' + x.p + ' by UPI · scan QR</a>';
   const ic = x.img ? '<img src="' + x.img + '" alt="">' : x.ic;
   const bg = document.createElement('div'); bg.className = 'sbg'; bg.id = 'sbg';
@@ -366,7 +370,8 @@ function buy(x){
     '<div style="clear:both"></div><div class="band" style="background:' + (DEALG[x.id] ? DEALG[x.id] + ';color:#fff' : GRAD[x.cat]) + '"><span class="ic">' + ic + '</span><div><small' + (DEALG[x.id] ? ' style="color:rgba(255,255,255,.85)"' : '') + '>' + esc(x.k) + '</small><b id="shT">' + esc(x.t) + '</b></div></div>' +
     '<p class="inc">' + esc(x.inc) + '</p><div class="price">' + price(x) + '</div>' + payBtn +
     '<div class="row"><a class="wa" href="' + wa + '" target="_blank" rel="noopener">💬 Send screenshot</a><a href="' + esc(x.open) + '">🔓 Enter my code</a></div>' +
-    '<ol><li>Pay ₹' + x.p + (rzp ? ' online, or by UPI with the QR.' : ' by UPI: scan the QR or tap Pay.') + '</li><li>Send the payment screenshot to Narendra Sir on WhatsApp.</li><li>He sends your unlock code. Tap <b>Enter my code</b> and type it in.</li></ol></div>';
+    (x.sub ? '<ol><li>Tap <b>Subscribe</b> and approve the UPI AutoPay mandate once in GPay, PhonePe, Paytm or any UPI app. ₹' + x.p.toLocaleString('en-IN') + ' is then debited every month; cancel anytime in the app.</li><li>Send the payment screenshot to Narendra Sir on WhatsApp.</li><li>Each month he sends your monthly code. Enter it with your name, section and roll number on any II PUC chapter: all 13 open for 30 days.</li></ol></div>'
+    : '<ol><li>Pay ₹' + x.p + (rzp ? ' online, or by UPI with the QR.' : ' by UPI: scan the QR or tap Pay.') + '</li><li>Send the payment screenshot to Narendra Sir on WhatsApp.</li><li>He sends your unlock code. Tap <b>Enter my code</b> and type it in.</li></ol></div>');
   document.body.appendChild(bg);
   bg.addEventListener('click', ev => { if(ev.target === bg || ev.target.closest('.x')) close(); });
   bg.querySelector('.x').focus();
