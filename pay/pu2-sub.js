@@ -1,6 +1,6 @@
 /* BAIO · II PUC Premium monthly plan (all 13 chapters)
    ------------------------------------------------------------------
-   A student pays ₹499 a month by auto-debit: a Razorpay subscription link (plan ₹499 every
+   A student pays ₹2,760 a month by auto-debit: a Razorpay subscription link (plan ₹2,760 every
    1 month). The student approves a one-time UPI AutoPay mandate (GPay / PhonePe / Paytm / any UPI
    app) or a card / e-NACH mandate, and Razorpay charges it every month until cancelled. After each payment
    Narendra Sir makes a monthly code in ns-gen.html ("PU2 All 13 Chapters — Monthly plan"), which
@@ -15,12 +15,12 @@
 (function(){
   var KEY = 'baio_pu2_sub', DAY = 864e5, DAYS = 30, LOOKBACK = DAYS + 3;
   var S = window.BAIOSub = {
-    PRICE: 499,
+    PRICE: 2760,
     DAYS: DAYS,
-    /* Razorpay subscription link (plan ₹499, every 1 month, UPI AutoPay). Paste the
+    /* Razorpay subscription link (plan ₹2,760, every 1 month, UPI AutoPay). Paste the
        https:// link here. Until it is set, "Subscribe" opens WhatsApp to Narendra Sir instead. */
     LINK: '',
-    WHATSAPP: 'https://wa.me/919008968389?text=' + encodeURIComponent('Hi Narendra Sir, I want the II PUC Biology Premium monthly plan (all 13 chapters, ₹499/month). Please send the payment link.'),
+    WHATSAPP: 'https://wa.me/919008968389?text=' + encodeURIComponent('Hi Narendra Sir, I want the II PUC Biology Premium monthly plan (all 13 chapters, ₹2,760/month). Please send the payment link.'),
     payUrl: function(){ return S.LINK || S.WHATSAPP; }
   };
   function read(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
