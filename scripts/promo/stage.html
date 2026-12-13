@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- BAIO screen-demo promo: films real BAIO pages in a phone frame with a moving camera, stickers, circles and
+     word-by-word captions. stage.html?c=<script id>&t=<seconds> shows one frame. See README.md. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=block">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#EEF0F7}
+body{font-family:Poppins,Inter,sans-serif}
+#hdr{position:absolute;left:0;top:0;width:1080px;height:200px;background:#1B1035;color:#fff;z-index:5}
+#hdr .r1{display:flex;align-items:center;gap:18px;padding:26px 36px 0}
+#hdr .lg{width:58px;height:58px;border-radius:15px;background:#108A76;display:flex;align-items:center;justify-content:center;font:800 34px Poppins}
+#hdr .nm{font:700 32px Poppins;flex:1}
+#hdr .cl{font:800 22px Poppins;letter-spacing:.12em;color:#FFD23F}
+#hdr .r2{display:flex;align-items:center;gap:14px;padding:22px 36px 0}
+#hdr .tab{background:#fff;color:#1B1035;border-radius:12px;padding:8px 16px;font:700 22px Poppins}
+#hdr .tab.off{background:rgba(255,255,255,.14);color:#D9D3F5}
+#hdr .sp{flex:1}
+#hdr .rec{font:700 20px Poppins;color:#FF5B6E}
+#hdr .zm{font:700 20px Poppins;color:#fff;background:rgba(255,255,255,.14);border-radius:8px;padding:4px 10px}
+#view{position:absolute;left:0;top:200px;width:1080px;height:1720px;overflow:hidden;background:#F6F3EA}
+#view iframe{position:absolute;left:0;top:0;width:390px;border:0;transform-origin:0 0;background:#fff;opacity:0}
+#fx{position:absolute;inset:0;z-index:6;pointer-events:none}
+.stk{position:absolute;white-space:nowrap;font-weight:900;border-radius:16px;padding:.18em .55em;box-shadow:0 10px 24px rgba(0,0,0,.25);transform-origin:50% 50%}
+.stk.pink{background:#FF3D7F;color:#fff}.stk.yellow{background:#FFD23F;color:#1B1035}
+.stk.green{background:#16A34A;color:#fff}.stk.purple{background:#5B2EE0;color:#fff}.stk.white{background:#fff;color:#1B1035}
+.stk.blue{background:#1E88E5;color:#fff}
+.big{position:absolute;text-align:center;transform-origin:50% 60%}
+.big b{display:block;font:900 300px/0.95 Poppins;color:#FF3D7F;-webkit-text-stroke:10px #fff;paint-order:stroke fill;filter:drop-shadow(0 14px 24px rgba(0,0,0,.25))}
+.big span{display:inline-block;margin-top:6px;font:900 50px Poppins;color:#fff;background:#1B1035;padding:4px 22px;border-radius:14px}
+svg.ov{position:absolute;inset:0;width:1080px;height:1920px;overflow:visible}
+.tap{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:8px solid #FF3D7F;background:rgba(255,61,127,.18)}
+#cap{position:absolute;left:40px;right:40px;top:1510px;text-align:center;z-index:10;font:900 66px/1.25 Poppins;color:#fff;
+ -webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.55)}
+#cap i{font-style:normal;display:inline-block;padding:0 .14em;border-radius:.18em;margin:0 .04em}
+#cap i.em{color:#FFD23F}
+#cap i.on{background:#FFD23F;color:#1B1035;-webkit-text-stroke:0;text-shadow:none}
+#end{position:absolute;inset:0;z-index:8;background:rgba(17,10,40,.72);display:flex;align-items:center;justify-content:center;opacity:0}
+#end .card{width:880px;background:linear-gradient(160deg,#5B2EE0,#8E5CF7);border-radius:44px;padding:60px 56px;color:#fff;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+#end .lg{width:120px;height:120px;border-radius:30px;background:#108A76;margin:0 auto;display:flex;align-items:center;justify-content:center;font:800 72px Poppins}
+#end h2{font:900 82px/1.05 Poppins;margin-top:26px}
+#end p{font:600 34px/1.4 Poppins;opacity:.92;margin-top:14px}
+#end .row{display:flex;gap:30px;align-items:center;justify-content:center;margin-top:36px}
+#end .qr{width:250px;height:250px;background:#fff;border-radius:24px;padding:12px}
+#end .qr img{width:100%;height:100%}
+#end .pill{display:block;font:900 40px Poppins;background:#FFD23F;color:#1B1035;border-radius:999px;padding:16px 30px;margin-bottom:18px}
+#end .pill.w{background:#fff;font-size:32px}
+#fol{position:absolute;inset:0;z-index:9;background:rgba(17,10,40,.78);display:flex;align-items:flex-start;justify-content:center;padding-top:230px;opacity:0}
+#fol .card{width:900px;background:linear-gradient(160deg,#5B2EE0,#8E5CF7);border-radius:44px;padding:56px 54px 46px;color:#fff;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+#fol .ph{width:230px;height:230px;border-radius:50%;object-fit:cover;border:8px solid #FFD23F;margin:0 auto;display:block}
+#fol h2{font:900 80px/1.05 Poppins;margin-top:22px}
+#fol p{font:600 32px/1.35 Poppins;opacity:.9;margin-top:8px}
+#fol .fw{display:inline-block;font:900 44px Poppins;background:#FFD23F;color:#1B1035;border-radius:999px;padding:12px 40px;margin:30px 0 26px;transform:rotate(-3deg)}
+#fol .ch{display:flex;align-items:center;gap:26px;background:#fff;color:#1B1035;border-radius:28px;padding:18px 26px;margin-top:16px;text-align:left;opacity:0}
+#fol .ic{width:84px;height:84px;border-radius:22px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font:900 40px Poppins}
+#fol img.ic{width:92px;height:92px;border-radius:0;object-fit:contain}
+#fol .ch b{display:block;font:800 38px/1.15 Poppins}
+#fol .ch small{display:block;font:600 28px/1.2 Poppins;color:#5a5470}
+</style></head><body>
+<div id="hdr">
+  <div class="r1"><div class="lg">B</div><div class="nm">BAIO Learning System</div><div class="cl">II PUC · BIOLOGY</div></div>
+  <div class="r2"><div class="tab" id="tab">📊 PYQ Analysis</div><div class="tab off" id="tab2">NEET + KCET</div><div class="sp"></div><div class="rec">● REC</div><div class="zm" id="zm">100%</div></div>
+</div>
+<div id="view"></div>
+<div id="fx"><svg class="ov" id="ov"></svg></div>
+<div id="cap"></div>
+<div id="fol"><div class="card">
+  <img class="ph" id="folPh" alt=""><h2 id="folT"></h2><p id="folS"></p><span class="fw" id="folF"></span>
+  <div id="folL"></div></div></div>
+<div id="end"><div class="card">
+  <div class="lg">B</div>
+  <h2 id="endT"></h2><p id="endS"></p>
+  <div class="row"><div class="qr"><img src="../../qr-code.png" alt=""></div>
+    <div><span class="pill" id="endP1"></span><span class="pill w" id="endP2"></span></div></div>
+</div></div>
+<script>
+const Q = new URLSearchParams(location.search), ID = Q.get('c') || 'pyq-analysis';
+document.write('<script src="' + ID + '.js"><\/script>');
+</script>
+<script>
+/* ---------- timeline ---------- */
+const P = window.PROMO, HDR = 200, VW = 1080, VH = 1720, PW = 390, BASE = VW / PW, GAP = 0.45;
+const BEATS = []; let DUR = 0;
+(function(){
+  let t = 0.25;
+  P.beats.forEach((b, i) => {
+    const d = window.TIMELINE ? window.TIMELINE[i] : Math.max(2.4, b.say.replace(/\[[^\]]*\]/g, '').length / 13.5 + GAP);
+    BEATS.push({ ...b, t, d, voice: d - GAP }); t += d;
+  });
+  DUR = t + 0.6;
+})();
+const SECTION_STARTS = BEATS.filter((b, i) => i === 0 || (b.shot && BEATS[i - 1].shot && b.shot.p !== BEATS[i - 1].shot.p)).map(b => b.t);
+
+/* ---------- pages ---------- */
+const FR = {}; let READY = false;
+const view = document.getElementById('view');
+try { localStorage.setItem('baio_theme', P.theme || 'light'); } catch (e) {}
+Object.entries(P.pages).forEach(([k, url]) => {
+  const f = document.createElement('iframe'); f.src = '../../' + url; f.style.height = '2000px'; view.appendChild(f); FR[k] = { f, h: 2000 };
+});
+function settle(){
+  Object.values(FR).forEach(o => {
+    const d = o.f.contentDocument; if (!d) return;
+    d.documentElement.setAttribute('data-theme', P.theme || 'light');
+    const st = d.createElement('style');
+    st.textContent = '*,*:before,*:after{transition:none!important;animation:none!important;caret-color:transparent!important}html{scroll-behavior:auto!important}';
+    d.head.appendChild(st);
+    d.querySelectorAll('body *').forEach(x => { const c = getComputedStyle(x); if (c.position === 'fixed' && (parseInt(c.zIndex) || 0) >= 50) x.style.display = 'none'; });
+    o.h = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight); o.f.style.height = o.h + 'px';
+    o.f.contentWindow.scrollTo(0, 0);
+  });
+  READY = true;
+}
+window.addEventListener('load', () => setTimeout(settle, 1800));
+
+/* find an element in a page by text (deepest match) and/or selector; returns its box in page px */
+const CACHE = {};
+function el(p, at){
+  const key = p + '|' + JSON.stringify(at); if (CACHE[key]) return CACHE[key];
+  const d = FR[p].f.contentDocument; let list = [...d.querySelectorAll(at.sel || 'body *')];
+  if (at.text) { list = list.filter(e => e.textContent.includes(at.text) && e.getClientRects().length); list = list.filter(e => ![...e.children].some(c => c.textContent.includes(at.text))); }
+  const e = list[at.n || 0]; if (!e) { console.warn('not found', p, at); return { x: 0, y: 0, w: PW, h: 40 }; }
+  let target = e; for (let i = 0; i < (at.up || 0); i++) target = target.parentElement;
+  const r = target.getBoundingClientRect(), w = FR[p].f.contentWindow;
+  return (CACHE[key] = { x: r.left + w.scrollX, y: r.top + w.scrollY, w: r.width, h: r.height });
+}
+
+/* ---------- camera ---------- */
+function camFor(s){
+  const z = s.z || 1, S = BASE * z, vw = PW / z, vh = VH / S, H = FR[s.p].h;
+  let cx = PW / 2, cy;
+  if (s.at) { const r = el(s.p, s.at); cx = s.cx != null ? s.cx : r.x + r.w / 2; cy = r.y + r.h / 2; } else cy = (s.y || 0) + vh * (s.ay != null ? s.ay : .4);
+  let x = Math.min(Math.max(cx - vw / 2, 0), PW - vw), y = Math.min(Math.max(cy - vh * (s.ay != null ? s.ay : .4), 0), Math.max(0, H - vh));
+  return { p: s.p, x, y, z };
+}
+const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+let KEYS = null;
+function keys(){
+  if (KEYS) return KEYS; KEYS = [];
+  BEATS.forEach(b => {
+    if (!b.shot) return;
+    KEYS.push({ t: b.t, mv: b.shot.mv || .9, cam: camFor(b.shot) });
+    (b.shot.then || []).forEach(s => KEYS.push({ t: b.t + s.d, mv: s.mv || .9, cam: camFor({ p: b.shot.p, ...s }) }));
+  });
+  return KEYS;
+}
+function camAt(t){
+  const K = keys(); let i = 0; while (i + 1 < K.length && K[i + 1].t <= t) i++;
+  const k = K[i], pv = K[i - 1];
+  if (!pv) return { main: k.cam, a: 1 };
+  if (pv.cam.p !== k.cam.p) { const u = Math.min(1, (t - k.t) / .35); return { main: k.cam, a: u, old: pv.cam, s: 1.05 - .05 * ease(u) }; }
+  const u = ease((t - k.t) / k.mv), L = (a, b) => a + (b - a) * u;
+  return { main: { p: k.cam.p, x: L(pv.cam.x, k.cam.x), y: L(pv.cam.y, k.cam.y), z: L(pv.cam.z, k.cam.z) }, a: 1 };
+}
+function place(c, op, s){
+  const o = FR[c.p], S = BASE * c.z * (s || 1);
+  o.f.style.opacity = op; o.f.style.zIndex = op >= 1 ? 2 : 1;
+  o.f.style.transform = `translate(${-c.x * S + (s ? (1 - s) * VW / 2 : 0)}px,${-c.y * S + (s ? (1 - s) * VH / 2 : 0)}px) scale(${S})`;
+}
+let CUR = null;
+const toStage = (c, px, py) => ({ X: (px - c.x) * BASE * c.z, Y: HDR + (py - c.y) * BASE * c.z });
+
+/* ---------- overlays ---------- */
+const pop = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2);
+function fxFrame(t){
+  const fx = document.getElementById('fx'), ov = document.getElementById('ov');
+  fx.querySelectorAll('.stk,.big,.tap').forEach(e => e.remove()); ov.innerHTML = '';
+  BEATS.forEach(b => {
+    if (t < b.t || t > b.t + b.d + .05) return;
+    const out = Math.min(1, (b.t + b.d - t) / .18);
+    (b.fx || []).forEach(f => {
+      const t0 = b.t + (f.d || 0); if (t < t0) return;
+      const u = Math.min(1, (t - t0) / .32), sc = pop(u), op = Math.min(1, u * 3) * out;
+      let X = f.x, Y = f.y;
+      if (f.at) { const r = el(CUR.p, f.at), a = toStage(CUR, r.x + r.w * (f.ax != null ? f.ax : .5), r.y + r.h * (f.ay != null ? f.ay : .5)); X = a.X + (f.dx || 0); Y = a.Y + (f.dy || 0); }
+      if (f.k === 'stk') {
+        const e = document.createElement('div'); e.className = 'stk ' + (f.c || 'pink'); e.textContent = f.t;
+        e.style.cssText += `font-size:${f.s || 46}px;left:${X}px;top:${Y}px;opacity:${op};transform:translate(-50%,-50%) rotate(${f.r || 0}deg) scale(${sc})`;
+        fx.appendChild(e);
+      } else if (f.k === 'big') {
+        const e = document.createElement('div'); e.className = 'big'; e.innerHTML = '<b>' + f.t + '</b>' + (f.sub ? '<span>' + f.sub + '</span>' : '');
+        e.style.cssText += `left:${X}px;top:${Y}px;opacity:${op};transform:translate(-50%,-50%) rotate(${f.r || -4}deg) scale(${sc})`;
+        if (f.s) e.querySelector('b').style.fontSize = f.s + 'px';
+        fx.appendChild(e);
+      } else if (f.k === 'circ' || f.k === 'box') {
+        const r = el(CUR.p, f.at), a = toStage(CUR, r.x, r.y), b2 = toStage(CUR, r.x + r.w, r.y + r.h), pad = f.pad != null ? f.pad : 16;
+        const x1 = a.X - pad, y1 = a.Y - pad, w = b2.X - a.X + 2 * pad, h = b2.Y - a.Y + 2 * pad;
+        if (f.k === 'box') {
+          ov.insertAdjacentHTML('beforeend', `<rect x="${x1}" y="${y1}" width="${w * Math.min(1, u * 1.4)}" height="${h}" rx="10" fill="#FFD23F" opacity="${.38 * out}"/>`);
+        } else {
+          const cx = x1 + w / 2, cy = y1 + h / 2, rx = w / 2, ry = h / 2, L = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry))) * 1.08;
+          const dr = Math.min(1, (t - t0) / .45);
+          ov.insertAdjacentHTML('beforeend', `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${f.c || '#E5243B'}" stroke-width="8" stroke-linecap="round" transform="rotate(${f.r || -3} ${cx} ${cy})" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - dr)}" opacity="${out}"/>`);
+        }
+      } else if (f.k === 'tap') {
+        const e = document.createElement('div'); e.className = 'tap'; const v = ((t - t0) % 1.1) / 1.1;
+        e.style.cssText += `left:${X}px;top:${Y}px;opacity:${(1 - v) * out};transform:scale(${.5 + v})`; fx.appendChild(e);
+      }
+    });
+  });
+}
+
+/* word-by-word captions: words are spread over the voice clip by length; up to 4 words (or a · phrase) per line */
+const CAP = BEATS.map(b => {
+  const words = []; let em = false;
+  b.cap.split(/\s+/).forEach(w => { const s = w.startsWith('*'), e = w.endsWith('*'); const txt = w.replace(/\*/g, ''); if (s) em = true; if (txt) words.push({ w: txt, em }); if (e) em = false; });
+  const groups = []; let g = [];
+  words.forEach(w => { if (w.w === '·') { if (g.length) groups.push(g); g = []; return; } g.push(w); if (g.length >= 4) { groups.push(g); g = []; } });
+  if (g.length) groups.push(g);
+  const flat = groups.flat(), tot = flat.reduce((s, w) => s + w.w.length + 2, 0); let acc = 0;
+  flat.forEach(w => { w.t = b.t + .1 + (acc / tot) * (b.voice - .1); acc += w.w.length + 2; });
+  return groups;
+});
+function capFrame(t){
+  const c = document.getElementById('cap'); let html = '';
+  BEATS.forEach((b, i) => {
+    if (t < b.t || t >= b.t + b.d || b.nocap) return;
+    const gs = CAP[i]; let gi = 0; gs.forEach((g, k) => { if (g[0].t <= t) gi = k; });
+    const g = gs[gi], cur = g.filter(w => w.t <= t).length - 1;
+    html = g.map((w, k) => `<i class="${w.em ? 'em' : ''} ${k === cur ? 'on' : ''}">${w.w}</i>`).join(' ');
+  });
+  c.innerHTML = html;
+}
+
+function folFrame(t){
+  const b = BEATS.find(b => b.follow), e = document.getElementById('fol');
+  if (!b || t < b.t + (b.follow.d || 0)) { e.style.opacity = 0; return false; }
+  const f = b.follow, u = Math.min(1, (t - b.t - (f.d || 0)) / .4);
+  if (!e.dataset.ok) {
+    document.getElementById('folPh').src = '../../' + f.photo; document.getElementById('folT').innerHTML = f.title;
+    document.getElementById('folS').innerHTML = f.sub; document.getElementById('folF').innerHTML = f.cta;
+    document.getElementById('folL').innerHTML = f.ch.map(c => `<div class="ch">${c.img ? `<img class="ic" src="${c.img}" alt="">` : `<div class="ic" style="background:${c.bg}">${c.i}</div>`}<div><b>${c.n}</b><small>${c.h}</small></div></div>`).join('');
+    e.dataset.ok = 1;
+  }
+  e.style.opacity = u; e.querySelector('.card').style.transform = `scale(${pop(u)})`;
+  e.querySelectorAll('.ch').forEach((r, k) => { const v = Math.max(0, Math.min(1, (t - b.t - f.ch[k].d) / .3)); r.style.opacity = v; r.style.transform = `translateX(${(1 - v) * 60}px) scale(${v ? pop(v) : 1})`; });
+  return true;
+}
+function endFrame(t){
+  const b = BEATS.find(b => b.end), e = document.getElementById('end');
+  const fol = folFrame(t);   // always run, so the Follow card hides again when seeking backwards
+  if (!b || t < b.t + (b.end.d || 0) || fol) { e.style.opacity = 0; return; }
+  const u = Math.min(1, (t - b.t - (b.end.d || 0)) / .4);
+  e.style.opacity = u; e.querySelector('.card').style.transform = `scale(${pop(u)})`;
+  ['endT', 'endS', 'endP1', 'endP2'].forEach((id, k) => document.getElementById(id).innerHTML = [b.end.title, b.end.sub, b.end.p1, b.end.p2][k] || '');
+}
+
+/* draw the frame at time t (seconds) */
+function frame(t){
+  if (!READY) return;
+  Object.values(FR).forEach(o => o.f.style.opacity = 0);
+  const c = camAt(t); CUR = c.main;
+  if (c.old) place(c.old, 1 - c.a);
+  place(c.main, c.a, c.s);
+  const b = BEATS.find(b => t >= b.t && t < b.t + b.d) || BEATS[BEATS.length - 1];
+  document.getElementById('tab').textContent = (b.shot && P.tabs && P.tabs[b.shot.p]) || P.tabs.home;
+  document.getElementById('zm').textContent = Math.round(c.main.z * 100) + '%';
+  fxFrame(t); capFrame(t); endFrame(t);
+}
+window.addEventListener('load', () => setTimeout(() => { if (Q.has('t')) frame(+Q.get('t')); }, 2200));
+</script>
+</body></html>
