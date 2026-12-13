@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- BAIO social banners: solving NEET & KCET MCQs in a book vs in the BAIO app.
+     Render: node scripts/practice-banner/render.js [outDir]
+     Every BAIO claim matches the chapter apps' NEET/KCET Practice: answer checked on tap with marks
+     (+4/−1 NEET, +1 KCET), explanation after each answer, timer per question, 8 NEET formats,
+     "Practice Weak Topics", "Score History", and the NEET & KCET PYQ pages. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#E9E1D4}
+body{font-family:'Inter Display','Inter',sans-serif;color:#1F160C}
+.b{position:relative;overflow:hidden;width:1080px;background:
+  radial-gradient(900px 620px at 95% -5%,rgba(243,184,66,.28),transparent 62%),
+  radial-gradient(700px 520px at -10% 105%,rgba(201,25,48,.07),transparent 60%),
+  linear-gradient(170deg,#FDF6EC 0%,#FBEFD9 55%,#F6ECDD 100%)}
+.helix{position:absolute;right:-40px;top:0;height:100%;opacity:.10}
+.brand{display:flex;align-items:center;gap:18px;position:relative}
+.brand img{width:68px;height:68px;border-radius:18px;box-shadow:0 6px 16px rgba(36,26,17,.18)}
+.brand b{display:block;font-size:30px;letter-spacing:.02em}
+.brand span{display:block;font-size:20px;color:#8B7B6B;font-weight:500}
+.tag{display:inline-flex;align-items:center;gap:16px;color:#C91930;font-weight:800;font-size:22px;letter-spacing:.12em;position:relative}
+.tag:before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:#C91930}
+h1{font-weight:900;line-height:1.02;letter-spacing:-.02em;position:relative}
+h1 em{font-style:normal;color:#D3122D;background:linear-gradient(#F3B842,#F3B842) 0 92%/100% .11em no-repeat;padding-bottom:.04em}
+.sub{color:#54442D;font-weight:500;position:relative}
+.sub b{color:#9A0F2E;font-weight:800}
+
+/* comparison table */
+.vs{position:relative;display:grid;grid-template-columns:1fr 1.18fr;border-radius:26px;overflow:hidden;
+  box-shadow:0 18px 44px rgba(36,26,17,.14);background:#fff}
+.vs .hd{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.01em}
+.vs .hd.bk{background:#EFE6D8;color:#7A6A57}
+.vs .hd.ap{background:#0B5D4E;color:#fff}
+.vs .hd .vsb{margin-left:auto;font-size:.62em;font-weight:800;letter-spacing:.1em;padding:4px 10px;border-radius:99px;background:#FFD23F;color:#0B3D34}
+.vs .c{display:flex;align-items:flex-start;gap:14px;border-top:1px solid rgba(36,26,17,.08)}
+.vs .c.bk{background:#FAF5EC;color:#7A6A57;font-weight:500}
+.vs .c.ap{background:#F1FBF7;color:#0B3D34;font-weight:700;border-left:1px solid rgba(11,93,78,.12)}
+.vs .c small{display:block;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.vs .c.bk small{color:#A8977F}.vs .c.ap small{color:#0F8F7A}
+.vs i{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;margin-top:2px}
+.vs .bk i{background:#D9CCB8}.vs .ap i{background:#197D3D}
+.vs i svg{display:block}
+
+.cta{display:flex;align-items:center;gap:26px;background:#241A11;color:#fff;border-radius:28px;box-shadow:0 18px 40px rgba(36,26,17,.3)}
+.cta img{border-radius:14px;background:#fff;padding:6px}
+.cta b{display:block;font-weight:900;color:#F3D37E}
+.cta span{display:block;font-weight:600;color:#F2EEE5}
+
+/* square post 1080x1080 */
+.sq{height:1080px;padding:52px 60px}
+.sq .tag{margin-top:24px;font-size:19px}
+.sq h1{font-size:64px;margin-top:12px}
+.sq .sub{font-size:23px;margin-top:10px}
+.sq .vs{margin-top:22px}
+.sq .hd{font-size:24px;padding:12px 18px}
+.sq .c{font-size:19px;padding:9px 16px;gap:10px;line-height:1.22}
+.sq .c small{font-size:11.5px}
+.sq .vs i{width:22px;height:22px}.sq .vs i svg{width:13px;height:13px}
+.sq .cta{position:absolute;left:60px;right:60px;bottom:36px;padding:12px 22px 12px 14px;gap:20px}
+.sq .cta img{width:120px;height:120px}
+.sq .cta b{font-size:29px}.sq .cta span{font-size:19px;margin-top:4px}
+
+/* portrait 4:5 1080x1350 */
+.pt{height:1350px;padding:70px 64px}
+.pt .tag{margin-top:34px}
+.pt h1{font-size:80px;margin-top:16px}
+.pt .sub{font-size:27px;margin-top:14px}
+.pt .vs{margin-top:34px}
+.pt .hd{font-size:28px;padding:16px 22px}
+.pt .c{font-size:23px;padding:14px 20px;line-height:1.25}
+.pt .c small{font-size:13px}
+.pt .vs i{width:28px;height:28px}.pt .vs i svg{width:16px;height:16px}
+.pt .cta{position:absolute;left:64px;right:64px;bottom:56px;padding:14px 24px 14px 16px}
+.pt .cta img{width:150px;height:150px}
+.pt .cta b{font-size:33px}.pt .cta span{font-size:21px;margin-top:6px}
+
+/* story 1080x1920 (bottom ~200px kept clear of the app's reply bar) */
+.st{height:1920px;padding:140px 64px 110px}
+.st .brand img{width:84px;height:84px;border-radius:22px}
+.st .brand b{font-size:36px}.st .brand span{font-size:24px}
+.st .tag{margin-top:56px;font-size:27px}
+.st h1{font-size:104px;margin-top:22px}
+.st .sub{font-size:34px;margin-top:20px;line-height:1.3}
+.st .vs{margin-top:48px}
+.st .hd{font-size:33px;padding:20px 24px}
+.st .c{font-size:25px;padding:20px 20px;line-height:1.25}
+.st .c small{font-size:15px}
+.st .vs i{width:32px;height:32px}.st .vs i svg{width:18px;height:18px}
+.st .cta{position:absolute;left:64px;right:64px;bottom:200px;padding:20px 28px 20px 20px}
+.st .cta img{width:170px;height:170px}
+.st .cta b{font-size:40px;line-height:1.12}.st .cta span{font-size:26px;margin-top:8px;line-height:1.35}
+
+/* green palette (the app's own colours) */
+.g{color:#fff;background:
+  radial-gradient(900px 600px at 85% -10%,rgba(31,179,148,.55),transparent 60%),
+  radial-gradient(700px 520px at -10% 110%,rgba(255,210,63,.18),transparent 60%),
+  linear-gradient(160deg,#06352D 0%,#0B5D4E 48%,#0E7A66 100%)}
+.g .helix{opacity:.16}.g .helix g{stroke:#BDEFE2}
+.g .brand b,.g h1{color:#fff}.g .brand span{color:#BDEFE2}
+.g .tag{color:#FFD23F}.g .tag:before{background:#FFD23F}
+.g h1 em{color:#FFD23F;background:none}
+.g .sub{color:#DDF7F0}.g .sub b{color:#fff}
+.g .vs{box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.g .vs .hd.ap{background:#FFD23F;color:#0B3D34}
+.g .vs .hd.ap .vsb{background:#0B5D4E;color:#FFD23F}
+.g .cta{background:#fff;color:#0B3D34}
+.g .cta b{color:#0B5D4E}.g .cta span{color:#36584F}
+</style></head><body>
+
+<template id="helix"><svg class="helix" viewBox="0 0 300 1920" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#9A0F2E" stroke-width="6" stroke-linecap="round"></g></svg></template>
+
+<template id="content">
+  <div class="brand"><img src="../../icon-512.png" alt=""><div><b>BAIO Learning System</b><span>Biology All In One · by Narendra Sir</span></div></div>
+  <div class="tag">NEET &amp; KCET MCQ PRACTICE</div>
+  <h1>Same MCQs.<br><em>Smarter practice.</em></h1>
+  <p class="sub">Solving from a <b>book</b> vs solving in the <b>BAIO app</b></p>
+  <div class="vs"></div>
+  <div class="cta"><img src="../../qr-code.png" alt=""><div><b>Scan &amp; practise in the BAIO app</b><span>Chapter apps → NEET Practice · KCET Practice · PYQs<br>WhatsApp 90089 68389</span></div></div>
+</template>
+
+<div id="frames"></div>
+
+<script>
+var ROWS = [
+  ['Answer check',   'Flip to the key at the back',      'Checked the moment you tap'],
+  ['Why it is right','Often just the option letter',     'Explanation after every answer'],
+  ['Exam feel',      'No clock, no negative marks',      'Timer + NEET +4 / −1 marking'],
+  ['Question types', 'Mostly one question style',        '8 NEET formats: assertion-reason, statements, matching, sequence'],
+  ['Weak topics',    'You guess what to revise',         '“Practice Weak Topics” finds them'],
+  ['Progress',       'Pencil ticks in the margin',       'Score History saved on your phone']
+];
+var tick = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var cross = '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>';
+function table(){
+  var h = '<div class="hd bk">📖 In a book</div><div class="hd ap">📱 In BAIO <span class="vsb">WINS</span></div>';
+  ROWS.forEach(function(r){
+    h += '<div class="c bk"><i>' + cross + '</i><div><small>' + r[0] + '</small>' + r[1] + '</div></div>' +
+         '<div class="c ap"><i>' + tick + '</i><div><small>' + r[0] + '</small>' + r[2] + '</div></div>';
+  });
+  return h;
+}
+function helix(){
+  var t = document.getElementById('helix').content.cloneNode(true), g = t.querySelector('g'), a = '', b = '', rungs = '';
+  for (var y = 0; y <= 1920; y += 8){ var x1 = 150 + 95*Math.sin(y/95), x2 = 150 - 95*Math.sin(y/95); a += (y?'L':'M') + x1.toFixed(1) + ' ' + y; b += (y?'L':'M') + x2.toFixed(1) + ' ' + y; }
+  for (var y = 24; y < 1920; y += 48){ var x1 = 150 + 95*Math.sin(y/95), x2 = 150 - 95*Math.sin(y/95); rungs += 'M' + x1.toFixed(1) + ' ' + y + 'L' + x2.toFixed(1) + ' ' + y; }
+  g.innerHTML = '<path d="' + a + '"/><path d="' + b + '"/><path d="' + rungs + '" stroke-width="3" opacity=".7"/>';
+  return t;
+}
+var FR = [['post','sq'],['portrait','pt'],['story','st']], box = document.getElementById('frames');
+['cream','green'].forEach(function(pal){ FR.forEach(function(f){
+  var el = document.createElement('div'); el.className = 'b ' + f[1] + (pal === 'green' ? ' g' : ''); el.id = f[0] + '-' + pal; el.style.marginBottom = '40px'; box.appendChild(el);
+  el.appendChild(helix());
+  el.appendChild(document.getElementById('content').content.cloneNode(true));
+  el.querySelector('.vs').innerHTML = table();
+  if (f[1] === 'st') el.querySelector('.cta b').innerHTML = 'Scan &amp; practise<br>in the BAIO app';
+}); });
+</script>
+</body></html>
