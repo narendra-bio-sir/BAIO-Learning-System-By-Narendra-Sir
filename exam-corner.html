@@ -59,6 +59,19 @@ a{color:var(--teal)}
 .hero h1{font-size:32px;line-height:1.15;margin-top:10px}
 .hero h1 .accent{color:var(--gold)}
 .hero p{font-size:14px;color:var(--ink-dim);line-height:1.7;margin:10px auto 0;max-width:600px}
+.cls-sw{margin:6px 0 0;padding:10px 0 4px}
+.cls-l{font:800 11px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-dim);text-align:center;margin-bottom:8px}
+.cls-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cls-btns button{display:flex;align-items:center;gap:10px;text-align:left;font:inherit;cursor:pointer;padding:12px 12px;border-radius:16px;border:2px solid var(--line);background:var(--panel);color:var(--ink);transition:transform .15s,border-color .15s,background .15s}
+.cls-btns button .ic{font-size:24px;flex:none}.cls-btns button .tx{flex:1;min-width:0}
+.cls-btns button b{display:block;font-size:17px;font-weight:800;line-height:1.15}
+.cls-btns button small{display:block;font-size:11px;color:var(--ink-dim);line-height:1.3;margin-top:2px}
+.cls-btns button .n{flex:none;font:800 11px Inter,sans-serif;min-width:24px;height:24px;border-radius:99px;display:grid;place-items:center;padding:0 7px;background:var(--line);color:var(--ink)}
+.cls-btns button[aria-selected="true"]{border-color:var(--teal);background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.15);transform:translateY(-1px)}
+.cls-btns button[aria-selected="true"] small{color:rgba(255,255,255,.85)}
+.cls-btns button[aria-selected="true"] .n{background:#fff;color:var(--teal)}
+.cls-hint{font-size:12px;color:var(--ink-dim);text-align:center;margin:8px 0 0}
+.card.cls-off{display:none!important}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
 .card-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .pill{font:700 11px Inter;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:3px 10px}
@@ -288,11 +301,19 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
   <section class="hero">
     <div class="eyebrow" data-i18n="eyebrow">BAIO Learning System · Exam Corner</div>
     <h1 data-i18n-html="h1">📝 Exam <span class="accent">Corner</span></h1>
-    <p data-i18n="intro">Everything you need just before an exam — what to study, how to write, and how to plan your last days. Start with Narendra Sir's presentation below.</p>
+    <p data-i18n="intro">Everything you need just before an exam — what to study, how to write, and how to plan your last days. Choose your class below to see only your timetables, plans, mock tests and papers.</p>
   </section>
 
+  <nav class="cls-sw" id="clsSw" aria-label="Choose your class">
+    <div class="cls-l" data-i18n="cls_l">Choose your class</div>
+    <div class="cls-btns" role="tablist">
+      <button type="button" role="tab" data-c="pu1" aria-selected="false" aria-controls="clsHint"><span class="ic">📗</span><span class="tx"><b>I PUC</b><small data-i18n="cls_pu1_s">Annual exam 2027</small></span><span class="n"></span></button>
+      <button type="button" role="tab" data-c="pu2" aria-selected="false" aria-controls="clsHint"><span class="ic">📘</span><span class="tx"><b>II PUC</b><small data-i18n="cls_pu2_s">Board exams 2027</small></span><span class="n"></span></button>
+    </div>
+    <p class="cls-hint" id="clsHint" aria-live="polite"></p>
+  </nav>
 
-  <section class="card" id="ii-puc-timetable" style="border-color:var(--teal)">
+  <section class="card" data-class="pu2" id="ii-puc-timetable" style="border-color:var(--teal)">
     <div class="card-head"><span class="pill" data-i18n="tt_pill">II PUC · Board Exams 2027</span><span class="new" data-i18n="new">NEW</span></div>
     <h2 data-i18n-html="tt_title">Your personal <em>II PUC exam timetable</em></h2>
     <p data-i18n="tt_desc">Only your papers, with how many study days you get before each one. Enter your enrollment code, or choose your language and fourth subject.</p>
@@ -314,14 +335,14 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
     <p class="tt-note" data-i18n="tt_note">Source: KSEAB final timetable dated 29-10-2026. Every paper is 10:00 AM – 1:00 PM (3 hours). Students may take Exam 2 to improve their score — check with the college office.</p>
   </section>
 
-  <section class="card" id="my-exam-planner" style="border-color:var(--gold)">
+  <section class="card" data-class="pu2" id="my-exam-planner" style="border-color:var(--gold)">
     <div class="card-head"><span class="pill" data-i18n="ep_pill">II PUC · Exam planner</span><span class="new" data-i18n="new">NEW</span></div>
     <h2 data-i18n-html="ep_title">Your <em>study plan</em> from today to the last paper</h2>
     <p data-i18n="ep_desc">Made for your subjects. Change your language or 4th subject, and Exam 1 or Exam 2, in the timetable above.</p>
     <div id="epBody"></div>
   </section>
 
-  <section class="card" id="i-puc-timetable" style="border-color:var(--teal)">
+  <section class="card" data-class="pu1" id="i-puc-timetable" style="border-color:var(--teal)">
     <div class="card-head"><span class="pill" data-i18n="t1_pill">I PUC · Annual Exam 2027</span><span class="new" data-i18n="new">NEW</span></div>
     <h2 data-i18n-html="t1_title">Your personal <em>I PUC annual exam timetable</em></h2>
     <p data-i18n="t1_desc">Only your papers, with how many study days you get before each one. Choose your language and fourth subject.</p>
@@ -338,14 +359,14 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
     <p class="tt-note" data-i18n="t1_note">Source: Department of School Education (Pre-University), 2027 First PUC Annual Exam Time Table. Every paper is 10:00 AM – 1:00 PM (3 hours). Physics, Chemistry, Biology, Electronics and Computer Science are 70 marks; the languages and Mathematics are 80.</p>
   </section>
 
-  <section class="card" id="pu1-board-planner" style="border-color:var(--gold)">
+  <section class="card" data-class="pu1" id="pu1-board-planner" style="border-color:var(--gold)">
     <div class="card-head"><span class="pill" data-i18n="bp1_pill">I PUC Biology · Board Exam Planner</span><span class="new" data-i18n="new">NEW</span></div>
     <h2 data-i18n-html="bp1_title">Prepare <em>as per the blueprint</em>, with a mock test every Sunday</h2>
     <p data-i18n="bp1_desc">The official 2026-27 blueprint, where every question comes from, what to prepare in each chapter, a week-by-week plan to 22 Feb and 10 mock tests (7 weekly + 3 full board papers).</p>
     <div class="actions"><a class="act primary" href="pu1-board-planner.html" data-i18n="bp1_open">🎯 Open the planner</a><a class="act" href="pu1-board-planner.html#mocks" data-i18n="bp1_mocks">📝 Weekly mock tests</a></div>
   </section>
 
-  <section class="card" id="practice-40m-bio-breathing" style="border-color:var(--gold)">
+  <section class="card" data-class="pu1" id="practice-40m-bio-breathing" style="border-color:var(--gold)">
     <div class="card-head"><span class="pill">I PUC Biology &middot; Home Practice &middot; Biomolecules + Breathing</span><span class="new" data-i18n="new">NEW</span></div>
     <h2>40-mark practice paper &mdash; <em>Biomolecules &amp; Breathing and Exchange of Gases</em></h2>
     <p>Write it at home in <b>1 hour 30 minutes</b>, then check your answers with the answer key and its scheme of valuation. All 14 questions of the 20-mark monthly test plus 13 more from the official I PUC Question Bank, in the official blueprint pattern: Part A 9 MCQs + 4 fill-ups and Part D any 2 of 3 five-markers from <b>Biomolecules</b>; Part B any 4 of 6 two-markers and Part C any 3 of 5 three-markers from <b>Breathing and Exchange of Gases</b>.</p>
@@ -357,7 +378,7 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
     </div>
   </section>
 
-  <section class="card" id="mock-test-bio-breathing" style="border-color:var(--gold)">
+  <section class="card" data-class="pu1" id="mock-test-bio-breathing" style="border-color:var(--gold)">
     <div class="card-head"><span class="pill">I PUC Biology &middot; Monthly Test &middot; Biomolecules + Breathing</span><span class="new" data-i18n="new">NEW</span></div>
     <h2>Mock test &mdash; <em>Biomolecules &amp; Breathing</em>, aim for 30 out of 30</h2>
     <a class="mk-reward" href="assets/social/reward-20-20-biomolecules-post.jpg" target="_blank" rel="noopener">🎁 <b>Reward from Narendra Sir:</b> score <b>20/20</b> in the Monthly Test (Mon 30 Nov) and get <b>Biomolecules Premium FREE</b> (worth ₹1,999) &middot; <u>see poster</u></a>
@@ -384,7 +405,7 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
   })();
   </script>
 
-  <section class="card" id="monthly-test-bio-breathing" style="border-color:var(--gold)" hidden data-from="2026-11-30T12:00:00+05:30">
+  <section class="card" data-class="pu1" id="monthly-test-bio-breathing" style="border-color:var(--gold)" hidden data-from="2026-11-30T12:00:00+05:30">
     <div class="card-head"><span class="pill">I PUC Biology &middot; Monthly Test &middot; Biomolecules + Breathing</span><span class="new" data-i18n="new">NEW</span></div>
     <h2>Monthly test &mdash; <em>Biomolecules &amp; Breathing and Exchange of Gases</em></h2>
     <p>20 marks &middot; 60 minutes, in the chapter pattern of the official I PUC Blue Print 2026-27: Part A 4 MCQs + 2 fill-ups and Part D any 1 of 2 five-markers from <b>Biomolecules</b>; Part B any 3 of 4 two-markers and Part C any 1 of 2 three-markers from <b>Breathing and Exchange of Gases</b>. Biomolecules 11 marks, Breathing 9 marks.</p>
@@ -407,7 +428,7 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
   })();
   </script>
 
-  <section class="card" id="slip-test-cell" style="border-color:var(--gold)">
+  <section class="card" data-class="pu1" id="slip-test-cell" style="border-color:var(--gold)">
     <div class="card-head"><span class="pill">I PUC Biology &middot; Slip Test &middot; Cell + Cell Cycle</span><span class="new" data-i18n="new">NEW</span></div>
     <h2>Mock test &mdash; <em>Cell &amp; Cell Cycle</em>, aim for 40 out of 40</h2>
     <p class="slip-note" style="margin:8px 0 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--gold);font-weight:600">📌 Note: this <b>mock test is for 40 marks</b> (1 h 30 min) so you can practise more questions. The actual <b>slip test is for 20 marks</b> (45 minutes). See the slip test blueprint for how many questions come from each chapter.</p>
@@ -423,28 +444,28 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
     </div>
   </section>
 
-  <section class="card" id="exam-scorer" style="border-color:var(--gold)">
+  <section class="card" data-class="pu2" id="exam-scorer" style="border-color:var(--gold)">
     <div class="card-head"><span class="pill" data-i18n="es_pill">II PUC Biology · Exam Scorer</span><span class="new" data-i18n="new">NEW</span></div>
     <h2 data-i18n-html="es_title">Score <em>sure marks</em> in Biology — all 13 chapters</h2>
     <p data-i18n="es_desc">Narendra Sir's pass-first material: the questions that come again and again, short answers in points, must-draw diagrams, one-mark facts and memory tricks. Answers in exam English with Kannada and Hindi help.</p>
     <div class="actions"><a class="act primary" href="exam-scorer.html" data-i18n="es_open">🎯 Open Exam Scorer</a></div>
   </section>
 
-  <section class="card" id="kcet-mock" style="border-color:var(--gold)">
+  <section class="card" data-class="pu1" id="kcet-mock" style="border-color:var(--gold)">
     <div class="card-head"><span class="pill" data-i18n="kc_pill">I PUC Biology · KCET cumulative test · 12 Nov</span><span class="new" data-i18n="new">NEW</span></div>
     <h2 data-i18n-html="kc_title">KCET <em>mock test</em> — 60 questions in 60 minutes</h2>
     <p data-i18n="kc_desc">Anatomy of Flowering Plants, Frog and Cell, with the same diagrams as the paper. Timed like KCET, scored instantly, with chapter-wise analysis and an explanation for every answer.</p>
     <div class="actions"><a class="act primary" href="kcet-mock-12nov.html" data-i18n="kc_open">📝 Start the mock test</a><button class="act share" type="button" data-share="kcet" data-i18n="share">📤 Share with friends</button></div>
   </section>
 
-  <section class="card" id="diagram-mcq" style="border-color:var(--gold)">
+  <section class="card" data-class="both" id="diagram-mcq" style="border-color:var(--gold)">
     <div class="card-head"><span class="pill">NEET &amp; KCET &middot; Class XI &amp; XII</span><span class="new" data-i18n="new">NEW</span></div>
     <h2>NCERT <em>diagram MCQs</em> — labelled parts &amp; their functions</h2>
     <p>110 questions on 55 NCERT Biology diagrams, chapter-wise: identify the labelled parts and their roles. Practise with instant answers, or take a timed test with NEET (+4/&minus;1) or KCET (+1) marking.</p>
     <div class="actions"><a class="act primary" href="diagram-mcq.html">🔬 Start practising</a></div>
   </section>
 
-  <section class="card" id="practice-paper" style="border-color:var(--gold)">
+  <section class="card" data-class="pu1" id="practice-paper" style="border-color:var(--gold)">
     <div class="card-head"><span class="pill" data-i18n="pp_pill">Practice the paper · 70 marks</span><span class="new" data-i18n="new">NEW</span></div>
     <h2 data-i18n-html="pp_title">Mid-term <em>practice paper</em> — aim for 70 out of 70</h2>
     <p data-i18n="pp_desc">Every question from the chapter-wise practice slides, in the exact blueprint pattern: a timed 70-mark mock paper, one-markers marked instantly, full-mark model answers for every 2, 3 and 5-mark question, chapter-wise practice with Sir's explanation, and the 4 must-draw diagrams.</p>
@@ -456,7 +477,7 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
     </div>
   </section>
 
-  <section class="card" id="midterm">
+  <section class="card" data-class="pu1" id="midterm">
     <div class="card-head"><span class="pill" data-i18n="pill">I PUC Biology · Mid-Term 2026</span><span class="new" data-i18n="new">NEW</span></div>
     <h2 data-i18n-html="title">Narendra Sir's presentation that <em>explains how to prepare</em> for the <span style="white-space:nowrap">mid-term</span> examination</h2>
     <p data-i18n="desc">17 slides, read aloud in English, Kannada or Hindi with captions and highlights. Tap ▶ Explain inside the player and listen — use ⛶ Full screen in class.</p>
@@ -475,7 +496,7 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
     </div>
   </section>
 
-  <section class="card" id="practice-video">
+  <section class="card" data-class="pu1" id="practice-video">
     <div class="card-head"><span class="pill" data-i18n="v_pill">Chapter-wise practice · Video &amp; slides</span><span class="new" data-i18n="new">NEW</span></div>
     <h2 data-i18n-html="v_title">Mid-term <em>chapter-wise practice</em> — key answers, diagrams and exam tips</h2>
     <p data-i18n="v_desc">An 11-minute video covering all 10 chapters of the paper, with key facts for the Part A MCQs and the marks each topic carries. Pause on each topic, write the answer in your notebook, then check it with the slide. Or open the explained slides: Narendra Sir's BAIO AI assistant explains every slide in English, ಕನ್ನಡ or हिंदी.</p>
@@ -492,7 +513,7 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
     </div>
   </section>
 
-  <section class="card" id="blueprint">
+  <section class="card" data-class="pu1" id="blueprint">
     <div class="card-head"><span class="pill" data-i18n="bp_pill">Blueprint · Question paper</span><span class="new" data-i18n="new">NEW</span></div>
     <p data-i18n="bp_desc">How many questions come from each chapter in Parts A to D, with marks and weightage. Spend more time on the chapters with more marks.</p>
     <div class="poster"><a href="exam-corner/pu1-midterm-2026-blueprint.png" target="_blank" rel="noopener"><img src="exam-corner/pu1-midterm-2026-blueprint.png" alt="Chapter-wise blueprint of the I PUC Biology mid-term 2026-27 question paper" loading="lazy"></a></div>
@@ -503,7 +524,7 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" data-class="pu1" id="midterm-topics">
     <div class="card-head"><span class="pill" data-i18n="pill2">Topics to practise</span></div>
     <p data-i18n="topics_desc">Chapter-wise list from the mid-term paper — save it to your phone and tick off each topic as you revise.</p>
     <div class="poster"><img src="exam-corner/pu1-midterm-2026-topics.jpg?v=2" alt="Chapter-wise important topics to practise for the I PUC Biology mid-term" loading="lazy"></div>
@@ -528,6 +549,8 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
 /* Language — English / ಕನ್ನಡ / ಹಿಂದಿ; also switches the presentation's narration */
 const I18N = {
   kn: {
+    cls_l:'ನಿಮ್ಮ ತರಗತಿಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ', cls_pu1_s:'ವಾರ್ಷಿಕ ಪರೀಕ್ಷೆ 2027', cls_pu2_s:'ಬೋರ್ಡ್ ಪರೀಕ್ಷೆ 2027',
+    cls_hint_pu1:'ಪ್ರಥಮ ಪಿಯುಸಿ ವಿಷಯಗಳು ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತಿದೆ', cls_hint_pu2:'ದ್ವಿತೀಯ ಪಿಯುಸಿ ವಿಷಯಗಳು ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತಿದೆ',
     bp1_pill:'ಪ್ರಥಮ ಪಿಯುಸಿ ಜೀವಶಾಸ್ತ್ರ · ಬೋರ್ಡ್ ಪರೀಕ್ಷೆ ಯೋಜಕ', bp1_title:'<em>ನೀಲನಕ್ಷೆಯಂತೆ</em> ತಯಾರಿ, ಪ್ರತಿ ಭಾನುವಾರ ಅಣಕು ಪರೀಕ್ಷೆ', bp1_desc:'ಅಧಿಕೃತ 2026-27 ನೀಲನಕ್ಷೆ, ಪ್ರತಿ ಪ್ರಶ್ನೆ ಎಲ್ಲಿಂದ ಬರುತ್ತದೆ, ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಏನು ತಯಾರಿಸಬೇಕು, 22 ಫೆಬ್ರವರಿವರೆಗೆ ವಾರವಾರು ಯೋಜನೆ ಮತ್ತು 10 ಅಣಕು ಪರೀಕ್ಷೆಗಳು (7 ವಾರದ + 3 ಪೂರ್ಣ ಬೋರ್ಡ್ ಪತ್ರಿಕೆ).', bp1_open:'🎯 ಯೋಜಕ ತೆರೆಯಿರಿ', bp1_mocks:'📝 ವಾರದ ಅಣಕು ಪರೀಕ್ಷೆಗಳು',
     t1_pill:'ಪ್ರಥಮ ಪಿಯುಸಿ · ವಾರ್ಷಿಕ ಪರೀಕ್ಷೆ 2027', t1_title:'ನಿಮ್ಮ ವೈಯಕ್ತಿಕ <em>ಪ್ರಥಮ ಪಿಯುಸಿ ವಾರ್ಷಿಕ ಪರೀಕ್ಷೆ ವೇಳಾಪಟ್ಟಿ</em>',
     t1_desc:'ನಿಮ್ಮ ಪತ್ರಿಕೆಗಳು ಮಾತ್ರ, ಪ್ರತಿ ಪತ್ರಿಕೆಗೆ ಮುನ್ನ ಎಷ್ಟು ಓದುವ ದಿನಗಳು ಸಿಗುತ್ತವೆ ಎಂಬುದರೊಂದಿಗೆ. ನಿಮ್ಮ ಭಾಷೆ ಮತ್ತು 4ನೇ ವಿಷಯವನ್ನು ಆರಿಸಿ.',
@@ -541,7 +564,7 @@ const I18N = {
     tt_note:'ಮೂಲ: 29-10-2026ರ KSEAB ಅಂತಿಮ ವೇಳಾಪಟ್ಟಿ. ಪ್ರತಿ ಪತ್ರಿಕೆ ಬೆಳಿಗ್ಗೆ 10:00 – ಮಧ್ಯಾಹ್ನ 1:00 (3 ಗಂಟೆ). ಅಂಕ ಹೆಚ್ಚಿಸಲು ಪರೀಕ್ಷೆ-2 ಬರೆಯಬಹುದು — ಕಾಲೇಜು ಕಚೇರಿಯಲ್ಲಿ ವಿಚಾರಿಸಿ.',
     eyebrow:'BAIO ಲರ್ನಿಂಗ್ ಸಿಸ್ಟಮ್ · ಪರೀಕ್ಷಾ ಕಾರ್ನರ್',
     h1:'📝 ಪರೀಕ್ಷಾ <span class="accent">ಕಾರ್ನರ್</span>',
-    intro:'ಪರೀಕ್ಷೆಗೆ ಮುನ್ನ ನಿಮಗೆ ಬೇಕಾದ ಎಲ್ಲವೂ — ಏನು ಓದಬೇಕು, ಹೇಗೆ ಬರೆಯಬೇಕು ಮತ್ತು ಕೊನೆಯ ದಿನಗಳನ್ನು ಹೇಗೆ ಯೋಜಿಸಬೇಕು. ಕೆಳಗಿನ ನರೇಂದ್ರ ಸರ್ ಅವರ ಪ್ರೆಸೆಂಟೇಶನ್‌ನಿಂದ ಆರಂಭಿಸಿ.',
+    intro:'ಪರೀಕ್ಷೆಗೆ ಮುನ್ನ ನಿಮಗೆ ಬೇಕಾದ ಎಲ್ಲವೂ — ಏನು ಓದಬೇಕು, ಹೇಗೆ ಬರೆಯಬೇಕು ಮತ್ತು ಕೊನೆಯ ದಿನಗಳನ್ನು ಹೇಗೆ ಯೋಜಿಸಬೇಕು. ನಿಮ್ಮ ವೇಳಾಪಟ್ಟಿ, ಯೋಜನೆ, ಮಾಕ್ ಟೆಸ್ಟ್ ಮತ್ತು ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳನ್ನು ಮಾತ್ರ ನೋಡಲು ಕೆಳಗೆ ನಿಮ್ಮ ತರಗತಿಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ.',
     pill:'ಪ್ರಥಮ ಪಿಯುಸಿ ಜೀವಶಾಸ್ತ್ರ · ಮಧ್ಯಾವಧಿ 2026', new:'ಹೊಸದು',
     title:'ಮಧ್ಯಾವಧಿ ಪರೀಕ್ಷೆಗೆ <em>ಹೇಗೆ ಸಿದ್ಧರಾಗಬೇಕು</em> ಎಂದು ವಿವರಿಸುವ ನರೇಂದ್ರ ಸರ್ ಅವರ ಪ್ರೆಸೆಂಟೇಶನ್',
     desc:'17 ಸ್ಲೈಡ್‌ಗಳು, ಇಂಗ್ಲಿಷ್, ಕನ್ನಡ ಅಥವಾ ಹಿಂದಿಯಲ್ಲಿ ಶೀರ್ಷಿಕೆ ಮತ್ತು ಹೈಲೈಟ್‌ಗಳೊಂದಿಗೆ ಓದಿ ವಿವರಿಸುತ್ತದೆ. ಪ್ಲೇಯರ್‌ನಲ್ಲಿ ▶ Explain ಒತ್ತಿ ಕೇಳಿ — ತರಗತಿಯಲ್ಲಿ ⛶ ಪೂರ್ಣ ಪರದೆ ಬಳಸಿ.',
@@ -560,6 +583,8 @@ const I18N = {
     soon:'ಪ್ರತಿ ಪರೀಕ್ಷೆಗೆ ಮುನ್ನ ಇನ್ನಷ್ಟು ಸಾಮಗ್ರಿಗಳು ಇಲ್ಲಿ ಬರುತ್ತವೆ. 🔔 ಪ್ರಕಟಣೆಗಳ ಗಂಟೆಯನ್ನು ಗಮನಿಸಿ.'
   },
   hi: {
+    cls_l:'अपनी कक्षा चुनें', cls_pu1_s:'वार्षिक परीक्षा 2027', cls_pu2_s:'बोर्ड परीक्षा 2027',
+    cls_hint_pu1:'केवल प्रथम पीयूसी की सामग्री दिखाई जा रही है', cls_hint_pu2:'केवल द्वितीय पीयूसी की सामग्री दिखाई जा रही है',
     bp1_pill:'प्रथम पीयूसी जीवविज्ञान · बोर्ड परीक्षा प्लानर', bp1_title:'<em>ब्लूप्रिंट के अनुसार</em> तैयारी, हर रविवार मॉक टेस्ट', bp1_desc:'आधिकारिक 2026-27 ब्लूप्रिंट, हर प्रश्न कहाँ से आता है, हर अध्याय में क्या तैयार करें, 22 फ़रवरी तक हफ़्ते-दर-हफ़्ते योजना और 10 मॉक टेस्ट (7 साप्ताहिक + 3 पूरे बोर्ड पेपर)।', bp1_open:'🎯 प्लानर खोलें', bp1_mocks:'📝 साप्ताहिक मॉक टेस्ट',
     t1_pill:'प्रथम पीयूसी · वार्षिक परीक्षा 2027', t1_title:'आपकी अपनी <em>प्रथम पीयूसी वार्षिक परीक्षा समय-सारिणी</em>',
     t1_desc:'सिर्फ़ आपके पेपर, और हर पेपर से पहले पढ़ाई के कितने दिन मिलेंगे। अपनी भाषा और चौथा विषय चुनें।',
@@ -573,7 +598,7 @@ const I18N = {
     tt_note:'स्रोत: 29-10-2026 की KSEAB अंतिम समय-सारिणी। हर पेपर सुबह 10:00 – दोपहर 1:00 (3 घंटे)। अंक सुधारने के लिए परीक्षा-2 दे सकते हैं — कॉलेज ऑफ़िस से पूछें।',
     eyebrow:'BAIO लर्निंग सिस्टम · परीक्षा कॉर्नर',
     h1:'📝 परीक्षा <span class="accent">कॉर्नर</span>',
-    intro:'परीक्षा से पहले आपको जो कुछ चाहिए — क्या पढ़ना है, कैसे लिखना है और आखिरी दिनों की योजना कैसे बनानी है। नीचे नरेंद्र सर की प्रेज़ेंटेशन से शुरू कीजिए।',
+    intro:'परीक्षा से पहले आपको जो कुछ चाहिए — क्या पढ़ना है, कैसे लिखना है और आखिरी दिनों की योजना कैसे बनानी है। सिर्फ़ अपनी समय-सारिणी, योजना, मॉक टेस्ट और प्रश्नपत्र देखने के लिए नीचे अपनी कक्षा चुनें।',
     pill:'प्रथम पीयूसी जीव विज्ञान · मध्यावधि 2026', new:'नया',
     title:'मध्यावधि परीक्षा की <em>तैयारी कैसे करें</em> यह समझाने वाली नरेंद्र सर की प्रेज़ेंटेशन',
     desc:'17 स्लाइड, अंग्रेज़ी, कन्नड़ या हिंदी में कैप्शन और हाइलाइट के साथ पढ़कर समझाई जाती हैं। प्लेयर में ▶ Explain दबाकर सुनिए — कक्षा में ⛶ फुल स्क्रीन इस्तेमाल कीजिए।',
@@ -608,6 +633,44 @@ function setLang(l, fromUser){
 sw.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setLang(b.dataset.l,true); });
 let startLang='en'; try{ startLang=localStorage.getItem('baio_mt_lang')||localStorage.getItem('baio_lang')||'en'; }catch(e){}
 setLang(['en','kn','hi'].includes(startLang)?startLang:'en', false);
+
+/* ---- Class switch: I PUC / II PUC. Each card has data-class="pu1|pu2|both"; the choice is remembered.
+   A link to a card (exam-corner.html#midterm) or ?class=pu1 / #pu1 opens the right class first. ---- */
+(function(){
+  var KEY='baio_ec_class', sw=document.getElementById('clsSw'); if(!sw) return;
+  var btns=sw.querySelectorAll('button[data-c]'), hint=document.getElementById('clsHint');
+  var cards=document.querySelectorAll('.card[data-class]');
+  function T(k){ var l=document.documentElement.lang||'en'; var d=(l!=='en'&&I18N[l])||{}; return d[k]||({cls_hint_pu1:'Showing I PUC content only',cls_hint_pu2:'Showing II PUC content only'})[k]; }
+  function visibleFor(c){ var n=0; cards.forEach(function(x){ var k=x.getAttribute('data-class'); if((k===c||k==='both')&&!x.hasAttribute('hidden')) n++; }); return n; }
+  var cur=null;
+  function apply(c, save){
+    cur=c;
+    cards.forEach(function(x){ var k=x.getAttribute('data-class'); x.classList.toggle('cls-off', !(k===c||k==='both')); });
+    btns.forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-c')===c ? 'true' : 'false'); b.querySelector('.n').textContent=visibleFor(b.getAttribute('data-c')); });
+    hint.textContent=T('cls_hint_'+c);
+    if(save){ try{ localStorage.setItem(KEY,c); }catch(e){} }
+  }
+  var start=null, target=null, q=(location.search.match(/[?&]class=(pu[12])/)||[])[1], h=(location.hash||'').slice(1);
+  if(q) start=q;
+  if(h==='pu1'||h==='pu2') start=h;
+  else if(h){ try{ target=document.getElementById(decodeURIComponent(h)); }catch(e){} var k=target&&target.closest('.card[data-class]'); if(k&&k.getAttribute('data-class')!=='both') start=k.getAttribute('data-class'); }
+  if(!start){ try{ start=localStorage.getItem(KEY); }catch(e){} }
+  if(start!=='pu1'&&start!=='pu2') start='pu2';
+  apply(start, !!(q||h==='pu1'||h==='pu2'));
+  if(target){ setTimeout(function(){ target.scrollIntoView({block:'start'}); },60); }
+  sw.addEventListener('click',function(e){ var b=e.target.closest('button[data-c]'); if(!b) return; apply(b.getAttribute('data-c'), true); var top=sw.getBoundingClientRect().top+window.scrollY-4; if(window.scrollY>top) window.scrollTo({top:top,behavior:'smooth'}); });
+  /* cards that unhide themselves later (dated tests) update the counts; language changes update the hint */
+  if('MutationObserver' in window) new MutationObserver(function(){ if(cur) apply(cur,false); }).observe(document.querySelector('.wrap')||document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
+  document.getElementById('langSwitcher').addEventListener('click',function(){ setTimeout(function(){ if(cur) apply(cur,false); },0); });
+  window.baioEcClass=function(c){ if(c==='pu1'||c==='pu2') apply(c,true); };
+  /* in-page jumps (#midterm, #pu1) switch the class too */
+  window.addEventListener('hashchange',function(){
+    var h=(location.hash||'').slice(1), t=null; if(!h) return;
+    if(h==='pu1'||h==='pu2'){ apply(h,true); return; }
+    try{ t=document.getElementById(decodeURIComponent(h)); }catch(e){}
+    var k=t&&t.closest('.card[data-class]'); if(k&&k.getAttribute('data-class')!=='both'&&k.getAttribute('data-class')!==cur){ apply(k.getAttribute('data-class'),false); setTimeout(function(){ t.scrollIntoView({block:'start'}); },30); }
+  });
+})();
 
 /* ---- II PUC personal exam timetable (KSEAB final timetable, 29-10-2026) ---- */
 (function(){
@@ -1187,7 +1250,7 @@ setLang(['en','kn','hi'].includes(startLang)?startLang:'en', false);
   // First visit: show automatically once the player has loaded
   var seen=false; try{ seen=localStorage.getItem('baio_mt_guide_seen')==='1'; }catch(e){}
   if(!seen && !/[?&]noguide/.test(location.search) && !/^#(practice-video|blueprint)$/.test(location.hash)){
-    var go1=function(){ setTimeout(function(){ if(!open) start(); },900); };
+    var go1=function(){ setTimeout(function(){ var m=document.getElementById('midterm'); if(!open && m && !m.classList.contains('cls-off')) start(); },900); };
     if(pres.contentDocument && pres.contentDocument.readyState==='complete' && pres.contentDocument.getElementById('play')) go1(); else pres.addEventListener('load',go1,{once:true});
   }
 })();
