@@ -5,6 +5,9 @@
    - a "Pay ₹X with UPI app" button (opens PhonePe / Google Pay / Paytm / BHIM with the amount filled in),
    - a WhatsApp button to send the payment screenshot and get the unlock code.
    Pages can also call BAIO_UPI.open({amount: 1999, note: 'PU-I Ch 4 Premium'}).
+   BAIO_UPI.open({ask: true}) adds an amount box (any amount, with quick picks) and a "paying for" box;
+   the Pay button and the WhatsApp message follow what the student types. Any element with
+   data-upi-open opens it that way (data-upi-note sets the default "paying for" text).
    The QR image is the official Paytm QR for the same UPI ID. */
 (function(){
   if(window.BAIO_UPI) return;
@@ -38,23 +41,36 @@
     + '.bupi .id button,.bupi .row a{font-weight:800;font-size:12px;border:1px solid #CFDCD4;background:#fff;color:#0F8F7A;border-radius:9px;padding:6px 11px;cursor:pointer;text-decoration:none}'
     + '.bupi .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.bupi .row a{display:block;padding:10px 6px;font-size:13px}'
     + '.bupi .row a.wa{background:#1FA855;border-color:#1FA855;color:#fff}'
+    + '.bupi .ask{margin:12px 0 0;text-align:left}.bupi .ask label{display:block;font-size:12px;font-weight:800;color:#33433A;margin:8px 0 4px}'
+    + '.bupi .ask .in{display:flex;align-items:center;border:1.5px solid #CFDCD4;border-radius:12px;padding:0 12px;background:#fff}.bupi .ask .in:focus-within{border-color:#0F8F7A}'
+    + '.bupi .ask .in span{font-size:20px;font-weight:800;color:#16231C}.bupi .ask input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:20px;font-weight:800;padding:10px 8px;color:#16231C}'
+    + '.bupi .ask input.nt{font-size:14px;font-weight:600;border:1.5px solid #CFDCD4;border-radius:12px;padding:10px 12px;width:100%}.bupi .ask input.nt:focus{border-color:#0F8F7A}'
+    + '.bupi .ask .qk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bupi .ask .qk button{font-weight:800;font-size:12.5px;border:1px solid #CFDCD4;background:#F2F6F3;color:#16231C;border-radius:99px;padding:6px 12px;cursor:pointer}'
+    + '.bupi .ask .qk button.on{background:#0F8F7A;border-color:#0F8F7A;color:#fff}'
+    + '.bupi .pay.off{opacity:.55;pointer-events:none}'
     + '.bupi ol{text-align:left;font-size:12.5px;line-height:1.55;color:#33433A;margin:14px 0 0;padding-left:20px}';
   var styled = false, bg = null, lastFocus = null;
   function close(){ if(bg){ bg.remove(); bg = null; document.removeEventListener('keydown', onKey); if(lastFocus && lastFocus.focus) try{ lastFocus.focus(); }catch(e){} } }
   function onKey(e){ if(e.key === 'Escape') close(); }
   function open(o){
     o = o || {};
-    var amt = o.amount ? Math.round(+o.amount) : 0, note = o.note || 'BAIO Premium';
+    var amt = o.amount ? Math.round(+o.amount) : 0, note = o.note || (o.ask ? '' : 'BAIO Premium'), ask = !!o.ask;
     if(!styled){ var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); styled = true; }
     close(); lastFocus = document.activeElement;
-    var wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Narendra Sir, I have paid ' + (amt ? '₹' + amt + ' ' : '') + 'by UPI for: ' + note + '.\n\nName:\nRoll Number:\nSection:\n\n(Attaching my payment screenshot below)');
+    function waFor(a, n){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Narendra Sir, I have paid ' + (a ? '₹' + a + ' ' : '') + 'by UPI' + (n ? ' for: ' + n : '') + '.\n\nName:\nRoll Number:\nSection:\n\n(Attaching my payment screenshot below)'); }
+    var wa = waFor(amt, note);
+    var QUICK = [25, 50, 100, 299, 799, 1999];
+    var askBox = ask ? '<div class="ask"><label for="bupiAmt">Amount to pay</label><div class="in"><span>₹</span><input id="bupiAmt" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Enter amount" value="' + (amt || '') + '" autocomplete="off"></div>'
+      + '<div class="qk">' + QUICK.map(function(q){ return '<button type="button" data-q="' + q + '">₹' + q + '</button>'; }).join('') + '</div>'
+      + '<label for="bupiFor">Paying for (optional)</label><input id="bupiFor" class="nt" type="text" maxlength="80" placeholder="e.g. PU-II Ch 4 Premium, Handwritten Notes" value="' + esc(note) + '"></div>' : '';
     bg = document.createElement('div'); bg.className = 'bupi-bg';
     bg.innerHTML = '<div class="bupi" role="dialog" aria-modal="true" aria-labelledby="bupiT">'
       + '<button type="button" class="x" aria-label="Close">✕</button>'
-      + '<div class="k">Pay by UPI</div><h3 id="bupiT">' + (amt ? 'Pay ₹' + amt : 'Pay Narendra Sir') + '</h3><div class="for">' + esc(note) + '</div>'
+      + '<div class="k">Pay by UPI</div><h3 id="bupiT">' + (amt ? 'Pay ₹' + amt : 'Pay Narendra Sir') + '</h3><div class="for">' + (ask ? 'Any amount · scan the QR or tap Pay' : esc(note)) + '</div>'
       + '<img class="qr" src="' + QR + '" alt="UPI QR code to pay Narendra Sir" width="210" height="210">'
-      + '<p class="hint">Scan with any UPI app' + (amt ? ' and enter <b>₹' + amt + '</b>' : '') + '.</p>'
-      + '<a class="pay" data-upi-direct href="' + link(amt, note) + '">📲 Pay ' + (amt ? '₹' + amt + ' ' : '') + 'with UPI app</a>'
+      + '<p class="hint">Scan with any UPI app' + (amt ? ' and enter <b>₹' + amt + '</b>' : (ask ? ' and enter the amount' : '')) + '.</p>'
+      + askBox
+      + '<a class="pay' + (ask && !amt ? ' off' : '') + '" data-upi-direct href="' + link(amt, note) + '">📲 Pay ' + (amt ? '₹' + amt + ' ' : '') + 'with UPI app</a>'
       + '<div class="apps"><span>PhonePe</span><span>Google Pay</span><span>Paytm</span><span>BHIM</span><span>Any UPI app</span></div>'
       + '<div class="row"><a class="sv" href="' + QR + '" download="BAIO-UPI-QR.png">⬇️ Save QR</a><a class="wa" href="' + wa + '" target="_blank" rel="noopener">💬 Send screenshot</a></div>'
       + '<ol><li>Pay ' + (amt ? '<b>₹' + amt + '</b> ' : '') + 'by scanning the QR, or tap the Pay button on this phone.</li>'
@@ -63,9 +79,31 @@
       + '</div>';
     document.body.appendChild(bg);
     bg.addEventListener('click', function(e){ if(e.target === bg || e.target.closest('.x')) close(); });
+    if(ask){
+      var inA = bg.querySelector('#bupiAmt'), inF = bg.querySelector('#bupiFor'), payA = bg.querySelector('.pay'), waA = bg.querySelector('.wa'), h3 = bg.querySelector('#bupiT'), hint = bg.querySelector('.hint');
+      var sync = function(){
+        var v = (inA.value || '').replace(/[^0-9]/g, '').replace(/^0+/, '').slice(0, 6); if(inA.value !== v) inA.value = v;
+        var a = v ? +v : 0, n = (inF.value || '').trim();
+        h3.textContent = a ? 'Pay ₹' + a : 'Pay Narendra Sir';
+        payA.textContent = '📲 Pay ' + (a ? '₹' + a + ' ' : '') + 'with UPI app'; payA.href = link(a, n || 'BAIO payment'); payA.classList.toggle('off', !a);
+        hint.innerHTML = 'Scan with any UPI app' + (a ? ' and enter <b>₹' + a + '</b>' : ' and enter the amount') + '.';
+        waA.href = waFor(a, n);
+        Array.prototype.forEach.call(bg.querySelectorAll('.qk button'), function(b){ b.classList.toggle('on', +b.getAttribute('data-q') === a); });
+      };
+      inA.addEventListener('input', sync); inF.addEventListener('input', sync);
+      bg.querySelector('.qk').addEventListener('click', function(e){ var b = e.target.closest('button'); if(b){ inA.value = b.getAttribute('data-q'); sync(); } });
+      sync();
+    }
     document.addEventListener('keydown', onKey);
     var x = bg.querySelector('.x'); if(x) x.focus();
   }
+  /* any element with data-upi-open (Home pill, carousel slide, chip) opens the sheet with the amount box */
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest && e.target.closest('[data-upi-open]');
+    if(!t) return;
+    e.preventDefault();
+    open({ask: true, amount: +t.getAttribute('data-upi-amount') || 0, note: t.getAttribute('data-upi-note') || ''});
+  });
   /* every upi:// pay link on the page opens the sheet (the sheet's own Pay button goes straight to the UPI app) */
   document.addEventListener('click', function(e){
     var a = e.target && e.target.closest && e.target.closest('a[href^="upi://pay"]');
