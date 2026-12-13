@@ -268,8 +268,9 @@ h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif; font-weight:600; margin:0;}
 #panel-neettricks .ntb-st i{display:block;font-style:normal;width:22px;height:22px;line-height:22px;margin:0 auto 4px;border-radius:99px;background:var(--gold);color:#1B1300;font-size:12px}
 #panel-neettricks .ntb-btns{display:flex;flex-direction:column;gap:8px}
 #panel-neettricks .ntb-btns .btn{display:block;text-align:center;text-decoration:none}
-#panel-neettricks .ntb-upi{font-size:12px;color:var(--text-dim);text-align:center;margin-top:8px}
-#panel-neettricks .ntb-upi button{font:700 11px 'Work Sans',sans-serif;margin-left:6px;padding:3px 9px;border-radius:99px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
+#panel-neettricks .ntb-upi{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;color:var(--text-dim);text-align:center}
+#panel-neettricks .ntb-upi img{width:170px;height:170px;border-radius:14px;background:#fff;padding:6px;border:1px solid var(--border)}
+#panel-neettricks .ntb-upi a{font:700 12px 'Work Sans',sans-serif;padding:5px 12px;border-radius:99px;border:1px solid var(--teal);color:var(--teal);text-decoration:none}
 #panel-neettricks .ntb-note{font-size:11.5px;color:var(--text-dim);text-align:center;line-height:1.5;margin-top:4px}
 #panel-neettricks .nt-reset{margin-top:12px;font:700 13px 'Work Sans',sans-serif;padding:8px 14px;border-radius:99px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
 @media(max-width:400px){#panel-neettricks .nt-ps4 span{font-size:10.5px;padding:9px 0}#panel-neettricks .nt-q .os{grid-template-columns:1fr}}
@@ -530,7 +531,7 @@ select, .seg{
 .reveal-btn{font-size:11.5px; padding:6px 13px;}
 .think-q-answer{margin-top:11px; font-size:12.5px; color:var(--teal-2); line-height:1.6; border-top:1px dashed var(--border); padding-top:11px;}
 footer{text-align:center; color:var(--text-dim); font-size:11px; margin-top:22px; padding-top:14px; border-top:1px solid var(--border);}
-.footer-tagline{white-space:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:11px;}
+.footer-tagline{white-space:normal; text-wrap:balance; font-size:11px; line-height:1.45;}
 .footer-copy{margin-top:4px; font-size:11px;}
 @media(max-width:380px){
   .footer-tagline{font-size:9.5px;}
@@ -7242,7 +7243,7 @@ function renderNeetTricksBuy(overlay){
     + (NT_RAZORPAY_LINK ? '<a class="btn secondary" href="' + NT_RAZORPAY_LINK + '" target="_blank" rel="noopener">💳 Pay online</a>' : '')
     + '<a class="btn secondary" id="ntWaBtn" href="#" target="_blank" rel="noopener">📤 Send screenshot on WhatsApp</a>'
     + '</div>'
-    + '<div class="ntb-upi">UPI ID: <b>' + NT_UPI_ID + '</b> <button type="button" id="ntCopyUpi">Copy</button></div>'
+    + '<div class="ntb-upi"><img src="prep-books-assets/upi-qr.png" alt="UPI QR code to pay Narendra Sir" width="170" height="170"><span>Or scan this QR with any UPI app and pay <b>\u20B9' + NT_PRICE + '</b></span><a href="prep-books-assets/upi-qr.png" download="BAIO-UPI-QR.png">⬇ Save QR</a></div>'
     + '<div class="hw-unlock-form" style="margin-top:14px;">'
     + '<div class="hw-msg" id="ntMsg"></div>'
     + '<input type="text" id="ntName" placeholder="Full name (e.g. Vishwapal)" value="' + ntEsc(pr.name) + '">'
@@ -7257,11 +7258,6 @@ function renderNeetTricksBuy(overlay){
   overlay.classList.add('show');
   const wa = document.getElementById('ntWaBtn');
   if(wa){ wa.href = ntWaLink(); wa.addEventListener('click', function(){ wa.href = ntWaLink(); }); }
-  const cp = document.getElementById('ntCopyUpi');
-  if(cp) cp.addEventListener('click', function(){
-    const done = function(){ cp.textContent = 'Copied ✓'; setTimeout(function(){ cp.textContent = 'Copy'; }, 1800); };
-    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(NT_UPI_ID).then(done, function(){}); else done();
-  });
 }
 function ntSubmit(){
   const v = function(id){ const el = document.getElementById(id); return el ? el.value.trim() : ''; };

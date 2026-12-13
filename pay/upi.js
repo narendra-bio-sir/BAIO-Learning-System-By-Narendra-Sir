@@ -3,7 +3,6 @@
    - Any link to a "upi://pay?..." address on a page that loads this file opens a payment sheet with:
    - Narendra Sir's UPI QR code (scan it from another phone, or save it and pick it in your UPI app),
    - a "Pay ₹X with UPI app" button (opens PhonePe / Google Pay / Paytm / BHIM with the amount filled in),
-   - the UPI ID with a Copy button,
    - a WhatsApp button to send the payment screenshot and get the unlock code.
    Pages can also call BAIO_UPI.open({amount: 1999, note: 'PU-I Ch 4 Premium'}).
    The QR image is the official Paytm QR for the same UPI ID. */
@@ -57,7 +56,6 @@
       + '<p class="hint">Scan with any UPI app' + (amt ? ' and enter <b>₹' + amt + '</b>' : '') + '.</p>'
       + '<a class="pay" data-upi-direct href="' + link(amt, note) + '">📲 Pay ' + (amt ? '₹' + amt + ' ' : '') + 'with UPI app</a>'
       + '<div class="apps"><span>PhonePe</span><span>Google Pay</span><span>Paytm</span><span>BHIM</span><span>Any UPI app</span></div>'
-      + '<div class="id"><span>UPI ID: <b class="uid">' + UPI_ID + '</b></span><button type="button" class="cp">Copy</button></div>'
       + '<div class="row"><a class="sv" href="' + QR + '" download="BAIO-UPI-QR.png">⬇️ Save QR</a><a class="wa" href="' + wa + '" target="_blank" rel="noopener">💬 Send screenshot</a></div>'
       + '<ol><li>Pay ' + (amt ? '<b>₹' + amt + '</b> ' : '') + 'by scanning the QR, or tap the Pay button on this phone.</li>'
       + '<li>Paying from this phone with the QR? Tap <b>Save QR</b>, then choose it from the gallery in your UPI app.</li>'
@@ -65,12 +63,6 @@
       + '</div>';
     document.body.appendChild(bg);
     bg.addEventListener('click', function(e){ if(e.target === bg || e.target.closest('.x')) close(); });
-    bg.querySelector('.cp').addEventListener('click', function(){
-      var b = this, done = function(){ b.textContent = 'Copied ✓'; setTimeout(function(){ b.textContent = 'Copy'; }, 1800); };
-      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(UPI_ID).then(done, function(){ sel(); });
-      else sel();
-      function sel(){ var r = document.createRange(); r.selectNodeContents(bg.querySelector('.uid')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-    });
     document.addEventListener('keydown', onKey);
     var x = bg.querySelector('.x'); if(x) x.focus();
   }
