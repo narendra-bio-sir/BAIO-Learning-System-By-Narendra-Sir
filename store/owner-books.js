@@ -9,8 +9,8 @@
    "Open my E-Books folder". */
 (function(){
   var FOLDER = '1KFnCkpCcoL7asps0p-8n2-b1wDLfJl8-';
-  /* g = group heading. The Exam Scorer PDFs are still named "Unit-Test-Prep-Book" in Drive and sit in
-     another private folder of yours; the rest are in FOLDER. */
+  /* g = group heading. The Exam Scorer PDFs sit in the "Exam Scorer" subfolder of FOLDER and are still
+     named "Unit-Test-Prep-Book" in Drive (15 Nov 2026 edition); the rest are directly in FOLDER. */
   var FILES = [
     { g: 'Board Exam Scorer', t: 'II PUC · Board Exam Scorer', s: 'Colour', id: '1idIqhGguF_rqTc7Tn7_9fHxhLNbTxeB3' },
     { g: 'Board Exam Scorer', t: 'II PUC · Board Exam Scorer', s: 'Print (black & white)', id: '1T5zHriWSHNR9oTy7kDyUMiovQWHEcpAV' },
