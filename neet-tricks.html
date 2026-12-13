@@ -71,8 +71,9 @@ body{font-family:Inter,sans-serif}
 .buy .steps i{display:block;font-style:normal;width:22px;height:22px;line-height:22px;margin:0 auto 4px;border-radius:99px;background:var(--gold);color:#1B1300;font-size:12px}
 .buy .col{display:flex;flex-direction:column;gap:8px}
 .buy .col .btn{text-align:center;text-decoration:none}
-.buy .upi{font-size:12px;color:var(--ink-dim);text-align:center;margin-top:8px}
-.buy .upi button{font:700 11px Inter,sans-serif;margin-left:6px;padding:3px 9px;border-radius:99px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
+.buy .upi{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;color:var(--ink-dim);text-align:center}
+.buy .upi img{width:170px;height:170px;border-radius:14px;background:#fff;padding:6px;border:1px solid var(--line,rgba(0,0,0,.1))}
+.buy .upi a{font:700 12px Inter,sans-serif;padding:5px 12px;border-radius:99px;border:1px solid var(--teal);color:var(--teal);text-decoration:none}
 .buy form{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .buy input{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:500 14px Inter,sans-serif}
 .buy .msg{color:var(--bad);font-size:12.5px;min-height:1em}
@@ -274,7 +275,7 @@ function buyBox(id, price, was, sub, note){
   return `<div class="buy"><div class="price">${was}<b>₹${price}</b><span>${sub}</span></div>`
     + `<div class="steps"><div><i>1</i>Pay ₹${price}</div><div><i>2</i>Send the screenshot</div><div><i>3</i>Enter your code</div></div>`
     + `<div class="col"><a class="btn primary" id="payUpi" href="${upiLink(id)}">📲 Pay ₹${price} with UPI app</a>${RZP_LINK ? `<a class="btn" href="${RZP_LINK}" target="_blank" rel="noopener">💳 Pay online</a>` : ''}<a class="btn teal" id="payWa" href="#" target="_blank" rel="noopener">📤 Send screenshot on WhatsApp</a></div>`
-    + `<div class="upi">UPI ID: <b>${UPI_ID}</b> <button type="button" id="copyUpi">Copy</button></div>`
+    + `<div class="upi"><img src="prep-books-assets/upi-qr.png" alt="UPI QR code to pay Narendra Sir" width="170" height="170"><span>Or scan this QR with any UPI app and pay <b>₹${price}</b></span><a href="prep-books-assets/upi-qr.png" download="BAIO-UPI-QR.png">⬇ Save QR</a></div>`
     + `<form id="ntForm" autocomplete="off"><div class="msg" id="ntMsg"></div><input id="ntName" placeholder="Full name (e.g. Vishwapal)" value="${esc(p.name)}"><input id="ntSection" placeholder="Section (e.g. Spark)" value="${esc(p.section)}"><input id="ntRoll" placeholder="Roll number (e.g. 25MPU0087)" value="${esc(p.roll)}"><input id="ntCode" placeholder="NEET Tricks unlock code" autocapitalize="characters"><button class="btn primary" type="submit">🔓 Unlock</button></form>`
     + `<div class="note">${note} Not part of the free sample or the 1-day trial.</div></div>`;
 }
@@ -287,8 +288,6 @@ function waLink(id){
 }
 function wireBuy(id){
   const wa = $('#payWa'); wa.href = waLink(id); wa.addEventListener('click', () => { wa.href = waLink(id); });
-  $('#copyUpi').onclick = () => { const b = $('#copyUpi'), done = () => { b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = 'Copy', 1800); };
-    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(UPI_ID).then(done, () => {}); else done(); };
   $('#ntForm').onsubmit = e => { e.preventDefault();
     const v = k => ($('#' + k).value || '').trim(), name = v('ntName'), section = v('ntSection'), roll = v('ntRoll'), c = v('ntCode').toUpperCase(), m = $('#ntMsg');
     if(!c){ m.textContent = 'Please enter your unlock code.'; return; }
