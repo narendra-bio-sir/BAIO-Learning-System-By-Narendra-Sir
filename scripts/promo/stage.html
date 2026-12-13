@@ -30,7 +30,7 @@ body{font-family:Poppins,Inter,sans-serif}
 .big span{display:inline-block;margin-top:6px;font:900 50px Poppins;color:#fff;background:#1B1035;padding:4px 22px;border-radius:14px}
 svg.ov{position:absolute;inset:0;width:1080px;height:1920px;overflow:visible}
 .tap{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:8px solid #FF3D7F;background:rgba(255,61,127,.18)}
-#cap{position:absolute;left:40px;right:40px;top:1510px;text-align:center;z-index:7;font:900 66px/1.25 Poppins;color:#fff;
+#cap{position:absolute;left:40px;right:40px;top:1510px;text-align:center;z-index:10;font:900 66px/1.25 Poppins;color:#fff;
  -webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.55)}
 #cap i{font-style:normal;display:inline-block;padding:0 .14em;border-radius:.18em;margin:0 .04em}
 #cap i.em{color:#FFD23F}
@@ -45,6 +45,16 @@ svg.ov{position:absolute;inset:0;width:1080px;height:1920px;overflow:visible}
 #end .qr img{width:100%;height:100%}
 #end .pill{display:block;font:900 40px Poppins;background:#FFD23F;color:#1B1035;border-radius:999px;padding:16px 30px;margin-bottom:18px}
 #end .pill.w{background:#fff;font-size:32px}
+#fol{position:absolute;inset:0;z-index:9;background:rgba(17,10,40,.78);display:flex;align-items:flex-start;justify-content:center;padding-top:230px;opacity:0}
+#fol .card{width:900px;background:linear-gradient(160deg,#5B2EE0,#8E5CF7);border-radius:44px;padding:56px 54px 46px;color:#fff;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+#fol .ph{width:230px;height:230px;border-radius:50%;object-fit:cover;border:8px solid #FFD23F;margin:0 auto;display:block}
+#fol h2{font:900 80px/1.05 Poppins;margin-top:22px}
+#fol p{font:600 32px/1.35 Poppins;opacity:.9;margin-top:8px}
+#fol .fw{display:inline-block;font:900 44px Poppins;background:#FFD23F;color:#1B1035;border-radius:999px;padding:12px 40px;margin:30px 0 26px;transform:rotate(-3deg)}
+#fol .ch{display:flex;align-items:center;gap:26px;background:#fff;color:#1B1035;border-radius:28px;padding:18px 26px;margin-top:16px;text-align:left;opacity:0}
+#fol .ic{width:84px;height:84px;border-radius:22px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font:900 40px Poppins}
+#fol .ch b{display:block;font:800 38px/1.15 Poppins}
+#fol .ch small{display:block;font:600 28px/1.2 Poppins;color:#5a5470}
 </style></head><body>
 <div id="hdr">
   <div class="r1"><div class="lg">B</div><div class="nm">BAIO Learning System</div><div class="cl">II PUC · BIOLOGY</div></div>
@@ -53,6 +63,9 @@ svg.ov{position:absolute;inset:0;width:1080px;height:1920px;overflow:visible}
 <div id="view"></div>
 <div id="fx"><svg class="ov" id="ov"></svg></div>
 <div id="cap"></div>
+<div id="fol"><div class="card">
+  <img class="ph" id="folPh" alt=""><h2 id="folT"></h2><p id="folS"></p><span class="fw" id="folF"></span>
+  <div id="folL"></div></div></div>
 <div id="end"><div class="card">
   <div class="lg">B</div>
   <h2 id="endT"></h2><p id="endS"></p>
@@ -208,9 +221,23 @@ function capFrame(t){
   c.innerHTML = html;
 }
 
+function folFrame(t){
+  const b = BEATS.find(b => b.follow), e = document.getElementById('fol');
+  if (!b || t < b.t + (b.follow.d || 0)) { e.style.opacity = 0; return false; }
+  const f = b.follow, u = Math.min(1, (t - b.t - (f.d || 0)) / .4);
+  if (!e.dataset.ok) {
+    document.getElementById('folPh').src = '../../' + f.photo; document.getElementById('folT').innerHTML = f.title;
+    document.getElementById('folS').innerHTML = f.sub; document.getElementById('folF').innerHTML = f.cta;
+    document.getElementById('folL').innerHTML = f.ch.map(c => `<div class="ch"><div class="ic" style="background:${c.bg}">${c.i}</div><div><b>${c.n}</b><small>${c.h}</small></div></div>`).join('');
+    e.dataset.ok = 1;
+  }
+  e.style.opacity = u; e.querySelector('.card').style.transform = `scale(${pop(u)})`;
+  e.querySelectorAll('.ch').forEach((r, k) => { const v = Math.max(0, Math.min(1, (t - b.t - f.ch[k].d) / .3)); r.style.opacity = v; r.style.transform = `translateX(${(1 - v) * 60}px) scale(${v ? pop(v) : 1})`; });
+  return true;
+}
 function endFrame(t){
   const b = BEATS.find(b => b.end), e = document.getElementById('end');
-  if (!b || t < b.t + (b.end.d || 0)) { e.style.opacity = 0; return; }
+  if (!b || t < b.t + (b.end.d || 0) || folFrame(t)) { e.style.opacity = 0; return; }
   const u = Math.min(1, (t - b.t - (b.end.d || 0)) / .4);
   e.style.opacity = u; e.querySelector('.card').style.transform = `scale(${pop(u)})`;
   ['endT', 'endS', 'endP1', 'endP2'].forEach((id, k) => document.getElementById(id).innerHTML = [b.end.title, b.end.sub, b.end.p1, b.end.p2][k] || '');

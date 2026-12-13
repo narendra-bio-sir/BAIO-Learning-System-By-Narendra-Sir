@@ -100,6 +100,14 @@ window.PROMO = {
       cap: 'BAIO → *PYQ Analysis* · Padho wahi · jo *poocha jaata hai*!',
       shot: { p: 'home', y: 0, z: 1, ay: 0 },
       end: { d: .2, title: 'PYQ Analysis', sub: 'NEET + KCET · 941 questions · 24 papers<br>every question → NCERT topic &amp; page',
-             p1: 'FREE in the BAIO app', p2: 'E-book · 164 pages · ₹100' } }
+             p1: 'FREE in the BAIO app', p2: 'E-book · 164 pages · ₹100' } },
+    { tone: 'warmly', say: 'मैं हूँ Narendra Sir. मेरे सारे channels को follow करो, YouTube, Instagram, Telegram और WhatsApp पर. मिलते हैं अगली video में!',
+      cap: 'Main hoon *Narendra Sir* · Mere saare channels · *follow* karo! · YouTube · Instagram · Telegram · aur WhatsApp · Milte hain agli video mein!',
+      shot: { p: 'home', y: 0, z: 1, ay: 0 },
+      follow: { d: .1, photo: 'zone/narendra-sir.jpg', title: 'Narendra Sir', sub: 'Bio Guru · BAIO Learning System', cta: 'FOLLOW 👇',
+        ch: [{ i: '▶', bg: '#FF0033', n: 'YouTube', h: '@biogurunarendrasir', d: 4.0 },
+             { i: '◎', bg: 'linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)', n: 'Instagram', h: '@new_gen_bioguru', d: 4.95 },
+             { i: '✈', bg: '#229ED9', n: 'Telegram', h: 't.me/BAIO_Learning_System', d: 5.75 },
+             { i: '✆', bg: '#25D366', n: 'WhatsApp Channel', h: 'BAIO Learning System', d: 6.3 }] } }
   ]
 };

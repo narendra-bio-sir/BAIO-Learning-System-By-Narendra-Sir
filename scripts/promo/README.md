@@ -40,5 +40,6 @@ With every clip present, each beat lasts its clip length plus 0.45 s. Without th
   - `circ`: hand-drawn ellipse.
   - `box`: highlighter.
   - `tap`: tap marker.
+- `follow`: closing "Follow" card with a photo, name and channel rows. Each row appears at its own `d`, timed to when the channel is spoken.
   - Every effect starts at `d` seconds into its beat.
 - `cap`: `·` splits caption groups, and `*word*` makes a word yellow.
