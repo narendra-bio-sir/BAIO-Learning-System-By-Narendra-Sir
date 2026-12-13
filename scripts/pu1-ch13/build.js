@@ -216,7 +216,7 @@ setConst('COLOUR_NOTES_PAGES', String(man.cnPages || 8));
 rep('draggable="false" width="1100" height="1450"', 'draggable="false" width="1100" height="1448"');
 /* Payment links for Ch13: UPI deep links (no Razorpay links yet) */
 rep("const CN_RAZORPAY_LINK = 'https://rzp.io/rzp/PzZQP9K'; /* Biomolecules Colour Notes ₹100 payment link */",
-    "const CN_RAZORPAY_LINK = 'upi://pay?pa=9008968389@ptsbi&pn=Narendra%20Sir&am=100&cu=INR&tn=PU-I%20Ch%2013%20Colour%20Notes'; /* Plant Growth Colour Notes ₹100 (UPI) */");
+    "const CN_RAZORPAY_LINK = 'upi://pay?pa=paytm.s4qa42a@pty&pn=Narendra%20Sir&am=100&cu=INR&tn=PU-I%20Ch%2013%20Colour%20Notes'; /* Plant Growth Colour Notes ₹100 (UPI) */");
 rep("&tn=PU-I%20Ch%209%20Premium';", "&tn=PU-I%20Ch%2013%20Premium';");
 rep("&tn=PU-I%20Ch%209%20Handwritten%20Notes';", "&tn=PU-I%20Ch%2013%20Handwritten%20Notes';");
 
