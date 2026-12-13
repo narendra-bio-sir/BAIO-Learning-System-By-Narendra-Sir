@@ -7,6 +7,7 @@ Short vertical (1080×1920) ads that film the real BAIO pages, in the style of a
 | `stage.html` | The engine. It loads the pages listed in `<id>.js` into same-origin iframes at 390 px width (light theme) and draws one frame with `frame(t)`. |
 | `pyq-analysis.js` | The PYQ Analysis promo: 17 beats. Each beat has `say` (the voice line), `cap` (Roman caption), `shot` (camera) and `fx` (effects). |
 | `render.js` | Renders the frames to MP4, mixes the soundtrack (`../explainer/mix.py`) and saves a cover JPG. |
+| `icons/` | YouTube, Instagram, Telegram and WhatsApp logos for the Follow card. Built from the [simple-icons](https://simpleicons.org) paths (CC0) in brand colours. |
 | `voice/<id>/bNN.mp3` | One ElevenLabs clip per beat. These are gitignored; a backup is in BAIO-Media at `promo-voice/<id>/`. |
 
 ## Render
