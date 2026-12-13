@@ -12,10 +12,10 @@
   /* g = group heading. The Exam Scorer PDFs (13 Dec 2026 rebrand of the Unit Test Prep Book, same
      content) sit in a subfolder of FOLDER; the rest are directly in FOLDER. */
   var FILES = [
-    { g: 'Board Exam Scorer', t: 'II PUC · Board Exam Scorer', s: 'Colour · 145 pages', id: '1fgRgLmE3SHnNO-2RPDpzfIIYzT9G5KzC' },
-    { g: 'Board Exam Scorer', t: 'II PUC · Board Exam Scorer', s: 'Print (black & white) · 145 pages', id: '1pRFrwyhldxzMGwxCSp02zKFPTM8DAlKT' },
-    { g: 'Board Exam Scorer', t: 'I PUC · Board Exam Scorer', s: 'Colour · 178 pages', id: '1ATV_OX51a1m0qZuaX07_KqHMzuKVCAjx' },
-    { g: 'Board Exam Scorer', t: 'I PUC · Board Exam Scorer', s: 'Print (black & white) · 178 pages', id: '1j8rvIikgYqYdjCYQCh3AUm4E3UIa_cQ9' },
+    { g: 'Board Exam Scorer', t: 'II PUC', s: 'Colour · 145 pages', id: '1fgRgLmE3SHnNO-2RPDpzfIIYzT9G5KzC' },
+    { g: 'Board Exam Scorer', t: 'II PUC', s: 'Print (black & white) · 145 pages', id: '1pRFrwyhldxzMGwxCSp02zKFPTM8DAlKT' },
+    { g: 'Board Exam Scorer', t: 'I PUC', s: 'Colour · 178 pages', id: '1ATV_OX51a1m0qZuaX07_KqHMzuKVCAjx' },
+    { g: 'Board Exam Scorer', t: 'I PUC', s: 'Print (black & white) · 178 pages', id: '1j8rvIikgYqYdjCYQCh3AUm4E3UIa_cQ9' },
     { g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Colour · 81 pages', id: '19Swq_v1X-fRzeJUgapbG7mzqhN5XNCUS' },
     { g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Print (black & white) · 81 pages', id: '1x0pIctocyyAL2iNuKBxsalxGpkuruB8m' },
     { g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Colour · 48 pages', id: '1ZV7SaJoijvNWzSctopJAYLX5PahVdhst' },
@@ -36,22 +36,47 @@
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function mount(){
     var box = document.getElementById('ownerBooks'); if(!box || !isMaster()) return;
-    var last = '';
-    var rows = FILES.map(function(f){
-      var head = f.g && f.g !== last ? '<div class="ob-g">' + esc(f.g) + '</div>' : ''; last = f.g || last;
-      return head + '<div class="ob-row"><span class="ob-ic">📕</span><span class="ob-t"><b>' + esc(f.t) + '</b><small>' + esc(f.s) + '</small></span>' +
-        '<a class="ob-b" href="https://drive.google.com/file/d/' + f.id + '/view" target="_blank" rel="noopener">Open</a>' +
-        '<a class="ob-b ob-dl" href="https://drive.google.com/uc?export=download&amp;id=' + f.id + '" target="_blank" rel="noopener">⬇ PDF</a></div>';
+    /* Each group is a folder that opens like a drop-down. All start closed; the phone remembers which are open. */
+    var KEY = 'baio_owner_books_open', open = {};
+    try{ open = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){}
+    var groups = [], by = {};
+    FILES.forEach(function(f){ var g = f.g || 'Other'; if(!by[g]){ by[g] = []; groups.push(g); } by[g].push(f); });
+    var html = groups.map(function(g){
+      var rows = by[g].map(function(f){
+        return '<div class="ob-row"><span class="ob-ic">📕</span><span class="ob-t"><b>' + esc(f.t) + '</b><small>' + esc(f.s) + '</small></span>' +
+          '<a class="ob-b" href="https://drive.google.com/file/d/' + f.id + '/view" target="_blank" rel="noopener">Open</a>' +
+          '<a class="ob-b ob-dl" href="https://drive.google.com/uc?export=download&amp;id=' + f.id + '" target="_blank" rel="noopener">⬇ PDF</a></div>';
+      }).join('');
+      var n = by[g].length;
+      return '<details class="ob-f" data-g="' + esc(g) + '"' + (open[g] ? ' open' : '') + '><summary>' +
+        '<span class="ob-fi" aria-hidden="true"></span><span class="ob-fn"><b>' + esc(g) + '</b><small>' + n + (n === 1 ? ' book' : ' books') + '</small></span>' +
+        '<span class="ob-ch" aria-hidden="true"></span></summary><div class="ob-fb">' + rows + '</div></details>';
     }).join('');
     box.innerHTML = '<div class="ob"><div class="ob-h"><b>🔐 My E-Books · owner only</b><small>Shown because this phone is unlocked with the master code. The files are in your private Google Drive, so the links work only when you are signed in to your own Google account.</small></div>' +
-      '<a class="ob-folder" href="https://drive.google.com/drive/folders/' + FOLDER + '" target="_blank" rel="noopener">📂 Open my E-Books folder</a>' + rows + '</div>';
+      '<a class="ob-folder" href="https://drive.google.com/drive/folders/' + FOLDER + '" target="_blank" rel="noopener">📂 Open my E-Books folder</a>' + html + '</div>';
+    Array.prototype.forEach.call(box.querySelectorAll('.ob-f'), function(d){
+      d.addEventListener('toggle', function(){
+        var g = d.getAttribute('data-g');
+        if(d.open) open[g] = 1; else delete open[g];
+        try{ localStorage.setItem(KEY, JSON.stringify(open)); }catch(e){}
+      });
+    });
   }
   var st = document.createElement('style');
   st.textContent = '.ob{margin:18px 0 4px;padding:14px;border-radius:16px;border:1.5px dashed #6C4CE0;background:rgba(108,76,224,.08)}' +
     '.ob-h b{display:block;font-size:15px}.ob-h small{display:block;font-size:12px;line-height:1.45;opacity:.8;margin-top:4px}' +
     '.ob-folder{display:block;text-align:center;margin:12px 0 4px;padding:11px;border-radius:12px;background:#6C4CE0;color:#fff!important;font-weight:700;text-decoration:none}' +
-    '.ob-row{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--panel,#fff);border:1px solid var(--line,rgba(0,0,0,.08))}' +
-    '.ob-g{margin:14px 2px 0;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6C4CE0}' +
+    '.ob-row{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(108,76,224,.05);border:1px solid var(--line,rgba(0,0,0,.06))}' +
+    '.ob-f{margin-top:10px;border-radius:14px;background:var(--panel,#fff);border:1px solid var(--line,rgba(0,0,0,.08));overflow:hidden}' +
+    '.ob-f>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.ob-f>summary::-webkit-details-marker{display:none}' +
+    '.ob-fi{flex:none;width:26px;height:20px;position:relative;margin-top:3px;border-radius:3px 5px 5px 5px;background:#6C4CE0}' +
+    '.ob-fi:before{content:"";position:absolute;left:0;top:-4px;width:11px;height:6px;border-radius:3px 3px 0 0;background:#6C4CE0}' +
+    '.ob-f[open] .ob-fi{background:#8C72EA}' +
+    '.ob-fn{flex:1;min-width:0}.ob-fn b{display:block;font-size:14px}.ob-fn small{display:block;font-size:11.5px;opacity:.7;margin-top:1px}' +
+    '.ob-ch{flex:none;width:8px;height:8px;margin:0 4px 4px;border-right:2.5px solid #6C4CE0;border-bottom:2.5px solid #6C4CE0;transform:rotate(45deg);transition:transform .2s}' +
+    '.ob-f[open] .ob-ch{transform:rotate(-135deg);margin:4px 4px 0}' +
+    '.ob-fb{padding:0 10px 10px;border-top:1px solid var(--line,rgba(0,0,0,.08))}' +
     '.ob-ic{font-size:22px}.ob-t{flex:1;min-width:0}.ob-t b{display:block;font-size:13.5px}.ob-t small{display:block;font-size:11.5px;opacity:.75}' +
     '.ob-b{flex:none;padding:7px 11px;border-radius:999px;border:1px solid #6C4CE0;color:#6C4CE0!important;font-size:12px;font-weight:700;text-decoration:none}' +
     '.ob-dl{background:#6C4CE0;color:#fff!important}';
