@@ -238,7 +238,8 @@ function folFrame(t){
 }
 function endFrame(t){
   const b = BEATS.find(b => b.end), e = document.getElementById('end');
-  if (!b || t < b.t + (b.end.d || 0) || folFrame(t)) { e.style.opacity = 0; return; }
+  const fol = folFrame(t);   // always run, so the Follow card hides again when seeking backwards
+  if (!b || t < b.t + (b.end.d || 0) || fol) { e.style.opacity = 0; return; }
   const u = Math.min(1, (t - b.t - (b.end.d || 0)) / .4);
   e.style.opacity = u; e.querySelector('.card').style.transform = `scale(${pop(u)})`;
   ['endT', 'endS', 'endP1', 'endP2'].forEach((id, k) => document.getElementById(id).innerHTML = [b.end.title, b.end.sub, b.end.p1, b.end.p2][k] || '');
