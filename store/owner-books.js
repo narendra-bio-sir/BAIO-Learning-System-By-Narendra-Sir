@@ -9,13 +9,13 @@
    "Open my E-Books folder". */
 (function(){
   var FOLDER = '1KFnCkpCcoL7asps0p-8n2-b1wDLfJl8-';
-  /* g = group heading. The Exam Scorer PDFs sit in the "Exam Scorer" subfolder of FOLDER and are still
-     named "Unit-Test-Prep-Book" in Drive (15 Nov 2026 edition); the rest are directly in FOLDER. */
+  /* g = group heading. The Exam Scorer PDFs (13 Dec 2026 rebrand of the Unit Test Prep Book, same
+     content) sit in a subfolder of FOLDER; the rest are directly in FOLDER. */
   var FILES = [
-    { g: 'Board Exam Scorer', t: 'II PUC · Board Exam Scorer', s: 'Colour', id: '1idIqhGguF_rqTc7Tn7_9fHxhLNbTxeB3' },
-    { g: 'Board Exam Scorer', t: 'II PUC · Board Exam Scorer', s: 'Print (black & white)', id: '1T5zHriWSHNR9oTy7kDyUMiovQWHEcpAV' },
-    { g: 'Board Exam Scorer', t: 'I PUC · Board Exam Scorer', s: 'Colour', id: '1E80q7m1nr2KU8eeXYX4P_P_VuEVSj-pf' },
-    { g: 'Board Exam Scorer', t: 'I PUC · Board Exam Scorer', s: 'Print (black & white)', id: '1Sw7wL4H36mdC_ff9OnfZB9TqVokb38-f' },
+    { g: 'Board Exam Scorer', t: 'II PUC · Board Exam Scorer', s: 'Colour · 145 pages', id: '1fgRgLmE3SHnNO-2RPDpzfIIYzT9G5KzC' },
+    { g: 'Board Exam Scorer', t: 'II PUC · Board Exam Scorer', s: 'Print (black & white) · 145 pages', id: '1pRFrwyhldxzMGwxCSp02zKFPTM8DAlKT' },
+    { g: 'Board Exam Scorer', t: 'I PUC · Board Exam Scorer', s: 'Colour · 178 pages', id: '1ATV_OX51a1m0qZuaX07_KqHMzuKVCAjx' },
+    { g: 'Board Exam Scorer', t: 'I PUC · Board Exam Scorer', s: 'Print (black & white) · 178 pages', id: '1j8rvIikgYqYdjCYQCh3AUm4E3UIa_cQ9' },
     { g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Colour · 81 pages', id: '19Swq_v1X-fRzeJUgapbG7mzqhN5XNCUS' },
     { g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Print (black & white) · 81 pages', id: '1x0pIctocyyAL2iNuKBxsalxGpkuruB8m' },
     { g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Colour · 48 pages', id: '1ZV7SaJoijvNWzSctopJAYLX5PahVdhst' },
