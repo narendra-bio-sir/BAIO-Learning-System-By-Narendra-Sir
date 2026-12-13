@@ -8,10 +8,10 @@
    BAIO_UPI.open({ask: true}) adds an amount box (any amount, with quick picks) and a "paying for" box;
    the Pay button and the WhatsApp message follow what the student types. Any element with
    data-upi-open opens it that way (data-upi-note sets the default "paying for" text).
-   The QR image is the official Paytm QR for the same UPI ID. */
+   The QR image is Narendra Sir's Paytm QR (kept as is); the Pay buttons and links use UPI ID 9008968389@ptsbi. */
 (function(){
   if(window.BAIO_UPI) return;
-  var UPI_ID = 'paytm.s4qa42a@pty';
+  var UPI_ID = '9008968389@ptsbi';
   var PAYEE = 'Narendra Sir';
   var WA = '919008968389';
   var me = document.currentScript && document.currentScript.src;
