@@ -194,7 +194,7 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
 #ttLang,#ttOpt,#t1Lang,#t1Opt{display:flex;flex-wrap:wrap;gap:8px}
 .tt-code{min-width:0!important;flex:1 1 100%!important}
 .tt-code input{min-width:0;width:100%}
-#ttGo{flex:none}
+#ttGo,#t1Go{flex:none}
 #ii-puc-timetable button,#ii-puc-timetable a,#my-exam-planner a,.lang-btn,.icon-btn,.act{-webkit-tap-highlight-color:transparent}
 #ii-puc-timetable button:focus:not(:focus-visible),#ii-puc-timetable input:focus:not(:focus-visible){outline:none}
 .tt-code input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,230,197,.18)}
@@ -346,9 +346,12 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
   <section class="card" data-class="pu1" id="i-puc-timetable" style="border-color:var(--teal)">
     <div class="card-head"><span class="pill" data-i18n="t1_pill">I PUC · Annual Exam 2027</span><span class="new" data-i18n="new">NEW</span></div>
     <h2 data-i18n-html="t1_title">Your personal <em>I PUC annual exam timetable</em></h2>
-    <p data-i18n="t1_desc">Only your papers, with how many study days you get before each one. Choose your language and fourth subject.</p>
+    <p data-i18n="t1_desc">Only your papers, with how many study days you get before each one. Enter your enrollment code, or choose your language and fourth subject.</p>
     <div class="pr-only t1-pr-head" id="t1PrintHead"></div>
     <div class="tt-ctl" id="t1Ctl">
+      <div class="tt-row"><span class="tt-lbl" data-i18n="tt_code_l">Enrollment code</span>
+        <div class="tt-code"><input id="t1Code" inputmode="text" autocomplete="off" placeholder="26MPU0010" maxlength="12"><button class="tt-chip on" id="t1Go" data-i18n="tt_go">Show</button></div></div>
+      <div class="tt-msg" id="t1Msg"></div>
       <div class="tt-row"><span class="tt-lbl" data-i18n="tt_lang_l">Language</span><span id="t1Lang"></span></div>
       <div class="tt-row"><span class="tt-lbl" data-i18n="tt_opt_l">4th subject</span><span id="t1Opt"></span></div>
     </div>
@@ -554,7 +557,7 @@ const I18N = {
     cls_hint_pu1:'ಪ್ರಥಮ ಪಿಯುಸಿ ವಿಷಯಗಳು ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತಿದೆ', cls_hint_pu2:'ದ್ವಿತೀಯ ಪಿಯುಸಿ ವಿಷಯಗಳು ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತಿದೆ',
     bp1_pill:'ಪ್ರಥಮ ಪಿಯುಸಿ ಜೀವಶಾಸ್ತ್ರ · ಬೋರ್ಡ್ ಪರೀಕ್ಷೆ ಯೋಜಕ', bp1_title:'<em>ನೀಲನಕ್ಷೆಯಂತೆ</em> ತಯಾರಿ, ಪ್ರತಿ ಭಾನುವಾರ ಅಣಕು ಪರೀಕ್ಷೆ', bp1_desc:'ಅಧಿಕೃತ 2026-27 ನೀಲನಕ್ಷೆ, ಪ್ರತಿ ಪ್ರಶ್ನೆ ಎಲ್ಲಿಂದ ಬರುತ್ತದೆ, ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಏನು ತಯಾರಿಸಬೇಕು, 22 ಫೆಬ್ರವರಿವರೆಗೆ ವಾರವಾರು ಯೋಜನೆ ಮತ್ತು 10 ಅಣಕು ಪರೀಕ್ಷೆಗಳು (7 ವಾರದ + 3 ಪೂರ್ಣ ಬೋರ್ಡ್ ಪತ್ರಿಕೆ).', bp1_open:'🎯 ಯೋಜಕ ತೆರೆಯಿರಿ', bp1_mocks:'📝 ವಾರದ ಅಣಕು ಪರೀಕ್ಷೆಗಳು',
     t1_pill:'ಪ್ರಥಮ ಪಿಯುಸಿ · ವಾರ್ಷಿಕ ಪರೀಕ್ಷೆ 2027', t1_title:'ನಿಮ್ಮ ವೈಯಕ್ತಿಕ <em>ಪ್ರಥಮ ಪಿಯುಸಿ ವಾರ್ಷಿಕ ಪರೀಕ್ಷೆ ವೇಳಾಪಟ್ಟಿ</em>',
-    t1_desc:'ನಿಮ್ಮ ಪತ್ರಿಕೆಗಳು ಮಾತ್ರ, ಪ್ರತಿ ಪತ್ರಿಕೆಗೆ ಮುನ್ನ ಎಷ್ಟು ಓದುವ ದಿನಗಳು ಸಿಗುತ್ತವೆ ಎಂಬುದರೊಂದಿಗೆ. ನಿಮ್ಮ ಭಾಷೆ ಮತ್ತು 4ನೇ ವಿಷಯವನ್ನು ಆರಿಸಿ.',
+    t1_desc:'ನಿಮ್ಮ ಪತ್ರಿಕೆಗಳು ಮಾತ್ರ, ಪ್ರತಿ ಪತ್ರಿಕೆಗೆ ಮುನ್ನ ಎಷ್ಟು ಓದುವ ದಿನಗಳು ಸಿಗುತ್ತವೆ ಎಂಬುದರೊಂದಿಗೆ. ನಿಮ್ಮ ನೋಂದಣಿ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ, ಅಥವಾ ಭಾಷೆ ಮತ್ತು 4ನೇ ವಿಷಯವನ್ನು ಆರಿಸಿ.',
     t1_official:'📄 ಅಧಿಕೃತ ವೇಳಾಪಟ್ಟಿ (PDF)',
     t1_note:'ಮೂಲ: ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ (ಪದವಿ ಪೂರ್ವ), 2027ರ ಪ್ರಥಮ ಪಿಯುಸಿ ವಾರ್ಷಿಕ ಪರೀಕ್ಷೆ ವೇಳಾಪಟ್ಟಿ. ಪ್ರತಿ ಪತ್ರಿಕೆ ಬೆಳಿಗ್ಗೆ 10:00 – ಮಧ್ಯಾಹ್ನ 1:00 (3 ಗಂಟೆ). ಭೌತಶಾಸ್ತ್ರ, ರಸಾಯನಶಾಸ್ತ್ರ, ಜೀವಶಾಸ್ತ್ರ, ವಿದ್ಯುನ್ಮಾನಶಾಸ್ತ್ರ ಮತ್ತು ಗಣಕ ವಿಜ್ಞಾನ 70 ಅಂಕ; ಭಾಷೆಗಳು ಮತ್ತು ಗಣಿತ 80 ಅಂಕ.',
     es_pill:'ದ್ವಿತೀಯ ಪಿಯುಸಿ ಜೀವಶಾಸ್ತ್ರ · ಎಕ್ಸಾಮ್ ಸ್ಕೋರರ್', es_title:'ಜೀವಶಾಸ್ತ್ರದಲ್ಲಿ <em>ಖಚಿತ ಅಂಕ</em> — ಎಲ್ಲಾ 13 ಅಧ್ಯಾಯಗಳು', es_desc:'ನರೇಂದ್ರ ಸರ್ ಅವರ ಪಾಸ್-ಮೊದಲು ಸಾಮಗ್ರಿ: ಮತ್ತೆ ಮತ್ತೆ ಬರುವ ಪ್ರಶ್ನೆಗಳು, ಅಂಶರೂಪದ ಕಿರು ಉತ್ತರಗಳು, ಕಡ್ಡಾಯ ಚಿತ್ರಗಳು, ಒಂದು ಅಂಕದ ಸಂಗತಿಗಳು ಮತ್ತು ನೆನಪಿನ ಸೂತ್ರಗಳು. ಇಂಗ್ಲಿಷ್ ಉತ್ತರಗಳು, ಕನ್ನಡ ಮತ್ತು ಹಿಂದಿ ಸಹಾಯದೊಂದಿಗೆ.', es_open:'🎯 ಎಕ್ಸಾಮ್ ಸ್ಕೋರರ್ ತೆರೆಯಿರಿ',
@@ -588,7 +591,7 @@ const I18N = {
     cls_hint_pu1:'केवल प्रथम पीयूसी की सामग्री दिखाई जा रही है', cls_hint_pu2:'केवल द्वितीय पीयूसी की सामग्री दिखाई जा रही है',
     bp1_pill:'प्रथम पीयूसी जीवविज्ञान · बोर्ड परीक्षा प्लानर', bp1_title:'<em>ब्लूप्रिंट के अनुसार</em> तैयारी, हर रविवार मॉक टेस्ट', bp1_desc:'आधिकारिक 2026-27 ब्लूप्रिंट, हर प्रश्न कहाँ से आता है, हर अध्याय में क्या तैयार करें, 22 फ़रवरी तक हफ़्ते-दर-हफ़्ते योजना और 10 मॉक टेस्ट (7 साप्ताहिक + 3 पूरे बोर्ड पेपर)।', bp1_open:'🎯 प्लानर खोलें', bp1_mocks:'📝 साप्ताहिक मॉक टेस्ट',
     t1_pill:'प्रथम पीयूसी · वार्षिक परीक्षा 2027', t1_title:'आपकी अपनी <em>प्रथम पीयूसी वार्षिक परीक्षा समय-सारिणी</em>',
-    t1_desc:'सिर्फ़ आपके पेपर, और हर पेपर से पहले पढ़ाई के कितने दिन मिलेंगे। अपनी भाषा और चौथा विषय चुनें।',
+    t1_desc:'सिर्फ़ आपके पेपर, और हर पेपर से पहले पढ़ाई के कितने दिन मिलेंगे। अपना नामांकन कोड डालिए, या अपनी भाषा और चौथा विषय चुनें।',
     t1_official:'📄 आधिकारिक समय-सारिणी (PDF)',
     t1_note:'स्रोत: स्कूल शिक्षा विभाग (पदवी पूर्व), 2027 प्रथम पीयूसी वार्षिक परीक्षा समय-सारिणी। हर पेपर सुबह 10:00 – दोपहर 1:00 (3 घंटे)। भौतिकी, रसायन विज्ञान, जीव विज्ञान, इलेक्ट्रॉनिक्स और कंप्यूटर विज्ञान 70 अंक के; भाषाएँ और गणित 80 अंक के।',
     es_pill:'द्वितीय पीयूसी जीव विज्ञान · एग्ज़ाम स्कोरर', es_title:'जीव विज्ञान में <em>पक्के अंक</em> — सभी 13 अध्याय', es_desc:'नरेंद्र सर की पास-पहले सामग्री: बार-बार आने वाले प्रश्न, बिंदुओं में छोटे उत्तर, ज़रूरी चित्र, एक अंक के तथ्य और याद करने की ट्रिक। अंग्रेज़ी उत्तर, कन्नड़ और हिंदी सहायता के साथ।', es_open:'🎯 एग्ज़ाम स्कोरर खोलें',
@@ -972,22 +975,34 @@ setLang(['en','kn','hi'].includes(startLang)?startLang:'en', false);
          time:'10:00 AM – 1:00 PM · 3 hrs', marks:'marks', code:'Code', first:'First paper', gap:function(n){ return n===1?'1 study day':n+' study days'; }, nogap:'Next day!',
          days:'days', left:function(sub,date){ return 'until your first paper — <b>'+sub+'</b>, '+date+'. Start revising now.'; },
          today:'Your exam is <b>today</b>. All the best! 💪', done:'Your annual exam is over. Well done!', running:function(sub,date){ return 'Exam is on. Next paper: <b>'+sub+'</b>, '+date+'.'; },
-         sun:'Holiday (Sunday)', head:'Personal I PUC Annual Exam Timetable 2027', subj:'Subjects' },
+         sun:'Holiday (Sunday)', head:'Personal I PUC Annual Exam Timetable 2027', subj:'Subjects',
+         hi1:function(n,l,o){ return '✓ Hi '+n+'! Your timetable for <b>'+l+' + '+o+'</b> is below. Not your subjects? Change them below.'; },
+         pick:function(n){ return '✓ Hi '+n+'! Choose your language and 4th subject below.'; }, notfound:'Code not found — choose your language and 4th subject below.', stu:'Student', enr:'Enrollment' },
     kn:{ sub:{KAN:'ಕನ್ನಡ',HIN:'ಹಿಂದಿ',ENG:'ಇಂಗ್ಲಿಷ್',PHY:'ಭೌತಶಾಸ್ತ್ರ',CHE:'ರಸಾಯನಶಾಸ್ತ್ರ',MAT:'ಗಣಿತ',BIO:'ಜೀವಶಾಸ್ತ್ರ',ELE:'ವಿದ್ಯುನ್ಮಾನಶಾಸ್ತ್ರ',CS:'ಗಣಕ ವಿಜ್ಞಾನ'},
          wd:['ಭಾನು','ಸೋಮ','ಮಂಗಳ','ಬುಧ','ಗುರು','ಶುಕ್ರ','ಶನಿ'], mo:['ಜನ','ಫೆಬ್ರ','ಮಾರ್ಚ್','ಏಪ್ರಿ','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗ','ಸೆಪ್ಟೆ','ಅಕ್ಟೋ','ನವೆಂ','ಡಿಸೆಂ'],
          time:'ಬೆಳಿಗ್ಗೆ 10:00 – ಮಧ್ಯಾಹ್ನ 1:00 · 3 ಗಂಟೆ', marks:'ಅಂಕ', code:'ಸಂಕೇತ', first:'ಮೊದಲ ಪತ್ರಿಕೆ', gap:function(n){ return n+' ಓದುವ ದಿನ'; }, nogap:'ಮರುದಿನವೇ!',
          days:'ದಿನಗಳು', left:function(sub,date){ return 'ನಿಮ್ಮ ಮೊದಲ ಪತ್ರಿಕೆ — <b>'+sub+'</b>, '+date+'. ಈಗಲೇ ಪುನರಾವರ್ತನೆ ಆರಂಭಿಸಿ.'; },
          today:'ಇಂದು ನಿಮ್ಮ ಪರೀಕ್ಷೆ. ಶುಭವಾಗಲಿ! 💪', done:'ನಿಮ್ಮ ವಾರ್ಷಿಕ ಪರೀಕ್ಷೆ ಮುಗಿದಿದೆ. ಉತ್ತಮ ಕೆಲಸ!', running:function(sub,date){ return 'ಪರೀಕ್ಷೆ ನಡೆಯುತ್ತಿದೆ. ಮುಂದಿನ ಪತ್ರಿಕೆ: <b>'+sub+'</b>, '+date+'.'; },
-         sun:'ರಜಾ ದಿನ (ಭಾನುವಾರ)', head:'ಪ್ರಥಮ ಪಿಯುಸಿ ವಾರ್ಷಿಕ ಪರೀಕ್ಷೆ 2027 · ನನ್ನ ವೇಳಾಪಟ್ಟಿ', subj:'ವಿಷಯಗಳು' },
+         sun:'ರಜಾ ದಿನ (ಭಾನುವಾರ)', head:'ಪ್ರಥಮ ಪಿಯುಸಿ ವಾರ್ಷಿಕ ಪರೀಕ್ಷೆ 2027 · ನನ್ನ ವೇಳಾಪಟ್ಟಿ', subj:'ವಿಷಯಗಳು',
+         hi1:function(n,l,o){ return '✓ ನಮಸ್ಕಾರ '+n+'! ನಿಮ್ಮ <b>'+l+' + '+o+'</b> ವೇಳಾಪಟ್ಟಿ ಕೆಳಗಿದೆ. ವಿಷಯ ಬೇರೆಯೇ? ಕೆಳಗೆ ಬದಲಿಸಿ.'; },
+         pick:function(n){ return '✓ ನಮಸ್ಕಾರ '+n+'! ಕೆಳಗೆ ನಿಮ್ಮ ಭಾಷೆ ಮತ್ತು 4ನೇ ವಿಷಯ ಆಯ್ಕೆಮಾಡಿ.'; }, notfound:'ಸಂಖ್ಯೆ ಸಿಗಲಿಲ್ಲ — ಕೆಳಗೆ ನಿಮ್ಮ ಭಾಷೆ ಮತ್ತು 4ನೇ ವಿಷಯ ಆಯ್ಕೆಮಾಡಿ.', stu:'ವಿದ್ಯಾರ್ಥಿ', enr:'ನೋಂದಣಿ' },
     hi:{ sub:{KAN:'कन्नड़',HIN:'हिंदी',ENG:'अंग्रेज़ी',PHY:'भौतिकी',CHE:'रसायन विज्ञान',MAT:'गणित',BIO:'जीव विज्ञान',ELE:'इलेक्ट्रॉनिक्स',CS:'कंप्यूटर विज्ञान'},
          wd:['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'], mo:['जन','फ़र','मार्च','अप्रै','मई','जून','जुला','अग','सित','अक्टू','नव','दिस'],
          time:'सुबह 10:00 – दोपहर 1:00 · 3 घंटे', marks:'अंक', code:'कोड', first:'पहला पेपर', gap:function(n){ return 'पढ़ाई के '+n+' दिन'; }, nogap:'अगले ही दिन!',
          days:'दिन', left:function(sub,date){ return 'आपके पहले पेपर तक — <b>'+sub+'</b>, '+date+'। अभी से दोहराना शुरू करें।'; },
          today:'आज आपकी परीक्षा है। शुभकामनाएँ! 💪', done:'आपकी वार्षिक परीक्षा पूरी हो गई। बहुत बढ़िया!', running:function(sub,date){ return 'परीक्षा चल रही है। अगला पेपर: <b>'+sub+'</b>, '+date+'।'; },
-         sun:'छुट्टी (रविवार)', head:'प्रथम पीयूसी वार्षिक परीक्षा 2027 · मेरी समय-सारिणी', subj:'विषय' }
+         sun:'छुट्टी (रविवार)', head:'प्रथम पीयूसी वार्षिक परीक्षा 2027 · मेरी समय-सारिणी', subj:'विषय',
+         hi1:function(n,l,o){ return '✓ नमस्ते '+n+'! आपकी <b>'+l+' + '+o+'</b> की समय-सारिणी नीचे है। विषय अलग हैं? नीचे बदलिए।'; },
+         pick:function(n){ return '✓ नमस्ते '+n+'! नीचे अपनी भाषा और चौथा विषय चुनिए।'; }, notfound:'कोड नहीं मिला — नीचे अपनी भाषा और चौथा विषय चुनिए।', stu:'विद्यार्थी', enr:'नामांकन' }
   };
-  var st = { lang:'KAN', opt:'BIO' };
-  try{ var sv = JSON.parse(localStorage.getItem('baio_tt_puc1') || 'null'); if(sv){ if(sv.lang) st.lang = sv.lang; if(sv.opt) st.opt = sv.opt; } }catch(e){}
+  /* I PUC students (26MPU…) by the last 4 digits. Language and 4th subject are not on record yet, so the student picks them once;
+     the pick is saved with the code (by[code]) and used whenever that code is entered on this phone. */
+  var ROSTER1 = {"0001":"Prashant Mathpati","0002":"Renuka Hosmath","0003":"Zainab Fatima","0005":"Akshay Desai","0006":"Mohammed Ammar Firas","0007":"Syed Muzammil","0008":"Abdul Raqib","0009":"Swatikumari","0010":"Aakanksh","0011":"Vedant Chincholi","0012":"Vaidehi","0013":"Aashritha","0014":"Ambresh","0015":"Sharada","0016":"Vijay Kumar","0017":"Vishwapal","0018":"D Pragya","0019":"Syed Nabi","0020":"Vishwas","0021":"Saikamal Lakka","0022":"Kritikaa","0023":"Amruta","0024":"Arpita","0026":"Soundarya","0027":"Shraddha","0028":"Aditya","0029":"Kupendra","0030":"Anushka Halkude","0032":"Ritisha","0033":"Sneha","0034":"Divya Laxmi","0035":"Mohammed Abubakar Siddiq","0036":"Ganded Navaneeth","0037":"Sahana Shirsand","0038":"Renuka","0039":"Shreya","0040":"Akhil N Hudgi","0041":"Sanchita R Prachande","0042":"Sharanbasappa K","0044":"Shanamma","0047":"Apoorva","0048":"Anusha Patil","0049":"Mohammed Atif Ahmed Ahmed","0050":"Manasa","0052":"Sanju","0053":"Shweta M Giri","0054":"Shambhavi","0055":"Abhishek","0056":"Vishnu","0057":"Shivaleela","0058":"Samarth Mahantayya Hiremath","0059":"Dhaneshwari","0060":"Md Atif Ali","0061":"Khatija Tul Kubra","0063":"Akshara R Pawar","0064":"Manoj","0065":"Prateek","0066":"Md Ibrahim","0067":"Savita Khajure","0068":"Bhavani Sheelvant","0069":"Sugandha","0070":"Mohammed Abdullah Zayan","0072":"Anushka Deokar","0073":"Samiksha Divakar","0074":"Amar Singh Thakur","0075":"Sagar","0076":"Ganga","0077":"Akshata","0078":"Mohammed Junaid","0079":"Mohammed Arfat","0080":"Mohammed Asad","0082":"Aditya","0083":"Chandan","0084":"Rashi","0085":"Niraj Malkud","0086":"Sanjana","0087":"Sharanabasappa P K","0089":"Jyoti","0090":"Kaviraj","0091":"Khaja Moinuddin","0092":"Bhavani","0093":"Shravya Biradar","0095":"Hemanth Mundada","0096":"Pallavi","0098":"Khaja Moinuddin","0099":"Shrusti","0100":"Soumya","0101":"Srushti","0102":"Fatima Habeeb","0103":"Kanchana","0104":"Om Sharan","0105":"Mohammad Farhan Akmal","0106":"Ritesh","0108":"Mayuri","0109":"Shazfa Laiba","0111":"Shaikh Abdul Rahman","0112":"Ankitreddy","0113":"Habib Ur Rahman","0114":"Sneha","0116":"Sanchet Digambar Mane","0117":"Aditya","0119":"Maruthi C","0120":"J Pavan","0121":"Netravati .","0122":"Abhay","0123":"Prajwal","0124":"Abdul Haq","0125":"Deepika","0126":"Bharat Kumar","0128":"Omkesh","0129":"Omer Abdullah","0131":"Priyanka","0133":"Aman","0135":"Navatej Chindam","0136":"Sheetal"};
+  var st = { lang:'KAN', opt:'BIO', code:'', mine:false, by:{} };
+  try{ var sv = JSON.parse(localStorage.getItem('baio_tt_puc1') || 'null'); if(sv){ if(sv.lang) st.lang = sv.lang; if(sv.opt) st.opt = sv.opt; if(sv.code) st.code = sv.code; st.mine = !!sv.mine; if(sv.by) st.by = sv.by; } }catch(e){}
+  function save1(){ if(st.mine && st.code) st.by[st.code] = {lang:st.lang, opt:st.opt}; try{ localStorage.setItem('baio_tt_puc1', JSON.stringify(st)); }catch(e){} }
+  function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function key1(v){ v = (v || '').trim().toUpperCase(); var k = (v.match(/(\d{4})$/) || [])[1]; return k && (/^26MPU\d{4}$/.test(v) || /^\d{4}$/.test(v)) && ROSTER1[k] ? k : null; }
   function ui(){ return L[document.documentElement.lang] || L.en; }
   function d(s){ var p = s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
   function today(){ var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
@@ -996,7 +1011,7 @@ setLang(['en','kn','hi'].includes(startLang)?startLang:'en', false);
   function chips(id, opts, key){
     var t = ui(), el = document.getElementById(id);
     el.innerHTML = opts.map(function(o){ return '<button class="tt-chip'+(st[key]===o?' on':'')+'" data-v="'+o+'">'+ICON[o]+' '+t.sub[o]+'</button>'; }).join('');
-    el.onclick = function(e){ var b = e.target.closest('button'); if(!b) return; st[key] = b.dataset.v; try{ localStorage.setItem('baio_tt_puc1', JSON.stringify(st)); }catch(err){} render(); };
+    el.onclick = function(e){ var b = e.target.closest('button'); if(!b) return; st[key] = b.dataset.v; save1(); render(); if(st.mine) lookup1(true); };
   }
   function render(){
     var t = ui();
@@ -1022,11 +1037,27 @@ setLang(['en','kn','hi'].includes(startLang)?startLang:'en', false);
     });
     html += '</ol>';
     document.getElementById('t1Body').innerHTML = html;
-    document.getElementById('t1PrintHead').innerHTML = '<b>BAIO Learning System · '+t.head+'</b><span>'+t.subj+': '+[st.lang,'ENG','PHY','CHE','MAT',st.opt].map(function(k){ return t.sub[k]; }).join(', ')+'</span>';
+    var k1 = st.mine ? key1(st.code) : null;
+    document.getElementById('t1PrintHead').innerHTML = '<b>BAIO Learning System · '+t.head+'</b>'+(k1 ? '<span>'+t.stu+': '+esc(ROSTER1[k1])+' · '+t.enr+': 26MPU'+k1+'</span>' : '')+'<span>'+t.subj+': '+[st.lang,'ENG','PHY','CHE','MAT',st.opt].map(function(k){ return t.sub[k]; }).join(', ')+'</span>';
   }
+  function lookup1(quiet){
+    var t = ui(), inp = document.getElementById('t1Code'), v = inp.value.trim().toUpperCase(), msg = document.getElementById('t1Msg'), k = key1(v);
+    if(!v){ msg.textContent = ''; if(st.mine){ st.mine = false; st.code = ''; save1(); render(); } return; }
+    if(!k){ st.mine = false; msg.textContent = t.notfound; save1(); render(); return; }
+    var code = '26MPU' + k, nm = ROSTER1[k], had = st.by[code];
+    if(!quiet && had){ st.lang = had.lang; st.opt = had.opt; }
+    st.mine = true; st.code = code; inp.value = code; save1(); render();
+    msg.innerHTML = (had || quiet) ? t.hi1(esc(nm), t.sub[st.lang], t.sub[st.opt]) : t.pick(esc(nm));
+  }
+  document.getElementById('t1Go').addEventListener('click', function(){ lookup1(); this.blur(); document.getElementById('t1Code').blur(); });
+  document.getElementById('t1Code').addEventListener('keydown', function(e){ if(e.key === 'Enter') lookup1(); });
+  if(st.code) document.getElementById('t1Code').value = st.code;
+  /* auto-fill from the student's BAIO profile when it's a PU-I roll */
+  try{ var pr1 = JSON.parse(localStorage.getItem('baio_student') || 'null'); if(pr1 && pr1.roll && /^26MPU\d{4}$/i.test(pr1.roll) && !document.getElementById('t1Code').value) document.getElementById('t1Code').value = pr1.roll.toUpperCase(); }catch(e){}
   document.getElementById('t1Print').addEventListener('click', function(){ render(); document.body.classList.add('tt1-print'); window.print(); setTimeout(function(){ document.body.classList.remove('tt1-print'); }, 600); });
-  var _setLang = setLang; setLang = function(l, f){ _setLang(l, f); render(); };
+  var _setLang = setLang; setLang = function(l, f){ _setLang(l, f); render(); if(document.getElementById('t1Msg').textContent) lookup1(true); };
   render();
+  if(document.getElementById('t1Code').value) lookup1(!!st.mine);
 })();
 
 /* Share — native share sheet on phones; WhatsApp / Telegram / copy link otherwise */
