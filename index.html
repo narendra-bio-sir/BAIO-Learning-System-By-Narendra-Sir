@@ -1028,6 +1028,13 @@ button.bh-tile{border:0;text-align:left;font:inherit;cursor:pointer;width:100%;}
 .bh-ch .t b{display:block;font-size:14px;font-weight:600;line-height:1.25;}
 .bh-ch .st{font-size:11px;font-weight:700;color:#1F9D6C;white-space:nowrap;}
 /* Exam Centre sheet (was Mock Tests): group headings, NEW tag and locked rows */
+/* All features sheet (Study "See all", More tools "All 50+") */
+#bhAllSheet .bh-chs{display:flex;}
+.bh-asrch{display:flex;align-items:center;gap:8px;background:var(--bh-card);border-radius:14px;padding:0 12px;margin:0 0 8px;box-shadow:0 3px 10px var(--bh-sh);flex:none;}
+.bh-asrch input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--bh-ink);font:inherit;font-size:14.5px;padding:11px 0;}
+.bh-asrch input::placeholder{color:var(--bh-muted);}
+.bh-ch.bh-af{border:0;width:100%;text-align:left;font:inherit;cursor:pointer;}
+.bh-aempty{text-align:center;color:var(--bh-muted);font-size:13.5px;padding:18px 0;}
 .bh-grp{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bh-muted);margin:8px 2px 0;}
 .bh-grp:first-child{margin-top:0;}
 .bh-ch .nw{font-size:9.5px;font-weight:800;letter-spacing:.05em;color:#fff;background:#E7417A;border-radius:6px;padding:2px 5px;margin-left:6px;vertical-align:2px;}
@@ -1286,7 +1293,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     <script src="home-season.js?v=4"></script>
 
 
-    <div class="bh-sec"><h2>Study</h2><a href="#bhTools">See all</a></div>
+    <div class="bh-sec"><h2>Study</h2><a href="#bhTools" data-allfeat aria-haspopup="dialog">See all</a></div>
     <div class="bh-grid">
       <button type="button" class="bh-tile bh-y" id="bhMyClass" aria-haspopup="dialog"><div class="ic">🎓</div><b>My Classes</b><span>I PUC · II PUC</span></button>
       <a class="bh-tile bh-pk" href="games.html"><div class="ic">🧩</div><b>Game Zone</b><span>Learn by playing</span></a>
@@ -1296,7 +1303,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     <button type="button" class="bh-dlpill" id="bhFreeNotes" aria-haspopup="dialog"><span class="ic">⬇️</span><span class="tx"><b>Free Notes · Downloads</b><small>Every chapter · I PUC &amp; II PUC · PDF</small></span><span class="fr">FREE</span><span class="ar">›</span></button>
     <button type="button" class="bh-dlpill bh-upipill" id="bhUpiPill" data-upi-open data-upi-note="" aria-haspopup="dialog"><span class="ic"><img src="prep-books-assets/upi-qr.png" alt="" width="36" height="36"></span><span class="tx"><b>Pay by UPI · Scan QR</b><small>Pay Narendra Sir any amount · PhonePe · GPay · Paytm</small></span><span class="fr">UPI</span><span class="ar">›</span></button>
 
-      <div class="bh-sec" id="bhTools"><h2>More tools</h2><a href="#bhTools">All 50+</a></div>
+      <div class="bh-sec" id="bhTools"><h2>More tools</h2><a href="#bhTools" data-allfeat aria-haspopup="dialog">All 50+</a></div>
     <div class="bh-chips">
       <a class="bh-chip bh-gm" href="guru-mantra.html" id="bhGmChip" aria-label="BAIO Guru Mantra, special: Narendra Sir's daily mantra"><i>🪔</i><span>BAIO Guru Mantra</span><em class="sp">SPECIAL</em></a>
       <button type="button" class="bh-chip" id="bhUpiChip" data-upi-open aria-haspopup="dialog"><i style="background:#D9F7EE">📲</i><span>Pay by UPI QR</span><em class="nw">NEW</em></button>
@@ -1351,7 +1358,6 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
       <a class="bh-chip" href="download-notes-guide.html"><i style="background:#E8F7EE">📥</i><span>Download Notes Guide</span></a>
       <a class="bh-chip" href="ncert-library.html#kcet"><i style="background:#FFE3E3">🎯</i><span>KCET Previous Papers</span></a>
       <a class="bh-chip" href="app-walkthrough.html"><i style="background:#FFF4D6">🧭</i><span>App Walkthrough</span></a>
-      <a class="bh-chip" href="ppt-generator.html"><i style="background:#E6E9F5">🖥️</i><span>PPT Generator</span></a>
       <a class="bh-chip" href="practical-plasmolysis.html"><i style="background:#E6F7F0">🔬</i><span>Practicals</span></a>
       <a class="bh-chip" href="call-whatsapp-help.html"><i style="background:#DDF7E6">📞</i><span>Call &amp; WhatsApp Help</span></a>
       <a class="bh-chip" href="about.html"><i style="background:#EDE6FF">ℹ️</i><span>About BAIO</span></a>
@@ -4696,6 +4702,58 @@ window.indexHardRefresh = indexHardRefresh;
   sh.addEventListener('click',function(e){ if(e.target===sh) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sh.classList.contains('open')) close(); });
   sh.querySelectorAll('.bh-opt[data-mpuc]').forEach(function(o){ o.addEventListener('click',function(){ show(o.getAttribute('data-mpuc')); }); });
+})();
+</script>
+<div class="bh-sheet" id="bhAllSheet" role="dialog" aria-modal="true" aria-label="All features" aria-hidden="true">
+  <div class="bh-sbox">
+    <div class="bh-grab"></div>
+    <div class="bh-shead"><b id="bhAllTitle">All features</b><button type="button" id="bhAllClose" aria-label="Close">✕</button></div>
+    <label class="bh-asrch"><span aria-hidden="true">🔍</span><input type="search" id="bhAllQ" placeholder="Search features" aria-label="Search features" autocomplete="off"></label>
+    <div class="bh-chs" id="bhAllList"></div>
+  </div>
+</div>
+<script>
+/* All features: Study "See all" and More tools "All 50+" open one list of every Home feature.
+   Built from the Home tiles, pills and chips, so it never goes out of date; a row taps the original. */
+(function(){
+  var sh=document.getElementById('bhAllSheet'), list=document.getElementById('bhAllList'), q=document.getElementById('bhAllQ');
+  if(!sh) return;
+  function esc(t){ var d=document.createElement('div'); d.textContent=t==null?'':String(t); return d.innerHTML; }
+  function txt(el){ return el?(el.textContent||'').replace(/\s+/g,' ').trim():''; }
+  function items(){
+    var out=[], seen={};
+    function add(grp,el,ic,name,sub,isNew){
+      if(!el||!name) return; var key=name.toLowerCase(); if(seen[key]) return; seen[key]=1;
+      if(el.offsetParent===null && getComputedStyle(el).display==='none') return;
+      out.push({g:grp,el:el,ic:ic,name:name,sub:sub,nw:isNew});
+    }
+    document.querySelectorAll('.bh-grid .bh-tile').forEach(function(t){ add('Study',t,txt(t.querySelector('.ic')),txt(t.querySelector('b')),txt(t.querySelector('span'))); });
+    document.querySelectorAll('.bh-dlpill').forEach(function(t){ add('Study',t,t.querySelector('.ic img')?'📲':txt(t.querySelector('.ic')),txt(t.querySelector('.tx b')),txt(t.querySelector('.tx small'))); });
+    document.querySelectorAll('.bh-chips .bh-chip').forEach(function(t){ var em=t.querySelector('em'); add('More tools',t,txt(t.querySelector('i')),txt(t.querySelector('span')),'',!!(em&&/new/i.test(em.textContent))); });
+    return out;
+  }
+  var all=[];
+  function render(){
+    var f=(q.value||'').trim().toLowerCase(), g='', n=0; list.innerHTML='';
+    all.forEach(function(it){
+      if(f && (it.name+' '+it.sub+' '+it.g).toLowerCase().indexOf(f)<0) return;
+      if(it.g!==g){ g=it.g; var h=document.createElement('div'); h.className='bh-grp'; h.textContent=g; list.appendChild(h); }
+      var b=document.createElement('button'); b.type='button'; b.className='bh-ch bh-af';
+      b.innerHTML='<span class="e">'+esc(it.ic)+'</span><span class="t">'+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'<b>'+esc(it.name)+(it.nw?'<span class="nw">NEW</span>':'')+'</b></span><span class="st">Open ›</span>';
+      b.addEventListener('click',function(){ close(); setTimeout(function(){ it.el.click(); },230); });
+      list.appendChild(b); n++;
+    });
+    if(!n){ var e=document.createElement('div'); e.className='bh-aempty'; e.textContent='No feature matches "'+q.value+'"'; list.appendChild(e); }
+  }
+  function open(e){ if(e) e.preventDefault(); all=items(); q.value=''; render();
+    document.getElementById('bhAllTitle').textContent='All features · '+all.length;
+    sh.classList.add('open'); sh.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; list.scrollTop=0; }
+  function close(){ sh.classList.remove('open'); sh.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  q.addEventListener('input',render);
+  document.querySelectorAll('[data-allfeat]').forEach(function(a){ a.addEventListener('click',open); });
+  document.getElementById('bhAllClose').addEventListener('click',close);
+  sh.addEventListener('click',function(e){ if(e.target===sh) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sh.classList.contains('open')) close(); });
 })();
 </script>
 <div class="bh-sheet" id="bhNotesSheet" role="dialog" aria-modal="true" aria-label="Free Notes" aria-hidden="true">

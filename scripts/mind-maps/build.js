@@ -13,7 +13,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const DATA = Object.assign(JSON.parse(fs.readFileSync(path.join(__dirname, 'pu2-boxes.json'), 'utf8')),
   JSON.parse(fs.readFileSync(path.join(__dirname, 'authored-boxes.json'), 'utf8')));   /* written from NCERT for chapters whose old map was hand-drawn */
-/* these replace the old hand-drawn map at the same path, so the chapter page, the PPT generator and mind-maps.html all pick them up */
+/* these replace the old hand-drawn map at the same path, so the chapter page and mind-maps.html all pick them up */
 const OUT = {'pu2-ch4': 'pu2-ch4-assets/mindmap.jpg', 'pu2-ch9': 'ch9/assets/mindmap.jpg'};
 const CH = {
   'pu2-ch1': ['Sexual Reproduction in Flowering Plants', '🌸'], 'pu2-ch2': ['Human Reproduction', '👶'],
