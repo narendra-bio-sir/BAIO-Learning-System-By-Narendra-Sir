@@ -35,7 +35,8 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
 .wr{display:grid;grid-template-columns:30px 1fr auto;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
 .wr .no{grid-row:span 2;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:800 14px 'Space Grotesk',sans-serif;color:#fff;background:linear-gradient(135deg,var(--vio),var(--vio2))}
 .wr b{font:700 14px/1.25 'Space Grotesk',sans-serif}
-.wr .n{font:800 15px 'Space Grotesk',sans-serif;color:var(--gold);text-align:right}
+.wr .n{font:800 15px 'Space Grotesk',sans-serif;color:var(--gold);text-align:right;line-height:1.1}
+.wr .n small{display:block;font:600 10px 'Inter',sans-serif;color:var(--ink);opacity:.65;letter-spacing:.02em;white-space:nowrap}
 .wr small{grid-column:2/4;font-size:11.5px;color:var(--ink-dim);line-height:1.4}
 .wr small em{font-style:normal;font-weight:700;color:var(--ink)}
 
@@ -180,7 +181,7 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
     </div>
     <h3 class="sh">Chapter weightage</h3>
     <p class="sd">Sorted by how many questions each chapter gets in a paper. Each bar shows the average for one exam. Tap a chapter for its topic-by-topic analysis and questions.</p>
-    <div class="lg"><span><i style="background:var(--cn)"></i>NEET · questions a paper</span><span><i style="background:var(--ck)"></i>KCET · questions a paper</span><span>Number on the right = total questions, all years</span></div>
+    <div class="lg"><span><i style="background:var(--cn)"></i>NEET · questions a paper</span><span><i style="background:var(--ck)"></i>KCET · questions a paper</span><span>Gold number = total questions from that chapter in all NEET + KCET papers, 2013–2026</span></div>
     <div class="wt" id="wt"></div>
     <h3 class="sh">Most asked NCERT topics</h3>
     <p class="sd">The 15 topics with the most questions across all 24 papers.</p>
@@ -255,7 +256,7 @@ function renderHome(){
   const rows = A.ch.slice().sort((a, b) => (b.nm + b.ka) - (a.nm + a.ka));
   const mq = Math.max(...A.ch.map(c => Math.max(c.na, c.ka)));
   $('#wt').innerHTML = rows.map(c => {
-    return '<a class="wr" href="#' + c.k + '"><span class="no">' + c.c + '</span><b>' + esc(c.t) + '</b><span class="n">' + c.n + '</span>'
+    return '<a class="wr" href="#' + c.k + '"><span class="no">' + c.c + '</span><b>' + esc(c.t) + '</b><span class="n" aria-label="' + c.n + ' questions in total, 2013 to 2026">' + c.n + '<small>total Qs</small></span>'
       + '<span class="wb" aria-label="NEET about ' + c.na + ' questions a paper, KCET about ' + c.ka + ' questions a paper">'
       + '<span class="x ne">NEET</span><span class="t"><i class="ne" style="width:' + (c.na / mq * 100).toFixed(1) + '%"></i></span><span class="v ne">' + c.na + ' Qs</span>'
       + '<span class="x ke">KCET</span><span class="t"><i class="ke" style="width:' + (c.ka / mq * 100).toFixed(1) + '%"></i></span><span class="v ke">' + c.ka + ' Qs</span></span>'
