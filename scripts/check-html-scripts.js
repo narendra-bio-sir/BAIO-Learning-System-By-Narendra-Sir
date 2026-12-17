@@ -23,6 +23,7 @@ const HTML_FILES = [
   'pu2-ch4.html',
   'assignment-tracker.html',
   'board-question-assignment-builder.html',
+  'board-pyq-analysis.html',
   'practical-plasmolysis.html',
   'practical-ts-stem.html',
   'app-walkthrough.html',
