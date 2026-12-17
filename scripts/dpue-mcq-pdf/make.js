@@ -2,18 +2,22 @@
 // Questions come from dpue-mcq/chNN.js (the same data as dpue-cet-mcq.html), figures from dpue-mcq/img/.
 // Each PDF has the questions, then the DPUE answer key.
 // Writes to $OUT, default ../BAIO-Media/exam-corner/dpue-cet-mcq (publish them in the BAIO-Media repo; PDFs are gitignored here).
-// Run: node scripts/dpue-mcq-pdf/make.js
+// Run: node scripts/dpue-mcq-pdf/make.js          (II PUC)
+//      CLS=pu1 node scripts/dpue-mcq-pdf/make.js  (I PUC: dpue-mcq/pu1/, writes exam-corner/dpue-cet-mcq-pu1/dpue-cet-mcq-pu1-*.pdf)
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..', '..');
-const OUT = process.env.OUT || path.join(ROOT, '..', 'BAIO-Media', 'exam-corner', 'dpue-cet-mcq');
+const PU1 = process.env.CLS === 'pu1';
+const DIR = PU1 ? 'dpue-mcq/pu1' : 'dpue-mcq', CLASS = PU1 ? 'I PUC' : 'II PUC', FP = PU1 ? 'dpue-cet-mcq-pu1' : 'dpue-cet-mcq';
+const MISSING = PU1 ? 'Chapters 5 (Morphology of Flowering Plants) and 8 (Cell: The Unit of Life) are not in the material yet.' : 'Chapter 5 (Molecular Basis of Inheritance) is not in the material yet.';
+const OUT = process.env.OUT || path.join(ROOT, '..', 'BAIO-Media', 'exam-corner', FP);
 const ctx = {window: {}};
-const files = fs.readdirSync(path.join(ROOT, 'dpue-mcq')).filter(f => /^ch\d\d\.js$/.test(f)).sort();
-files.forEach(f => vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'dpue-mcq', f), 'utf8'), ctx));
-const D = ctx.window.DPUE_MCQ, CHS = Object.keys(D).map(Number).sort((a, b) => a - b);
+const files = fs.readdirSync(path.join(ROOT, DIR)).filter(f => /^ch\d\d\.js$/.test(f)).sort();
+files.forEach(f => vm.runInNewContext(fs.readFileSync(path.join(ROOT, DIR, f), 'utf8'), ctx));
+const D = ctx.window[PU1 ? 'DPUE_MCQ1' : 'DPUE_MCQ'], CHS = Object.keys(D).map(Number).sort((a, b) => a - b);
 const b64 = (f, t) => `data:${t};base64,` + fs.readFileSync(path.join(ROOT, f)).toString('base64');
 const LOGO = b64('icon-192.png', 'image/png'), APPQR = b64('qr-code.png', 'image/png');
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const LINK = 'narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/dpue-cet-mcq.html';
+const LINK = 'narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/dpue-cet-mcq.html' + (PU1 ? '?class=pu1' : '');
 
 const css = `
 @page{size:A4}
@@ -40,7 +44,7 @@ body{font-family:'Noto Serif','DejaVu Serif',Georgia,serif;font-size:10.2pt;line
 .op{display:grid;gap:1px 18px;margin:2px 0 0}
 .op.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.op.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.op.c1{grid-template-columns:1fr}
 .op span{min-width:0}
-.fig{text-align:center;margin:3px 0 4px}.fig img{max-width:120mm;max-height:72mm}
+.fig{text-align:center;margin:3px 0 4px}.fig img{max-width:110mm;max-height:56mm}
 table{border-collapse:collapse;font-size:9.2pt;margin:3px 0}
 td,th{border:1px solid #666;padding:2px 6px;vertical-align:top;text-align:left}
 th{background:#E8F3EF}
@@ -72,7 +76,7 @@ function opts(q) {
   const cls = m <= 16 ? 'c4' : m <= 40 ? 'c2' : 'c1';
   return `<div class="op ${cls}">${q.o.map((o, i) => `<span>(${lab[i]}) ${esc(o)}</span>`).join('')}</div>`;
 }
-const qHtml = (q) => `<div class="q"><span class="n">${q.n}.</span><div class="b">${stem(q.q)}${q.img ? `<div class="fig"><img src="${b64('dpue-mcq/img/' + q.img, 'image/jpeg')}"></div>` : ''}${opts(q)}</div></div>`;
+const qHtml = (q) => `<div class="q"><span class="n">${q.n}.</span><div class="b">${stem(q.q)}${q.img ? `<div class="fig"><img src="${b64(DIR + '/img/' + q.img, 'image/jpeg')}"></div>` : ''}${opts(q)}</div></div>`;
 function keyTable(qs) {
   const rows = [];
   for (let i = 0; i < qs.length; i += 10) {
@@ -83,9 +87,9 @@ function keyTable(qs) {
 }
 const total = (c) => D[c].s.reduce((a, s) => a + s.q.length, 0);
 const brand = (tag) => `<div class="brand"><img src="${LOGO}"><div class="bt"><b>BAIO Learning System</b><small>Biology by Narendra Sir · DPUE CET MCQs · free in the BAIO app</small></div><span class="tg">${tag}</span></div>`;
-const head = (c) => `<div class="hd"><div class="t0">DPUE Karnataka · 2026-27 Biology CET material · II PUC</div><div class="t1">Chapter ${c}: ${esc(D[c].t)}</div><div class="t2">Chapter-wise MCQs · ${total(c)} questions</div></div>`;
+const head = (c) => `<div class="hd"><div class="t0">DPUE Karnataka · 2026-27 Biology CET material · ${CLASS}</div><div class="t1">Chapter ${c}: ${esc(D[c].t)}</div><div class="t2">Chapter-wise MCQs · ${total(c)} questions</div></div>`;
 const promo = `<div class="promo"><img src="${APPQR}"><div><b>Practise these MCQs in the BAIO app</b><p>Tap an answer and see right away if it is correct, track your score for every chapter and retry the ones you got wrong. Free, with notes, NEET and KCET PYQs and mock tests by Narendra Sir.<br>${LINK}</p></div></div>`;
-const src = `<p class="src">Typed from the DPUE Karnataka 2026-27 II PUC Biology CET material (chapter-wise MCQs) for practice. Answers follow the DPUE answer key. Questions the material marks as rationalised (no longer in the syllabus) are left out; numbers follow the material.</p>`;
+const src = `<p class="src">Typed from the DPUE Karnataka 2026-27 ${CLASS} Biology CET material (chapter-wise MCQs) for practice. Answers follow the DPUE answer key${PU1 ? " (a few clear key errors are corrected)" : ""}. Questions the material marks as rationalised (no longer in the syllabus) are left out; numbers follow the material.</p>`;
 function chapter(c, first) {
   const sets = D[c].s;
   const body = sets.map(s => (s.name ? `<div class="set">${esc(s.name)}</div>` : '') + s.q.map(qHtml).join('\n')).join('');
@@ -99,19 +103,19 @@ const pad = (c) => (c < 10 ? '0' : '') + c;
   const {chromium} = require('playwright');
   fs.mkdirSync(OUT, {recursive: true});
   const b = await chromium.launch();
-  const jobs = CHS.map(c => ({file: `dpue-cet-mcq-ch${pad(c)}.pdf`, html: doc(chapter(c, true)), label: `Chapter ${c}: ${D[c].t}`}));
+  const jobs = CHS.map(c => ({file: `${FP}-ch${pad(c)}.pdf`, html: doc(chapter(c, true)), label: `Chapter ${c}: ${D[c].t}`}));
   const all = CHS.reduce((a, c) => a + total(c), 0);
-  const toc = `${brand('DPUE CET · ALL CHAPTERS')}<div class="hd"><div class="t0">DPUE Karnataka · 2026-27 Biology CET material · II PUC</div><div class="t1">DPUE CET MCQs · All chapters</div><div class="t2">${all.toLocaleString('en-IN')} chapter-wise MCQs with answer keys</div></div>
+  const toc = `${brand('DPUE CET · ALL CHAPTERS')}<div class="hd"><div class="t0">DPUE Karnataka · 2026-27 Biology CET material · ${CLASS}</div><div class="t1">DPUE CET MCQs · All chapters</div><div class="t2">${all.toLocaleString('en-IN')} chapter-wise MCQs with answer keys</div></div>
 <table class="toc"><tr><th>Ch</th><th>Chapter</th><th>MCQs</th></tr>${CHS.map(c => `<tr><td>${c}</td><td>${esc(D[c].t)}</td><td>${total(c)}</td></tr>`).join('')}</table>
-<p class="src">Chapter 5 (Molecular Basis of Inheritance) is not in the material yet. Each chapter has its questions and then its answer key.</p>${src}${promo}`;
-  jobs.push({file: 'dpue-cet-mcq-all-chapters.pdf', html: doc(toc + CHS.map(c => chapter(c, false)).join('')), label: 'All chapters'});
+<p class="src">${MISSING} Each chapter has its questions and then its answer key.</p>${src}${promo}`;
+  jobs.push({file: `${FP}-all-chapters.pdf`, html: doc(toc + CHS.map(c => chapter(c, false)).join('')), label: 'All chapters'});
   for (const j of jobs) {
     const p = await b.newPage();
     await p.setContent(j.html, {waitUntil: 'load'});
     const file = path.join(OUT, j.file);
     await p.pdf({path: file, format: 'A4', printBackground: true, margin: {top: '10mm', bottom: '13mm', left: '13mm', right: '13mm'},
       displayHeaderFooter: true, headerTemplate: '<span></span>',
-      footerTemplate: `<div style="width:100%;font:8px Arial,sans-serif;color:#0B6F5E;padding:0 13mm;display:flex;justify-content:space-between"><span><b>BAIO Learning System · Narendra Sir</b> · DPUE CET MCQs · ${esc(j.label)}</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`});
+      footerTemplate: `<div style="width:100%;font:8px Arial,sans-serif;color:#0B6F5E;padding:0 13mm;display:flex;justify-content:space-between"><span><b>BAIO Learning System · Narendra Sir</b> · DPUE CET MCQs · ${CLASS} · ${esc(j.label)}</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`});
     await p.close();
     console.log('wrote', j.file, Math.round(fs.statSync(file).size / 1024) + ' KB');
   }
