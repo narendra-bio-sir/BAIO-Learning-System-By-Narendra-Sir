@@ -3896,7 +3896,7 @@ window.indexHardRefresh = indexHardRefresh;
     if(cls===1 && Date.now()<Date.parse('2026-10-30T00:00:00+05:30')) plan.innerHTML+='<br>📝 <a href="midterm-practice.html"><b>Mid-term practice paper</b></a> (Biology on 29 Oct)';
     if(cls===1 && Date.now()<Date.parse('2026-11-13T00:00:00+05:30')) plan.innerHTML+='<br>📝 <a href="kcet-mock-12nov.html"><b>KCET mock test</b></a> (60 Q · 60 min, test on 12 Nov)';
     if(cls===1) plan.innerHTML+='<br>🗓️ <a href="exam-corner.html#i-puc-timetable"><b>Your I PUC annual exam timetable</b></a> — 10 – 22 Feb 2027, Biology on Mon 22 Feb<br>🎯 <a href="pu1-board-planner.html"><b>I PUC Board Exam Planner</b></a> — blueprint, chapter guide and a mock test every Sunday';
-    if(cls===2) plan.innerHTML+='<br>🗓️ <a href="exam-corner.html#my-exam-planner"><b>Your II PUC exam planner</b></a> — a study plan to your last paper<br>🎯 <a href="exam-scorer.html"><b>Biology Exam Scorer</b></a> — sure marks across all 13 chapters';
+    if(cls===2) plan.innerHTML+='<br>🗓️ <a href="exam-corner.html#my-exam-planner"><b>Your II PUC exam planner</b></a> — a study plan to your last paper<br>🎯 <a href="pu2-board-planner.html"><b>II PUC Board Exam Planner</b></a> — blueprint, chapter guide and a mock test every Sunday<br>🎯 <a href="exam-scorer.html"><b>Biology Exam Scorer</b></a> — sure marks across all 13 chapters';
     plan.querySelectorAll('.hz-cls [data-c]').forEach(function(b){ b.onclick=function(){ if(+b.dataset.c!==cls) setCls(+b.dataset.c); }; });
   }
   document.getElementById('hzCdShare').onclick=function(){ if(window.baioCountdownShare) baioCountdownShare(window.__hzCd||{cls:cls}); };
@@ -4631,18 +4631,20 @@ window.indexHardRefresh = indexHardRefresh;
   var sh=document.getElementById('bhMockSheet'), list=document.getElementById('bhMockList'), title=document.getElementById('bhMockTitle');
   var P='exam-corner/pu-board-2026-27/', V='?v=20261126';
   var owner=false; try{ owner=localStorage.getItem('baio_analytics_unlock')==='true'; }catch(e){}
+  /* NEW tag: n:1 always; n:'YYYY-MM-DD' until that exam/test day, then it goes away by itself */
+  function isNew(n){ if(!n) return false; if(n===1) return true; var d=new Date(), t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); return t<=n; }
   var MOCK={
     '1':{t:'I PUC Biology', groups:[
       ['🎓 Main annual exam',[
-        {e:'🎯',s:'Planner · weekly mock tests',b:'I PUC Board Exam Planner (blueprint-wise)',h:'pu1-board-planner.html',n:1},
+        {e:'🎯',s:'Planner · weekly mock tests',b:'I PUC Board Exam Planner (blueprint-wise)',h:'pu1-board-planner.html',n:'2027-02-22'},
         {e:'📅',s:'Timetable',b:'I PUC annual exam timetable',h:'exam-corner.html#i-puc-timetable'},
         {e:'📐',s:'Blueprint & model paper · 70 marks',b:'Annual exam blueprint and model question paper',h:P+'biology-i-puc-annual-blueprint-mqp.pdf'},
         {e:'📘',s:'Official · DSE (PU) 2026-27',b:'Official I PUC Biology Blue Print',h:P+'biology-i-puc-blueprint.pdf'},
         {e:'📝',s:'Practice paper · 70 marks',b:'Full practice paper (mid-term pattern)',h:'midterm-practice.html'}
       ]],
       ['🆕 New tests',[
-        {e:'🧪',s:'Mock test · 30 marks',b:'Biomolecules + Breathing and Exchange of Gases',h:'biomolecules-breathing-mock-practice.html',n:1},
-        {e:'🗓️',s:'Monthly test · 20 marks · 60 min',b:'Biomolecules + Breathing: paper, blueprint and key',h:'exam-corner.html#monthly-test-bio-breathing',from:'2026-11-30T12:00:00+05:30',n:1},
+        {e:'🧪',s:'Mock test · 30 marks',b:'Biomolecules + Breathing and Exchange of Gases',h:'biomolecules-breathing-mock-practice.html',n:'2026-11-30'},
+        {e:'🗓️',s:'Monthly test · 20 marks · 60 min',b:'Biomolecules + Breathing: paper, blueprint and key',h:'exam-corner.html#monthly-test-bio-breathing',from:'2026-11-30T12:00:00+05:30',n:'2026-11-30'},
         {e:'🔬',s:'Mock test · 40 marks',b:'Cell + Cell Cycle (slip test practice)',h:'cell-mock-practice.html'},
         {e:'⏱️',s:'KCET mock · 60 Q in 60 min',b:'KCET mock test (12 Nov)',h:'kcet-mock-12nov.html'},
         {e:'📚',s:'Unit tests · LBA 2026-27',b:'Unit test prep: practice papers and notes',h:'biology-unittest1-prep.html'}
@@ -4650,14 +4652,15 @@ window.indexHardRefresh = indexHardRefresh;
     ]},
     '2':{t:'II PUC Biology', groups:[
       ['🎓 Main annual exam',[
-        {e:'🗓️',s:'Planner · study plan to exam day',b:'II PUC Board Exam Planner (your subjects)',h:'exam-corner.html#my-exam-planner',n:1},
+        {e:'🎯',s:'Planner · weekly mock tests',b:'II PUC Board Exam Planner (blueprint-wise)',h:'pu2-board-planner.html',n:'2027-03-15'},
+        {e:'🗓️',s:'Planner · study plan to exam day',b:'Study plan and weekly timetable (your subjects)',h:'exam-corner.html#my-exam-planner',n:'2027-02-26'},
         {e:'📅',s:'Timetable',b:'II PUC annual exam timetable',h:'exam-corner.html#ii-puc-timetable'},
         {e:'🎯',s:'All 13 chapters',b:'Exam Scorer: score sure marks in Biology',h:'exam-scorer.html'},
         {e:'📄',s:'KSEAB · 70 marks · 3 hours',b:'Model Question Papers 1–5',h:'ncert-library.html#bio-exam-papers'},
         {e:'📘',s:'Official · KSEAB 2026-27',b:'Official II PUC Biology Blue Print',h:P+'biology-ii-puc-blueprint.pdf'}
       ]],
       ['🆕 New tests',[
-        {e:'📐',s:'Part Test · 20 marks · blueprint',b:'Human Health + Microbes + Biotechnology',h:P+'biology-ii-puc-part-test-health-microbes-biotech-20m-blueprint.pdf'+V,n:1},
+        {e:'📐',s:'Part Test · 20 marks · blueprint',b:'Human Health + Microbes + Biotechnology',h:P+'biology-ii-puc-part-test-health-microbes-biotech-20m-blueprint.pdf'+V,n:'2026-11-26'},
         {e:'🔒',s:'Part Test · question paper and key',b:'Part Test paper (only you)',h:P+'biology-ii-puc-part-test-health-microbes-biotech-20m.pdf'+V,ownerOnly:1},
         {e:'📚',s:'Unit tests · LBA 2026-27',b:'Unit test prep and Unit Test 1 model paper',h:'biology-ii-puc-prep.html'},
         {e:'⚡',s:'SMART & CHAMPIONS',b:'Rapid revision: slides, handouts, test blueprints',h:'rapid-revision.html'}
@@ -4680,7 +4683,7 @@ window.indexHardRefresh = indexHardRefresh;
         if(!locked){ a.href=it.h; if(/\.pdf(\?|$)/.test(it.h)){ a.target='_blank'; a.rel='noopener'; } } else a.setAttribute('aria-disabled','true');
         var st=locked?'🔒':(!out?'🔒 Only you':(/\.pdf(\?|$)/.test(it.h)?'PDF ›':'Open ›'));
         var sub=locked?('Opens '+relLabel(it.from)):it.s;
-        a.innerHTML='<span class="e">'+esc(it.e)+'</span><span class="t"><small>'+esc(sub)+'</small><b>'+esc(it.b)+(it.n&&!locked?'<span class="nw">NEW</span>':'')+'</b></span><span class="st">'+esc(st)+'</span>';
+        a.innerHTML='<span class="e">'+esc(it.e)+'</span><span class="t"><small>'+esc(sub)+'</small><b>'+esc(it.b)+(isNew(it.n)&&!locked?'<span class="nw">NEW</span>':'')+'</b></span><span class="st">'+esc(st)+'</span>';
         list.appendChild(a);
       });
     });
