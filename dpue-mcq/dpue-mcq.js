@@ -35,7 +35,7 @@
     '.dq-card{background:var(--dq-p);border:1.5px solid var(--dq-line);border-radius:16px;padding:13px 13px 12px}' +
     '.dq-qn{display:flex;justify-content:space-between;gap:8px;font:700 12px Inter,sans-serif;color:var(--dq-dim);margin:0 0 6px;text-transform:uppercase;letter-spacing:.03em}' +
     '.dq-stem p{margin:0 0 6px;font-size:15px;line-height:1.5}.dq-stem p:first-child{font-weight:600}' +
-    '.dq-tb{width:100%;border-collapse:collapse;margin:4px 0 8px;font-size:13.5px;line-height:1.35}.dq-tb td{border:1px solid var(--dq-line);padding:5px 7px;vertical-align:top}.dq-tb tr:first-child td{background:var(--dq-p2);font-weight:600}' +
+    '.dq-tb{width:100%;border-collapse:collapse;margin:4px 0 8px;font-size:13.5px;line-height:1.35}.dq-tb td{border:1px solid var(--dq-line);padding:5px 7px;vertical-align:top}.dq-tb tr.dq-th td{background:var(--dq-p2);font-weight:600}' +
     '.dq-tw{overflow-x:auto}' +
     '.dq-fig{margin:6px 0 10px;background:#fff;border-radius:12px;padding:6px;text-align:center;border:1px solid var(--dq-line)}.dq-fig img{max-width:100%;height:auto;display:inline-block}' +
     '.dq-ch,.dq-o{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center}' +
@@ -80,11 +80,15 @@
     for (k in st) if (k.indexOf(pre) === 0) { var m = st[k]; for (var n in m) { a++; if (m[n] && m[n][1]) ok++; } }
     return {a: a, ok: ok};
   }
+  function isHead(r){
+    return r.every(function(c){ c = String(c).trim(); return c.length <= 30 && /^[A-Za-z][A-Za-z ()\-\u2013]*$/.test(c) && !/^(\(?[ivx]+\)|\(?[a-zA-Z][.)])\s/.test(c); });
+  }
   function stemHtml(blocks){
     var h = '', rows = [];
     function flush(){
       if (!rows.length) return;
-      h += '<div class="dq-tw"><table class="dq-tb">' + rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+      var hd = isHead(rows[0]);
+      h += '<div class="dq-tw"><table class="dq-tb">' + rows.map(function(r, i){ return '<tr' + (i === 0 && hd ? ' class="dq-th"' : '') + '>' + r.map(function(c){ return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
       rows = [];
     }
     blocks.forEach(function(b){ if (Array.isArray(b)) rows.push(b); else { flush(); h += '<p>' + esc(b) + '</p>'; } });
