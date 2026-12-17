@@ -2,11 +2,16 @@
 // the full question paper in the board layout, then an answer key with key points, colour NCERT figures
 // and the chapter-wise marks against the 2026-27 blueprint.
 // Questions come from board-pyq/board-pyq-pu2.js (the same data as board-pyq-analysis.html); figures from board-pyq/fig/.
-// Writes exam-corner/pu-board-2026-27/biology-ii-puc-board-paper-<year>.pdf (gitignored here; publish them in the BAIO-Media repo).
+// Writes two PDFs per year:
+//   exam-corner/pu-board-2026-27/biology-ii-puc-board-paper-<year>.pdf : the question paper, free (gitignored here; publish it in the BAIO-Media repo)
+//   <PAID_OUT>/biology-ii-puc-board-paper-<year>-solutions.pdf : the solutions, sold for ₹50 (board-pyq-solutions.html).
+//     PAID_OUT defaults to ../baio-paid/board-pyq, outside this repo. NEVER commit these or put them on the public site:
+//     upload them to Narendra Sir's private Drive e-book folder (store/owner-books.js) and send them on WhatsApp after payment.
 // Run: node scripts/board-pyq/make-papers.js
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'exam-corner', 'pu-board-2026-27');
+const PAID = process.env.PAID_OUT || path.join(ROOT, '..', 'baio-paid', 'board-pyq');
 const ctx = {window: {}};
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'board-pyq', 'board-pyq-pu2.js'), 'utf8'), ctx);
 const D = ctx.window.BPYQ;
@@ -202,7 +207,8 @@ ${gV.map(line).join('\n')}${D2}
 ${gVI.map(line).join('\n')}
 ${partE}
 <div class="end">✦ ✦ ✦</div>
-<div class="src">Typed from the KSEAB II PUC Biology (36) question paper, ${esc(Y.t)} (English version), for practice. Figures in Q${y === 2026 ? '43 and Q44' : 's'} are the NCERT figures used in the paper.</div>`.replace("Figures in Qs are the NCERT figures used in the paper.", y === 2025 ? 'The diagrams in Q7 and Q43 are redrawn.' : '');
+<div class="src">Typed from the KSEAB II PUC Biology (36) question paper, ${esc(Y.t)} (English version), for practice. Figures in Q${y === 2026 ? '43 and Q44' : 's'} are the NCERT figures used in the paper.</div>
+<div class="promo"><img src="${APPQR}"><div><b>Solutions for this paper · ₹50</b><p>Key points for all ${Y.n} questions with colour NCERT diagrams, the chapter and topic of every question, and the chapter-wise marks against the 2026-27 blueprint. Pay by UPI in the BAIO app (Board PYQs Analysis → Question papers) and get the PDF on WhatsApp.<br>YouTube @biogurunarendrasir · Instagram @new_gen_bioguru · Telegram BAIO_Learning_System</p></div></div>`.replace("Figures in Qs are the NCERT figures used in the paper.", y === 2025 ? 'The diagrams in Q7 and Q43 are redrawn.' : '');
 
   /* ---------- answer key ---------- */
   const tag = (q) => `<span class="tg">${q.c ? 'Ch ' + q.c : 'Old syllabus'} · ${esc(q.tp)}</span>`;
@@ -212,12 +218,12 @@ ${partE}
   for (let i = 0; i < one.length; i += 2) akRows.push(`<tr>${[one[i], one[i + 1]].filter(Boolean).map(q => `<td style="width:7%;text-align:center"><b>${num(q)}</b></td><td style="width:43%">${esc(q.a)} ${tag(q)}${D.qf[y + '-' + q.no] ? ' <i>(see figure below)</i>' : ''}</td>`).join('')}</tr>`);
   const longQ = (list) => list.map(q => {
     if (q.no === '41a') return [q41a, q41b].map((p, i) => `<div class="ka"><div class="kh"><span class="qq">${num(q)}${i ? ' b' : ' a'}) ${esc(p.t)}</span>${tag(p)}<p>${esc(p.a)}</p></div>${figOf(p)}</div>`).join('');
-    return `<div class="ka"><div class="kh"><span class="qq">${num(q)}. ${esc(q.t.length > 170 ? q.t.slice(0, 165).replace(/\s\S*$/, '') + ' …' : q.t)}</span>${tag(q)}<p>${esc(q.a)}</p></div>${figOf(q)}</div>`;
+    return `<div class="ka"><div class="kh"><span class="qq">${num(q)}. ${esc(q.t)}</span>${tag(q)}<p>${esc(q.a)}</p></div>${figOf(q)}</div>`;
   }).join('\n');
   const mk = {}; Q.forEach(q => { mk[q.c] = (mk[q.c] || 0) + q.m; });
   const cw = D.ch.filter(c => c[0] || mk[0]).map(c => `<tr><td>${c[0] || '–'}</td><td>${esc(c[1])}</td><td><b>${mk[c[0]] || 0}</b></td><td>${c[0] ? c[3] : '–'}</td></tr>`).join('');
   const total = Object.values(mk).reduce((a, b) => a + b, 0);
-  const key = `<div class="key">${head('Answer Key with NCERT diagrams')}
+  const key = `${brand('SOLUTIONS · ' + y).replace('Board PYQs Analysis · free in the BAIO app', 'Board PYQ solutions · for your own study, please do not forward')}<div class="hd"><div class="t0">Karnataka School Examination and Assessment Board · II PUC ${esc(Y.s)} · ${esc(Y.t)}</div><div class="t1">BIOLOGY (36)</div><div class="t2">Solutions with NCERT diagrams</div></div>
 <p class="note">Short key points for every question. In the exam, write complete sentences and draw neat, labelled diagrams. Each answer shows its NCERT chapter and topic. Diagrams are from the NCERT Class XII Biology textbook.</p>
 <h2>Part A · I and II: 1 mark each</h2>
 <table class="ak">${akRows.join('')}</table>
@@ -230,25 +236,26 @@ ${PART_E[y] ? `<h2>Part E (visually challenged students)</h2>${PART_E[y].map(e =
 <h2>Chapter-wise marks in this paper</h2>
 <table class="cw"><tr><th>Ch</th><th>Chapter</th><th>Marks in ${y} paper (with choice)</th><th>2026-27 blueprint</th></tr>${cw}<tr><th></th><th style="text-align:left">Total</th><th>${total}</th><th>105</th></tr></table>
 <p class="note">${y === 2026 ? 'The 2026 paper matched the 2026-27 blueprint in every chapter.' : y === 2025 ? 'In 2025, 7 marks came from plant breeding and tissue culture, which is not in the 2026-27 blueprint.' : 'In 2024 the paper had 8 questions (answer 5) in Parts B, C and D-V, so it carries 115 marks with choice.'}</p>
-<div class="promo"><img src="${APPQR}"><div><b>Practise every board question in the BAIO app</b><p>Chapter-wise board PYQs, repeated topics, NCERT diagrams, notes and mock tests by Narendra Sir.<br>narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir<br>YouTube @biogurunarendrasir · Instagram @new_gen_bioguru · Telegram BAIO_Learning_System</p></div></div></div>`;
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="wm"><span>BAIO · NARENDRA SIR</span></div>${paper}${key}</body></html>`;
+<div class="promo"><img src="${APPQR}"><div><b>Practise every board question in the BAIO app</b><p>Chapter-wise board PYQs, repeated topics, NCERT diagrams, notes and mock tests by Narendra Sir.<br>narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir<br>YouTube @biogurunarendrasir · Instagram @new_gen_bioguru · Telegram BAIO_Learning_System</p></div></div>`;
+  const doc = (body) => `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="wm"><span>BAIO · NARENDRA SIR</span></div>${body}</body></html>`;
+  return {paper: doc(paper), key: doc(key)};
 }
 
 (async () => {
   const {chromium} = require('playwright');
-  fs.mkdirSync(OUT, {recursive: true});
+  fs.mkdirSync(OUT, {recursive: true}); fs.mkdirSync(PAID, {recursive: true});
   const b = await chromium.launch();
-  for (const y of [2024, 2025, 2026]) {
+  for (const y of [2024, 2025, 2026]) for (const kind of ['paper', 'key']) {
     const p = await b.newPage();
-    const html = build(y);
-    if (process.env.HTML_OUT) fs.writeFileSync(path.join(process.env.HTML_OUT, 'paper-' + y + '.html'), html);
+    const html = build(y)[kind];
+    if (process.env.HTML_OUT) fs.writeFileSync(path.join(process.env.HTML_OUT, kind + '-' + y + '.html'), html);
     await p.setContent(html, {waitUntil: 'load'});
-    const file = path.join(OUT, `biology-ii-puc-board-paper-${y}.pdf`);
+    const file = kind === 'paper' ? path.join(OUT, `biology-ii-puc-board-paper-${y}.pdf`) : path.join(PAID, `biology-ii-puc-board-paper-${y}-solutions.pdf`);
     await p.pdf({path: file, format: 'A4', printBackground: true, margin: {top: '10mm', bottom: '13mm', left: '14mm', right: '14mm'},
       displayHeaderFooter: true, headerTemplate: '<span></span>',
-      footerTemplate: `<div style="width:100%;font:8px Arial,sans-serif;color:#0B6F5E;padding:0 14mm;display:flex;justify-content:space-between"><span><b>BAIO Learning System · Narendra Sir</b> · II PUC Biology board paper ${D.years[y].t}</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`});
+      footerTemplate: `<div style="width:100%;font:8px Arial,sans-serif;color:#0B6F5E;padding:0 14mm;display:flex;justify-content:space-between"><span><b>BAIO Learning System · Narendra Sir</b> · II PUC Biology board paper ${D.years[y].t}${kind === 'key' ? ' · Solutions' : ''}</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`});
     await p.close();
-    console.log('wrote', path.relative(ROOT, file), Math.round(fs.statSync(file).size / 1024) + ' KB');
+    console.log('wrote', file, Math.round(fs.statSync(file).size / 1024) + ' KB');
   }
   await b.close();
 })();

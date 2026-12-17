@@ -68,6 +68,7 @@ body{font-family:Inter,system-ui,sans-serif}
 .pp .ac{display:flex;gap:6px;flex-wrap:wrap}
 .pp .ac a,.pp .ac button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;font:700 13px Inter,sans-serif;cursor:pointer;text-decoration:none}
 .pp .ac button{background:var(--teal);border-color:var(--teal);color:#fff}
+.pp .ac a.sol{background:#FFD23F;border-color:#E8B800;color:#3A2600}
 [data-theme="dark"] .pp .ac button{color:#06281C}
 .br.y2024 i{background:var(--y24)}.br.y2025 i{background:var(--y25)}.br.y2026 i{background:var(--y26)}
 .br.dim{opacity:.32}
@@ -153,7 +154,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13px}
   </nav>
   <section class="blk" id="papers">
     <h2 class="hd2">📄 Board question papers (PDF)</h2>
-    <p class="s">Each paper as printed in the board exam, typed in the BAIO format, with an answer key, colour NCERT diagrams and the chapter-wise marks at the end. Read it here or download it to practise on paper.</p>
+    <p class="s">Each paper as printed in the board exam, typed in the BAIO format. Free to read here or download and practise on paper. Then check yourself with the <b>solutions</b> (₹50 a paper): every answer with colour NCERT diagrams and chapter-wise marks.</p>
     <div class="pp" id="ppl"></div>
   </section>
   <section class="blk" id="find"><h2 class="hd2">💡 Key findings for the 2027 board exam</h2><div class="fnd" id="fnd"></div></section>
@@ -351,17 +352,17 @@ table.pt{width:100%;border-collapse:collapse;font-size:13px}
   (function(){
     var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     var base = (local ? '' : 'https://narendra-bio-sir.github.io/BAIO-Media/') + 'exam-corner/pu-board-2026-27/';
-    var info = { 2024:'47 questions · 4 parts · 9 pages', 2025:'44 questions · 5 parts · 11 pages', 2026:'44 questions · 5 parts · 11 pages' };
+    var info = { 2024:'47 questions · 4 parts · 3 pages', 2025:'44 questions · 5 parts · 4 pages', 2026:'44 questions · 5 parts · 5 pages' };
     $('ppl').innerHTML = YRS.slice().reverse().map(function(y){
       var f = 'biology-ii-puc-board-paper-' + y + '.pdf';
-      return '<div><span class="yr y' + y + '">' + y + '</span><span class="tx"><b>II PUC Biology · March ' + y + '</b><small>' + info[y] + ' · with answer key</small></span>' +
-        '<span class="ac"><button type="button" data-pdf="' + y + '">👁 View</button><a href="' + base + f + '" download="BAIO-' + f + '" target="_blank" rel="noopener">⬇ Download</a></span></div>';
+      return '<div><span class="yr y' + y + '">' + y + '</span><span class="tx"><b>II PUC Biology · March ' + y + '</b><small>' + info[y] + ' · free</small></span>' +
+        '<span class="ac"><button type="button" data-pdf="' + y + '">👁 View</button><a href="' + base + f + '" download="BAIO-' + f + '" target="_blank" rel="noopener">⬇ Download</a><a class="sol" href="board-pyq-solutions.html?y=' + y + '">🔑 Solutions · ₹50</a></span></div>';
     }).join('');
     function reader(){ return window.baioPdfReader ? Promise.resolve() : new Promise(function(res, rej){ var s = document.createElement('script'); s.src = 'notes/free/reader.js?v=1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
     $('ppl').addEventListener('click', function(e){
       var b = e.target.closest('[data-pdf]'); if(!b) return;
       var y = b.getAttribute('data-pdf'), f = 'biology-ii-puc-board-paper-' + y + '.pdf';
-      reader().then(function(){ window.baioPdfReader({ url: base + f, title: 'Board paper · March ' + y, sub: 'II PUC Biology · with answer key', fname: 'BAIO-' + f }); })
+      reader().then(function(){ window.baioPdfReader({ url: base + f, title: 'Board paper · March ' + y, sub: 'II PUC Biology · solutions ₹50 in the app', fname: 'BAIO-' + f }); })
         .catch(function(){ window.open(base + f, '_blank', 'noopener'); });
     });
   })();
