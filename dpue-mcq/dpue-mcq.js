@@ -1,6 +1,7 @@
-/* DPUE CET MCQs widget: chapter-wise MCQs from the DPUE 2026-27 II PUC Biology CET material.
-   Used by dpue-cet-mcq.html and by the "DPUE CET MCQs" tab of each II PUC chapter page.
-   Data: dpue-mcq/chNN.js sets window.DPUE_MCQ[N] = {ch, t, s:[{name, q:[{n, q:[blocks], o:[4], a, c?, u?, img?, wh?}]}]}
+/* DPUE CET MCQs widget: chapter-wise MCQs from the DPUE 2026-27 I PUC and II PUC Biology CET material.
+   Used by dpue-cet-mcq.html and by the "DPUE CET MCQs" tab of each chapter page.
+   Data: II PUC dpue-mcq/chNN.js sets window.DPUE_MCQ[N]; I PUC dpue-mcq/pu1/chNN.js sets window.DPUE_MCQ1[N].
+   Each is {ch, t, s:[{name, q:[{n, q:[blocks], o:[4], a, c?, u?, img?, wh?}]}]}
    A block is a paragraph string or an array of table cells. o[i] is a string, or an array of cells when c (column names) is set. */
 (function(){
   'use strict';
@@ -22,6 +23,31 @@
     [12, 'Ecosystem', '🌳', 81],
     [13, 'Biodiversity and Conservation', '🐅', 100]
   ];
+  var INDEX1 = [
+    [1, 'The Living World', '🌍', 75],
+    [2, 'Biological Classification', '🍄', 91],
+    [3, 'Plant Kingdom', '🌿', 112],
+    [4, 'Animal Kingdom', '🐠', 114],
+    [6, 'Anatomy of Flowering Plants', '🌱', 108],
+    [7, 'Structural Organisation in Animals', '🐸', 54],
+    [9, 'Biomolecules', '🧪', 64],
+    [10, 'Cell Cycle and Cell Division', '🔬', 95],
+    [11, 'Photosynthesis in Higher Plants', '☀️', 145],
+    [12, 'Respiration in Plants', '🍃', 124],
+    [13, 'Plant Growth and Development', '🌻', 111],
+    [14, 'Breathing and Exchange of Gases', '🫁', 106],
+    [15, 'Body Fluids and Circulation', '🫀', 137],
+    [16, 'Excretory Products and their Elimination', '💧', 116],
+    [17, 'Locomotion and Movement', '💪', 120],
+    [18, 'Neural Control and Coordination', '🧠', 91],
+    [19, 'Chemical Coordination and Integration', '⚗️', 115]
+  ];
+  /* Class sets: II PUC keeps its original storage keys ("ch-set"); I PUC keys start with "pu1:". */
+  var SETS = {
+    pu2: {dir: '', glob: 'DPUE_MCQ', index: INDEX, pre: '', label: 'II PUC'},
+    pu1: {dir: 'pu1/', glob: 'DPUE_MCQ1', index: INDEX1, pre: 'pu1:', label: 'I PUC'}
+  };
+  function set(c){ return SETS[c] || SETS.pu2; }
   var CSS = '' +
     '.dq{--dq-ink:var(--text,var(--ink,#14231c));--dq-dim:var(--text-dim,var(--ink-dim,var(--dim,#5b6b63)));--dq-line:var(--border,var(--line,#d9e2dc));--dq-p:var(--panel,#fff);--dq-p2:var(--panel-2,var(--panel2,#f2f6f3));--dq-acc:var(--teal,#0f8a63);--dq-ok:#14894f;--dq-no:#c4314b;--dq-okbg:#e3f6ea;--dq-nobg:#fde7eb;color:var(--dq-ink);font-family:Inter,system-ui,sans-serif}' +
     '[data-theme="dark"] .dq,html:not([data-theme="light"]) .dq.dq-dk{--dq-ok:#45d38a;--dq-no:#ff8a9a;--dq-okbg:rgba(69,211,138,.14);--dq-nobg:rgba(255,138,154,.14)}' +
@@ -64,19 +90,20 @@
   function load(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
   function save(st){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   var pending = {};
-  function getData(ch, cb){
-    var D = window.DPUE_MCQ || {};
+  function getData(ch, cb, S){
+    S = S || SETS.pu2;
+    var D = window[S.glob] || {}, pk = S.pre + ch;
     if (D[ch]) return cb(D[ch]);
-    if (pending[ch]) { pending[ch].push(cb); return; }
-    pending[ch] = [cb];
+    if (pending[pk]) { pending[pk].push(cb); return; }
+    pending[pk] = [cb];
     var s = document.createElement('script');
-    s.src = BASE + 'ch' + (ch < 10 ? '0' : '') + ch + '.js?v=' + VER;
-    s.onload = function(){ var l = pending[ch]; delete pending[ch]; l.forEach(function(f){ f((window.DPUE_MCQ || {})[ch] || null); }); };
-    s.onerror = function(){ var l = pending[ch]; delete pending[ch]; l.forEach(function(f){ f(null); }); };
+    s.src = BASE + S.dir + 'ch' + (ch < 10 ? '0' : '') + ch + '.js?v=' + VER;
+    s.onload = function(){ var l = pending[pk]; delete pending[pk]; l.forEach(function(f){ f((window[S.glob] || {})[ch] || null); }); };
+    s.onerror = function(){ var l = pending[pk]; delete pending[pk]; l.forEach(function(f){ f(null); }); };
     document.head.appendChild(s);
   }
-  function chapterStats(ch){
-    var st = load(), a = 0, ok = 0, k, pre = ch + '-';
+  function chapterStats(ch, cls){
+    var st = load(), a = 0, ok = 0, k, pre = set(cls).pre + ch + '-';
     for (k in st) if (k.indexOf(pre) === 0) { var m = st[k]; for (var n in m) { a++; if (m[n] && m[n][1]) ok++; } }
     return {a: a, ok: ok};
   }
@@ -102,14 +129,14 @@
   function mount(el, opt){
     addCss();
     opt = opt || {};
-    var ch = +opt.ch, info = INDEX.filter(function(r){ return r[0] === ch; })[0];
+    var S = set(opt.cls), ch = +opt.ch, info = S.index.filter(function(r){ return r[0] === ch; })[0];
     el.classList.add('dq');
-    if (!info) { el.innerHTML = '<div class="dq-msg">This chapter is not in the DPUE CET material yet.</div>'; return; }
+    if (!info) { el.innerHTML = '<div class="dq-msg">This chapter is not in the DPUE ' + S.label + ' CET material.</div>'; return; }
     el.innerHTML = '<div class="dq-msg">Loading ' + info[3] + ' MCQs…</div>';
     getData(ch, function(D){
       if (!D) { el.innerHTML = '<div class="dq-msg">Could not load the questions. Check your connection and open this tab again.</div>'; return; }
       var sec = 0, pos = 0, filter = null;
-      function sk(){ return ch + '-' + sec; }
+      function sk(){ return S.pre + ch + '-' + sec; }
       function list(){ var qs = D.s[sec].q; return filter ? qs.filter(function(q){ return filter[q.n]; }) : qs; }
       function render(){
         var st = load(), my = st[sk()] || {}, qs = D.s[sec].q, L = list();
@@ -117,8 +144,8 @@
         var att = 0, ok = 0; qs.forEach(function(q){ if (my[q.n]) { att++; if (my[q.n][1]) ok++; } });
         var wrong = att - ok;
         var h = '';
-        if (!opt.hideHead) h += '<div class="dq-hd"><i>' + info[2] + '</i><div><b>DPUE CET MCQs · Chapter ' + ch + '</b><small>' + esc(D.t) + ' · ' + info[3] + ' questions</small></div></div>' +
-          '<p class="dq-note">Chapter-wise MCQs from the DPUE 2026-27 II PUC Biology CET material, typed for practice. Tap an option to check it against the DPUE answer key. Your answers stay on this phone.</p>';
+        if (!opt.hideHead) h += '<div class="dq-hd"><i>' + info[2] + '</i><div><b>DPUE CET MCQs · ' + S.label + ' Chapter ' + ch + '</b><small>' + esc(D.t) + ' · ' + info[3] + ' questions</small></div></div>' +
+          '<p class="dq-note">Chapter-wise MCQs from the DPUE 2026-27 ' + S.label + ' Biology CET material, typed for practice. Tap an option to check it against the DPUE answer key. Your answers stay on this phone.</p>';
         if (D.s.length > 1) h += '<div class="dq-seg" role="group" aria-label="Question set">' + D.s.map(function(s, i){ return '<button type="button" data-sec="' + i + '" class="' + (i === sec ? 'on' : '') + '">' + esc(s.name) + ' · ' + s.q.length + '</button>'; }).join('') + '</div>';
         h += '<div class="dq-stat"><div><b>' + att + '/' + qs.length + '</b><span>Attempted</span></div><div><b>' + ok + '</b><span>Correct</span></div><div><b>' + (att ? Math.round(ok * 100 / att) : 0) + '%</b><span>Score</span></div></div>';
         h += '<div class="dq-acts">' + (filter ? '<button type="button" class="dq-btn pri" data-act="all">Show all questions</button>' : '<button type="button" class="dq-btn" data-act="wrong"' + (wrong ? '' : ' disabled') + '>Retry wrong (' + wrong + ')</button>') +
@@ -127,7 +154,7 @@
         var q = L[pos], mine = my[q.n], up = q.u, lab = up ? 'ABCD' : 'abcd';
         h += '<div class="dq-card"><div class="dq-qn"><span>Question ' + q.n + (filter ? ' · retry ' + (pos + 1) + ' of ' + L.length : ' of ' + qs.length) + '</span><span>' + (mine ? (mine[1] ? 'Correct' : 'Wrong') : '') + '</span></div>';
         h += '<div class="dq-stem">' + stemHtml(q.q) + '</div>';
-        if (q.img) h += '<div class="dq-fig"><img src="' + BASE + 'img/' + q.img + '?v=' + VER + '" alt="Figure for question ' + q.n + '" loading="lazy"' + (q.wh ? ' width="' + q.wh[0] + '" height="' + q.wh[1] + '"' : '') + '></div>';
+        if (q.img) h += '<div class="dq-fig"><img src="' + BASE + S.dir + 'img/' + q.img + '?v=' + VER + '" alt="Figure for question ' + q.n + '" loading="lazy"' + (q.wh ? ' width="' + q.wh[0] + '" height="' + q.wh[1] + '"' : '') + '></div>';
         var stack = q.c && q.c.length >= 3 && q.o.some(function(o){ return Array.isArray(o) && o.some(function(c){ return String(c).length > 13; }); });
         if (q.c && !stack) h += '<div class="dq-ch" aria-hidden="true"><span></span>' + cellsHtml(q.c) + '</div>';
         h += '<div class="dq-os">' + q.o.map(function(o, i){
@@ -152,7 +179,7 @@
         if (b.hasAttribute('data-o')) {
           var q = list()[pos], i = +b.getAttribute('data-o');
           st[k] = st[k] || {}; st[k][q.n] = [i, i === q.a ? 1 : 0]; save(st); render();
-          if (opt.onChange) opt.onChange(ch);
+          if (opt.onChange) opt.onChange(ch, opt.cls);
           return;
         }
         if (b.hasAttribute('data-sec')) { sec = +b.getAttribute('data-sec'); pos = 0; filter = null; render(); return; }
@@ -165,22 +192,22 @@
           var my = st[k] || {}; filter = {};
           for (var n in my) if (!my[n][1]) { filter[n] = 1; delete my[n]; }
           st[k] = my; save(st); pos = 0; render(); top();
-          if (opt.onChange) opt.onChange(ch);
+          if (opt.onChange) opt.onChange(ch, opt.cls);
         } else if (a === 'reset') {
           if (!confirm('Clear your answers for this set and start again?')) return;
           delete st[k]; save(st); filter = null; pos = 0; render();
-          if (opt.onChange) opt.onChange(ch);
+          if (opt.onChange) opt.onChange(ch, opt.cls);
         }
       };
       render();
-    });
+    }, S);
   }
   /* Chapter pages: <div id="dpueMount" data-ch="N"></div> inside the panel, opened by the tab with data-tab="dpue". */
   function autoTab(){
     var host = document.getElementById('dpueMount'); if (!host) return;
     var done = false;
     host.classList.add('dq-dk');
-    function go(){ if (done) return; done = true; mount(host, {ch: +host.getAttribute('data-ch')}); }
+    function go(){ if (done) return; done = true; mount(host, {ch: +host.getAttribute('data-ch'), cls: host.getAttribute('data-cls') || 'pu2'}); }
     var tab = document.querySelector('.tab-btn[data-tab="dpue"]');
     if (tab) tab.addEventListener('click', go);
     var panel = document.getElementById('panel-dpue');
@@ -190,6 +217,6 @@
     }
     if ((location.hash || '') === '#dpue' && tab) setTimeout(function(){ var ci = document.querySelector('#catDdMenu [data-cluster="test"]'); if (window.applyCategory) window.applyCategory('test'); else if (ci) ci.click(); tab.click(); var p = document.getElementById('panel-dpue'); if (p) p.scrollIntoView({block: 'start'}); }, 400);
   }
-  window.DPUEMCQ = {mount: mount, index: INDEX, stats: chapterStats};
+  window.DPUEMCQ = {mount: mount, index: INDEX, index1: INDEX1, sets: SETS, stats: chapterStats};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoTab); else autoTab();
 })();

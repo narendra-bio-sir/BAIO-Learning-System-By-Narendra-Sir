@@ -1364,6 +1364,7 @@ const TABS = [
   {id:'mcq', label:'MCQ Quiz'},
   {id:'neet', label:'NEET Practice'},
   {id:'kcet', label:'KCET Practice'},
+  {id:'dpue', label:'DPUE CET MCQs'},
   {id:'writeit', label:'Answer Practice'},
   {id:'revision', label:'Revision'},
   {id:'mindmap', label:'Mind Map'},
@@ -1390,7 +1391,7 @@ function esc(s){ return (s===undefined||s===null)?'':String(s); }
 const TAB_CATEGORIES = [
   {id:'learn', label:'Learn', icon:'\u{1F4D6}', tabs:['study','colournotes','oneshot','concepts','podcast','studytips','boardimp','diagrams']},
   {id:'practice', label:'Practice', icon:'✍️', tabs:['flashcards','mcq','writeit','revision']},
-  {id:'test', label:'Test Prep', icon:'\u{1F3AF}', tabs:['neet','kcet','papergen']},
+  {id:'test', label:'Test Prep', icon:'\u{1F3AF}', tabs:['neet','kcet','dpue','papergen']},
   {id:'explore', label:'Explore', icon:'\u{1F50D}', tabs:['tree','compare','mindmap','classppt','glossary']},
   {id:'space', label:'My Space', icon:'\u{1F4CC}', tabs:['badges','progress','pacing','mynotes','feedback','downloads']}
 ];
@@ -5424,6 +5425,12 @@ function injectDemoAccessBanner(){
   tick();
   demoBannerInterval = setInterval(tick, 1000);
 }
+function renderDpueMcq(){
+  const c = document.getElementById('content');
+  c.innerHTML = '<div class="card"><div id="dpueMountCh" class="dq-dk"></div><p style="margin:14px 0 0;font-size:13px"><a href="dpue-cet-mcq.html?class=pu1" style="color:var(--teal);font-weight:700">All I PUC chapters of DPUE CET MCQs ›</a> · <a href="dpue-cet-mcq.html?class=pu1#pdfs" style="color:var(--teal);font-weight:700">PDFs to print ›</a></p></div>';
+  function go(){ const el = document.getElementById('dpueMountCh'); if(el && window.DPUEMCQ && currentTab==='dpue') DPUEMCQ.mount(el, {ch:12, cls:'pu1'}); }
+  if(window.DPUEMCQ) go(); else window.addEventListener('load', go);
+}
 function renderContent(){
   if(typeof exOn !== 'undefined' && exOn) exStop();
   if(currentTab !== 'oneshot' && typeof osStop === 'function') osStop();
@@ -5452,6 +5459,7 @@ function renderContent(){
   else if(currentTab==='mcq') renderMcqSetup();
   else if(currentTab==='neet') renderNeetSetup();
   else if(currentTab==='kcet') renderKcetSetup();
+  else if(currentTab==='dpue') renderDpueMcq();
   else if(currentTab==='writeit') renderWriteIt();
   else if(currentTab==='revision') renderRevision();
   else if(currentTab==='mindmap') renderMindmap();
@@ -6283,5 +6291,6 @@ window.shareAllSocial = shareAllSocial;
   window.addEventListener('load', soon);
 })();
 </script>
+<script src="dpue-mcq/dpue-mcq.js?v=3"></script>
 </body>
 </html>
