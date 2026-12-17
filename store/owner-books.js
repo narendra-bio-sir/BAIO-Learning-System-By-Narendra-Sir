@@ -20,7 +20,7 @@
     { g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Print (black & white) · 81 pages', id: '1x0pIctocyyAL2iNuKBxsalxGpkuruB8m' },
     { g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Colour · 59 pages', id: '1NWH7qq6tNCctIflKz03pTuh3tU72f0aS' },
     { g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Print (black & white) · 59 pages', id: '1C8K_AiD8mHfTBcxihumAXQcf9aXXnIeM' },
-    { g: 'NEET & KCET PYQ Analysis', t: 'II PUC · PYQ Analysis (NCERT topic-wise)', s: 'Colour · 166 pages', id: '1L6i8L_oLlKWoBHA3xaY2X41qvgmNtkY_' },
+    { g: 'NEET & KCET PYQ Analysis', t: 'II PUC · PYQ Analysis', s: 'NCERT topic-wise · Colour · 166 pages', id: '1L6i8L_oLlKWoBHA3xaY2X41qvgmNtkY_' },
     { g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2026 board paper', s: 'Solutions · 7 pages', id: '1lYsn87bHQzUcw_9unYFrAmx8TBWDnoXd' },
     { g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2025 board paper', s: 'Solutions · 7 pages', id: '1pPotxKNFQtAxp7Lo2dhx0JG-ZPu9JBwB' },
     { g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2024 board paper', s: 'Solutions · 6 pages', id: '19AR6HMzCGiJt-y-fLAAscEimzUMWpXj_' }
@@ -66,23 +66,27 @@
     });
   }
   var st = document.createElement('style');
-  st.textContent = '.ob{margin:18px 0 4px;padding:14px;border-radius:16px;border:1.5px dashed #6C4CE0;background:rgba(108,76,224,.08)}' +
+  st.textContent = '.ob{margin:18px 0 4px;padding:14px;border-radius:16px;border:1.5px dashed #6C4CE0;background:rgba(108,76,224,.08);color:var(--ink,#1E1B4B)}' +
     '.ob-h b{display:block;font-size:15px}.ob-h small{display:block;font-size:12px;line-height:1.45;opacity:.8;margin-top:4px}' +
     '.ob-folder{display:block;text-align:center;margin:12px 0 4px;padding:11px;border-radius:12px;background:#6C4CE0;color:#fff!important;font-weight:700;text-decoration:none}' +
-    '.ob-row{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(108,76,224,.05);border:1px solid var(--line,rgba(0,0,0,.06))}' +
-    '.ob-f{margin-top:10px;border-radius:14px;background:var(--panel,#fff);border:1px solid var(--line,rgba(0,0,0,.08));overflow:hidden}' +
+    '.ob-row{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--card2,#F1EDFF);color:var(--ink,#1E1B4B);border:1px solid var(--line,rgba(0,0,0,.06))}' +
+    '.ob-f{margin-top:10px;border-radius:14px;background:var(--card,#fff);color:var(--ink,#1E1B4B);border:1px solid var(--line,rgba(0,0,0,.08));overflow:hidden}' +
     '.ob-f>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.ob-f>summary::-webkit-details-marker{display:none}' +
     '.ob-fi{flex:none;width:26px;height:20px;position:relative;margin-top:3px;border-radius:3px 5px 5px 5px;background:#6C4CE0}' +
     '.ob-fi:before{content:"";position:absolute;left:0;top:-4px;width:11px;height:6px;border-radius:3px 3px 0 0;background:#6C4CE0}' +
     '.ob-f[open] .ob-fi{background:#8C72EA}' +
-    '.ob-fn{flex:1;min-width:0}.ob-fn b{display:block;font-size:14px}.ob-fn small{display:block;font-size:11.5px;opacity:.7;margin-top:1px}' +
+    '.ob-fn{flex:1;min-width:0}.ob-fn b{display:block;font-size:14px;color:var(--ink,#1E1B4B)}.ob-fn small{display:block;font-size:11.5px;color:var(--muted,#6B6890);margin-top:1px}' +
     '.ob-ch{flex:none;width:8px;height:8px;margin:0 4px 4px;border-right:2.5px solid #6C4CE0;border-bottom:2.5px solid #6C4CE0;transform:rotate(45deg);transition:transform .2s}' +
     '.ob-f[open] .ob-ch{transform:rotate(-135deg);margin:4px 4px 0}' +
     '.ob-fb{padding:0 10px 10px;border-top:1px solid var(--line,rgba(0,0,0,.08))}' +
-    '.ob-ic{font-size:22px}.ob-t{flex:1;min-width:0}.ob-t b{display:block;font-size:13.5px}.ob-t small{display:block;font-size:11.5px;opacity:.75}' +
+    '.ob-ic{font-size:22px}.ob-t{flex:1;min-width:0}.ob-t b{display:block;font-size:13.5px;color:var(--ink,#1E1B4B)}.ob-t small{display:block;font-size:11.5px;color:var(--muted,#6B6890)}' +
     '.ob-b{flex:none;padding:7px 11px;border-radius:999px;border:1px solid #6C4CE0;color:#6C4CE0!important;font-size:12px;font-weight:700;text-decoration:none}' +
-    '.ob-dl{background:#6C4CE0;color:#fff!important}';
+    '.ob-dl{background:#6C4CE0;color:#fff!important}' +
+    /* dark themes: lighter purple so the chevron, Open button and folder edge stand out */
+    ':root:not([data-theme="light"]) .ob-b:not(.ob-dl){border-color:var(--p3,#B39BFF);color:var(--p3,#B39BFF)!important}' +
+    ':root:not([data-theme="light"]) .ob-ch{border-color:var(--p3,#B39BFF)}' +
+    ':root:not([data-theme="light"]) .ob-f{border-color:rgba(179,155,255,.28)}';
   document.head.appendChild(st);
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
