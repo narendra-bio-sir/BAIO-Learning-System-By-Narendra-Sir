@@ -558,6 +558,163 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
   <footer>BAIO Learning System · Narendra Sir · Exam Corner</footer>
 </div>
 
+<script>
+/* ---- Weekly study timetable: share as a picture card + link (I PUC and II PUC) ----
+   The card is drawn from the timetable on screen, so it shows exactly what the student sees.
+   The link opens Exam Corner on the same class, language and 4th subject (?tt=KB etc.). */
+(function(){
+  var BASE = 'https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/exam-corner.html';
+  var L = {
+    en:{ btn:'📤 Share timetable card', cls:{pu1:'I PUC',pu2:'II PUC'}, exam:{pu1:'annual exam',pu2:'board exam'},
+         msg:function(c,e){ return '📅 My weekly study timetable ('+c+') for the '+e+'. Open it and get your own in the BAIO app:'; },
+         subj:'Subjects', get:'Get your own timetable free in the BAIO app · Exam Corner', share:'Share timetable', save:'⬇️ Save card image', copy:'🔗 Copy link', copied:'Link copied ✓' },
+    kn:{ btn:'📤 ವೇಳಾಪಟ್ಟಿ ಕಾರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಿ', cls:{pu1:'ಪ್ರಥಮ ಪಿಯುಸಿ',pu2:'ದ್ವಿತೀಯ ಪಿಯುಸಿ'}, exam:{pu1:'ವಾರ್ಷಿಕ ಪರೀಕ್ಷೆ',pu2:'ಬೋರ್ಡ್ ಪರೀಕ್ಷೆ'},
+         msg:function(c,e){ return '📅 '+e+'ಗೆ ನನ್ನ ವಾರದ ಅಧ್ಯಯನ ವೇಳಾಪಟ್ಟಿ ('+c+'). BAIO ಆಪ್‌ನಲ್ಲಿ ತೆರೆದು ನಿಮ್ಮದನ್ನೂ ಪಡೆಯಿರಿ:'; },
+         subj:'ವಿಷಯಗಳು', get:'BAIO ಆಪ್‌ನಲ್ಲಿ ನಿಮ್ಮ ವೇಳಾಪಟ್ಟಿ ಉಚಿತವಾಗಿ ಪಡೆಯಿರಿ · Exam Corner', share:'ವೇಳಾಪಟ್ಟಿ ಹಂಚಿಕೊಳ್ಳಿ', save:'⬇️ ಕಾರ್ಡ್ ಚಿತ್ರ ಉಳಿಸಿ', copy:'🔗 ಲಿಂಕ್ ನಕಲಿಸಿ', copied:'ಲಿಂಕ್ ನಕಲಾಯಿತು ✓' },
+    hi:{ btn:'📤 टाइमटेबल कार्ड शेयर करें', cls:{pu1:'प्रथम पीयूसी',pu2:'द्वितीय पीयूसी'}, exam:{pu1:'वार्षिक परीक्षा',pu2:'बोर्ड परीक्षा'},
+         msg:function(c,e){ return '📅 '+e+' के लिए मेरा साप्ताहिक पढ़ाई टाइमटेबल ('+c+')। BAIO ऐप में खोलें और अपना भी पाएँ:'; },
+         subj:'विषय', get:'BAIO ऐप में अपना टाइमटेबल मुफ़्त पाएँ · Exam Corner', share:'टाइमटेबल शेयर करें', save:'⬇️ कार्ड इमेज सेव करें', copy:'🔗 लिंक कॉपी करें', copied:'लिंक कॉपी हो गया ✓' }
+  };
+  function lg(){ var l = document.documentElement.lang || 'en'; return L[l] ? l : 'en'; }
+  function link(c, lang, opt){ return BASE+'?tt='+(lang==='HIN'?'H':'K')+({BIO:'B',ELE:'E',CS:'C'}[opt]||'B')+'#'+(c==='pu1'?'pu1-exam-planner':'my-exam-planner'); }
+  window.ttShareBtn = function(c, lang, opt){
+    return '<div class="actions" style="margin-top:6px"><button type="button" class="act share" data-ttshare="'+c+'" data-tturl="'+link(c, lang, opt)+'">'+L[lg()].btn+'</button></div>';
+  };
+
+  var FONT = "'Inter','Noto Sans Kannada','Noto Sans Devanagari',sans-serif", HEAD = "'Space Grotesk','Noto Sans Kannada','Noto Sans Devanagari',sans-serif";
+  function txt(el){ return (el ? el.textContent : '').replace(/\s+/g, ' ').trim(); }
+  function wrap(ctx, s, w){
+    var out = [], line = '';
+    s.split(' ').forEach(function(word){
+      var t = line ? line+' '+word : word;
+      if(ctx.measureText(t).width <= w || !line) line = t; else { out.push(line); line = word; }
+    });
+    if(line) out.push(line);
+    return out;
+  }
+  function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath(); }
+
+  /* draw (or just measure when ctx.dry) the card; returns its height */
+  function paint(ctx, d){
+    var W = 1080, P = 64, y = 70, dry = ctx.dry;
+    function T(s, x, yy, font, color, align){ if(dry) return; ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || 'left'; ctx.fillText(s, x, yy); }
+    if(!dry){
+      var g = ctx.createLinearGradient(0, 0, W, ctx.canvas.height); g.addColorStop(0, '#0B1530'); g.addColorStop(1, '#14285A');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, ctx.canvas.height);
+      var gl = ctx.createRadialGradient(W-120, 80, 10, W-120, 80, 420); gl.addColorStop(0, 'rgba(46,230,197,.28)'); gl.addColorStop(1, 'rgba(46,230,197,0)');
+      ctx.fillStyle = gl; ctx.fillRect(0, 0, W, 520);
+    }
+    /* class pill */
+    ctx.font = '700 28px '+FONT; var pw = ctx.measureText(d.cls).width + 44;
+    if(!dry){ rr(ctx, P, y, pw, 52, 26); ctx.fillStyle = '#2EE6C5'; ctx.fill(); }
+    T(d.cls, P+22, y+36, '700 28px '+FONT, '#06231E');
+    y += 52 + 66;
+    /* title */
+    ctx.font = '700 58px '+HEAD;
+    wrap(ctx, d.title, W-2*P).forEach(function(l){ T(l, P, y, '700 58px '+HEAD, '#FFFFFF'); y += 68; });
+    /* subjects */
+    if(d.subj){ y += 4; T(d.subj, P, y, '500 30px '+FONT, '#A9B8D8'); y += 22; }
+    y += 30;
+    /* table */
+    var c0 = 150, cw = (W - 2*P - c0) / 2, pad = 22, LH = 44, F = '500 33px '+FONT, FB = '700 33px '+FONT;
+    /* header */
+    if(!dry){ rr(ctx, P, y, W-2*P, 70, 18); ctx.fillStyle = 'rgba(46,230,197,.16)'; ctx.fill(); }
+    d.head.forEach(function(h, i){ T(h.toUpperCase(), P + pad + (i===0 ? 0 : c0 + (i-1)*cw), y+46, '700 26px '+FONT, '#7FE3D2'); });
+    y += 70 + 10;
+    d.rows.forEach(function(r, ri){
+      ctx.font = F;
+      var cells = r.cells, lines = [], h = 0;
+      if(cells.length === 1) lines = [wrap(ctx, cells[0], 2*cw - 2*pad)];
+      else lines = cells.map(function(c){ return wrap(ctx, c, cw - 2*pad); });
+      lines.forEach(function(ls){ h = Math.max(h, ls.length); });
+      var rh = Math.max(84, h*LH + 40);
+      if(!dry){ rr(ctx, P, y, W-2*P, rh, 18); ctx.fillStyle = ri % 2 ? 'rgba(255,255,255,.05)' : 'rgba(255,255,255,.09)'; ctx.fill(); }
+      T(r.day, P+pad, y+20+LH-10, FB, '#FFD86B');
+      lines.forEach(function(ls, ci){ ls.forEach(function(l, li){ T(l, P + c0 + ci*cw + pad, y + 20 + LH - 10 + li*LH, F, '#FFFFFF'); }); });
+      y += rh + 10;
+    });
+    /* note */
+    if(d.note){ y += 18; ctx.font = '400 27px '+FONT; wrap(ctx, d.note, W-2*P).forEach(function(l){ T(l, P, y+28, '400 27px '+FONT, '#C3CDE4'); y += 38; }); }
+    /* footer */
+    y += 40;
+    if(!dry){ rr(ctx, P, y, W-2*P, 150, 24); ctx.fillStyle = 'rgba(46,230,197,.12)'; ctx.fill(); ctx.strokeStyle = 'rgba(46,230,197,.55)'; ctx.lineWidth = 2; ctx.stroke(); }
+    T(d.get, P+28, y+52, '700 28px '+FONT, '#2EE6C5');
+    ctx.font = '500 23px '+FONT;
+    var uy = y+92; wrap(ctx, d.url.replace(/^https:\/\//, '').replace(/([/?#])/g, ' $1').trim(), W-2*P-56).forEach(function(l){ T(l.replace(/ ([/?#])/g, '$1'), P+28, uy, '500 23px '+FONT, '#E6ECFA'); uy += 30; });
+    y += 150 + 46;
+    T('BAIO Learning System · Narendra Sir', W/2, y, '700 26px '+HEAD, '#8FA0C7', 'center');
+    return y + 50;
+  }
+
+  function collect(btn){
+    var sec = btn.closest('section'), tb = sec && sec.querySelector('.ep-wk table'); if(!tb) return null;
+    var c = btn.getAttribute('data-ttshare'), l = L[lg()];
+    var head = [].map.call(tb.querySelectorAll('thead th'), txt);
+    var rows = [].map.call(tb.querySelectorAll('tbody tr'), function(tr){
+      var td = tr.querySelectorAll('td'); return { day: txt(td[0]), cells: [].slice.call(td, 1).map(txt) };
+    });
+    var wk = tb.closest('.ep-wk'), note = wk && wk.nextElementSibling && wk.nextElementSibling.tagName === 'P' ? txt(wk.nextElementSibling) : '';
+    var hEl = wk && wk.previousElementSibling; while(hEl && !hEl.classList.contains('ep-h')) hEl = hEl.previousElementSibling;
+    var ids = c === 'pu1' ? ['t1Lang','t1Opt'] : ['ttLang','ttOpt'];
+    var subj = ids.map(function(id){ var o = document.querySelector('#'+id+' .on'); return txt(o); }).filter(Boolean).join(' · ');
+    return { c:c, cls: l.cls[c]+' · 2026-27', title: txt(hEl) || l.share, subj: subj ? l.subj+': '+subj : '', head: head, rows: rows, note: note, url: btn.getAttribute('data-tturl'), get: l.get };
+  }
+  function makeCard(d){
+    var m = document.createElement('canvas').getContext('2d'); m.dry = true;
+    var h = paint(m, d), cv = document.createElement('canvas'); cv.width = 1080; cv.height = Math.ceil(h);
+    paint(cv.getContext('2d'), d);
+    return cv;
+  }
+
+  /* fallback sheet: preview + save image + WhatsApp / Telegram / copy link */
+  var sheet = null, objURL = null;
+  function openSheet(cv, d, text){
+    var l = L[lg()];
+    if(!sheet){
+      sheet = document.createElement('div'); sheet.className = 'share-sheet'; sheet.hidden = true;
+      sheet.innerHTML = '<div class="share-box" role="dialog" aria-modal="true" aria-labelledby="ttShTtl" style="max-height:92vh;overflow:auto"><b id="ttShTtl"></b>'
+        + '<img alt="" style="width:100%;border-radius:12px;display:block">'
+        + '<a class="share-opt sv"></a><a class="share-opt wa" target="_blank" rel="noopener">🟢 WhatsApp</a><a class="share-opt tg" target="_blank" rel="noopener">✈️ Telegram</a>'
+        + '<button class="share-opt cp" type="button"></button><button class="share-x" type="button" aria-label="Close">✕</button></div>';
+      document.body.appendChild(sheet);
+      sheet.addEventListener('click', function(e){ if(e.target === sheet || e.target.closest('.share-x')) sheet.hidden = true; });
+      document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && sheet) sheet.hidden = true; });
+      sheet.querySelector('.cp').addEventListener('click', function(){
+        var b = this, u = b.getAttribute('data-u'), L2 = L[lg()];
+        function done(){ b.textContent = L2.copied; setTimeout(function(){ b.textContent = L2.copy; }, 1800); }
+        if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function(){}); else { window.prompt('', u); }
+      });
+    }
+    if(objURL) URL.revokeObjectURL(objURL);
+    cv.toBlob(function(b){
+      objURL = URL.createObjectURL(b);
+      sheet.querySelector('img').src = objURL;
+      var sv = sheet.querySelector('.sv'); sv.href = objURL; sv.download = 'baio-weekly-timetable-'+d.c+'.png'; sv.textContent = l.save;
+    }, 'image/png');
+    sheet.querySelector('#ttShTtl').textContent = l.share;
+    sheet.querySelector('.wa').href = 'https://wa.me/?text='+encodeURIComponent(text+'\n'+d.url);
+    sheet.querySelector('.tg').href = 'https://t.me/share/url?url='+encodeURIComponent(d.url)+'&text='+encodeURIComponent(text);
+    var cp = sheet.querySelector('.cp'); cp.textContent = l.copy; cp.setAttribute('data-u', d.url);
+    sheet.hidden = false;
+  }
+
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('[data-ttshare]'); if(!btn) return;
+    var d = collect(btn); if(!d) return;
+    var l = L[lg()], text = l.msg(l.cls[d.c], l.exam[d.c]), cv = makeCard(d);
+    if(navigator.share && navigator.canShare){
+      cv.toBlob(function(b){
+        var f = new File([b], 'baio-weekly-timetable-'+d.c+'.png', {type:'image/png'});
+        if(navigator.canShare({files:[f]})) navigator.share({files:[f], text: text+'\n'+d.url}).catch(function(err){ if(!err || err.name !== 'AbortError') openSheet(cv, d, text); });
+        else openSheet(cv, d, text);
+      }, 'image/png');
+      return;
+    }
+    openSheet(cv, d, text);
+  });
+  window.ttMakeCard = function(btn){ var d = collect(btn); return d ? makeCard(d) : null; };   /* used by tests */
+})();
+</script>
 <script src="pu1-planner/data.js?v=1"></script>
 <script>/* NEW labels: each card's label stays until its exam or test date (data-until, last day shown), then goes away by itself. */
 (function(){ var n = new Date(), t = n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);
@@ -831,7 +988,7 @@ setLang(['en','kn','hi'].includes(startLang)?startLang:'en', false);
         html += '<tr'+(dow===6?' class="today"':'')+'><td>'+t.wd[6]+'</td><td colspan="2">'+lp.paperSat(ICON[satSub]+' '+t.sub[satSub], satDt)+'</td></tr>';
         html += '<tr'+(dow===0?' class="today"':'')+'><td>'+t.wd[0]+'</td><td>✅ '+lp.fix+'</td><td>🔁 '+lp.sunA+'</td></tr>';
       }
-      html += '</tbody></table></div><p style="font-size:12.5px">'+(M?lp.c_note:lp.weekNote)+'</p>';
+      html += '</tbody></table></div><p style="font-size:12.5px">'+(M?lp.c_note:lp.weekNote)+'</p>'+window.ttShareBtn('pu2', st.lang, st.opt);
     }
     /* exam days, day by day */
     html += '<div class="ep-h">'+lp.days+'</div><ol class="ep-days">';
@@ -1032,6 +1189,8 @@ setLang(['en','kn','hi'].includes(startLang)?startLang:'en', false);
   var ROSTER1 = {"0001":"Prashant Mathpati","0002":"Renuka Hosmath","0003":"Zainab Fatima","0005":"Akshay Desai","0006":"Mohammed Ammar Firas","0007":"Syed Muzammil","0008":"Abdul Raqib","0009":"Swatikumari","0010":"Aakanksh","0011":"Vedant Chincholi","0012":"Vaidehi","0013":"Aashritha","0014":"Ambresh","0015":"Sharada","0016":"Vijay Kumar","0017":"Vishwapal","0018":"D Pragya","0019":"Syed Nabi","0020":"Vishwas","0021":"Saikamal Lakka","0022":"Kritikaa","0023":"Amruta","0024":"Arpita","0026":"Soundarya","0027":"Shraddha","0028":"Aditya","0029":"Kupendra","0030":"Anushka Halkude","0032":"Ritisha","0033":"Sneha","0034":"Divya Laxmi","0035":"Mohammed Abubakar Siddiq","0036":"Ganded Navaneeth","0037":"Sahana Shirsand","0038":"Renuka","0039":"Shreya","0040":"Akhil N Hudgi","0041":"Sanchita R Prachande","0042":"Sharanbasappa K","0044":"Shanamma","0047":"Apoorva","0048":"Anusha Patil","0049":"Mohammed Atif Ahmed Ahmed","0050":"Manasa","0052":"Sanju","0053":"Shweta M Giri","0054":"Shambhavi","0055":"Abhishek","0056":"Vishnu","0057":"Shivaleela","0058":"Samarth Mahantayya Hiremath","0059":"Dhaneshwari","0060":"Md Atif Ali","0061":"Khatija Tul Kubra","0063":"Akshara R Pawar","0064":"Manoj","0065":"Prateek","0066":"Md Ibrahim","0067":"Savita Khajure","0068":"Bhavani Sheelvant","0069":"Sugandha","0070":"Mohammed Abdullah Zayan","0072":"Anushka Deokar","0073":"Samiksha Divakar","0074":"Amar Singh Thakur","0075":"Sagar","0076":"Ganga","0077":"Akshata","0078":"Mohammed Junaid","0079":"Mohammed Arfat","0080":"Mohammed Asad","0082":"Aditya","0083":"Chandan","0084":"Rashi","0085":"Niraj Malkud","0086":"Sanjana","0087":"Sharanabasappa P K","0089":"Jyoti","0090":"Kaviraj","0091":"Khaja Moinuddin","0092":"Bhavani","0093":"Shravya Biradar","0095":"Hemanth Mundada","0096":"Pallavi","0098":"Khaja Moinuddin","0099":"Shrusti","0100":"Soumya","0101":"Srushti","0102":"Fatima Habeeb","0103":"Kanchana","0104":"Om Sharan","0105":"Mohammad Farhan Akmal","0106":"Ritesh","0108":"Mayuri","0109":"Shazfa Laiba","0111":"Shaikh Abdul Rahman","0112":"Ankitreddy","0113":"Habib Ur Rahman","0114":"Sneha","0116":"Sanchet Digambar Mane","0117":"Aditya","0119":"Maruthi C","0120":"J Pavan","0121":"Netravati .","0122":"Abhay","0123":"Prajwal","0124":"Abdul Haq","0125":"Deepika","0126":"Bharat Kumar","0128":"Omkesh","0129":"Omer Abdullah","0131":"Priyanka","0133":"Aman","0135":"Navatej Chindam","0136":"Sheetal"};
   var st = { lang:'KAN', opt:'BIO', code:'', mine:false, by:{} };
   try{ var sv = JSON.parse(localStorage.getItem('baio_tt_puc1') || 'null'); if(sv){ if(sv.lang) st.lang = sv.lang; if(sv.opt) st.opt = sv.opt; if(sv.code) st.code = sv.code; st.mine = !!sv.mine; if(sv.by) st.by = sv.by; } }catch(e){}
+  var q1 = /[?&#]tt=(K|H)(B|E|C)/i.exec(location.search + location.hash);
+  if(q1){ st.lang = q1[1].toUpperCase()==='H' ? 'HIN' : 'KAN'; st.opt = {B:'BIO',E:'ELE',C:'CS'}[q1[2].toUpperCase()]; }
   function save1(){ if(st.mine && st.code) st.by[st.code] = {lang:st.lang, opt:st.opt}; try{ localStorage.setItem('baio_tt_puc1', JSON.stringify(st)); }catch(e){} }
   function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
   function key1(v){ v = (v || '').trim().toUpperCase(); var k = (v.match(/(\d{4})$/) || [])[1]; return k && (/^26MPU\d{4}$/.test(v) || /^\d{4}$/.test(v)) && ROSTER1[k] ? k : null; }
@@ -1133,7 +1292,7 @@ setLang(['en','kn','hi'].includes(startLang)?startLang:'en', false);
       html += '<tr'+(dow===6?' class="today"':'')+'><td>'+t.wd[6]+'</td><td colspan="2">'+lp.paperSat(ICON[satSub]+' '+t.sub[satSub], satDt)+'</td></tr>';
       html += mockSun ? '<tr'+(dow===0?' class="today"':'')+'><td>'+t.wd[0]+'</td><td>'+lp.sunMock(sunDt)+'</td><td>✅ '+lp.fixBoth+'</td></tr>'
                       : '<tr'+(dow===0?' class="today"':'')+'><td>'+t.wd[0]+'</td><td>✅ '+lp.fix+'</td><td>🔁 '+lp.sunA+'</td></tr>';
-      html += '</tbody></table></div><p style="font-size:12.5px">'+(bio ? lp.noteBio : lp.note)+'</p>';
+      html += '</tbody></table></div><p style="font-size:12.5px">'+(bio ? lp.noteBio : lp.note)+'</p>'+window.ttShareBtn('pu1', st.lang, st.opt);
     }
     /* exam days, day by day */
     html += '<div class="ep-h">'+lp.days+'</div><ol class="ep-days">';
