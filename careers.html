@@ -347,7 +347,8 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
 <script src="careers/data-ele.js?v=1"></script>
 <script src="careers/data-sch.js?v=2"></script>
 <script src="careers/data-loan.js?v=1"></script>
-<script src="careers/data-col.js?v=2"></script>
+<script src="careers/data-col.js?v=3"></script>
+<script src="careers/data-col-klb.js?v=1"></script>
 <script src="careers/data-abroad.js?v=2"></script>
 <script src="careers/data-cal.js?v=1"></script>
 <script src="careers/data-cal-more.js?v=1"></script>
@@ -611,13 +612,13 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
   }
   function renderCols(){
     if(!TC){ $('cols').hidden = true; $('colOpen').hidden = true; return; }
-    var u = TC.ui[lang] || TC.ui.en, tab = colTab || (stream === 'pcm' ? 'eng' : 'med'), D2 = TC[tab];
+    var u = TC.ui[lang] || TC.ui.en, tab = colTab || 'klb', D2 = TC[tab] || TC.med;
     $('colT').textContent = u.btnT; $('colS').textContent = u.btnS;
-    var keep = function(x){ return colF === 'all' || (colF === 'ka' ? x.k : colF === 'gov' ? /^(ini|cg|sg)$/.test(x.t) : /^(pv|dm)$/.test(x.t)); };
+    var keep = function(x){ return colF === 'all' || (colF === 'klb' ? x.kl : colF === 'ka' ? x.k : colF === 'gov' ? /^(ini|cg|sg)$/.test(x.t) : /^(pv|dm)$/.test(x.t)); };
     var html = '<h3 id="colH">'+u.h+'</h3><p class="sub">'+esc(u.sub)+'</p>'
-      + '<div class="seg2 ctabs" role="tablist">' + ['med','eng'].map(function(k){ return '<button type="button" role="tab" aria-selected="'+(k===tab)+'" class="'+(k===tab?'on':'')+'" data-ct="'+k+'"><b>'+u[k]+'</b></button>'; }).join('') + '</div>'
+      + '<div class="seg2 ctabs" role="tablist">' + ['klb','med','eng','uni'].filter(function(k){ return TC[k]; }).map(function(k){ return '<button type="button" role="tab" aria-selected="'+(k===tab)+'" class="'+(k===tab?'on':'')+'" data-ct="'+k+'"><b>'+u[k]+'</b></button>'; }).join('') + '</div>'
       + '<div class="cst">' + D2.stats.map(function(x){ return '<div><b>'+x.n+'</b><span>'+esc(L(x.l))+'</span><small>'+esc(L(x.s))+'</small></div>'; }).join('') + '</div>'
-      + '<div class="schf">' + [['all',u.all],['gov',u.gov],['pvt',u.pvt],['ka','📍 '+u.ka]].map(function(f){ return '<button type="button" data-cf="'+f[0]+'" class="'+(f[0]===colF?'on':'')+'">'+esc(f[1])+'</button>'; }).join('') + '</div>';
+      + '<div class="schf">' + [['all',u.all],['klb','📍 '+(u.klbF||'Kalaburagi')],['ka','📍 '+u.ka],['gov',u.gov],['pvt',u.pvt]].map(function(f){ return '<button type="button" data-cf="'+f[0]+'" class="'+(f[0]===colF?'on':'')+'">'+esc(f[1])+'</button>'; }).join('') + '</div>';
     D2.groups.forEach(function(g){
       var l = g.list.filter(keep); if(!l.length) return;
       html += '<h4 class="cgh">'+esc(L(g.t))+'</h4>' + l.map(function(x){
