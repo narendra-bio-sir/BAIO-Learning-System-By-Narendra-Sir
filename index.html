@@ -1084,7 +1084,7 @@ button.bh-tile{border:0;text-align:left;font:inherit;cursor:pointer;width:100%;}
 .bh-ch .st{font-size:11px;font-weight:700;color:#1F9D6C;white-space:nowrap;}
 /* Exam Centre sheet (was Mock Tests): group headings, NEW tag and locked rows */
 /* All features sheet (Study "See all", More tools "All 50+") */
-#bhAllSheet .bh-chs{display:flex;}
+#bhAllSheet .bh-chs,#bhQpSheet .bh-chs{display:flex;}
 .bh-asrch{display:flex;align-items:center;gap:8px;background:var(--bh-card);border-radius:14px;padding:0 12px;margin:0 0 8px;box-shadow:0 3px 10px var(--bh-sh);flex:none;}
 .bh-asrch input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--bh-ink);font:inherit;font-size:14.5px;padding:11px 0;}
 .bh-asrch input::placeholder{color:var(--bh-muted);}
@@ -1199,6 +1199,9 @@ button.bh-chip{font:inherit;color:inherit;cursor:pointer}
 .bh-pills a{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:700;line-height:1.1;text-decoration:none;border:1.5px solid rgba(20,184,166,.45);color:#0B7A6C !important;background:rgba(20,184,166,.08)}
 .bh-pills a.pri{background:linear-gradient(120deg,#0E9F6E,#14B8A6);border-color:transparent;color:#fff !important}
 .bh-pills a small{font-size:10.5px;font-weight:600;opacity:.8}
+.bh-qpy{width:46px !important;font-size:12px !important;background:rgba(214,18,42,.12) !important;color:#B3122B !important}
+:root:not([data-theme="light"]) .bh-qpy{background:rgba(255,138,154,.16) !important;color:#FF9AA8 !important}
+.bh-qpinfo{display:block;font-size:11.5px;color:var(--bh-muted);margin-top:2px;font-weight:500}
 :root:not([data-theme="light"]) .bh-pills a{color:#7FE3D2 !important;border-color:rgba(127,227,210,.4);background:rgba(127,227,210,.08)}
 :root:not([data-theme="light"]) .bh-pills a.pri{color:#fff !important;background:linear-gradient(120deg,#0E9F6E,#14B8A6);border-color:transparent}
 :root:not([data-theme="light"]) .bh-nch .no{color:#7FE3D2}
@@ -1380,6 +1383,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
       <a class="bh-chip bh-ft-c" href="pyq.html" data-ic="📝" aria-label="solve NEET and KCET previous year questions"><i style="background:#DCE9F7">📝</i><span>Solve NEET &amp; KCET PYQs</span><em class="fr">FREE</em></a>
       <a class="bh-chip bh-ft-c" href="pyq-analysis.html" data-ic="🎯" aria-label="PYQ topic analysis, I PUC and II PUC"><i style="background:#FBF0CF">🎯</i><span>PYQ Topic Analysis</span><em class="fr">FREE</em></a>
       <a class="bh-chip bh-ft-c" href="board-pyq-analysis.html" data-ic="📊" aria-label="II PUC board PYQs analysis"><i style="background:#FBE1E8">📊</i><span>Board PYQs Analysis</span><em class="fr">FREE</em></a>
+      <button type="button" data-ic="📄" class="bh-chip bh-ft-c" id="bhQpChip" aria-haspopup="dialog" aria-controls="bhQpSheet" aria-label="II PUC board previous year question papers, view and download PDF"><i style="background:#FFE4D6">📄</i><span>II PUC Board Question Papers</span><em class="fr">FREE</em></button>
       <a class="bh-chip bh-ft-c" href="exam-corner.html" data-ic="🗓️" aria-label="plan your board exam in Exam Centre"><i style="background:#DFE6FB">🗓️</i><span>Plan Your Board Exam</span><em class="fr">FREE</em></a>
       <a class="bh-chip bh-ft-c" href="careers.html" data-ic="🎓" aria-label="career guidance: courses, colleges and scholarships, Kalaburagi first"><i style="background:#D6F2F0">🎓</i><span>Career Guidance</span><em class="fr">FREE</em></a>
       <a class="bh-chip bh-ft-c" href="games/microscope.html" data-ic="🔬" aria-label="phone microscope"><i style="background:#E7E1FB">🔬</i><span>Phone Microscope</span><em class="fr">FREE</em></a>
@@ -4912,6 +4916,44 @@ window.indexHardRefresh = indexHardRefresh;
   sh.addEventListener('click',function(e){ if(e.target===sh) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sh.classList.contains('open')) close(); });
   sh.querySelectorAll('.bh-opt[data-npuc]').forEach(function(o){ o.addEventListener('click',function(){ show(o.getAttribute('data-npuc')); }); });
+})();
+</script>
+<div class="bh-sheet" id="bhQpSheet" role="dialog" aria-modal="true" aria-label="II PUC Board Question Papers" aria-hidden="true">
+  <div class="bh-sbox">
+    <div class="bh-grab"></div>
+    <div class="bh-shead">
+      <b>II PUC Board Question Papers</b>
+      <button type="button" id="bhQpClose" aria-label="Close">✕</button>
+    </div>
+    <div class="bh-chs" id="bhQpList"></div>
+  </div>
+</div>
+<script>
+/* II PUC Biology board previous year question papers (KSEAB, March), typed in the BAIO format.
+   PDFs live in BAIO-Media (exam-corner/pu-board-2026-27); View opens the in-app reader (notes/free/reader.js), Download saves the PDF. */
+(function(){
+  var sh=document.getElementById('bhQpSheet'), list=document.getElementById('bhQpList');
+  var base='https://narendra-bio-sir.github.io/BAIO-Media/exam-corner/pu-board-2026-27/';
+  var P=[[2026,'44 questions · 5 parts · 4 pages'],[2025,'44 questions · 5 parts · 4 pages'],[2024,'47 questions · 4 parts · 3 pages']];
+  list.innerHTML='<p class="bh-nnote">KSEAB II PUC Biology (36) board papers, exactly as asked in the exam. Free to read in the app or download and practise on paper.</p>'
+    +P.map(function(p){ var y=p[0], f='biology-ii-puc-board-paper-'+y+'.pdf';
+      return '<div class="bh-nch"><div class="hd"><span class="no bh-qpy">'+y+'</span><span class="nm">II PUC Biology · March '+y+'<small class="bh-qpinfo">'+p[1]+' · 70 marks</small></span><a class="op" href="board-pyq-solutions.html?y='+y+'">Solutions ›</a></div>'
+        +'<div class="bh-pills"><a class="pri" href="'+base+f+'" target="_blank" rel="noopener" data-qpv="'+y+'">📖 View</a><a href="'+base+f+'" download="BAIO-'+f+'" target="_blank" rel="noopener">⬇️ Download PDF</a></div></div>';
+    }).join('')
+    +'<a class="bh-mfoot" href="board-pyq-analysis.html">Chapter-wise analysis of these papers →</a>';
+  function reader(){ if(!window.baioPdfReader && !document.getElementById('bhReaderJs')){ var r=document.createElement('script'); r.id='bhReaderJs'; r.src='notes/free/reader.js?v=1'; document.head.appendChild(r); } }
+  function open(){ reader(); sh.classList.add('open'); sh.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; list.scrollTop=0; }
+  function close(){ sh.classList.remove('open'); sh.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  document.getElementById('bhQpChip').addEventListener('click',open);
+  document.getElementById('bhQpClose').addEventListener('click',close);
+  sh.addEventListener('click',function(e){ if(e.target===sh) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sh.classList.contains('open')) close(); });
+  /* View: in-app reader; without it (offline, script blocked) the link opens the PDF in a new tab */
+  list.addEventListener('click',function(e){
+    var a=e.target.closest('a[data-qpv]'); if(!a || !window.baioPdfReader) return;
+    e.preventDefault(); var y=a.getAttribute('data-qpv');
+    baioPdfReader({ url:a.getAttribute('href'), title:'Board paper · March '+y, sub:'II PUC Biology · KSEAB · Free', fname:'BAIO-biology-ii-puc-board-paper-'+y+'.pdf' });
+  });
 })();
 </script>
 <script src="pay/upi.js?v=6"></script>
