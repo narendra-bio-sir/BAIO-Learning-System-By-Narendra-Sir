@@ -61,6 +61,8 @@ details summary{cursor:pointer;font:700 13px Inter;color:var(--teal);margin-top:
 .gi div{padding:8px;font:600 11.5px/1.4 Inter;color:var(--ink-dim)}
 .gi b{display:block;color:var(--ink);font-size:12.5px}
 .gi .gb{display:flex;gap:4px;padding:0 8px 8px}
+.gi .rp{display:block;width:calc(100% - 16px);margin:0 8px 8px;padding:6px;border-radius:8px;border:1px dashed var(--line);background:none;color:var(--ink);font:700 11px Inter;cursor:pointer}
+.addph{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:12px;border-radius:14px;border:1.5px dashed var(--line);background:var(--panel);color:var(--ink);font:800 14px Inter;cursor:pointer}
 .gi .gb button,.gi .gb a{flex:1;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:700 11px Inter;text-align:center;text-decoration:none;cursor:pointer}
 .empty{text-align:center;color:var(--ink-dim);font-size:14px;margin-top:24px}
 </style>
@@ -131,6 +133,8 @@ details summary{cursor:pointer;font:700 13px Inter;color:var(--teal);margin-top:
   <!-- GALLERY -->
   <section id="p-gal" hidden>
     <div class="row" style="margin-top:12px"><label data-i18n="name">👤 Your name</label><input id="stuName" class="pick" style="margin:0" maxlength="40" placeholder="Shown on saved images"></div>
+    <button type="button" class="addph" id="addPhoto" data-i18n="addph">📁 Add photo from gallery</button>
+    <input type="file" id="photoIn" accept="image/*" hidden>
     <div class="gal" id="gal"></div>
   </section>
   <footer>Narendra Sir · Biology Educator · BAIO Learning System · Your photos stay on your phone.</footer>
@@ -142,15 +146,15 @@ GZ.i18n({
  en:{eyebrow:'BAIO Learning System · Lab at home', h1:'🔬 Phone <span class="accent">Microscope</span>', intro:'Attach a small lens to your phone camera and turn it into a microscope. Zoom, light up, measure, label and save your observations as a practical record.',
   t1:'🔬 Microscope', t2:'🧪 Practicals', t3:'🛠️ Make your lens', t4:'🖼️ My observations', spec:'Specimen', start:'▶ Start microscope', camHelp:'Fix your lens over the back camera, put the slide almost touching the lens and shine a torch from below.',
   zoom:'🔍 Zoom', focus:'🎯 Focus', bright:'☀️ Brightness', contrast:'◐ Contrast', sat:'🎨 Colour', torch:'🔦 Light', enh:'✨ Enhance', bw:'⚫ B&W', circle:'⭕ Round view', grid:'#️⃣ Grid', flip:'🔄 Switch camera', cal:'📏 Set scale',
-  mlabel:'🏷️ Add label', mmeasure:'📏 Measure', undo:'↩ Undo', save:'💾 Save to my observations', discard:'✕ Back to microscope', name:'👤 Your name'},
+  mlabel:'🏷️ Add label', mmeasure:'📏 Measure', undo:'↩ Undo', save:'💾 Save to my observations', discard:'✕ Back to microscope', name:'👤 Your name', addph:'📁 Add photo from gallery'},
  kn:{eyebrow:'BAIO ಲರ್ನಿಂಗ್ ಸಿಸ್ಟಮ್ · ಮನೆಯಲ್ಲೇ ಪ್ರಯೋಗಾಲಯ', h1:'🔬 ಫೋನ್ <span class="accent">ಸೂಕ್ಷ್ಮದರ್ಶಕ</span>', intro:'ಫೋನ್ ಕ್ಯಾಮೆರಾಗೆ ಸಣ್ಣ ಲೆನ್ಸ್ ಜೋಡಿಸಿ ಸೂಕ್ಷ್ಮದರ್ಶಕ ಮಾಡಿ. ಜೂಮ್ ಮಾಡಿ, ಬೆಳಕು ಹಾಕಿ, ಅಳೆಯಿರಿ, ಹೆಸರು ಬರೆಯಿರಿ ಮತ್ತು ಪ್ರಾಯೋಗಿಕ ದಾಖಲೆಯಾಗಿ ಉಳಿಸಿ.',
   t1:'🔬 ಸೂಕ್ಷ್ಮದರ್ಶಕ', t2:'🧪 ಪ್ರಯೋಗಗಳು', t3:'🛠️ ಲೆನ್ಸ್ ಮಾಡಿ', t4:'🖼️ ನನ್ನ ವೀಕ್ಷಣೆಗಳು', spec:'ಮಾದರಿ', start:'▶ ಸೂಕ್ಷ್ಮದರ್ಶಕ ಆರಂಭಿಸಿ', camHelp:'ಹಿಂದಿನ ಕ್ಯಾಮೆರಾ ಮೇಲೆ ಲೆನ್ಸ್ ಇಡಿ, ಸ್ಲೈಡ್ ಅನ್ನು ಲೆನ್ಸ್‌ಗೆ ತುಂಬಾ ಹತ್ತಿರ ಇಡಿ ಮತ್ತು ಕೆಳಗಿನಿಂದ ಟಾರ್ಚ್ ಬೆಳಕು ಹಾಕಿ.',
   zoom:'🔍 ಜೂಮ್', focus:'🎯 ಫೋಕಸ್', bright:'☀️ ಪ್ರಕಾಶ', contrast:'◐ ಕಾಂಟ್ರಾಸ್ಟ್', sat:'🎨 ಬಣ್ಣ', torch:'🔦 ಬೆಳಕು', enh:'✨ ಸ್ಪಷ್ಟಗೊಳಿಸಿ', bw:'⚫ ಕಪ್ಪು-ಬಿಳುಪು', circle:'⭕ ವೃತ್ತ ನೋಟ', grid:'#️⃣ ಗ್ರಿಡ್', flip:'🔄 ಕ್ಯಾಮೆರಾ ಬದಲಿಸಿ', cal:'📏 ಸ್ಕೇಲ್ ಹೊಂದಿಸಿ',
-  mlabel:'🏷️ ಹೆಸರು ಸೇರಿಸಿ', mmeasure:'📏 ಅಳೆಯಿರಿ', undo:'↩ ರದ್ದು', save:'💾 ಉಳಿಸಿ', discard:'✕ ಹಿಂದೆ', name:'👤 ನಿಮ್ಮ ಹೆಸರು'},
+  mlabel:'🏷️ ಹೆಸರು ಸೇರಿಸಿ', mmeasure:'📏 ಅಳೆಯಿರಿ', undo:'↩ ರದ್ದು', save:'💾 ಉಳಿಸಿ', discard:'✕ ಹಿಂದೆ', name:'👤 ನಿಮ್ಮ ಹೆಸರು', addph:'📁 ಗ್ಯಾಲರಿಯಿಂದ ಫೋಟೋ ಸೇರಿಸಿ'},
  hi:{eyebrow:'BAIO लर्निंग सिस्टम · घर पर प्रयोगशाला', h1:'🔬 फ़ोन <span class="accent">माइक्रोस्कोप</span>', intro:'फ़ोन कैमरे पर छोटा लेंस लगाकर उसे माइक्रोस्कोप बनाओ। ज़ूम करो, रोशनी डालो, नापो, लेबल लगाओ और प्रैक्टिकल रिकॉर्ड के रूप में सहेजो।',
   t1:'🔬 माइक्रोस्कोप', t2:'🧪 प्रैक्टिकल', t3:'🛠️ लेंस बनाओ', t4:'🖼️ मेरे अवलोकन', spec:'नमूना', start:'▶ माइक्रोस्कोप शुरू करो', camHelp:'पीछे के कैमरे पर लेंस लगाओ, स्लाइड को लेंस के बिल्कुल पास रखो और नीचे से टॉर्च की रोशनी डालो।',
   zoom:'🔍 ज़ूम', focus:'🎯 फ़ोकस', bright:'☀️ चमक', contrast:'◐ कंट्रास्ट', sat:'🎨 रंग', torch:'🔦 लाइट', enh:'✨ साफ़ करो', bw:'⚫ श्वेत-श्याम', circle:'⭕ गोल व्यू', grid:'#️⃣ ग्रिड', flip:'🔄 कैमरा बदलो', cal:'📏 स्केल सेट करो',
-  mlabel:'🏷️ लेबल लगाओ', mmeasure:'📏 नापो', undo:'↩ वापस', save:'💾 सहेजो', discard:'✕ वापस', name:'👤 आपका नाम'}});
+  mlabel:'🏷️ लेबल लगाओ', mmeasure:'📏 नापो', undo:'↩ वापस', save:'💾 सहेजो', discard:'✕ वापस', name:'👤 आपका नाम', addph:'📁 गैलरी से फ़ोटो जोड़ो'}});
 const $=s=>document.querySelector(s);
 
 /* ---------------- practicals ---------------- */
@@ -302,19 +306,19 @@ function capture(cal){
   $('#editor').hidden=false; $('#scope').hidden=true; $('#ctrls').hidden=true; $('#shoot').hidden=true;
   setMode(cal?'cal':'label'); redraw(); window.scrollTo({top:$('#editor').offsetTop-70,behavior:'smooth'});
 }
-function backToScope(){ $('#editor').hidden=true; $('#scope').hidden=false; $('#ctrls').hidden=false; $('#shoot').hidden=false; $('#labelBar').hidden=true; $('#calBar').hidden=true; ED=null; }
+function backToScope(){ const pv=ED&&ED.prev; $('#editor').hidden=true; $('#scope').hidden=false; $('#ctrls').hidden=pv?pv[0]:false; $('#shoot').hidden=pv?pv[1]:false; $('#labelBar').hidden=true; $('#calBar').hidden=true; ED=null; }
 $('#shoot').onclick=()=>capture(false);
 $('#tCal').onclick=()=>capture(true);
-$('#discard').onclick=backToScope;
+$('#discard').onclick=()=>{ const g=ED&&ED.photo; backToScope(); if(g) showTab('gal'); };
 function setMode(m){ mode=m; $('#mLabel').classList.toggle('on',m==='label'); $('#mMeasure').classList.toggle('on',m==='measure');
   $('#mLabel').hidden=$('#mMeasure').hidden=$('#mUndo').hidden=$('#save').hidden=(m==='cal');
   $('#edHint').textContent = m==='cal' ? 'Point the microscope at a ruler. Tap one millimetre mark, then the next mark. Enter the distance between your taps and save.'
-   : m==='measure' ? (CAL?'Tap the two ends of the thing you want to measure.':'Set the scale first (📏 Set scale with a ruler) to measure in µm.')
+   : m==='measure' ? (ED&&ED.photo?'Measuring in µm needs a live microscope capture with the scale set. You can still draw lines.':CAL?'Tap the two ends of the thing you want to measure.':'Set the scale first (📏 Set scale with a ruler) to measure in µm.')
    : 'Tap on the picture where you want a label (e.g. on the nucleus).'; }
 $('#mLabel').onclick=()=>setMode('label'); $('#mMeasure').onclick=()=>setMode('measure');
 $('#mUndo').onclick=()=>{ if(!ED) return; const a=ED.labels.length, b=ED.lines.length; if(ED.lastWas==='line'&&b) ED.lines.pop(); else if(a) ED.labels.pop(); else if(b) ED.lines.pop(); redraw(); };
 function ptFromEvent(e){ const r=edc.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*ED.W,(e.clientY-r.top)/r.height*ED.W]; }
-const umPerPx=()=>{ const ppm=pxPerMmSrc(ED.vw,ED.hz); return ppm? 1000/(ppm*ED.scaleSrc) : null; };  // ppm is per camera pixel
+const umPerPx=()=>{ if(ED.photo) return null; const ppm=pxPerMmSrc(ED.vw,ED.hz); return ppm? 1000/(ppm*ED.scaleSrc) : null; };  // ppm is per camera pixel
 edc.addEventListener('click',e=>{
   if(!ED) return; const p=ptFromEvent(e);
   if(mode==='label'){ ED.pending=p; $('#labelBar').hidden=false; $('#labelIn').value=''; $('#labelIn').focus(); redraw(); return; }
@@ -345,7 +349,7 @@ function redraw(bake){
     const P=PRACS.find(p=>p.id===ED.spec), name=localStorage.getItem('baio_student_name')||'';
     ctx.fillStyle='rgba(11,27,20,.88)'; ctx.fillRect(0,0,W,40*k); ctx.fillRect(0,W-34*k,W,34*k);
     ctx.fillStyle='#f3d27a'; ctx.font=`800 ${18*k}px Inter,sans-serif`; ctx.textBaseline='middle'; ctx.textAlign='left'; ctx.fillText('🔬 '+P.t,12*k,20*k);
-    ctx.fillStyle='#cfe'; ctx.font=`600 ${13*k}px Inter,sans-serif`; ctx.fillText(`${new Date().toLocaleString()}${name?' · '+name:''} · zoom ${ED.zoom.toFixed(1)}×`,12*k,W-17*k);
+    ctx.fillStyle='#cfe'; ctx.font=`600 ${13*k}px Inter,sans-serif`; ctx.fillText(`${(ED.date||new Date()).toLocaleString()}${name?' · '+name:''} · ${ED.photo?'from gallery':'zoom '+ED.zoom.toFixed(1)+'×'}`,12*k,W-17*k);
     ctx.textAlign='right'; ctx.fillStyle='#f3d27a'; ctx.fillText('BAIO Phone Microscope',W-12*k,W-17*k);
   }
   function pill(t,x,y,bg,fg){ ctx.font=`700 ${15*k}px Inter,sans-serif`; const w=ctx.measureText(t).width+16*k, h=24*k; ctx.fillStyle=bg; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x-w/2,y-h/2,w,h,h/2); else ctx.rect(x-w/2,y-h/2,w,h); ctx.fill(); ctx.fillStyle=fg; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(t,x,y+1); ctx.textAlign='left'; }
@@ -355,9 +359,10 @@ function redraw(bake){
 let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.open('baio_microscope',1); r.onupgradeneeded=()=>r.result.createObjectStore('obs',{keyPath:'id'}); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }));
 const tx=async(m,fn)=>{ const d=await db(); return new Promise((res,rej)=>{ const t=d.transaction('obs',m); const s=t.objectStore('obs'); const r=fn(s); t.oncomplete=()=>res(r&&r.result); t.onerror=()=>rej(t.error); }); };
 $('#save').onclick=async()=>{
-  redraw(true); const img=edc.toDataURL('image/jpeg',.85); const P=PRACS.find(p=>p.id===ED.spec);
-  try{ await tx('readwrite',s=>s.put({id:Date.now(),img,spec:ED.spec,title:P.t,date:new Date().toISOString(),labels:ED.labels.map(l=>l.t),measures:ED.lines.map(l=>fmt(l.um))})); }catch(e){ alert('Could not save on this phone (storage may be full).'); }
-  backToScope(); $('#calInfo').textContent='✅ Saved to My observations.'; setTimeout(calInfo,2500);
+  ED.spec=specSel.value; redraw(true); const img=edc.toDataURL('image/jpeg',.85); const P=PRACS.find(p=>p.id===ED.spec);
+  const fromGal=ED.photo;
+  try{ await tx('readwrite',s=>s.put({id:ED.replaceId||Date.now(),img,spec:ED.spec,title:P.t,date:(ED.date||new Date()).toISOString(),labels:ED.labels.map(l=>l.t),measures:ED.lines.map(l=>fmt(l.um))})); }catch(e){ alert('Could not save on this phone (storage may be full).'); }
+  backToScope(); if(fromGal){ showTab('gal'); return; } $('#calInfo').textContent='✅ Saved to My observations.'; setTimeout(calInfo,2500);
 };
 $('#stuName').value=localStorage.getItem('baio_student_name')||'';
 $('#stuName').oninput=e=>{ try{ localStorage.setItem('baio_student_name',e.target.value.trim()); }catch(_){} };
@@ -365,10 +370,32 @@ async function drawGal(){
   let items=[]; try{ items=await tx('readonly',s=>s.getAll()); }catch(e){}
   items=(items||[]).sort((a,b)=>b.id-a.id);
   $('#gal').innerHTML=items.length?items.map(o=>`<div class="gi"><img src="${o.img}" alt="${o.title}"><div><b>${o.title}</b>${new Date(o.date).toLocaleDateString()}${o.labels.length?'<br>🏷️ '+o.labels.join(', '):''}${o.measures.length?'<br>📏 '+o.measures.join(', '):''}</div>
-     <div class="gb"><a href="${o.img}" download="BAIO-${o.spec}-${o.id}.jpg">⬇ Save</a><button data-sh="${o.id}">📤</button><button data-del="${o.id}">🗑</button></div></div>`).join('')
+     <div class="gb"><a href="${o.img}" download="BAIO-${o.spec}-${o.id}.jpg">⬇ Save</a><button data-sh="${o.id}">📤</button><button data-del="${o.id}">🗑</button></div><button class="rp" data-rp="${o.id}">🔁 Replace photo</button></div>`).join('')
    : '<p class="empty">No observations yet. Open the 🔬 Microscope, capture what you see and save it here.</p>';
+  $('#gal').querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{ const o=items.find(x=>x.id==b.dataset.rp); pickPhoto(o); });
   $('#gal').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ await tx('readwrite',s=>s.delete(+b.dataset.del)); drawGal(); });
   $('#gal').querySelectorAll('[data-sh]').forEach(b=>b.onclick=async()=>{ const o=items.find(x=>x.id==b.dataset.sh); try{ const blob=await (await fetch(o.img)).blob(); const f=new File([blob],`BAIO-${o.spec}.jpg`,{type:'image/jpeg'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],title:o.title,text:'My observation on the BAIO Phone Microscope'}); else { const a=document.createElement('a'); a.href=o.img; a.download=f.name; a.click(); } }catch(e){} });
+}
+
+/* ---------------- photo from the phone gallery: add new, or replace a saved observation ---------------- */
+let PICK=null;
+function pickPhoto(o){ PICK=o||null; const f=$('#photoIn'); f.value=''; f.click(); }
+$('#addPhoto').onclick=()=>pickPhoto(null);
+$('#photoIn').onchange=e=>{ const file=e.target.files&&e.target.files[0]; if(file) openPhoto(file,PICK); };
+function openPhoto(file,o){
+  const url=URL.createObjectURL(file), im=new Image();
+  im.onload=()=>{
+    const w=im.naturalWidth, h=im.naturalHeight, side=Math.min(w,h), W=Math.round(Math.max(720,Math.min(1080,side)));
+    edc.width=W; edc.height=W; ctx.fillStyle='#000'; ctx.fillRect(0,0,W,W);
+    ctx.drawImage(im,(w-side)/2,(h-side)/2,side,side,0,0,W,W); URL.revokeObjectURL(url);
+    if(o&&o.spec&&PRACS.some(p=>p.id===o.spec)) specSel.value=o.spec;
+    ED={base:ctx.getImageData(0,0,W,W), W, scaleSrc:1, vw:0, hz:1, zoom:1, labels:[], lines:[], pending:null, cal:false, spec:specSel.value,
+        photo:true, prev:[$('#ctrls').hidden,$('#shoot').hidden], replaceId:o?o.id:null, date:o?new Date(o.date):new Date(file.lastModified||Date.now())};
+    showTab('scope'); $('#editor').hidden=false; $('#scope').hidden=true; $('#ctrls').hidden=true; $('#shoot').hidden=true;
+    setMode('label'); redraw(); window.scrollTo({top:$('#editor').offsetTop-70,behavior:'smooth'});
+  };
+  im.onerror=()=>{ URL.revokeObjectURL(url); alert('Could not open this photo. Try a JPG or PNG.'); };
+  im.src=url;
 }
 
 /* ---------------- tabs ---------------- */
