@@ -215,6 +215,25 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
 .tt-count .t{font-size:13.5px;line-height:1.5}
 .tt-count .t b{color:#fff}
 .tt-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.pp-view{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+#ii-puc-preparatory .tt-ctl{margin-top:10px}
+.pp-tw{margin-top:12px;overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.pp-tb{border-collapse:collapse;width:100%;font-size:13px}
+.pp-tb th,.pp-tb td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pp-tb th{font:700 11px Inter,'Noto Sans Kannada','Noto Sans Devanagari';letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);background:var(--panel2)}
+.pp-tb td:first-child{font-weight:700;width:30%}.pp-tb td:first-child small{display:block;font-weight:600;color:var(--ink-dim);font-size:11px;margin-top:2px}.pp-tb td:first-child small.pm{color:var(--gold)}
+.pp-tb td span{display:block;line-height:1.5}.pp-tb td span.sci{font-weight:700;color:var(--teal)}
+.pp-tb th:nth-child(3),.pp-tb th:nth-child(4),.pp-tb td:nth-child(3),.pp-tb td:nth-child(4){text-align:center;font-variant-numeric:tabular-nums;width:13%}
+.pp-tb tr.hol td{background:var(--panel2);color:var(--ink-dim);font-weight:600}
+.pp-tb tr.past td{opacity:.5}
+.pp-tb tr:last-child td{border-bottom:0}
+.pp-pr-head{margin:0 0 10px;font-size:13px}
+@media print{
+  body.pp-print .topnav, body.pp-print .hero, body.pp-print .cls-sw, body.pp-print .wrap > section:not(#ii-puc-preparatory), body.pp-print .soon, body.pp-print footer,
+  body.pp-print #ppTabs, body.pp-print #ppView, body.pp-print #ppCtl, body.pp-print #ppActions, body.pp-print #ii-puc-preparatory > .card-head, body.pp-print .tt-count{display:none!important}
+  body.pp-print{background:#fff;color:#000} body.pp-print .card{border:0} body.pp-print .pr-only{display:block!important}
+  body.pp-print .pp-tw{overflow:visible}
+}
 .tt-item{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
 .tt-item.bio{border:1.5px solid var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.12)}
 .tt-item.past{opacity:.5}
@@ -313,6 +332,25 @@ footer{text-align:center;color:var(--ink-dim);font-size:11.5px;margin-top:30px}
     </div>
     <p class="cls-hint" id="clsHint" aria-live="polite"></p>
   </nav>
+
+  <section class="card" data-class="pu2" id="ii-puc-preparatory" style="border-color:var(--teal)">
+    <div class="card-head"><span class="pill" id="ppPill">II PUC · Preparatory Exams 2027</span><span class="new" data-i18n="new" data-until="2027-01-29">NEW</span></div>
+    <h2 id="ppTitle">Your <em>preparatory exam</em> timetable</h2>
+    <p id="ppDesc">Preparatory Exam 1 and 2 from the Department of School Education (Pre-University). See only your papers with the study days in between, or the full timetable for every subject.</p>
+    <div class="pp-pr-head pr-only" id="ppPrHead"></div>
+    <div class="tt-tabs" id="ppTabs"></div>
+    <div class="pp-view" id="ppView"></div>
+    <div class="tt-ctl" id="ppCtl">
+      <div class="tt-row"><span class="tt-lbl" id="ppLangL">Language</span><span id="ppLang"></span></div>
+      <div class="tt-row"><span class="tt-lbl" id="ppOptL">4th subject</span><span id="ppOpt"></span></div>
+    </div>
+    <div id="ppBody"></div>
+    <div class="actions" id="ppActions">
+      <button class="act primary" id="ppPrint" type="button">🖨 Print / save</button>
+      <a class="act" id="ppOfficial" href="https://narendra-bio-sir.github.io/BAIO-Media/exam-corner/ii-puc-2027-preparatory-exam-official-timetable.pdf" target="_blank" rel="noopener">📄 Official timetable (PDF)</a>
+    </div>
+    <p class="tt-note" id="ppNote"></p>
+  </section>
 
   <section class="card" data-class="pu2" id="ii-puc-timetable" style="border-color:var(--teal)">
     <div class="card-head"><span class="pill" data-i18n="tt_pill">II PUC · Board Exams 2027</span><span class="new" data-i18n="new" data-until="2027-02-26">NEW</span></div>
@@ -1599,6 +1637,166 @@ document.addEventListener('click',function(e){
     setTimeout(function(){ URL.revokeObjectURL(u); },60000);
   }).catch(function(){ window.open(href,'_blank','noopener'); }).then(function(){ a.innerHTML=old; delete a.dataset.busy; });
 });
+</script>
+<script>
+/* ---- II PUC Preparatory Exams 1 and 2, 2027 (DPUE-ACAOOTH/546/2026/2329900, 13-10-2026) ----
+   Subjects: [code, English, Kannada, Hindi]. Day: [date, [[code, marks], ...], slot] where slot 'pm' = 2:30 – 4:45 PM (2 h 15 min),
+   otherwise 10:30 AM – 1:30 PM (3 hours). Holidays: [date, key]. */
+(function(){
+  var box = document.getElementById('ii-puc-preparatory'); if(!box) return;
+  var SUB = {
+    '01':['Kannada','ಕನ್ನಡ','कन्नड़'], '02':['English','ಇಂಗ್ಲಿಷ್','अंग्रेज़ी'], '03':['Hindi','ಹಿಂದಿ','हिंदी'],
+    '04':['Tamil','ತಮಿಳು','तमिल'], '05':['Telugu','ತೆಲುಗು','तेलुगु'], '06':['Malayalam','ಮಲಯಾಳಂ','मलयालम'], '07':['Marathi','ಮರಾಠಿ','मराठी'],
+    '08':['Urdu','ಉರ್ದು','उर्दू'], '09':['Sanskrit','ಸಂಸ್ಕೃತ','संस्कृत'], '11':['Arabic','ಅರೇಬಿಕ್','अरबी'], '12':['French','ಫ್ರೆಂಚ್','फ़्रेंच'],
+    '16':['Optional Kannada','ಐಚ್ಛಿಕ ಕನ್ನಡ','ऐच्छिक कन्नड़'], '21':['History','ಇತಿಹಾಸ','इतिहास'], '22':['Economics','ಅರ್ಥಶಾಸ್ತ್ರ','अर्थशास्त्र'],
+    '23':['Logic','ತರ್ಕಶಾಸ್ತ್ರ','तर्कशास्त्र'], '24':['Geography','ಭೂಗೋಳಶಾಸ್ತ್ರ','भूगोल'], '26':['Hindustani Music','ಹಿಂದೂಸ್ತಾನಿ ಸಂಗೀತ','हिंदुस्तानी संगीत'],
+    '27':['Business Studies','ವ್ಯವಹಾರ ಅಧ್ಯಯನ','व्यवसाय अध्ययन'], '28':['Sociology','ಸಮಾಜಶಾಸ್ತ್ರ','समाजशास्त्र'], '29':['Political Science','ರಾಜ್ಯಶಾಸ್ತ್ರ','राजनीति विज्ञान'],
+    '30':['Accountancy','ಲೆಕ್ಕಶಾಸ್ತ್ರ','लेखाशास्त्र'], '31':['Statistics','ಸಂಖ್ಯಾಶಾಸ್ತ್ರ','सांख्यिकी'], '32':['Psychology','ಮನಃಶಾಸ್ತ್ರ','मनोविज्ञान'],
+    '33':['Physics','ಭೌತಶಾಸ್ತ್ರ','भौतिकी'], '34':['Chemistry','ರಸಾಯನಶಾಸ್ತ್ರ','रसायन विज्ञान'], '35':['Mathematics','ಗಣಿತ','गणित'],
+    '36':['Biology','ಜೀವಶಾಸ್ತ್ರ','जीव विज्ञान'], '37':['Geology','ಭೂಗರ್ಭಶಾಸ್ತ್ರ','भूविज्ञान'], '40':['Electronics','ವಿದ್ಯುನ್ಮಾನಶಾಸ್ತ್ರ','इलेक्ट्रॉनिक्स'],
+    '41':['Computer Science','ಗಣಕ ವಿಜ್ಞಾನ','कंप्यूटर विज्ञान'], '52':['Education','ಶಿಕ್ಷಣಶಾಸ್ತ್ರ','शिक्षाशास्त्र'],
+    '59':['Electronics and Hardware','ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಮತ್ತು ಯಂತ್ರಾಂಶ','इलेक्ट्रॉनिक्स और हार्डवेयर'],
+    '60':['Apparel, Made-ups and Home Furnishing','ಉಡುಪುಗಳ ತಯಾರಿಕೆ ಮತ್ತು ಗೃಹೋಪಯೋಗಿ ವಸ್ತುಗಳು','परिधान, मेड-अप्स और गृह सज्जा'],
+    '61':['Information Technology','ಮಾಹಿತಿ ತಂತ್ರಜ್ಞಾನ','सूचना प्रौद्योगिकी'], '62':['Retail','ರೀಟೈಲ್','रिटेल'], '63':['Automobile','ಆಟೋಮೊಬೈಲ್','ऑटोमोबाइल'],
+    '65':['Beauty and Wellness','ಬ್ಯೂಟಿ ಅಂಡ್ ವೆಲ್‌ನೆಸ್','ब्यूटी और वेलनेस'], '67':['Home Science','ಗೃಹವಿಜ್ಞಾನ','गृह विज्ञान'], '75':['Basic Maths','ಮೂಲ ಗಣಿತ','बेसिक गणित']
+  };
+  var LANGS = [['04',80],['05',80],['06',80],['07',80],['08',80],['09',80],['12',80]];
+  var VOC = [['26',40],['59',60],['60',60],['61',60],['62',60],['63',60],['65',60]];
+  var EX = {
+    p1:{ days:[['2027-01-02',[['22',80],['35',80]]], ['2027-01-04',[['16',80],['23',80],['27',80],['34',70]]], ['2027-01-05',[['01',80],['11',80]]],
+               ['2027-01-06',[['30',80],['32',80],['33',70],['52',80]]], ['2027-01-07',[['02',80]]], ['2027-01-08',[['24',80],['36',70],['37',80],['40',70],['41',70]]],
+               ['2027-01-09',LANGS], ['2027-01-09',VOC,'pm'], ['2027-01-11',[['21',80],['31',80],['67',70]]], ['2027-01-12',[['03',80]]],
+               ['2027-01-13',[['29',80]]], ['2027-01-15',[['28',80],['75',80]]]],
+         hol:[['2027-01-03','sun'],['2027-01-10','sun'],['2027-01-14','sank']] },
+    p2:{ days:[['2027-01-13',[['33',70]]], ['2027-01-15',[['35',80]]], ['2027-01-16',[['24',80],['36',70],['37',80],['40',70],['41',70]]],
+               ['2027-01-18',[['16',80],['23',80],['27',80],['34',70]]], ['2027-01-19',[['01',80],['11',80]]], ['2027-01-20',[['02',80]]], ['2027-01-21',[['03',80]]],
+               ['2027-01-22',[['21',80],['31',80],['67',70]]], ['2027-01-23',LANGS], ['2027-01-23',VOC,'pm'], ['2027-01-25',[['22',80]]],
+               ['2027-01-27',[['30',80],['32',80],['52',80]]], ['2027-01-28',[['28',80],['75',80]]], ['2027-01-29',[['29',80]]]],
+         hol:[['2027-01-14','sank'],['2027-01-17','sun'],['2027-01-24','sun'],['2027-01-26','rep']] }
+  };
+  var KEY = {KAN:'01',HIN:'03',ENG:'02',PHY:'33',CHE:'34',MAT:'35',BIO:'36',ELE:'40',CS:'41'};
+  var ICON = {'01':'📗','03':'📙','02':'📘','33':'⚛️','34':'⚗️','35':'📐','36':'🧬','40':'🔌','41':'💻'};
+  var T = {
+    en:{ pill:'II PUC · Preparatory Exams 2027', title:'Your <em>preparatory exam</em> timetable',
+         desc:'Preparatory Exam 1 and 2 from the Department of School Education (Pre-University). See only your papers with the study days in between, or the full timetable for every subject.',
+         p1:'Preparatory Exam 1', p1s:'2 – 15 Jan 2027', p2:'Preparatory Exam 2', p2s:'13 – 29 Jan 2027', mine:'My papers (Science)', all:'All subjects',
+         lang:'Language', opt:'4th subject', wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], mo:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+         am:'10:30 AM – 1:30 PM · 3 hrs', pm:'2:30 – 4:45 PM · 2 hrs 15 min', marks:'marks', code:'Code', first:'First paper', gap:function(n){ return n===1?'1 study day':n+' study days'; }, nogap:'Next day!',
+         days:'days', left:function(s,dt){ return 'until your first paper — <b>'+s+'</b>, '+dt+'. Start revising now.'; }, today:'Your paper is <b>today</b>. All the best! 💪',
+         running:function(s,dt){ return 'Exam is on. Next paper: <b>'+s+'</b>, '+dt+'.'; }, done:'This exam is over. Well done!',
+         hol:{sun:'Holiday (Sunday)',sank:'Holiday — Makara Sankranti',rep:'Holiday — Republic Day'},
+         th:['Date · time','Subject','Code','Marks'], morn:'Morning', aft:'Afternoon', print:'🖨 Print / save', official:'📄 Official timetable (PDF)',
+         note:'Source: Department of School Education (Pre-University), Karnataka, 2027 II PUC Preparatory Exam 1 and 2 timetable, No. DPUE-ACAOOTH/546/2026/2329900 dated 13-10-2026. Morning papers are 10:30 AM – 1:30 PM; the afternoon papers on Saturday 9 and 23 Jan (Hindustani Music and the NSQF vocational subjects) are 2:30 – 4:45 PM. Exam 2 begins on 13 Jan while Exam 1 still has Political Science (13 Jan) and Sociology and Basic Maths (15 Jan) — Science students have no clash. Your college may change dates; follow its notice.',
+         prh:'II PUC Preparatory Exam timetable 2027' },
+    kn:{ pill:'ದ್ವಿತೀಯ ಪಿಯುಸಿ · ಪೂರ್ವ ಸಿದ್ಧತಾ ಪರೀಕ್ಷೆ 2027', title:'ನಿಮ್ಮ <em>ಪೂರ್ವ ಸಿದ್ಧತಾ ಪರೀಕ್ಷೆ</em> ವೇಳಾಪಟ್ಟಿ',
+         desc:'ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ (ಪದವಿಪೂರ್ವ) ಪ್ರಕಟಿಸಿದ ಪೂರ್ವ ಸಿದ್ಧತಾ ಪರೀಕ್ಷೆ 1 ಮತ್ತು 2. ನಿಮ್ಮ ಪತ್ರಿಕೆಗಳು ಮತ್ತು ನಡುವಿನ ಓದುವ ದಿನಗಳನ್ನು ಮಾತ್ರ ನೋಡಿ, ಅಥವಾ ಎಲ್ಲಾ ವಿಷಯಗಳ ಪೂರ್ಣ ವೇಳಾಪಟ್ಟಿ ನೋಡಿ.',
+         p1:'ಪೂರ್ವ ಸಿದ್ಧತಾ ಪರೀಕ್ಷೆ 1', p1s:'2 – 15 ಜನ 2027', p2:'ಪೂರ್ವ ಸಿದ್ಧತಾ ಪರೀಕ್ಷೆ 2', p2s:'13 – 29 ಜನ 2027', mine:'ನನ್ನ ಪತ್ರಿಕೆಗಳು (ವಿಜ್ಞಾನ)', all:'ಎಲ್ಲಾ ವಿಷಯಗಳು',
+         lang:'ಭಾಷೆ', opt:'4ನೇ ವಿಷಯ', wd:['ಭಾನು','ಸೋಮ','ಮಂಗಳ','ಬುಧ','ಗುರು','ಶುಕ್ರ','ಶನಿ'], mo:['ಜನ','ಫೆಬ್ರ','ಮಾರ್ಚ್','ಏಪ್ರಿ','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗ','ಸೆಪ್ಟೆ','ಅಕ್ಟೋ','ನವೆಂ','ಡಿಸೆಂ'],
+         am:'ಬೆಳಿಗ್ಗೆ 10:30 – ಮಧ್ಯಾಹ್ನ 1:30 · 3 ಗಂಟೆ', pm:'ಮಧ್ಯಾಹ್ನ 2:30 – ಸಂಜೆ 4:45 · 2 ಗಂ 15 ನಿ', marks:'ಅಂಕ', code:'ಸಂಕೇತ', first:'ಮೊದಲ ಪತ್ರಿಕೆ', gap:function(n){ return n+' ಓದುವ ದಿನ'; }, nogap:'ಮರುದಿನವೇ!',
+         days:'ದಿನಗಳು', left:function(s,dt){ return 'ನಿಮ್ಮ ಮೊದಲ ಪತ್ರಿಕೆ — <b>'+s+'</b>, '+dt+'. ಈಗಲೇ ಪುನರಾವರ್ತನೆ ಆರಂಭಿಸಿ.'; }, today:'ಇಂದು ನಿಮ್ಮ ಪತ್ರಿಕೆ. ಶುಭವಾಗಲಿ! 💪',
+         running:function(s,dt){ return 'ಪರೀಕ್ಷೆ ನಡೆಯುತ್ತಿದೆ. ಮುಂದಿನ ಪತ್ರಿಕೆ: <b>'+s+'</b>, '+dt+'.'; }, done:'ಈ ಪರೀಕ್ಷೆ ಮುಗಿದಿದೆ. ಉತ್ತಮ ಕೆಲಸ!',
+         hol:{sun:'ರಜಾ ದಿನ (ಭಾನುವಾರ)',sank:'ರಜಾ ದಿನ — ಮಕರ ಸಂಕ್ರಾಂತಿ',rep:'ರಜಾ ದಿನ — ಗಣರಾಜ್ಯೋತ್ಸವ'},
+         th:['ದಿನಾಂಕ · ಸಮಯ','ವಿಷಯ','ಸಂಕೇತ','ಅಂಕ'], morn:'ಬೆಳಿಗ್ಗೆ', aft:'ಮಧ್ಯಾಹ್ನ', print:'🖨 ಮುದ್ರಿಸಿ / ಉಳಿಸಿ', official:'📄 ಅಧಿಕೃತ ವೇಳಾಪಟ್ಟಿ (PDF)',
+         note:'ಮೂಲ: ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ (ಪದವಿಪೂರ್ವ), ಕರ್ನಾಟಕ, 2027ರ ದ್ವಿತೀಯ ಪಿಯುಸಿ ಪೂರ್ವ ಸಿದ್ಧತಾ ಪರೀಕ್ಷೆ 1 ಮತ್ತು 2ರ ವೇಳಾಪಟ್ಟಿ, ಸಂಖ್ಯೆ DPUE-ACAOOTH/546/2026/2329900, ದಿನಾಂಕ 13-10-2026. ಬೆಳಿಗ್ಗೆಯ ಪತ್ರಿಕೆಗಳು 10:30 – 1:30; ಶನಿವಾರ 9 ಮತ್ತು 23 ಜನವರಿಯ ಮಧ್ಯಾಹ್ನದ ಪತ್ರಿಕೆಗಳು (ಹಿಂದೂಸ್ತಾನಿ ಸಂಗೀತ ಮತ್ತು NSQF ವೃತ್ತಿಪರ ವಿಷಯಗಳು) 2:30 – 4:45. ಪರೀಕ್ಷೆ 1ರಲ್ಲಿ ರಾಜ್ಯಶಾಸ್ತ್ರ (13 ಜನ), ಸಮಾಜಶಾಸ್ತ್ರ ಮತ್ತು ಮೂಲ ಗಣಿತ (15 ಜನ) ಇರುವಾಗಲೇ ಪರೀಕ್ಷೆ 2 ಆರಂಭವಾಗುತ್ತದೆ — ವಿಜ್ಞಾನ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಯಾವುದೇ ಘರ್ಷಣೆ ಇಲ್ಲ. ನಿಮ್ಮ ಕಾಲೇಜು ದಿನಾಂಕ ಬದಲಿಸಿದರೆ ಅದರ ಸೂಚನೆ ಅನುಸರಿಸಿ.',
+         prh:'ದ್ವಿತೀಯ ಪಿಯುಸಿ ಪೂರ್ವ ಸಿದ್ಧತಾ ಪರೀಕ್ಷೆ ವೇಳಾಪಟ್ಟಿ 2027' },
+    hi:{ pill:'द्वितीय पीयूसी · प्रिपरेटरी परीक्षा 2027', title:'आपकी <em>प्रिपरेटरी परीक्षा</em> समय-सारिणी',
+         desc:'स्कूल शिक्षा विभाग (प्री-यूनिवर्सिटी) की प्रिपरेटरी परीक्षा 1 और 2। सिर्फ़ अपने पेपर और बीच के पढ़ाई के दिन देखें, या हर विषय की पूरी समय-सारिणी।',
+         p1:'प्रिपरेटरी परीक्षा 1', p1s:'2 – 15 जन 2027', p2:'प्रिपरेटरी परीक्षा 2', p2s:'13 – 29 जन 2027', mine:'मेरे पेपर (विज्ञान)', all:'सभी विषय',
+         lang:'भाषा', opt:'चौथा विषय', wd:['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'], mo:['जन','फ़र','मार्च','अप्रै','मई','जून','जुला','अग','सित','अक्टू','नव','दिस'],
+         am:'सुबह 10:30 – दोपहर 1:30 · 3 घंटे', pm:'दोपहर 2:30 – शाम 4:45 · 2 घंटे 15 मिनट', marks:'अंक', code:'कोड', first:'पहला पेपर', gap:function(n){ return 'पढ़ाई के '+n+' दिन'; }, nogap:'अगले ही दिन!',
+         days:'दिन', left:function(s,dt){ return 'आपके पहले पेपर तक — <b>'+s+'</b>, '+dt+'। अभी से दोहराना शुरू करें।'; }, today:'आज आपका पेपर है। शुभकामनाएँ! 💪',
+         running:function(s,dt){ return 'परीक्षा चल रही है। अगला पेपर: <b>'+s+'</b>, '+dt+'।'; }, done:'यह परीक्षा पूरी हो गई। बहुत बढ़िया!',
+         hol:{sun:'छुट्टी (रविवार)',sank:'छुट्टी — मकर संक्रांति',rep:'छुट्टी — गणतंत्र दिवस'},
+         th:['तारीख़ · समय','विषय','कोड','अंक'], morn:'सुबह', aft:'दोपहर', print:'🖨 प्रिंट / सेव करें', official:'📄 आधिकारिक समय-सारिणी (PDF)',
+         note:'स्रोत: स्कूल शिक्षा विभाग (प्री-यूनिवर्सिटी), कर्नाटक, 2027 द्वितीय पीयूसी प्रिपरेटरी परीक्षा 1 और 2 की समय-सारिणी, सं. DPUE-ACAOOTH/546/2026/2329900, दिनांक 13-10-2026। सुबह के पेपर 10:30 – 1:30; शनिवार 9 और 23 जनवरी के दोपहर के पेपर (हिंदुस्तानी संगीत और NSQF व्यावसायिक विषय) 2:30 – 4:45। परीक्षा 1 में राजनीति विज्ञान (13 जन) और समाजशास्त्र व बेसिक गणित (15 जन) बाकी रहते हुए ही परीक्षा 2 शुरू होती है — विज्ञान के छात्रों का कोई टकराव नहीं। कॉलेज तारीख़ बदले तो उसकी सूचना मानें।',
+         prh:'द्वितीय पीयूसी प्रिपरेटरी परीक्षा समय-सारिणी 2027' }
+  };
+  var SC = {KAN:['Kannada','ಕನ್ನಡ','कन्नड़'],HIN:['Hindi','ಹಿಂದಿ','हिंदी'],BIO:['Biology','ಜೀವಶಾಸ್ತ್ರ','जीव विज्ञान'],ELE:['Electronics','ವಿದ್ಯುನ್ಮಾನಶಾಸ್ತ್ರ','इलेक्ट्रॉनिक्स'],CS:['Computer Science','ಗಣಕ ವಿಜ್ಞಾನ','कंप्यूटर विज्ञान']};
+  var st = { exam:'p1', view:'mine', lang:'KAN', opt:'BIO' };
+  try{ var sv = JSON.parse(localStorage.getItem('baio_tt_puc2') || 'null'); if(sv){ if(sv.lang) st.lang = sv.lang; if(sv.opt) st.opt = sv.opt; } }catch(e){}
+  try{ var pv = JSON.parse(localStorage.getItem('baio_pp_puc2') || 'null'); if(pv){ if(pv.exam) st.exam = pv.exam; if(pv.view) st.view = pv.view; } }catch(e){}
+  function L(){ var l = document.documentElement.lang; return T[l] ? l : 'en'; }
+  function li(){ return {en:0,kn:1,hi:2}[L()]; }
+  function d(s){ var p = s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function today(){ var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function fmt(s){ var t = T[L()], x = d(s); return t.wd[x.getDay()]+', '+x.getDate()+' '+t.mo[x.getMonth()]; }
+  function name(c){ return SUB[c][li()]; }
+  function save(){
+    try{ localStorage.setItem('baio_pp_puc2', JSON.stringify({exam:st.exam, view:st.view})); }catch(e){}
+    try{ var o = JSON.parse(localStorage.getItem('baio_tt_puc2') || '{}') || {}; o.lang = st.lang; o.opt = st.opt; localStorage.setItem('baio_tt_puc2', JSON.stringify(o)); }catch(e){}
+  }
+  function mine(){
+    var keep = {}; ['ENG','PHY','CHE','MAT',st.lang,st.opt].forEach(function(k){ keep[KEY[k]] = 1; });
+    var out = []; EX[st.exam].days.forEach(function(dy){ dy[1].forEach(function(p){ if(keep[p[0]]) out.push([dy[0], p[0], p[1], dy[2]]); }); });
+    return out;
+  }
+  function chips(id, opts, key){
+    var el = document.getElementById(id);
+    el.innerHTML = opts.map(function(o){ return '<button type="button" class="tt-chip'+(st[key]===o?' on':'')+'" data-v="'+o+'">'+ICON[KEY[o]]+' '+SC[o][li()]+'</button>'; }).join('');
+    el.onclick = function(e){ var b = e.target.closest('button'); if(!b) return; st[key] = b.dataset.v; save(); render(); };
+  }
+  function render(){
+    var t = T[L()], now = today(), html = '';
+    document.getElementById('ppPill').textContent = t.pill;
+    document.getElementById('ppTitle').innerHTML = t.title;
+    document.getElementById('ppDesc').textContent = t.desc;
+    document.getElementById('ppLangL').textContent = t.lang;
+    document.getElementById('ppOptL').textContent = t.opt;
+    document.getElementById('ppPrint').textContent = t.print;
+    document.getElementById('ppOfficial').textContent = t.official;
+    document.getElementById('ppNote').textContent = t.note;
+    document.getElementById('ppPrHead').innerHTML = '<b>BAIO Learning System · Narendra Sir</b><br>'+t.prh+' · '+t[st.exam]+' ('+t[st.exam+'s']+')';
+    var tabs = document.getElementById('ppTabs');
+    tabs.innerHTML = ['p1','p2'].map(function(k){ return '<button type="button" data-e="'+k+'" class="'+(st.exam===k?'on':'')+'">'+t[k]+'<small>'+t[k+'s']+'</small></button>'; }).join('');
+    tabs.onclick = function(e){ var b = e.target.closest('button'); if(!b) return; st.exam = b.dataset.e; save(); render(); };
+    var vw = document.getElementById('ppView');
+    vw.innerHTML = [['mine',t.mine],['all',t.all]].map(function(v){ return '<button type="button" class="tt-chip'+(st.view===v[0]?' on':'')+'" data-v="'+v[0]+'">'+v[1]+'</button>'; }).join('');
+    vw.onclick = function(e){ var b = e.target.closest('button'); if(!b) return; st.view = b.dataset.v; save(); render(); };
+    document.getElementById('ppCtl').style.display = st.view === 'mine' ? '' : 'none';
+    var hol = EX[st.exam].hol;
+    if(st.view === 'mine'){
+      chips('ppLang', ['KAN','HIN'], 'lang'); chips('ppOpt', ['BIO','ELE','CS'], 'opt');
+      var ps = mine(), next = ps.find(function(p){ return d(p[0]) >= now; });
+      if(!next) html += '<div class="tt-count"><div class="n">✓</div><div class="t">'+t.done+'</div></div>';
+      else {
+        var nd = Math.round((d(next[0]) - now) / 864e5);
+        if(nd === 0) html += '<div class="tt-count"><div class="n">🎯</div><div class="t">'+t.today+' — <b>'+name(next[1])+'</b></div></div>';
+        else html += '<div class="tt-count"><div class="n">'+nd+'<small>'+t.days+'</small></div><div class="t">'+(d(ps[0][0]) < now ? t.running(name(next[1]), fmt(next[0])) : t.left(name(next[1]), fmt(next[0])))+'</div></div>';
+      }
+      html += '<ol class="tt-list">';
+      ps.forEach(function(p, i){
+        if(i) hol.filter(function(h){ return h[0] > ps[i-1][0] && h[0] < p[0]; }).forEach(function(h){ html += '<li class="tt-hol">🌴 '+fmt(h[0])+' · '+t.hol[h[1]]+'</li>'; });
+        var x = d(p[0]), gap = i ? Math.round((x - d(ps[i-1][0])) / 864e5) - 1 : null;
+        var chip = i === 0 ? '<span class="tt-gap">'+t.first+'</span>' : (gap <= 0 ? '<span class="tt-gap tight">'+t.nogap+'</span>' : '<span class="tt-gap'+(gap <= 1 ? ' tight' : '')+'">'+t.gap(gap)+'</span>');
+        html += '<li class="tt-item'+(p[1]==='36'?' bio':'')+(x < now ? ' past' : '')+'">'
+          + '<div class="tt-date"><div class="m">'+t.mo[x.getMonth()]+'</div><div class="d">'+x.getDate()+'</div><div class="w">'+t.wd[x.getDay()]+'</div></div>'
+          + '<div><div class="tt-sub">'+ICON[p[1]]+' '+name(p[1])+'</div><div class="tt-meta">'+t.am+' · '+p[2]+' '+t.marks+' · '+t.code+' '+p[1]+'</div></div>'
+          + chip + '</li>';
+      });
+      html += '</ol>';
+    } else {
+      var rows = [], items = EX[st.exam].days.map(function(dy){ return {k:dy[0], dy:dy}; }).concat(hol.map(function(h){ return {k:h[0], h:h}; }));
+      items.sort(function(a, b){ return a.k < b.k ? -1 : a.k > b.k ? 1 : (a.h ? 1 : 0) - (b.h ? 1 : 0); });
+      items.forEach(function(it){
+        var x = d(it.k), past = x < now ? ' class="past"' : '';
+        if(it.h){ rows.push('<tr class="hol"><td>'+fmt(it.k)+'</td><td colspan="3">🌴 '+t.hol[it.h[1]]+'</td></tr>'); return; }
+        var dy = it.dy, pm = dy[2] === 'pm';
+        rows.push('<tr'+past+'><td>'+fmt(dy[0])+'<small'+(pm ? ' class="pm"' : '')+'>'+(pm ? t.pm : t.am).split(' · ')[0]+'</small></td><td>'+dy[1].map(function(p){ return '<span'+(ICON[p[0]]?' class="sci"':'')+'>'+name(p[0])+'</span>'; }).join('')
+          +'</td><td>'+dy[1].map(function(p){ return '<span>'+p[0]+'</span>'; }).join('')+'</td><td>'+dy[1].map(function(p){ return '<span>'+p[1]+'</span>'; }).join('')+'</td></tr>');
+      });
+      html += '<div class="pp-tw"><table class="pp-tb"><thead><tr>'+t.th.map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+    }
+    document.getElementById('ppBody').innerHTML = html;
+  }
+  document.getElementById('ppPrint').addEventListener('click', function(){
+    document.body.classList.add('pp-print');
+    var done = function(){ document.body.classList.remove('pp-print'); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    setTimeout(function(){ window.print(); setTimeout(done, 1500); }, 50);
+  });
+  var _setLang = setLang; setLang = function(l, f){ _setLang(l, f); render(); };
+  render();
+})();
 </script>
 </body>
 </html>
