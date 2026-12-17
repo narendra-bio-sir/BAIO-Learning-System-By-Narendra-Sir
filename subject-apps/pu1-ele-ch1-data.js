@@ -2,7 +2,7 @@
 window.SUBJECT_APP = {
   id:'pu1-ele-ch1', subject:'Electronics', cls:'I PUC', ch:1, title:'Introduction to Electronics',
   premiumKey:'pu1elech1_premium_unlock', codeKey:'ELE-CH1-PU1-PREMIUM', icon:'🔌',
-  eyebrow:'I PUC Electronics (40) · Board exam aligned',
+  eyebrow:'I PUC Electronics (40) · 4 marks in the board exam (2026-27 blueprint)',
   tabLabels:{ formulas:{en:'🔤 Abbreviations & Terms', kn:'🔤 ಸಂಕ್ಷಿಪ್ತ ರೂಪಗಳು', hi:'🔤 संक्षिप्त रूप और शब्द'},
               numericals:{en:'🕰️ Timeline Q&A', kn:'🕰️ ಕಾಲರೇಖೆ ಪ್ರಶ್ನೋತ್ತರ', hi:'🕰️ समयरेखा प्रश्नोत्तर'},
               neet:{en:'🧠 Concept Check', kn:'🧠 ಪರಿಕಲ್ಪನೆ ಪರೀಕ್ಷೆ', hi:'🧠 कॉन्सेप्ट चेक'},
@@ -155,8 +155,8 @@ window.SUBJECT_APP = {
     [2,'Give two differences between active and passive components, with examples.',['Active components can control current and amplify or switch a signal (need external power), e.g. transistor, diode, IC.','Passive components cannot amplify; they only oppose, store or transfer energy, e.g. resistor, capacitor, inductor.']],
     [2,'Mention any two applications of electronics in medicine.',['ECG / EEG machines record the electrical activity of the heart and brain.','Pacemakers, hearing aids, ultrasound, CT and MRI scanners.']],
     [2,'Mention any two applications of electronics in defence.',['RADAR to detect aircraft, ships and missiles.','Missile guidance, night-vision devices and secure communication.']],
-    [3,'Why are semiconductor devices preferred over vacuum tube devices? Give any three reasons.',['Small size and light weight; many can be put on one IC.','No heated filament: no warm-up time, low power consumption and less heat.','Work at low voltages, are rugged (shock-proof), reliable, long-lasting and cheap in mass production.']],
-    [3,'Mention the scales of integration of ICs with the number of gates in each.',['SSI: fewer than 12 gates; MSI: 12–99 gates.','LSI: 100–9,999 gates; VLSI: 10,000–99,999 gates.','ULSI: 100,000 gates or more.']],
-    [3,'Write a short note on the impact of electronics on daily life.',['Communication: mobile phones, internet, TV and radio connect people everywhere.','Home: washing machines, microwave ovens, induction cooktops, LED lights and remote controls make work easier.','Health, transport and banking: medical equipment, vehicle electronics, GPS, ATMs and smart cards.']]
+    [2,'Why are semiconductor devices preferred over vacuum tube devices? Give any two reasons.',['Small size and light weight; no heated filament, so no warm-up time, low power consumption and less heat.','Work at low voltages, are rugged (shock-proof), reliable, long-lasting and cheap in mass production.']],
+    [2,'Mention the scales of integration of ICs with the number of gates in each.',['SSI: fewer than 12 gates; MSI: 12–99 gates.','LSI: 100–9,999 gates; VLSI: 10,000–99,999 gates.','ULSI: 100,000 gates or more.']],
+    [2,'Mention any two ways in which electronics has an impact on daily life.',['Communication: mobile phones, internet, TV and radio connect people everywhere.','Home and services: washing machines, microwave ovens, LED lights, medical equipment, GPS, ATMs and smart cards make life easier.']]
   ]
 };
