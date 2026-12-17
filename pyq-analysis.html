@@ -19,6 +19,12 @@
 [data-theme="light"]{--vio:#6C4CE0;--vio2:#4B2FB8;--on:#0F8F7A;--off:rgba(30,42,34,.09)}
 body{font-family:Inter,sans-serif}
 .lang-switcher{display:none}
+.cls{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin-top:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.cls button{border:0;border-radius:12px;padding:9px 6px;background:transparent;color:var(--ink);font:700 14.5px 'Space Grotesk',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cls button small{display:block;font:600 11px Inter,sans-serif;color:var(--ink-dim);margin-top:1px}
+.cls button[aria-selected="true"]{background:linear-gradient(135deg,var(--vio),var(--vio2));color:#fff}
+.cls button[aria-selected="true"] small{color:rgba(255,255,255,.85)}
+.tp .pg .old,.top .old{color:var(--ck);font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 .tile{padding:12px 8px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-align:center}
 .tile b{display:block;font:800 22px/1.05 'Space Grotesk',sans-serif;color:var(--gold)}
@@ -155,13 +161,17 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
 <body>
 <div class="wrap">
   <section class="hero" id="hero">
-    <div class="eyebrow">BAIO Learning System · II PUC Biology</div>
+    <div class="eyebrow" id="heroK">BAIO Learning System · II PUC Biology</div>
     <h1>📊 PYQ <span class="accent">Analysis</span></h1>
-    <p>Every NEET/AIPMT 2013–2026 and KCET 2015–2026 Biology question on the II PUC syllabus, mapped to its NCERT topic and page, so you can see what is asked, how often and in which years.</p>
+    <p id="heroP">Every NEET/AIPMT 2013–2026 and KCET 2015–2026 Biology question on the II PUC syllabus, mapped to its NCERT topic and page, so you can see what is asked, how often and in which years.</p>
   </section>
   <section id="home">
+    <div class="cls" role="tablist" aria-label="Choose your class">
+      <button type="button" role="tab" data-cls="pu1" aria-selected="false">I PUC<small>19 chapters · NCERT XI</small></button>
+      <button type="button" role="tab" data-cls="pu2" aria-selected="true">II PUC<small>13 chapters · NCERT XII</small></button>
+    </div>
     <div class="tiles" id="tiles"></div>
-    <a class="lk bk" href="pyq-analysis-book.html"><img src="prep-books-assets/pyq-analysis/cover.jpg" alt="" width="44" height="62"><span><b>Get it as a PDF · ₹100</b><br>All 13 chapters in one 164-page e-book with answers, to study offline and print. Sent on WhatsApp.</span>→</a>
+    <a class="lk bk" id="bookLk" href="pyq-analysis-book.html"><img src="prep-books-assets/pyq-analysis/cover.jpg" alt="" width="44" height="62"><span><b>Get it as a PDF · ₹100</b><br><span id="bookTx">All 13 chapters in one 164-page e-book with answers, to study offline and print. Sent on WhatsApp.</span></span>→</a>
     <div class="vid" id="watch">
       <div class="vh">▶️ Watch: how to use PYQ Analysis (2:07)</div>
       <video controls playsinline preload="none" poster="reels/promo-pyq-analysis-cover.jpg?v=1" src="https://narendra-bio-sir.github.io/BAIO---Videos/reels/promo-pyq-analysis.mp4?v=1"></video>
@@ -177,7 +187,7 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
     <h3 class="sh">How to read it</h3>
     <p class="sd"><span class="st">★★★★</span> asked in 9+ years or 20+ questions · <span class="st">★★★<s>★</s></span> 6+ years or 10+ questions · <span class="st">★★<s>★★</s></span> 3+ years · <span class="st">★<s>★★★</s></span> once or twice. The year strip runs from 2013 to 2026; a filled box means the topic was asked that year. 🔁 marks a question that came again in another paper, 📎 a similar one.</p>
     <a class="lk" href="pyq.html">📝 <span><b>Practise by chapter or paper</b> All NEET &amp; KCET PYQs, Physics to Biology</span> →</a>
-    <p class="src"><b>Papers:</b> NEET 2013, AIPMT 2014 and 2015, NEET-I and NEET-II 2016, NEET 2021–2026, RE-NEET 2026 and KCET 2015–2026 (941 questions on the current, rationalised NCERT XII syllabus). Per-paper averages use the seven recent NEET papers (2021–2026 and RE-NEET 2026, 4 marks a question) and all twelve KCET papers. Section numbers and page numbers are from the current NCERT Class XII Biology textbook; each question is tagged to the NCERT section that answers it (BAIO's tagging).</p>
+    <p class="src"><b>Papers:</b> NEET 2013, AIPMT 2014 and 2015, NEET-I and NEET-II 2016, NEET 2021–2026, RE-NEET 2026 and KCET 2015–2026 (<span id="srcN">941 questions on the current, rationalised NCERT XII syllabus</span>). Per-paper averages use the seven recent NEET papers (2021–2026 and RE-NEET 2026, 4 marks a question) and all twelve KCET papers. Section numbers and page numbers are from the current NCERT Class XII Biology textbook; each question is tagged to the NCERT section that answers it (BAIO's tagging).</p>
   </section>
   <section id="view" hidden>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px"><button class="tbtn btn" id="back">← All chapters</button><span class="muted" id="vcount"></span></div>
@@ -191,15 +201,28 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
 <script src="pyq/pyq-neet.js?v=3"></script>
 <script src="pyq/pyq-neet-papers.js?v=6"></script>
 <script src="pyq/pyq-analysis.js?v=1"></script>
+<script src="pyq/pyq-analysis-pu1.js?v=1"></script>
 <script>
 GZ.nav();
 (function(){
 const $ = s => document.querySelector(s);
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const A = window.PYQ_A || {ch: [], x: {}};
+/* two classes: II PUC (window.PYQ_A, NCERT XII) and I PUC (window.PYQ_A1, NCERT XI); chapter keys pu2-chN / pu1-chN never clash */
+const SETS = {pu2: window.PYQ_A || {ch: [], x: {}}, pu1: window.PYQ_A1 || {ch: [], x: {}}};
+const META = {
+  pu2: {k: 'II PUC Biology', p: 'Every NEET/AIPMT 2013–2026 and KCET 2015–2026 Biology question on the II PUC syllabus, mapped to its NCERT topic and page, so you can see what is asked, how often and in which years.',
+        src: ' questions on the current, rationalised NCERT XII syllabus', book: 'pyq-analysis-book.html', cover: 'prep-books-assets/pyq-analysis/cover.jpg', pages: 164},
+  pu1: {k: 'I PUC Biology', p: 'Every NEET/AIPMT 2013–2026 and KCET 2015–2026 Biology question on the I PUC syllabus, mapped to its NCERT topic and page, so you can see what is asked, how often and in which years.',
+        src: ' questions on NCERT XI; topics the current NCERT text dropped but NEET still asks are marked “earlier NCERT”', book: 'pyq-analysis-book-pu1.html', cover: 'prep-books-assets/pyq-analysis-pu1/cover.jpg', pages: 144}
+};
+let cls = 'pu2';
+try{ const qc = new URLSearchParams(location.search).get('class'); if(qc === 'pu1' || qc === 'pu2') cls = qc; else if(localStorage.getItem('baio_pyqa_cls') === 'pu1') cls = 'pu1'; }catch(e){}
+if(/^#pu1-ch/.test(location.hash)) cls = 'pu1'; else if(/^#pu2-ch/.test(location.hash)) cls = 'pu2';
+let A = SETS[cls];
+const XA = Object.assign({}, SETS.pu2.x, SETS.pu1.x);
 const QI = {};
 (window.PYQ || []).forEach(q => { QI[q.id] = Object.assign({pk: 'k' + q.y, pl: (q.ex || 'KCET') + ' ' + q.y, ex: 'KCET', s: 'bio'}, q); });
-const CH = {}; A.ch.forEach((c, i) => { c.i = i; CH[c.k] = c; });
+const CH = {}; ['pu1', 'pu2'].forEach(k => SETS[k].ch.forEach((c, i) => { c.i = i; c.cl = k; CH[c.k] = c; }));
 const YRS = []; for(let y = 13; y <= 26; y++) YRS.push(y);
 const stars = n => '<span class="st" aria-label="' + n + ' of 4 stars">' + '★'.repeat(n) + '<s>' + '★'.repeat(4 - n) + '</s></span>';
 const ydots = ys => '<span class="yd" aria-label="Asked in ' + ys.map(y => 2000 + y).join(', ') + '">' + YRS.map(y => '<i class="' + (ys.indexOf(y) > -1 ? 'on' : '') + '">' + y + '</i>').join('') + '</span>';
@@ -214,9 +237,20 @@ const save = () => { try{ localStorage.setItem(PKEY, JSON.stringify(done)); }cat
 let cur = null, ord = 'ncert', exf = '';
 try{ if(localStorage.getItem('baio_pyqa_ord') === 'most') ord = 'most'; }catch(e){}
 
+function setCls(k){
+  cls = k; A = SETS[k]; const m = META[k];
+  try{ localStorage.setItem('baio_pyqa_cls', k); }catch(e){}
+  document.querySelectorAll('.cls button').forEach(b => b.setAttribute('aria-selected', b.dataset.cls === k ? 'true' : 'false'));
+  $('#heroK').textContent = 'BAIO Learning System · ' + m.k; $('#heroP').textContent = m.p;
+  const tot = A.ch.reduce((s, c) => s + c.n, 0);
+  $('#srcN').textContent = tot + m.src;
+  $('#bookLk').href = m.book; $('#bookLk img').src = m.cover;
+  $('#bookTx').textContent = 'All ' + A.ch.length + ' ' + (k === 'pu1' ? 'I' : 'II') + ' PUC chapters in one ' + (m.pages ? m.pages + '-page ' : '') + 'e-book with answers, to study offline and print. Sent on WhatsApp.';
+}
 function renderHome(){
+  setCls(cls);
   const tot = A.ch.reduce((s, c) => s + c.n, 0), nt = A.ch.reduce((s, c) => s + c.s.length, 0);
-  $('#tiles').innerHTML = [[tot, 'questions'], [24, 'papers · NEET + KCET'], [13, 'chapters'], [nt, 'NCERT topics asked']].map(t => '<div class="tile"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>').join('');
+  $('#tiles').innerHTML = [[tot, 'questions'], [24, 'papers · NEET + KCET'], [A.ch.length, 'chapters'], [nt, 'NCERT topics asked']].map(t => '<div class="tile"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>').join('');
   const rows = A.ch.slice().sort((a, b) => (b.nm + b.ka) - (a.nm + a.ka));
   const mq = Math.max(...A.ch.map(c => Math.max(c.na, c.ka)));
   $('#wt').innerHTML = rows.map(c => {
@@ -229,7 +263,7 @@ function renderHome(){
   const all = []; A.ch.forEach(c => c.s.forEach(t => all.push([c, t])));
   all.sort((a, b) => b[1][8].length - a[1][8].length || b[1][7].length - a[1][7].length);
   $('#top').innerHTML = all.slice(0, 15).map(([c, t]) => '<a href="#' + c.k + '/' + t[0] + '"><span class="st">' + '★'.repeat(t[4]) + '</span><b>' + esc(t[1]) + '</b><span class="qn">' + t[8].length + ' Qs</span>'
-    + '<small>Ch ' + c.c + ' · ' + esc(c.t) + ' · NCERT §' + t[0] + ', p. ' + t[2] + (t[3] > t[2] ? '–' + t[3] : '') + ' · ' + t[7].length + ' of 14 years</small></a>').join('');
+    + '<small>Ch ' + c.c + ' · ' + esc(c.t) + ' · ' + (t[2] ? 'NCERT §' + t[0] + ', p. ' + t[2] + (t[3] > t[2] ? '–' + t[3] : '') : 'earlier NCERT') + ' · ' + t[7].length + ' of 14 years</small></a>').join('');
 }
 
 const lab = (q, i) => q.ol ? (q.ol === '1234' ? '(' + (i + 1) + ')' : q.ol[i]) : 'ABCD'[i];
@@ -251,7 +285,7 @@ function qCard(q){
   h += '<div class="ex"><b>' + (q.src === 'baio' ? 'BAIO answer' : 'Answer') + ': ' + (all4 ? 'any option (bonus)' : q.a.map(i => q.ol ? lab(q, i) : '(' + lab(q, i) + ')').join(' and ')) + '</b>'
     + (q.a.length > 1 && !all4 ? ' (both accepted)' : '') + (q.x ? ' — ' + q.x : '')
     + (q.xw ? '<img class="kq" src="' + KI + (q.xi || q.qi) + '-s.webp" width="' + q.xw + '" height="' + q.xh + '" loading="lazy" alt="Worked solution for ' + esc(q.pl + ' question ' + q.n) + '">' : '') + '</div>';
-  const x = A.x[q.id];
+  const x = XA[q.id];
   if(x && x.r) h += '<div class="nt">🔁 <b>Repeated</b> in ' + x.r.map(plabel).map(esc).join(', ') + '</div>';
   else if(x && x.m) h += '<div class="nt">📎 <b>Similar</b> to ' + x.m.map(plabel).map(esc).join(', ') + '</div>';
   return h + '</div>';
@@ -259,7 +293,8 @@ function qCard(q){
 const tQs = t => t[8].map(id => QI[id]).filter(q => q && (!exf || q.ex === exf)).sort((a, b) => b.y - a.y || (a.ex < b.ex ? -1 : 1) || a.n - b.n);
 
 function renderView(openSec){
-  const c = CH[cur];
+  const c = CH[cur]; if(c.cl !== cls){ cls = c.cl; A = SETS[cls]; try{ localStorage.setItem('baio_pyqa_cls', cls); }catch(e){} }
+  const m = META[cls];
   const ne = c.s.reduce((s, t) => s + t[5], 0), kc = c.s.reduce((s, t) => s + t[6], 0);
   let h = '<div class="band"><div class="k">Unit · ' + esc(c.u) + '</div><h2><span>' + c.c + '</span>' + esc(c.t) + '</h2><div class="pills">'
     + '<span><b>' + c.n + '</b> questions</span><span>asked in <b>' + c.y + '</b> of 14 years</span><span>NEET <b>' + ne + '</b> · KCET <b>' + kc + '</b></span>'
@@ -271,13 +306,13 @@ function renderView(openSec){
   h += '<div class="tt">' + ts.map(t => {
     const n = exf ? (exf === 'NEET' ? t[5] : t[6]) : t[8].length;
     return '<details class="tp" data-s="' + t[0] + '"' + (openSec === t[0] ? ' open' : '') + '><summary><span><span class="sec">§' + t[0] + '</span><span class="tl">' + esc(t[1]) + '</span></span><span class="qn">' + n + ' Q' + (n > 1 ? 's' : '') + '</span>'
-      + '<span class="mt">' + ydots(t[7]) + stars(t[4]) + '<span class="pg">p. ' + t[2] + (t[3] > t[2] ? '–' + t[3] : '') + ' · NEET ' + t[5] + ' · KCET ' + t[6] + '</span></span></summary><div class="qs"></div></details>';
+      + '<span class="mt">' + ydots(t[7]) + stars(t[4]) + (t[2] ? '<span class="pg">p. ' + t[2] + (t[3] > t[2] ? '–' + t[3] : '') : '<span class="pg"><span class="old">earlier NCERT</span>') + ' · NEET ' + t[5] + ' · KCET ' + t[6] + '</span></span></summary><div class="qs"></div></details>';
   }).join('') + '</div>';
   const p = A.ch[c.i - 1], nx = A.ch[c.i + 1];
   h += '<div class="nav2">' + (p ? '<a href="#' + p.k + '">← ' + p.c + '. ' + esc(p.t) + '</a>' : '<span></span>') + (nx ? '<a href="#' + nx.k + '">' + nx.c + '. ' + esc(nx.t) + ' →</a>' : '') + '</div>'
-    + '<a class="lk bk" href="pyq-analysis-book.html"><img src="prep-books-assets/pyq-analysis/cover.jpg" alt="" width="44" height="62"><span><b>All 13 chapters as a PDF · ₹100</b><br>164-page e-book with answers, sent on WhatsApp.</span>→</a>';
+    + '<a class="lk bk" href="' + m.book + '"><img src="' + m.cover + '" alt="" width="44" height="62"><span><b>All ' + A.ch.length + ' chapters as a PDF · ₹100</b><br>' + (m.pages ? m.pages + '-page ' : '') + (cls === 'pu1' ? 'I' : 'II') + ' PUC e-book with answers, sent on WhatsApp.</span>→</a>';
   $('#vbody').innerHTML = h;
-  $('#vcount').textContent = 'Chapter ' + c.c + ' of 13';
+  $('#vcount').textContent = (cls === 'pu1' ? 'I' : 'II') + ' PUC · Chapter ' + c.c + ' of ' + A.ch.length;
   $('#vbody').querySelectorAll('details.tp[open]').forEach(fill);
 }
 function fill(d){
@@ -299,6 +334,7 @@ function route(){
   }
 }
 $('#back').addEventListener('click', () => { location.hash = ''; });
+document.querySelectorAll('.cls button').forEach(b => b.addEventListener('click', () => { if(b.dataset.cls !== cls){ cls = b.dataset.cls; renderHome(); } }));
 $('#vbody').addEventListener('toggle', e => { if(e.target.open) fill(e.target); }, true);
 $('#vbody').addEventListener('click', e => {
   const ob = e.target.closest('[data-o]');
