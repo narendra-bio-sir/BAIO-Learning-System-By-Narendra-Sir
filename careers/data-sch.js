@@ -201,7 +201,7 @@ window.SCHOLARSHIPS.courseOf = {
   eng:['cse','ece','mech','iit','nit','bits','arch','vlsi','embed','robot','btbio','bme'],
   sci:['iiser','bsc','forensic','bscpcm','bscele','nutri','psy','teach'],
   oth:['llb','ca','bba','eco','jmc','bdes','anim','hotel','sports','bha'],
-  dip:['dpharm','para','gdes','dmkt','tally','drone','evtech','data','coding','cabin','clinres']
+  dip:['dpharm','para','gdes','dmkt','tally','drone','evtech','data','coding','cabin','clinres','vedit','aidev','swdev','photo','mobrep','autorep','acrep','chef','resto','beauty','tailor']
 };
 window.SCHOLARSHIPS.incBands = [[0,1],[1,2.5],[2.5,4.5],[4.5,6],[6,8],[8,15],[15,99]];
 window.SCHOLARSHIPS.mkBands = [[0,59],[60,74],[75,84],[85,94],[95,100]];
