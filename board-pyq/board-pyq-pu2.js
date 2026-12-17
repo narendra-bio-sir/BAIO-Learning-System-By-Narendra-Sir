@@ -24,6 +24,41 @@ window.BPYQ = {
     [13,'Biodiversity and Conservation','🐅',4,[2,1,0,0]],
     [0,'Plant breeding (old syllabus)','🌾',0,[0,0,0,0]]
   ],
+  /* colour NCERT figures (cropped from the NCERT Class XII Biology book), shown with the question (q) or its answer (a) */
+  fig: {
+    pollen:'NCERT Fig 1.5 (b): a microspore maturing into a pollen grain; the last one is the mature 2-celled pollen grain',
+    embryo:'NCERT Fig 1.14: (a) a typical dicot embryo; (b) L.S. of a grass embryo (monocot)',
+    esac:'NCERT Fig 1.8: (a) ovule with megaspore mother cell, dyad and tetrad; (b) 2-, 4- and 8-nucleate embryo sac; (c) mature embryo sac',
+    pistil:'NCERT Fig 1.12: pollen germinating on the stigma and the pollen tube growing into the embryo sac',
+    wind:'NCERT Fig 1.10: a wind-pollinated plant with a compact inflorescence and well-exposed stamens',
+    female:'NCERT Fig 2.3 (b): diagrammatic sectional view of the female reproductive system',
+    mammary:'NCERT Fig 2.4: diagrammatic sectional view of the mammary gland',
+    male:'NCERT Fig 2.1 (b): male reproductive system with the accessory glands',
+    snap:'NCERT Fig 4.6: incomplete dominance in snapdragon (red × white → pink; F2 1 red : 2 pink : 1 white)',
+    bee:'NCERT Fig 4.13: sex determination in honey bee',
+    pedigree:'NCERT Fig 4.13: symbols used in human pedigree analysis',
+    tu:'NCERT Fig 5.9: schematic structure of a transcription unit',
+    lac:'NCERT Fig 5.14: the lac operon without and with the inducer',
+    fp:'NCERT Fig 5.16: schematic representation of DNA fingerprinting',
+    hiv:'NCERT Fig 7.6: replication of a retrovirus; the infected cell survives while viruses are made and released',
+    rdna:'NCERT Fig 9.2: diagrammatic representation of recombinant DNA technology',
+    pbr:'NCERT Fig 9.4: E. coli cloning vector pBR322',
+    pcr:'NCERT Fig 9.6: polymerase chain reaction: denaturation, primer annealing, extension',
+    pyrb:'NCERT Fig 12.4 (b): upright pyramid of biomass',
+    pyrc:'NCERT Fig 12.4 (c): an inverted pyramid, the same shape as 21 primary consumers on 4 producers'
+  },
+  /* 'year-no': [figure, 'q' = part of the question | 'a' = with the answer] */
+  qf: {
+    '2026-43':['fp','q'], '2026-44':['pbr','q'],
+    '2024-37':['female','a'], '2026-36':['female','a'], '2025-35':['mammary','a'], '2025-29':['male','a'],
+    '2025-21':['embryo','a'], '2026-28':['embryo','a'], '2026-21':['pollen','a'], '2026-35':['esac','a'],
+    '2024-45':['pistil','a'], '2025-28':['wind','a'],
+    '2024-38':['snap','a'], '2025-37':['snap','a'], '2026-37':['snap','a'], '2025-36':['bee','a'], '2024-18':['bee','a'],
+    '2025-7':['pedigree','a'], '2026-23':['pedigree','a'],
+    '2024-41a':['tu','a'], '2025-43':['tu','a'], '2026-38':['lac','a'], '2024-47':['hiv','a'],
+    '2025-40':['rdna','a'], '2024-12':['pcr','a'], '2026-10':['pcr','a'],
+    '2024-35':['pyrb','a'], '2026-34':['pyrb','a'], '2025-34':['pyrc','a']
+  },
   q: [
 /* ---------------- 2024 ---------------- */
 [2024,'1',1,1,'Microsporangium & pollen grain','The function of tapetum in microsporangium is',['It nourishes the developing pollen grains','Helps in dehiscence of anther to release the pollen','Helps in protection','Helps in division'],'a) It nourishes the developing pollen grains'],
@@ -129,7 +164,7 @@ window.BPYQ = {
 [2026,'7',1,7,'Immune system & lymphoid organs','The molecules trapped in the lymph nodes responsible for the activation of lymphocytes present there and cause the immune response are',['Antibodies','Anti-histamines','Antigens','Interferons'],'c) Antigens'],
 [2026,'8',1,7,'Drugs & alcohol abuse','The plants with hallucinogenic properties are',['Atropa and Cannabis','Datura and Atropa','Datura and Cannabis','Atropa and Papaver'],'c) Datura and Cannabis'],
 [2026,'9',1,8,'Microbes in industrial products','Match List-I with List-II: A. Rhizobium B. Clostridium C. Aspergillus D. Methanogens — 1. Citric acid 2. Gobar gas 3. N₂ fixation symbiotically 4. Butyric acid',['A-1, B-2, C-3, D-4','A-2, B-1, C-3, D-4','A-3, B-4, C-1, D-2','A-4, B-2, C-1, D-3'],'c) A-3, B-4, C-1, D-2'],
-[2026,'10',1,9,'PCR','Which of the following is the correct representation of the primer annealing step in PCR? (four strand diagrams)',null,'d) Each primer pairs at the 3′ end of its template strand: on the 3′→5′ strand near its 3′ (left) end and on the 5′→3′ strand near its 3′ (right) end.'],
+[2026,'10',1,9,'PCR','Which of the following is the correct representation of the primer annealing step in PCR? (the four options are strand diagrams with primers drawn at different ends)',null,'d) Each primer pairs at the 3′ end of its template strand: on the 3′→5′ strand near its 3′ (left) end and on the 5′→3′ strand near its 3′ (right) end.'],
 [2026,'11',1,9,'Restriction enzymes','Identify the incorrect statement about naming of restriction enzymes.',['First letter of the restriction enzyme is derived from genus of the bacterium','Second and third letters are derived from species of the bacterium','The fourth letter is derived from the strain of the bacterium','The Roman letter after the strain indicates the Roman origin of the bacterium from which the enzyme is isolated'],'d) Roman numerals show the order in which enzymes were isolated from that strain'],
 [2026,'12',1,10,'Bt crops & pest resistance','The corn borers are controlled by the protein encoded by the gene',['cry I Ab','cry II Ab','cry IV Ab','cry I Ac'],'a) cry I Ab'],
 [2026,'13',1,11,'Population interactions','Herbivores in a broad ecological context are not very different from',['Commensals','Predators','Parasites','Producers'],'b) Predators'],
@@ -162,7 +197,7 @@ window.BPYQ = {
 [2026,'40',5,10,'Transgenic animals','Write a note on benefits of transgenic animals to mankind.',null,'Study of normal physiology and development; study of disease (models for cancer, cystic fibrosis, Alzheimer\'s); biological products (α-1-antitrypsin, Rosie the cow – human protein-enriched milk); vaccine safety (polio); chemical safety (toxicity) testing.'],
 [2026,'41',5,11,'Population growth','a) Mention an equation to calculate the population density at time t+1. (1) b) Population density fluctuates due to changes in four basic processes. Name and define them. (4)',null,'a) Nt+1 = Nt + [(B + I) − (D + E)]. b) Natality (births), mortality (deaths), immigration (individuals coming in), emigration (individuals leaving).'],
 [2026,'42',5,4,'Mendelian disorders','Describe blood-associated gene disorders linked to sex chromosome and chromosome 16.',null,'Haemophilia (X-linked recessive, clotting protein defective, carrier females, rare in females). α-Thalassemia (autosomal recessive, chromosome 16 genes HBA1/HBA2, reduced α-globin synthesis, anaemia). Thalassemia is a quantitative defect.'],
-[2026,'43',5,5,'DNA fingerprinting','Refer to the schematic DNA fingerprinting gel (individuals A, B and crime scene C) and answer: a) number of short tandem repeats on the 7th maternal and paternal chromosomes of A and B (2) b) how many repeats are separated on gel from A and B (1) c) repeats common to A and B (1) d) crime-scene DNA matches which individual (1)',null,'a) Chromosome 7 – A: 4 and 3 repeats; B: 11 and 9 repeats. b) 6 bands each (A: 10, 8, 7, 5, 4, 3; B: 11, 9, 8, 7, 5, 2). c) 8, 7 and 5 repeats are common to A and B. d) Individual B (same bands as C: 11, 9, 8, 7, 5, 2).'],
+[2026,'43',5,5,'DNA fingerprinting','Refer to the schematic representation of DNA fingerprinting (individuals A, B and crime scene C) and answer: a) number of short tandem repeats on the 7th maternal and paternal chromosomes of A and B (2) b) how many repeats are separated on gel from A and B (1) c) repeats common to A and B (1) d) crime-scene DNA matches which individual (1)',null,'a) Chromosome 7 – A: 4 and 3 repeats; B: 11 and 9 repeats. b) 6 bands each (A: 10, 8, 7, 5, 4, 3; B: 11, 9, 8, 7, 5, 2). c) 8, 7 and 5 repeats are common to A and B. d) Individual B (same bands as C: 11, 9, 8, 7, 5, 2).'],
 [2026,'44',5,9,'Cloning vector pBR322','Refer to the pBR322 diagram: a) Which enzymes can be used for insertional inactivation of selectable marker genes? (2) b) Vector should not have more than one cloning site for the same enzyme – give reason. (1) c) Significance of rop? (1) d) Which region controls copy number? (1)',null,'a) BamH I / Sal I (in tetR) and Pvu I / Pst I (in ampR). b) Multiple sites would cut the vector into several pieces and complicate cloning. c) rop codes for proteins involved in replication of the plasmid. d) ori (origin of replication).']
   ]
 };

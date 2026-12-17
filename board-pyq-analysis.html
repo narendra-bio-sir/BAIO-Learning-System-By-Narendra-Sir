@@ -111,6 +111,10 @@ table.pt{width:100%;border-collapse:collapse;font-size:13px}
 .qa summary::-webkit-details-marker{display:none}
 .qa[open] summary{background:var(--teal-soft)}
 .qa p{margin:7px 0 0;padding:9px 11px;border-radius:11px;background:var(--panel2);font-size:13.5px;line-height:1.55}
+.nf{margin:8px 0 0;padding:8px;border-radius:12px;background:#fff;border:1.5px solid var(--line)}
+.nf img{display:block;width:auto;max-width:100%;max-height:440px;height:auto;margin:0 auto;border-radius:6px}
+.nf figcaption{margin-top:6px;font-size:11.5px;line-height:1.4;color:#5A5670;text-align:center}
+.qh .fg{font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 6px;background:var(--teal-soft);color:var(--teal)}
 .none{color:var(--dim);font-size:13.5px;padding:8px 0}
 .links{display:grid;gap:8px}
 .links a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
@@ -152,7 +156,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13px}
   </section>
   <section class="blk" id="qs">
     <h2 class="hd2">📝 All questions, chapter by chapter</h2>
-    <p class="s">Answers are short key points. In the exam, write full sentences and draw labelled diagrams where asked.</p>
+    <p class="s">Answers are short key points with the colour NCERT diagram for every diagram question. In the exam, write full sentences and draw labelled diagrams where asked.</p>
     <input class="srch" id="srch" type="search" placeholder="Search a word, e.g. pyramid, placenta, PCR" aria-label="Search questions">
     <div id="chl"></div>
   </section>
@@ -172,7 +176,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13px}
   <p class="note">Source: KSEAB II PUC Biology (36 NS) question papers of March 2024, 2025 and 2026 (English version), typed by the BAIO team. Chapters follow the rationalised NCERT Class XII book. Plant breeding questions in 2025 come from a chapter that is not in the 2026-27 blueprint.</p>
   <footer>BAIO Learning System · Narendra Sir · Board PYQs Analysis</footer>
 </main>
-<script src="board-pyq/board-pyq-pu2.js?v=1"></script>
+<script src="board-pyq/board-pyq-pu2.js?v=2"></script>
 <script>
 (function(){
   'use strict';
@@ -272,13 +276,17 @@ table.pt{width:100%;border-collapse:collapse;font-size:13px}
 
   /* chapters + questions */
   var term = '';
+  function figH(k){
+    var c = (B.fig || {})[k] || '', src = 'board-pyq/fig/' + k + '.webp';
+    return '<figure class="nf"><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + esc(c) + '" loading="lazy" decoding="async"></a><figcaption>' + esc(c) + '</figcaption></figure>';
+  }
   function qHTML(q){
-    var r = TP[q.tp].n > 1;
+    var r = TP[q.tp].n > 1, f = (B.qf || {})[q.y + '-' + q.no];
     return '<div class="qq" id="' + q.id + '"><div class="qh"><span class="yb y' + q.y + '">' + q.y + ' · Q' + esc(q.no) + '</span><span class="mk k' + q.m + '">' + q.m + ' mark' + (q.m > 1 ? 's' : '') + '</span>' +
-      (r ? '<span class="rpt">🔁 ' + TP[q.tp].n + ' years</span>' : '') + '<span class="tp">' + esc(q.tp) + '</span></div>' +
-      '<div class="qt">' + esc(q.t) + '</div>' +
+      (r ? '<span class="rpt">🔁 ' + TP[q.tp].n + ' years</span>' : '') + (f ? '<span class="fg">🖼 NCERT figure</span>' : '') + '<span class="tp">' + esc(q.tp) + '</span></div>' +
+      '<div class="qt">' + esc(q.t) + '</div>' + (f && f[1] === 'q' ? figH(f[0]) : '') +
       (q.o ? '<ol class="qo">' + q.o.map(function(o, k){ return '<li><b>' + 'abcd'[k] + ')</b>' + esc(o) + '</li>'; }).join('') + '</ol>' : '') +
-      '<details class="qa"><summary>' + (q.m === 1 ? 'Answer' : 'Key points') + '</summary><p>' + esc(q.a) + '</p></details></div>';
+      '<details class="qa"><summary>' + (q.m === 1 ? 'Answer' : 'Key points') + '</summary><p>' + esc(q.a) + '</p>' + (f && f[1] === 'a' ? figH(f[0]) : '') + '</details></div>';
   }
   function chl(){
     var open = {}; [].forEach.call(document.querySelectorAll('.chg[open]'), function(d){ open[d.id] = 1; });
