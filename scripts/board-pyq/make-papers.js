@@ -63,8 +63,8 @@ const OVR = {
   '2026-10': 'Which of the following is the correct representation of the primer annealing step in PCR?',
   '2025-24': 'Analyse the table given in relation to human evolution and write the scientific names for A and B respectively.<table class="mt"><tr><th>Features of evolutionary man</th><th>Scientific name</th></tr><tr><td>First human-like being, the hominid, with brain capacity between 650 cc – 800 cc</td><td>A</td></tr><tr><td>Large brain capacity around 900 cc and probably ate meat</td><td>B</td></tr></table>',
   '2025-43': `Analyse the transcription unit diagram given below and answer the questions.<div class="qf">${TU}</div><div class="sub"><div>a) Name the parts A and B in the diagram. <span class="sm">(2)</span></div><div>b) Which site of the transcription unit provides the binding site for RNA polymerase? <span class="sm">(1)</span></div><div>c) Write the sequence of bases of the mRNA transcribed from the template given in the diagram. <span class="sm">(2)</span></div></div>`,
-  '2026-43': `Refer to the schematic representation of DNA fingerprinting thoroughly and answer the given questions:<div class="qf"><img src="${FIG('fp')}" style="max-height:74mm"></div><div class="sub"><div>a) How many short tandem repeats are shown in the 7<sup>th</sup> maternal and paternal chromosomes of individual A and B? <span class="sm">(2)</span></div><div>b) How many short tandem repeats are separated on gel from individual A and B? <span class="sm">(1)</span></div><div>c) Identify and mention the numbers of short tandem repeats that are common to both individuals A and B. <span class="sm">(1)</span></div><div>d) DNA from crime scene matches with which individual? <span class="sm">(1)</span></div></div>`,
-  '2026-44': `Refer to the given diagram and answer the questions that follow:<div class="qf"><img src="${FIG('pbr')}" style="max-height:50mm"></div><div class="sub"><div>a) Which enzymes can be used for insertional inactivation of selectable marker genes? <span class="sm">(2)</span></div><div>b) Vector should not have more than one cloning site for the same restriction enzyme. Give reason. <span class="sm">(1)</span></div><div>c) What is the significance of <i>rop</i>? <span class="sm">(1)</span></div><div>d) Which region of the plasmid controls copy number? <span class="sm">(1)</span></div></div>`,
+  '2026-43': `Refer to the schematic representation of DNA fingerprinting thoroughly and answer the given questions:<div class="qf"><img src="${FIG('fp')}" style="max-height:58mm"></div><div class="sub"><div>a) How many short tandem repeats are shown in the 7<sup>th</sup> maternal and paternal chromosomes of individual A and B? <span class="sm">(2)</span></div><div>b) How many short tandem repeats are separated on gel from individual A and B? <span class="sm">(1)</span></div><div>c) Identify and mention the numbers of short tandem repeats that are common to both individuals A and B. <span class="sm">(1)</span></div><div>d) DNA from crime scene matches with which individual? <span class="sm">(1)</span></div></div>`,
+  '2026-44': `Refer to the given diagram and answer the questions that follow:<div class="qf"><img src="${FIG('pbr')}" style="max-height:44mm"></div><div class="sub"><div>a) Which enzymes can be used for insertional inactivation of selectable marker genes? <span class="sm">(2)</span></div><div>b) Vector should not have more than one cloning site for the same restriction enzyme. Give reason. <span class="sm">(1)</span></div><div>c) What is the significance of <i>rop</i>? <span class="sm">(1)</span></div><div>d) Which region of the plasmid controls copy number? <span class="sm">(1)</span></div></div>`,
   '2025-41': 'Give suitable terms for the following examples/statements with respect to population interactions.<div class="sub"><div>a) The method Mediterranean orchid <i>Ophrys</i> employs to get pollinated.</div><div>b) Species facing competition might evolve mechanisms that promote co-existence rather than exclusion.</div><div>c) The parasitic bird lays eggs in the nest of its host and lets the host bird incubate them.</div><div>d) The interaction between cattle egret and grazing cattle.</div><div>e) The interaction in which one species is harmed while the other is unaffected.</div></div>',
   '2025-42': '"A breeder is interested in crossing different species of plants to combine desirable characters to produce commercially superior varieties."<div class="sub"><div>a) What major approach in "Crop improvement programme" would you suggest to the breeder to achieve this goal? <span class="sm">(1)</span></div><div>b) Discuss in detail the techniques involved in the process. <span class="sm">(4)</span></div></div>'
 };
@@ -105,8 +105,9 @@ const css = `
 @page{size:A4}
 *{box-sizing:border-box}
 body{font-family:'Noto Serif','DejaVu Serif',Georgia,serif;font-size:10.6pt;line-height:1.32;color:#111;margin:0}
-.wm{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0}
-.wm span{transform:rotate(-32deg);font:800 46pt 'DejaVu Sans',Arial,sans-serif;color:rgba(14,107,79,.055);letter-spacing:4px;white-space:nowrap}
+.wm{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:50}
+.wm div{transform:rotate(-38deg);text-align:center;font-family:'DejaVu Sans',Arial,sans-serif;font-weight:800;color:rgba(14,107,79,.1);white-space:nowrap;line-height:1.05}
+.wm b{display:block;font-size:92pt;letter-spacing:10px}.wm span{display:block;font-size:34pt;letter-spacing:5px}
 .brand{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;background:linear-gradient(120deg,#0B6F5E,#0F8F7A 60%,#14B8A6);color:#fff;margin-bottom:7px}
 .brand img{width:38px;height:38px;border-radius:9px;flex:none;border:2px solid rgba(255,255,255,.7)}
 .brand .bt{flex:1;min-width:0;font-family:'DejaVu Sans',Arial,sans-serif}
@@ -154,10 +155,10 @@ h2{font-family:'DejaVu Sans',Arial,sans-serif;font-size:12pt;margin:11px 0 5px;c
 table.ak{width:100%}table.ak td{font-size:9pt;text-align:left}
 table.cw{width:100%;page-break-inside:avoid}table.cw td:nth-child(2){text-align:left}
 .note{font-size:9pt;color:#333}
-.promo{margin-top:12px;display:flex;gap:12px;align-items:center;border:2px solid #0F8F7A;border-radius:10px;padding:9px 12px;page-break-inside:avoid;font-family:'DejaVu Sans',Arial,sans-serif}
-.promo img{width:92px;height:92px;flex:none}
+.promo{margin-top:8px;display:flex;gap:12px;align-items:center;border:2px solid #0F8F7A;border-radius:10px;padding:9px 12px;page-break-inside:avoid;font-family:'DejaVu Sans',Arial,sans-serif}
+.promo img{width:74px;height:74px;flex:none}
 .promo b{font-size:12pt;color:#0B6F5E;display:block}
-.promo p{margin:3px 0 0;font-size:9pt;line-height:1.45}
+.promo p{margin:2px 0 0;font-size:8.6pt;line-height:1.38}
 `;
 
 const ROMAN = {mcq: 'I', fib: 'II', B: 'III', C: 'IV', V: 'V', VI: 'VI'};
@@ -237,7 +238,7 @@ ${PART_E[y] ? `<h2>Part E (visually challenged students)</h2>${PART_E[y].map(e =
 <table class="cw"><tr><th>Ch</th><th>Chapter</th><th>Marks in ${y} paper (with choice)</th><th>2026-27 blueprint</th></tr>${cw}<tr><th></th><th style="text-align:left">Total</th><th>${total}</th><th>105</th></tr></table>
 <p class="note">${y === 2026 ? 'The 2026 paper matched the 2026-27 blueprint in every chapter.' : y === 2025 ? 'In 2025, 7 marks came from plant breeding and tissue culture, which is not in the 2026-27 blueprint.' : 'In 2024 the paper had 8 questions (answer 5) in Parts B, C and D-V, so it carries 115 marks with choice.'}</p>
 <div class="promo"><img src="${APPQR}"><div><b>Practise every board question in the BAIO app</b><p>Chapter-wise board PYQs, repeated topics, NCERT diagrams, notes and mock tests by Narendra Sir.<br>narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir<br>YouTube @biogurunarendrasir · Instagram @new_gen_bioguru · Telegram BAIO_Learning_System</p></div></div>`;
-  const doc = (body) => `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="wm"><span>BAIO · NARENDRA SIR</span></div>${body}</body></html>`;
+  const doc = (body) => `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="wm"><div><b>BAIO</b><span>NARENDRA SIR</span></div></div>${body}</body></html>`;
   return {paper: doc(paper), key: doc(key)};
 }
 

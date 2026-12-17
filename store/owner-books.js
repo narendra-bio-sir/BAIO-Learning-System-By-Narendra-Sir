@@ -21,9 +21,9 @@
     { g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Colour · 48 pages', id: '1ZV7SaJoijvNWzSctopJAYLX5PahVdhst' },
     { g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Print (black & white) · 48 pages', id: '1BnKSVhjKu60l6NEZfnnvF-imSv1P65d2' },
     { g: 'NEET & KCET PYQ Analysis', t: 'II PUC · PYQ Analysis (NCERT topic-wise)', s: 'Colour · 166 pages', id: '1L6i8L_oLlKWoBHA3xaY2X41qvgmNtkY_' },
-    { g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2026 board paper', s: 'Solutions · 7 pages', id: '1h18GN8R3RJ9qd1X_u3-j3beHn0WhNsH5' },
-    { g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2025 board paper', s: 'Solutions · 7 pages', id: '1ivi3C0_yuD8XJ9q-dUv3xkIA03t1p4iz' },
-    { g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2024 board paper', s: 'Solutions · 6 pages', id: '1Ip9bjlv1JRkH1XKgmSuNZx8WW5D-D0n3' }
+    { g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2026 board paper', s: 'Solutions · 7 pages', id: '1lYsn87bHQzUcw_9unYFrAmx8TBWDnoXd' },
+    { g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2025 board paper', s: 'Solutions · 7 pages', id: '1pPotxKNFQtAxp7Lo2dhx0JG-ZPu9JBwB' },
+    { g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2024 board paper', s: 'Solutions · 6 pages', id: '19AR6HMzCGiJt-y-fLAAscEimzUMWpXj_' }
   ];
   function isMaster(){
     try{
