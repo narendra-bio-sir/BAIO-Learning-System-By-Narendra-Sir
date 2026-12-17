@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- BAIO II PUC Biology board question papers + solutions banners. Render: node scripts/board-papers-banner/render.js
+     QR (qr-board-papers.png) opens https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/board-pyq-analysis.html#papers -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#DCE4F7}
+body{font-family:'Inter Display','Inter',sans-serif;color:#10204A}
+/* light palette: exam-paper blue with ruled lines, navy ink, royal blue accent, gold highlight */
+.b{position:relative;overflow:hidden;width:1080px;background:
+  radial-gradient(900px 620px at 100% -8%,rgba(243,184,66,.30),transparent 60%),
+  radial-gradient(700px 520px at -10% 108%,rgba(37,84,199,.14),transparent 60%),
+  repeating-linear-gradient(180deg,transparent 0 63px,rgba(37,84,199,.07) 63px 65px),
+  linear-gradient(168deg,#F6F9FF 0%,#ECF1FF 55%,#E2EAFD 100%)}
+.margin{position:absolute;left:44px;top:0;bottom:0;width:3px;background:rgba(214,18,42,.22)}
+.brand{display:flex;align-items:center;gap:18px;position:relative}
+.brand img{width:68px;height:68px;border-radius:18px;box-shadow:0 6px 16px rgba(16,32,74,.18)}
+.brand b{display:block;font-size:30px;letter-spacing:.02em}
+.brand span{display:block;font-size:20px;color:#5A6A93;font-weight:500}
+.tag{position:relative;display:inline-flex;align-items:center;gap:16px;color:#2554C7;font-weight:800;font-size:22px;letter-spacing:.12em}
+.tag:before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:#2554C7}
+h1{position:relative;font-weight:900;line-height:1.02;letter-spacing:-.02em}
+h1 em{font-style:normal;color:#2554C7;background:linear-gradient(#F3B842,#F3B842) 0 92%/100% .11em no-repeat;padding-bottom:.04em}
+.sub{position:relative;color:#3A4A73;font-weight:500}
+.sub b{color:#10204A;font-weight:800}
+.yrs{position:relative;display:grid;grid-template-columns:repeat(3,1fr)}
+.y{border-radius:24px;background:#fff;border:2px solid rgba(37,84,199,.18);text-align:center;box-shadow:0 10px 22px rgba(16,32,74,.08)}
+.y b{display:block;font-weight:900;line-height:1}
+.y span{display:block;font-weight:700;color:#5A6A93}
+.two{position:relative;display:grid;grid-template-columns:1fr 1fr}
+.c{border-radius:24px;background:rgba(255,255,255,.85);border:2px solid rgba(37,84,199,.14)}
+.c b{display:block;font-weight:900}
+.c .p{display:inline-block;border-radius:10px;font-weight:900;letter-spacing:.04em;color:#fff}
+.c .p.fr{background:#14935A}.c .p.pd{background:#B07A00}
+.c span{display:block;font-weight:600;color:#3A4A73}
+.cta{display:flex;align-items:center;gap:26px;background:#10204A;color:#fff;border-radius:28px;box-shadow:0 18px 40px rgba(16,32,74,.3)}
+.cta img{border-radius:14px;background:#fff;padding:6px}
+.cta b{display:block;font-weight:900;color:#FFD86B}
+.cta span{display:block;font-weight:600;color:#E2E9FB}
+.cta u{text-decoration:none;color:#9FBBFF}
+/* square 1080x1080 */
+.sq{height:1080px;padding:60px 70px}
+.sq .tag{margin-top:30px}
+.sq h1{font-size:78px;margin-top:16px}
+.sq .sub{font-size:27px;margin-top:14px;line-height:1.35}
+.sq .yrs{margin-top:26px;gap:18px}.sq .y{padding:16px 6px 12px}.sq .y b{font-size:50px}.sq .y span{font-size:19px;margin-top:4px}
+.sq .two{margin-top:22px;gap:18px}.sq .c{padding:16px 20px}.sq .c b{font-size:27px}.sq .c .p{font-size:18px;padding:2px 10px;margin-top:6px}.sq .c span{font-size:19px;margin-top:6px;line-height:1.35}
+.sq .cta{position:absolute;left:70px;right:70px;bottom:44px;padding:14px 24px 14px 16px}
+.sq .cta img{width:170px;height:170px}
+.sq .cta b{font-size:32px}.sq .cta span{font-size:21px;margin-top:6px;line-height:1.35}
+/* portrait 4:5 1080x1350 */
+.pt{height:1350px;padding:76px 70px}
+.pt .tag{margin-top:40px}
+.pt h1{font-size:90px;margin-top:20px}
+.pt .sub{font-size:29px;margin-top:18px;line-height:1.35}
+.pt .yrs{margin-top:34px;gap:20px}.pt .y{padding:18px 6px 14px}.pt .y b{font-size:56px}.pt .y span{font-size:20px;margin-top:6px}
+.pt .two{margin-top:24px;gap:20px}.pt .c{padding:20px 22px}.pt .c b{font-size:30px}.pt .c .p{font-size:20px;padding:3px 12px;margin-top:8px}.pt .c span{font-size:21px;margin-top:8px;line-height:1.35}
+.pt .cta{position:absolute;left:70px;right:70px;bottom:60px;padding:16px 26px 16px 18px}
+.pt .cta img{width:186px;height:186px}
+.pt .cta b{font-size:34px}.pt .cta span{font-size:22px;margin-top:6px;line-height:1.35}
+/* story 1080x1920: keep the bottom ~200px clear of the reply bar */
+.st{height:1920px;padding:150px 76px 110px}
+.st .brand img{width:88px;height:88px;border-radius:22px}
+.st .brand b{font-size:38px}.st .brand span{font-size:26px}
+.st .tag{font-size:28px;margin-top:70px}
+.st h1{font-size:116px;margin-top:26px}
+.st .sub{font-size:37px;margin-top:26px;line-height:1.4}
+.st .yrs{margin-top:50px;gap:22px}.st .y{padding:26px 6px 20px;border-radius:30px}.st .y b{font-size:72px}.st .y span{font-size:25px;margin-top:8px}
+.st .two{margin-top:30px;gap:22px}.st .c{padding:26px 26px;border-radius:30px}.st .c b{font-size:38px}.st .c .p{font-size:25px;padding:4px 14px;margin-top:10px}.st .c span{font-size:27px;margin-top:10px;line-height:1.4}
+.st .cta{position:absolute;left:76px;right:76px;bottom:200px;padding:24px 30px 24px 24px}
+.st .cta img{width:176px;height:176px}
+.st .cta b{font-size:40px;line-height:1.15}
+.st .cta span{font-size:26px;margin-top:10px;line-height:1.4}
+/* dark palette: navy night with faint ruled lines */
+.d{color:#fff;background:
+  radial-gradient(900px 600px at 95% -10%,rgba(243,184,66,.24),transparent 60%),
+  radial-gradient(700px 520px at -10% 110%,rgba(95,140,255,.22),transparent 60%),
+  repeating-linear-gradient(180deg,transparent 0 63px,rgba(140,170,255,.06) 63px 65px),
+  linear-gradient(160deg,#0A1434 0%,#132559 50%,#1C3478 100%)}
+.d .margin{background:rgba(255,120,140,.25)}
+.d .brand b,.d h1,.d .sub b{color:#fff}
+.d .brand span{color:#AFC0EA}
+.d .tag{color:#8FB0FF}.d .tag:before{background:#8FB0FF}
+.d h1 em{color:#FFD86B}
+.d .sub{color:#D3DDF7}
+.d .y{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:none}
+.d .y b{color:#fff}.d .y span{color:#AFC0EA}
+.d .c{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.d .c b{color:#fff}.d .c span{color:#C9D5F5}
+.d .cta{background:#fff;color:#10204A}
+.d .cta b{color:#2554C7}.d .cta span{color:#3A4A73}.d .cta u{color:#B07A00}
+</style></head><body>
+
+<template id="content">
+  <div class="margin"></div>
+  <div class="brand"><img src="../../icon-512.png" alt=""><div><b>BAIO Learning System</b><span>Biology All In One · by Narendra Sir</span></div></div>
+  <div class="tag">II PUC BIOLOGY · KSEAB</div>
+  <h1>Board question<br>papers <em>&amp; solutions</em></h1>
+  <p class="sub"><b>Practise the real board papers</b>, then check every answer.</p>
+  <div class="yrs">
+    <div class="y"><b>2026</b><span>March</span></div>
+    <div class="y"><b>2025</b><span>March</span></div>
+    <div class="y"><b>2024</b><span>March</span></div>
+  </div>
+  <div class="two">
+    <div class="c"><b>📄 Question papers</b><i class="p fr">FREE</i><span>View in the app or download the PDF</span></div>
+    <div class="c"><b>🔑 Solutions</b><i class="p pd">₹50 a paper</i><span>Key points for every question with NCERT diagrams</span></div>
+  </div>
+  <div class="cta"><img src="qr-board-papers.png" alt=""><div><b>Scan to open the papers</b><span>BAIO app → Free Tools → II PUC Board Question Papers</span></div></div>
+</template>
+
+<div id="frames"></div>
+
+<script>
+var FR=[['post','sq'],['portrait','pt'],['story','st']], PAL=['light','dark'], box=document.getElementById('frames');
+PAL.forEach(function(pal){ FR.forEach(function(f){
+  var el=document.createElement('div'); el.className='b '+f[1]+(pal==='dark'?' d':''); el.id=f[0]+'-'+pal; el.style.marginBottom='40px'; box.appendChild(el);
+  el.appendChild(document.getElementById('content').content.cloneNode(true));
+  el.querySelectorAll('.c .p').forEach(function(p){ p.style.fontStyle='normal'; });
+  if(f[1]==='st'){ el.querySelector('.cta b').innerHTML='Scan to open<br>the papers in BAIO'; el.querySelector('.cta span').innerHTML='Free Tools → II PUC Board<br>Question Papers'; }
+}); });
+</script>
+</body></html>
