@@ -282,6 +282,18 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
 .lhint{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#3B7BD9 10%,var(--panel));font-size:13.5px;line-height:1.5}
 .lhint button{margin-top:6px}
 .sjr{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.cct{margin-top:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden}
+.cct>summary{list-style:none;cursor:pointer;padding:8px 12px;font:800 13px Inter,'Noto Sans Kannada','Noto Sans Devanagari';color:var(--ink);display:flex;align-items:center;gap:8px}
+.cct>summary::-webkit-details-marker{display:none}
+.cct>summary:after{content:'';flex:none;margin-left:auto;width:7px;height:7px;border-right:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(45deg);margin-bottom:3px;transition:transform .2s}
+.cct[open]>summary:after{transform:rotate(-135deg);margin:3px 0 0 auto}
+.cct>summary i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--line);color:var(--dim)}
+.cct ul{margin:0;padding:0 12px 8px;list-style:none}
+.cct li{padding:6px 0;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.cct li span{font-weight:700;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.cct li small{font-size:12px;color:var(--dim)}
+.cct li em{font-style:normal;font-weight:800;color:var(--teal)}
+.ccn{margin:6px 0 0;font-size:11.5px;line-height:1.45;color:var(--dim)}
 .sjr button{border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:5px 10px;font:700 12px Inter,'Noto Sans Kannada','Noto Sans Devanagari';cursor:pointer}
 .sjr button.lk{border-color:var(--teal);color:var(--teal);background:transparent}
 /* loans */
@@ -349,6 +361,7 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
 <script src="careers/data-loan.js?v=1"></script>
 <script src="careers/data-col.js?v=3"></script>
 <script src="careers/data-col-klb.js?v=1"></script>
+<script src="careers/data-course-col.js?v=1"></script>
 <script src="careers/data-abroad.js?v=2"></script>
 <script src="careers/data-cal.js?v=1"></script>
 <script src="careers/data-cal-more.js?v=1"></script>
@@ -401,6 +414,7 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
   function clearHash(){ try{ if(location.hash && !/report=/.test(location.hash)) history.replaceState(null, '', location.href.split('#')[0]); }catch(e){} }
   var TC = window.TOP_COLLEGES, colTab = null, colF = 'all';
   var AB = window.STUDY_ABROAD, abTab = null;
+  var CC = window.COURSE_COLS;
   /* Members only: scholarships, education loans, top colleges and study abroad are shown only after a student
      opens their own report (roll number + report-card password) or the teacher's master code is unlocked
      (careers/report.js → CareerReport.access()), or after the ₹50 unlock below (paid()). For everyone else they are hidden and the ₹50 card is shown. */
@@ -533,8 +547,21 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
     return '<article class="car'+(open[c.id]?' open':'')+'" id="'+c.id+'"><button class="ch" type="button" data-id="'+c.id+'" aria-expanded="'+!!open[c.id]+'"><span class="e">'+c.ic+'</span><span><h3>'+esc(c.name)+'</h3><small>'+esc(L(c.sub))+'</small><span class="dur">⏱ '+esc(L(c.dur))+'</span></span><span class="ar">›</span></button>'
       + '<div class="cb"><p class="what">'+esc(L(c.what))+'</p>'
       + row('📝', u.exam, c.exam) + row('✅', u.elig, c.elig) + row('💰', u.fee, c.fee) + row('💼', u.pay, c.pay) + row('🚀', u.scope, c.scope)
+      + colRow(c)
       + schRow(c)
       + '<button type="button" class="cshr" data-share="'+c.id+'">'+u.shareC+'</button></div></article>';
+  }
+  /* colleges that offer this course: Kalaburagi region first, then Karnataka, other states, top in India */
+  function colRow(c){
+    var d = CC && CC.c[c.id]; if(!d) return '';
+    var t = CC.ui[lang] || CC.ui.en, first = true;
+    var h = CC.tiers.filter(function(k){ return d[k] && d[k].length; }).map(function(k){
+      var op = first; first = false;
+      return '<details class="cct"' + (op ? ' open' : '') + '><summary>' + esc(t[k]) + ' <i>' + d[k].length + '</i></summary><ul>'
+        + d[k].map(function(x){ return '<li><span>' + esc(x[0]) + '</span><small>' + esc(x[1]) + (x[2] ? ' · <em>' + esc(t.gov) + '</em>' : '') + '</small></li>'; }).join('')
+        + '</ul></details>';
+    }).join('');
+    return '<div class="row"><span class="k">🏫</span><div class="v"><b>' + esc(t.t) + '</b>' + h + '<p class="ccn">' + esc(t.note) + '</p></div></div>';
   }
   function schRow(c){
     if(!member()) return '';
