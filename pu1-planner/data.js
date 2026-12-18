@@ -23,7 +23,7 @@ window.PU1_PLAN = {
     [15,'❤️','Body Fluids and Circulation',7,6,[1,0,0,1],5,''],
     [16,'🫘','Excretory Products and their Elimination',6,6,[1,0,0,1],5,''],
     [17,'💪','Locomotion and Movement',7,6,[1,0,0,1],5,''],
-    [18,'🧠','Neural Control and Coordination',5,4,[1,0,1,0],5,''],
+    [18,'🧠','Neural Control and Coordination',5,4,[1,0,1,0],5,'pu1-ch18.html'],
     [19,'⚗️','Chemical Coordination and Integration',7,6,[1,0,0,1],5,'']
   ],
   units: {

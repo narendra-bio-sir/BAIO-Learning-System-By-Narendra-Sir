@@ -112,6 +112,16 @@ window.RIDDLES = [
   ['Ethylene',['I am a gas.','I ripen fruits.','Ethephon releases me.'],['Oxygen','ABA','Kinetin']],
   ['Abscisic acid',['I am the stress hormone.','I close stomata.','I keep seeds dormant.'],['Auxin','Gibberellin','Cytokinin']],
  ]},
+ {id:'pu1-ch18', pu:1, ch:18, t:'Neural Control and Coordination', page:'pu1-ch18.html', r:[
+  ['Neuron',['I am a cell.','I can detect, receive and transmit stimuli.','I have dendrites and an axon.'],['Nephron','Schwann cell','Muscle fibre']],
+  ['Axon',['I am the long fibre of a neuron.','I carry impulses away from the cell body.','I end in synaptic knobs.'],['Dendrite','Cell body','Nucleus']],
+  ['Dendrites',['We are short and branched.','We carry impulses towards the cell body.','We contain Nissl’s granules.'],['Axon','Myelin sheath','Synaptic knob']],
+  ['Schwann cell',['I wrap around an axon.','I make the myelin sheath.','Gaps between us are nodes of Ranvier.'],['Neuron','Nissl’s granule','Receptor']],
+  ['Synapse',['I am a junction between two neurons.','I may have a cleft.','I can be electrical or chemical.'],['Node of Ranvier','Ganglion','Axon hillock']],
+  ['Hypothalamus',['I lie at the base of the thalamus.','I control body temperature.','I make you hungry and thirsty.'],['Cerebellum','Pons','Medulla']],
+  ['Medulla',['I am part of the hindbrain.','I connect to the spinal cord.','I control breathing and heart reflexes.'],['Thalamus','Cerebrum','Midbrain']],
+  ['Corpus callosum',['I am a band of nerve fibres.','I join the two cerebral hemispheres.','I lie deep in the cerebrum.'],['Cerebral aqueduct','Pons','Spinal cord']],
+ ]},
  {id:'pu2-ch1', pu:2, ch:1, t:'Sexual Reproduction in Flowering Plants', page:'pu2-ch1.html', r:[
   ['Tapetum',['I am the innermost wall layer of the microsporangium.','My cells often have more than one nucleus.','I nourish the developing pollen grains.'],['Endothecium','Epidermis','Middle layer']],
   ['Sporopollenin',['I am found in the exine of pollen.','Strong acids, alkalis and high heat cannot destroy me.','I am the most resistant organic material known.'],['Pectin','Cellulose','Lignin']],
