@@ -81,6 +81,11 @@ body{font-family:Inter,system-ui,sans-serif}
     <p class="s">The same MCQs as BAIO PDFs, with figures and the answer key at the end of each chapter. Free to view and download.</p>
     <div class="pdfs" id="pdfl"></div>
   </section>
+  <section class="blk" id="syns">
+    <h2 class="hd2">📝 Chapter synopsis PDFs</h2>
+    <p class="s">The synopsis from the start of each DPUE chapter, typed out as quick revision notes. Read it before you attempt the MCQs.</p>
+    <div class="pdfs" id="synl"></div>
+  </section>
   <section class="blk">
     <h2 class="hd2">🎯 Practise more</h2>
     <div class="links" id="links">
@@ -92,7 +97,7 @@ body{font-family:Inter,system-ui,sans-serif}
   <p class="note">Source: DPUE Karnataka, 2026-27 Biology CET material for I PUC and II PUC (chapter-wise MCQs and answer keys). Questions are typed as printed, with figures where a question needs one; a few clear misprints and answer-key errors are corrected. The same MCQs are also in the “DPUE CET MCQs” tab of each chapter page, and as PDFs above.</p>
   <footer>BAIO Learning System · Narendra Sir · DPUE CET MCQs</footer>
 </main>
-<script src="dpue-mcq/dpue-mcq.js?v=3"></script>
+<script src="dpue-mcq/dpue-mcq.js?v=4"></script>
 <script>
 (function(){
   'use strict';
@@ -107,15 +112,17 @@ body{font-family:Inter,system-ui,sans-serif}
     pu1: {idx: M.index1, name: 'I PUC', eyebrow: 'I PUC Biology · DPUE CET material 2026-27',
       sets: 'Most chapters have two sets: classroom discussion and practice.',
       miss: 'Chapters 5 (Morphology of Flowering Plants) and 8 (Cell: The Unit of Life) are not in the material yet.',
-      dir: 'dpue-cet-mcq-pu1/', fp: 'dpue-cet-mcq-pu1', allPg: 229,
+      dir: 'dpue-cet-mcq-pu1/', fp: 'dpue-cet-mcq-pu1', allPg: 229, sAllPg: 51,
       pg: {1:8,2:8,3:11,4:14,6:26,7:7,9:7,10:11,11:17,12:14,13:14,14:12,15:18,16:18,17:20,18:10,19:13},
+      spg: {1:1,2:1,3:3,4:4,6:3,7:2,9:4,10:3,11:3,12:3,13:3,14:3,15:3,16:4,17:3,18:4,19:4},
       links: '<a href="pyq-analysis.html?class=pu1"><span>🧭</span><div>NEET &amp; KCET PYQ Analysis<small>Topic-wise past questions for every I PUC chapter</small></div></a>' +
         '<a href="pu1-board-planner.html"><span>🗓️</span><div>I PUC Board Exam Planner<small>Blueprint, chapter guide and weekly plan</small></div></a>'},
     pu2: {idx: M.index, name: 'II PUC', eyebrow: 'II PUC Biology · DPUE CET material 2026-27',
       sets: 'Chapter 2 has two sets: class work and practice.',
       miss: 'Chapter 5 (Molecular Basis of Inheritance) is not in the material yet.',
-      dir: 'dpue-cet-mcq/', fp: 'dpue-cet-mcq', allPg: 140,
-      pg: {1:17,2:22,3:11,4:12,6:11,7:9,8:11,9:10,10:10,11:9,12:7,13:10},
+      dir: 'dpue-cet-mcq/', fp: 'dpue-cet-mcq', allPg: 136, sAllPg: 31,
+      pg: {1:16,2:21,3:11,4:11,6:11,7:9,8:11,9:10,10:10,11:8,12:7,13:10},
+      spg: {1:2,2:2,3:3,4:3,6:3,7:4,8:3,9:3,10:3,11:3,12:3,13:3},
       links: '<a href="pyq-analysis.html?class=pu2"><span>🧭</span><div>NEET &amp; KCET PYQ Analysis<small>Topic-wise past questions for every II PUC chapter</small></div></a>' +
         '<a href="board-pyq-analysis.html"><span>📊</span><div>Board PYQs Analysis<small>Every question of the 2024–2026 board papers</small></div></a>' +
         '<a href="pu2-board-planner.html"><span>🗓️</span><div>II PUC Board Exam Planner<small>Blueprint, chapter guide and a mock test every Sunday</small></div></a>'}
@@ -151,25 +158,29 @@ body{font-family:Inter,system-ui,sans-serif}
   /* PDFs: in-app reader (notes/free/reader.js) or download, from the BAIO-Media repo */
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   function base(){ return (local ? '' : 'https://narendra-bio-sir.github.io/BAIO-Media/') + 'exam-corner/' + C.dir; }
-  function fn(k){ return C.fp + '-' + (k === 'all' ? 'all-chapters' : 'ch' + (k < 10 ? '0' : '') + k) + '.pdf'; }
-  function row(k, ic, t, sub, rc){
-    var f = fn(k);
+  function fn(k, sy){ return C.fp + (sy ? '-synopsis' : '') + '-' + (k === 'all' ? 'all-chapters' : 'ch' + (k < 10 ? '0' : '') + k) + '.pdf'; }
+  function row(k, ic, t, sub, rc, sy){
+    var f = fn(k, sy);
     return '<div' + (rc ? ' class="' + rc + '"' : '') + '><span class="ic">' + ic + '</span><span class="tx"><b>' + esc(t) + '</b><small>' + esc(sub) + '</small></span>' +
-      '<span class="ac"><button type="button" data-pdf="' + k + '" aria-label="View ' + esc(t) + ' PDF">View</button><a href="' + base() + f + '" download="BAIO-' + f + '" target="_blank" rel="noopener" aria-label="Download ' + esc(t) + ' PDF">⬇ Download</a></span></div>';
+      '<span class="ac"><button type="button" data-pdf="' + k + '"' + (sy ? ' data-syn="1"' : '') + ' aria-label="View ' + esc(t) + (sy ? ' synopsis' : '') + ' PDF">View</button><a href="' + base() + f + '" download="BAIO-' + f + '" target="_blank" rel="noopener" aria-label="Download ' + esc(t) + (sy ? ' synopsis' : '') + ' PDF">⬇ Download</a></span></div>';
   }
   function pdfs(){
     var total = IDX.reduce(function(a, r){ return a + r[3]; }, 0);
     $('pdfl').innerHTML = row('all', '📚', 'All ' + C.name + ' chapters in one PDF', total.toLocaleString('en-IN') + ' MCQs · ' + C.allPg + ' pages', 'all') +
       IDX.map(function(r){ return row(r[0], r[2], r[0] + '. ' + r[1], r[3] + ' MCQs · ' + C.pg[r[0]] + ' pages'); }).join('');
+    $('synl').innerHTML = row('all', '📝', 'All ' + C.name + ' synopses in one PDF', IDX.length + ' chapters · ' + C.sAllPg + ' pages', 'all', 1) +
+      IDX.map(function(r){ var n = C.spg[r[0]]; return row(r[0], r[2], r[0] + '. ' + r[1], 'Synopsis · ' + n + (n === 1 ? ' page' : ' pages'), '', 1); }).join('');
   }
   function reader(){ return window.baioPdfReader ? Promise.resolve() : new Promise(function(res, rej){ var s = document.createElement('script'); s.src = 'notes/free/reader.js?v=1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
-  $('pdfl').addEventListener('click', function(e){
+  function viewPdf(e){
     var b = e.target.closest('[data-pdf]'); if (!b) return;
-    var k = b.getAttribute('data-pdf'); k = k === 'all' ? k : +k;
-    var f = fn(k), r = IDX.filter(function(x){ return x[0] === k; })[0];
-    reader().then(function(){ window.baioPdfReader({ url: base() + f, title: k === 'all' ? 'DPUE CET MCQs · ' + C.name + ' · all chapters' : 'DPUE CET MCQs · ' + C.name + ' · Chapter ' + k, sub: r ? r[1] : C.name + ' Biology · with answer keys', fname: 'BAIO-' + f }); })
+    var k = b.getAttribute('data-pdf'), sy = b.hasAttribute('data-syn'); k = k === 'all' ? k : +k;
+    var f = fn(k, sy), r = IDX.filter(function(x){ return x[0] === k; })[0], lb = sy ? 'DPUE CET synopsis · ' : 'DPUE CET MCQs · ';
+    reader().then(function(){ window.baioPdfReader({ url: base() + f, title: k === 'all' ? lb + C.name + ' · all chapters' : lb + C.name + ' · Chapter ' + k, sub: r ? r[1] : C.name + ' Biology · ' + (sy ? 'quick revision notes' : 'with answer keys'), fname: 'BAIO-' + f }); })
       .catch(function(){ window.open(base() + f, '_blank', 'noopener'); });
-  });
+  }
+  $('pdfl').addEventListener('click', viewPdf);
+  $('synl').addEventListener('click', viewPdf);
 
   function setCls(c, keepHash){
     cls = c; C = CL[c]; IDX = C.idx; cur = 0;
