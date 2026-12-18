@@ -46,7 +46,8 @@ topics.forEach(t => { const L = Q.neet[t.id].filter(x => x.t !== 'ar'), T = targ
 
 const WS = { 'coord':'worksheet-t1-coordination.html', 'human':'worksheet-t2-human-neural-system.html', 'neuron':'worksheet-t3-neuron.html', 'impulse':'worksheet-t4-impulse-generation.html', 'conduction':'worksheet-t5-impulse-conduction.html', 'synapse':'worksheet-t6-synapse.html', 'forebrain':'worksheet-t7-forebrain.html', 'midhind':'worksheet-t8-midbrain-hindbrain.html' };
 DATA.pdfs.handwritten_notes = { title: "Narendra Sir's Handwritten Notes", desc: 'Complete Chapter 18 notes in handwritten style · ' + (man.hwPages || 10) + ' pages · diagrams, tables & exam stars', section: 'study', data: MEDIA + A + '/pdf-handwritten_notes.pdf?v=1' };
-DATA.pdfs.typed_notes = { title: "Narendra Sir's Typed Notes", desc: 'Complete Chapter 18 study notes with NCERT diagrams · ' + (man.tnPages || 12) + ' pages', section: 'study', data: MEDIA + A + '/pdf-typed_notes.pdf?v=2' };
+DATA.pdfs.typed_notes_1 = { title: "Narendra Sir's Typed Notes 1", desc: 'Chapter 18 notes by Narendra Sir (original PDF) · 5 pages · neuron, impulse, synapse, brain, ear', section: 'study', data: MEDIA + A + '/pdf-typed_notes_1.pdf?v=1' };
+DATA.pdfs.typed_notes = { title: "Narendra Sir's Typed Notes 2", desc: 'Complete Chapter 18 study notes with NCERT diagrams · ' + (man.tnPages || 12) + ' pages', section: 'study', data: MEDIA + A + '/pdf-typed_notes.pdf?v=2' };
 DATA.pdfs.diagrams = { title: 'Important Diagrams (PDF)', desc: 'All ' + M.diagrams.length + ' diagrams of this chapter (' + M.diagrams.filter(d => d.ncert).length + ' NCERT figures) on printable pages', section: 'study', data: MEDIA + A + '/pdf-diagrams.pdf?v=1' };
 const TOPIC_WORKSHEET_FILES = {};
 topics.forEach(t => { const k = 'ws_' + t.id; TOPIC_WORKSHEET_FILES[t.id] = k; DATA.pdfs[k] = { title: t.name, desc: 'Worksheet · 2 pages', section: 'worksheet', data: A + '/' + WS[t.id] }; });
@@ -362,6 +363,8 @@ rep("DPUEMCQ.mount(el, {ch:9, cls:'pu1'})", "DPUEMCQ.mount(el, {ch:18, cls:'pu1'
 /* NCERT Diagram MCQs for this chapter (diagram-mcq.html?c=1-18, added by diagram-mcq.py) */
 if (!s.includes('diagram-mcq-link')) rep('    <button onclick="dismissWhatsNew()" aria-label="Dismiss">&times;</button>\n  </div>\n  <div class="desktop-row">',
   '    <button onclick="dismissWhatsNew()" aria-label="Dismiss">&times;</button>\n  </div>\n' + DMCQ_LINK + '  <div class="desktop-row">');
+/* Typed Notes 1 (Narendra Sir's original PDF) listed before the generated Typed Notes 2 */
+rep("${pdfRow('typed_notes')}", "${pdfRow('typed_notes_1')}${pdfRow('typed_notes')}");
 fs.writeFileSync(path.join(ROOT, 'pu1-ch18.html'), s);
 
 /* leftovers report */
