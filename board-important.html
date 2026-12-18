@@ -223,10 +223,15 @@ function code(nm, roll, section, ck){
 }
 const readJSON = k => { try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } };
 const store = () => readJSON(STORE) || {};
-function save(slot, o){ try{ const s = store(); s[slot] = Object.assign({ts: Date.now()}, o); localStorage.setItem(STORE, JSON.stringify(s)); }catch(e){} }
-function isOwner(){ return Object.keys(PREMIUM).some(id => { const u = readJSON(PREMIUM[id][0]); return !!(u && u.unlocked && u.method === 'master'); }); }
+function save(slot, o){ try{ const s = store(); s[slot] = Object.assign({ts: Date.now()}, o); localStorage.setItem(STORE, JSON.stringify(s)); localStorage.removeItem(RELOCK); }catch(e){} }
+const RELOCK = STORE + '_relocked';   /* "Re-lock Premium" pressed: ignore chapter Premium / owner unlocks here until a code is entered again */
+const relocked = () => { try{ return localStorage.getItem(RELOCK) === '1'; }catch(e){ return false; } };
+const RL = '<div style="text-align:right;margin:6px 0 4px"><a href="#" onclick="baioRelock(); return false;" style="font-size:11px;color:var(--ink-dim);text-decoration:underline;cursor:pointer">Re-lock Premium</a></div>';
+window.baioRelock = () => { try{ localStorage.removeItem(STORE); localStorage.setItem(RELOCK, '1'); }catch(e){} route(); window.scrollTo(0, 0); };
+function isOwner(){ if(relocked()) return false; return Object.keys(PREMIUM).some(id => { const u = readJSON(PREMIUM[id][0]); return !!(u && u.unlocked && u.method === 'master'); }); }
 function unlocked(id){
   const s = store(); if(s['*'] || s[id] || s[bundleOf(id)]) return true;
+  if(relocked()) return false;
   const p = PREMIUM[id], u = p && readJSON(p[0]);   /* chapter Premium bought with a real code (not demo / trial) */
   return !!(u && u.unlocked && (u.method === 'code' || u.method === 'master')) || isOwner();
 }
@@ -298,7 +303,7 @@ function reader(id, all){
 }
 function full(id){
   const n = pagesOf(id).length;
-  return `<div class="okbar">✅ Board Important is unlocked on this phone.</div><button type="button" class="openbi" id="readBi" style="width:100%;border:0;cursor:pointer">📖 Read Board Important · ${n} pages</button>` +
+  return `<div class="okbar">✅ Board Important is unlocked on this phone.</div>${RL}<button type="button" class="openbi" id="readBi" style="width:100%;border:0;cursor:pointer">📖 Read Board Important · ${n} pages</button>` +
     `<a class="btn" style="width:100%;margin-top:8px" href="${esc(pageOf(id))}">Open it inside the chapter page →</a>` +
     (isOwner() && !store()[id] ? '<div class="owner">👤 Owner view: your master code is saved on this phone, so every chapter is open. Students see the price.</div>' : '');
 }
@@ -321,7 +326,7 @@ function drawChapter(id){
 function drawBundle(b){
   const B = BUNDLES[b], L = bundleIds(b), n = L.length, own = bundleOwned(b);
   $('#view').innerHTML = `<button type="button" class="btn back" id="bk">← All chapters</button><div class="vh"><span class="ic" style="background:${B.grad}">🎁</span><div><small>Board Important · bundle · ${n} chapters</small><h1>${esc(B.t)}</h1></div></div>` +
-    (own ? '<div class="okbar">✅ Every chapter in this bundle is unlocked on this phone. Tap a chapter to open it.</div>' : '') +
+    (own ? '<div class="okbar">✅ Every chapter in this bundle is unlocked on this phone. Tap a chapter to open it.</div>' + RL : '') +
     `<div class="inc">${L.map(id => `<a href="${unlocked(id) ? esc(pageOf(id)) : '#' + id}">${icon(id)} ${esc(short(id))} · ${esc(name(id))}${unlocked(id) ? '<em>✓ Open</em>' : ''}</a>`).join('')}</div>` +
     (own ? '' : buyBox(b, B.price, n * PRICE, 'one-time · all ' + n + ' chapters · one code · yours to keep', B.t));
   $('#bk').onclick = () => { location.hash = ''; };
