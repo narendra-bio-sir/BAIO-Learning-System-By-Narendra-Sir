@@ -63,59 +63,59 @@ window.MT = {
    "q": "Adenosine is a/an",
    "o": [
     "Amino acid",
+    "Nucleotide",
     "Purine",
-    "Nucleoside",
-    "Nucleotide"
+    "Nucleoside"
    ],
-   "a": 2,
+   "a": 3,
    "e": "Adenine (a nitrogen base) attached to a sugar is the nucleoside adenosine; when a phosphate is also esterified to the sugar it becomes a nucleotide (adenylic acid)."
   },
   {
    "ch": 9,
    "q": "Which of the following is a neutral amino acid?",
    "o": [
-    "Glutamic acid",
-    "Lysine",
+    "Valine",
     "Aspartic acid",
-    "Valine"
+    "Glutamic acid",
+    "Lysine"
    ],
-   "a": 3,
+   "a": 0,
    "e": "Based on the number of amino and carboxyl groups, amino acids are acidic (e.g. glutamic acid), basic (lysine) or neutral (valine)."
   },
   {
    "ch": 9,
    "q": "The most abundant protein in the whole biosphere is",
    "o": [
-    "Collagen",
-    "Chitin",
     "RuBisCO",
+    "Chitin",
+    "Collagen",
     "Insulin"
    ],
-   "a": 2,
+   "a": 0,
    "e": "RuBisCO (Ribulose bisphosphate Carboxylase-Oxygenase) is the most abundant protein in the whole biosphere; collagen is the most abundant protein in the animal world."
   },
   {
    "ch": 9,
    "q": "The rate of a chemical reaction S → P is determined by the formula",
    "o": [
+    "r = δt/δP",
     "r = δP/δt",
-    "r = δS/δt",
     "r = δP/δS",
-    "r = δt/δP"
+    "r = δS/δt"
    ],
-   "a": 0,
+   "a": 1,
    "e": "The rate of a physical or chemical process is the amount of product formed per unit time: rate = δP/δt."
   },
   {
    "ch": 9,
    "q": "When the enzyme succinic dehydrogenase is added to a mixture of the substrates malonate and succinate, the rate of enzyme activity declines because of",
    "o": [
-    "Increase in pH",
     "Decrease in pH",
-    "Decrease in concentration of substrate",
-    "Competitive inhibition"
+    "Increase in pH",
+    "Competitive inhibition",
+    "Decrease in concentration of substrate"
    ],
-   "a": 3,
+   "a": 2,
    "e": "Malonate closely resembles the substrate succinate in structure and competes with it for the substrate-binding site of succinic dehydrogenase: competitive inhibition."
   },
   {
@@ -124,19 +124,19 @@ window.MT = {
    "o": [
     "Starch",
     "Glycogen",
-    "Cellulose",
-    "Galactose"
+    "Galactose",
+    "Cellulose"
    ],
-   "a": 3,
+   "a": 2,
    "e": "Starch, glycogen and cellulose are polymers of glucose; galactose is itself a monosaccharide (a hexose sugar)."
   },
   {
    "ch": 9,
    "q": "Fatty acid and glycerol react to form lipids. The chemical reaction involved is called",
    "o": [
+    "Oxidation",
     "Neutralization",
     "Reduction",
-    "Oxidation",
     "Esterification"
    ],
    "a": 3,
@@ -147,11 +147,11 @@ window.MT = {
    "q": "The transition state structure of the substrate formed during an enzymatic reaction is",
    "o": [
     "Transient but stable",
-    "Permanent but unstable",
     "Transient and unstable",
-    "Permanent and stable"
+    "Permanent and stable",
+    "Permanent but unstable"
    ],
-   "a": 2,
+   "a": 1,
    "e": "The substrate passes through a short-lived (transient) transition state on its way to the product; such intermediate structural states are unstable."
   }
  ],

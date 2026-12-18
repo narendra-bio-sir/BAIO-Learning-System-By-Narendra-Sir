@@ -11,21 +11,21 @@ window.MT = {
 
  /* ---------- Part A · I. MCQs (15) ---------- */
  mcq: [
-  {ch:1,s:3,q:'The basic unit of classification is',o:['Genus','Species','Family','Order'],a:1,e:'Species is the basic unit of classification; similar species are grouped into a genus.'},
+  {ch:1,s:3,q:'The basic unit of classification is',o:['Genus','Family','Order','Species'],a:3,e:'Species is the basic unit of classification; similar species are grouped into a genus.'},
   {ch:1,s:3,q:'Which of these scientific names is written correctly?',o:['Mangifera Indica','mangifera indica','Mangifera indica','MANGIFERA indica'],a:2,e:'Genus starts with a capital letter, the specific epithet with a small letter; printed in italics or underlined separately when handwritten.'},
-  {ch:2,s:6,q:'Red rot of sugarcane is caused by',o:['Puccinia','Colletotrichum falcatum','Albugo','Ustilago'],a:1,e:'Red rot of sugarcane is a fungal disease caused by Colletotrichum falcatum.'},
-  {ch:3,s:11,q:'The amphibians of the plant kingdom are',o:['Algae','Bryophytes','Pteridophytes','Gymnosperms'],a:1,e:'Bryophytes live on land but need water for fertilisation, so they are called amphibians of the plant kingdom.'},
-  {ch:3,s:11,q:'The gymnosperm called a "living fossil" is',o:['Pinus','Ginkgo','Cedrus','Sequoia'],a:1,e:'Ginkgo (like Cycas) has survived almost unchanged from ancient times, so it is called a living fossil.'},
-  {ch:4,s:16,q:'Water vascular system is the characteristic feature of',o:['Porifera','Echinodermata','Mollusca','Arthropoda'],a:1,e:'Only echinoderms (e.g. starfish) have a water vascular system, used for locomotion, food capture and respiration.'},
-  {ch:4,s:16,q:'Sponges belong to the phylum',o:['Cnidaria','Ctenophora','Porifera','Platyhelminthes'],a:2,e:'Porifera means pore-bearing; the sponge body is full of pores (ostia).'},
-  {ch:5,s:21,q:'The edible part of mango is the',o:['Epicarp','Mesocarp','Endocarp','Seed'],a:1,e:'Mango is a drupe; its fleshy, edible part is the mesocarp.'},
-  {ch:6,s:25,q:'Root hairs are outgrowths of',o:['Cortex cells','Epidermal cells','Endodermis','Pericycle'],a:1,e:'Root hairs are unicellular elongations of the root epidermal cells; they absorb water and minerals.'},
-  {ch:6,s:25,q:'In grasses, the guard cells of stomata are',o:['Bean-shaped','Dumb-bell shaped','Kidney-shaped','Spherical'],a:1,e:'Dicot guard cells are bean-shaped; in grasses they are dumb-bell shaped.'},
-  {ch:7,s:28,q:'The summer sleep of the frog is called',o:['Hibernation','Aestivation','Metamorphosis','Diapause'],a:1,e:'Summer sleep = aestivation; winter sleep = hibernation. Frogs are poikilotherms.'},
+  {ch:2,s:6,q:'Red rot of sugarcane is caused by',o:['Ustilago','Albugo','Colletotrichum falcatum','Puccinia'],a:2,e:'Red rot of sugarcane is a fungal disease caused by Colletotrichum falcatum.'},
+  {ch:3,s:11,q:'The amphibians of the plant kingdom are',o:['Algae','Gymnosperms','Pteridophytes','Bryophytes'],a:3,e:'Bryophytes live on land but need water for fertilisation, so they are called amphibians of the plant kingdom.'},
+  {ch:3,s:11,q:'The gymnosperm called a "living fossil" is',o:['Ginkgo','Cedrus','Sequoia','Pinus'],a:0,e:'Ginkgo (like Cycas) has survived almost unchanged from ancient times, so it is called a living fossil.'},
+  {ch:4,s:16,q:'Water vascular system is the characteristic feature of',o:['Echinodermata','Arthropoda','Porifera','Mollusca'],a:0,e:'Only echinoderms (e.g. starfish) have a water vascular system, used for locomotion, food capture and respiration.'},
+  {ch:4,s:16,q:'Sponges belong to the phylum',o:['Ctenophora','Porifera','Platyhelminthes','Cnidaria'],a:1,e:'Porifera means pore-bearing; the sponge body is full of pores (ostia).'},
+  {ch:5,s:21,q:'The edible part of mango is the',o:['Mesocarp','Epicarp','Endocarp','Seed'],a:0,e:'Mango is a drupe; its fleshy, edible part is the mesocarp.'},
+  {ch:6,s:25,q:'Root hairs are outgrowths of',o:['Endodermis','Cortex cells','Epidermal cells','Pericycle'],a:2,e:'Root hairs are unicellular elongations of the root epidermal cells; they absorb water and minerals.'},
+  {ch:6,s:25,q:'In grasses, the guard cells of stomata are',o:['Dumb-bell shaped','Kidney-shaped','Bean-shaped','Spherical'],a:0,e:'Dicot guard cells are bean-shaped; in grasses they are dumb-bell shaped.'},
+  {ch:7,s:28,q:'The summer sleep of the frog is called',o:['Diapause','Hibernation','Metamorphosis','Aestivation'],a:3,e:'Summer sleep = aestivation; winter sleep = hibernation. Frogs are poikilotherms.'},
   {ch:8,s:32,q:'The plant cell wall is mainly made of',o:['Chitin','Cellulose','Peptidoglycan','Lignin'],a:1,e:'Plant cell walls are mainly cellulose; fungal walls are chitin; bacterial walls are peptidoglycan.'},
-  {ch:9,s:39,q:'Which of the following are purines?',o:['Cytosine and thymine','Adenine and guanine','Uracil and cytosine','Thymine and uracil'],a:1,e:'Purines: adenine and guanine ("pure as gold": A, G). Pyrimidines: cytosine, thymine, uracil.'},
-  {ch:9,s:39,q:'Proteins are polymers of',o:['Nucleotides','Monosaccharides','Amino acids','Fatty acids'],a:2,e:'Proteins are polypeptides — linear chains of amino acids joined by peptide bonds.'},
-  {ch:10,s:43,q:'In metaphase, spindle fibres attach to the chromosomes at the',o:['Telomere','Kinetochore','Chromomere','Satellite'],a:1,e:'In metaphase, chromosomes line up at the equator (metaphase plate) and spindle fibres attach to their kinetochores.'}
+  {ch:9,s:39,q:'Which of the following are purines?',o:['Cytosine and thymine','Thymine and uracil','Adenine and guanine','Uracil and cytosine'],a:2,e:'Purines: adenine and guanine ("pure as gold": A, G). Pyrimidines: cytosine, thymine, uracil.'},
+  {ch:9,s:39,q:'Proteins are polymers of',o:['Fatty acids','Amino acids','Nucleotides','Monosaccharides'],a:1,e:'Proteins are polypeptides — linear chains of amino acids joined by peptide bonds.'},
+  {ch:10,s:43,q:'In metaphase, spindle fibres attach to the chromosomes at the',o:['Telomere','Kinetochore','Satellite','Chromomere'],a:1,e:'In metaphase, chromosomes line up at the equator (metaphase plate) and spindle fibres attach to their kinetochores.'}
  ],
  /* ---------- Part A · II. Fill in the blanks (5) — words given in brackets, as in the paper ---------- */
  fibWords: ['chitin','Chlorella','homoiothermous','nucleolus','pachytene'],

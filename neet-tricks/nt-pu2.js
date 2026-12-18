@@ -16,15 +16,15 @@ Object.assign(window.NT, {
   ],
   traps:['The <b>synergids</b>, not the egg, carry the filiform apparatus.','Castor seed is endospermic; pea, groundnut and beans are non-endospermic.','Perisperm is residual <b>nucellus</b>, not endosperm.','Geitonogamy needs a pollinator but is genetically like autogamy.','Parthenocarpy = fruit without fertilisation (banana); apomixis = seed without fertilisation.'],
   quiz:[
-    {q:'The ploidy of endosperm in angiosperms is:', o:['n','2n','3n','4n'], a:2, x:'Triple fusion: n + n + n = 3n.'},
-    {q:'A mature embryo sac has:', o:['8 cells, 8 nuclei','7 cells, 8 nuclei','7 cells, 7 nuclei','8 cells, 7 nuclei'], a:1, x:'Central cell has 2 polar nuclei → 7 cells, 8 nuclei.'},
-    {q:'The exine of pollen is made of:', o:['Cellulose','Pectin','Sporopollenin','Lignin'], a:2, x:'Sporopollenin — most resistant organic material.'},
-    {q:'Cleistogamous flowers ensure:', o:['Xenogamy','Geitonogamy','Autogamy','Apomixis'], a:2, x:'Closed flowers → self-pollination (<i>Commelina</i>).'},
-    {q:'A water-pollinated plant is:', o:['Water hyacinth','Vallisneria','Water lily','Maize'], a:1, x:'<i>Vallisneria</i>, <i>Hydrilla</i>, <i>Zostera</i>.'},
-    {q:'Perisperm is found in:', o:['Castor','Black pepper','Maize','Pea'], a:1, x:'Black pepper and beet.'},
-    {q:'Polyembryony from nucellar cells occurs in:', o:['Citrus','Wheat','Pea','Castor'], a:0, x:'<i>Citrus</i> and mango.'},
-    {q:'The filiform apparatus is present in:', o:['Egg cell','Synergids','Antipodals','Central cell'], a:1, x:'Synergids guide the pollen tube.'},
-    {q:'Which condition prevents both autogamy and geitonogamy?', o:['Monoecy (castor)','Dioecy (papaya)','Cleistogamy','Self-compatibility'], a:1, x:'Male and female flowers on different plants.'}
+    {q:'The ploidy of endosperm in angiosperms is:', o:['4n','3n','n','2n'], a:1, x:'Triple fusion: n + n + n = 3n.'},
+    {q:'A mature embryo sac has:', o:['7 cells, 8 nuclei','7 cells, 7 nuclei','8 cells, 8 nuclei','8 cells, 7 nuclei'], a:0, x:'Central cell has 2 polar nuclei → 7 cells, 8 nuclei.'},
+    {q:'The exine of pollen is made of:', o:['Cellulose','Sporopollenin','Lignin','Pectin'], a:1, x:'Sporopollenin — most resistant organic material.'},
+    {q:'Cleistogamous flowers ensure:', o:['Geitonogamy','Apomixis','Xenogamy','Autogamy'], a:3, x:'Closed flowers → self-pollination (<i>Commelina</i>).'},
+    {q:'A water-pollinated plant is:', o:['Maize','Water hyacinth','Vallisneria','Water lily'], a:2, x:'<i>Vallisneria</i>, <i>Hydrilla</i>, <i>Zostera</i>.'},
+    {q:'Perisperm is found in:', o:['Pea','Maize','Castor','Black pepper'], a:3, x:'Black pepper and beet.'},
+    {q:'Polyembryony from nucellar cells occurs in:', o:['Citrus','Wheat','Castor','Pea'], a:0, x:'<i>Citrus</i> and mango.'},
+    {q:'The filiform apparatus is present in:', o:['Synergids','Antipodals','Egg cell','Central cell'], a:0, x:'Synergids guide the pollen tube.'},
+    {q:'Which condition prevents both autogamy and geitonogamy?', o:['Self-compatibility','Cleistogamy','Dioecy (papaya)','Monoecy (castor)'], a:2, x:'Male and female flowers on different plants.'}
   ]
 },
 'pu2-ch2': {
@@ -40,15 +40,15 @@ Object.assign(window.NT, {
   ],
   traps:['At ovulation the <b>secondary oocyte</b> is released, not the ovum.','Sex of the baby is decided by the <b>sperm</b> (X or Y).','Primary oocytes are formed <b>before birth</b>.','hCG, hPL and relaxin are made only during pregnancy.','Morula, not blastocyst, has 8–16 blastomeres.'],
   quiz:[
-    {q:'Leydig cells secrete:', o:['FSH','Androgens','Inhibin','LH'], a:1, x:'Interstitial cells → androgens (testosterone).'},
-    {q:'Sperms formed from one primary spermatocyte:', o:['1','2','4','8'], a:2, x:'Meiosis gives 4 spermatids → 4 sperms.'},
-    {q:'Ovulation is triggered by:', o:['FSH surge','LH surge','Progesterone peak','Oxytocin'], a:1, x:'Mid-cycle LH surge.'},
-    {q:'Fertilisation normally occurs in the:', o:['Uterus','Ampullary region of oviduct','Isthmus','Cervix'], a:1, x:'Ampullary region of the fallopian tube.'},
-    {q:'Meiosis II of the oocyte is completed:', o:['Before birth','At puberty','At ovulation','After sperm entry'], a:3, x:'Sperm entry triggers completion → ovum + second polar body.'},
-    {q:'An embryo with 8–16 blastomeres is called:', o:['Zygote','Morula','Blastocyst','Gastrula'], a:1, x:'Morula.'},
-    {q:'A hormone made only during pregnancy:', o:['Estrogen','hCG','Progesterone','FSH'], a:1, x:'hCG, hPL, relaxin.'},
-    {q:'The foetal heart forms after about:', o:['1 month','2 months','3 months','5 months'], a:0, x:'Heart at 1 month; limbs at 2 months.'},
-    {q:'Colostrum is rich in:', o:['IgG','IgA','IgE','IgM'], a:1, x:'IgA protects the newborn.'}
+    {q:'Leydig cells secrete:', o:['FSH','LH','Inhibin','Androgens'], a:3, x:'Interstitial cells → androgens (testosterone).'},
+    {q:'Sperms formed from one primary spermatocyte:', o:['2','4','1','8'], a:1, x:'Meiosis gives 4 spermatids → 4 sperms.'},
+    {q:'Ovulation is triggered by:', o:['LH surge','Progesterone peak','Oxytocin','FSH surge'], a:0, x:'Mid-cycle LH surge.'},
+    {q:'Fertilisation normally occurs in the:', o:['Ampullary region of oviduct','Isthmus','Uterus','Cervix'], a:0, x:'Ampullary region of the fallopian tube.'},
+    {q:'Meiosis II of the oocyte is completed:', o:['At puberty','After sperm entry','Before birth','At ovulation'], a:1, x:'Sperm entry triggers completion → ovum + second polar body.'},
+    {q:'An embryo with 8–16 blastomeres is called:', o:['Blastocyst','Zygote','Gastrula','Morula'], a:3, x:'Morula.'},
+    {q:'A hormone made only during pregnancy:', o:['Estrogen','FSH','hCG','Progesterone'], a:2, x:'hCG, hPL, relaxin.'},
+    {q:'The foetal heart forms after about:', o:['2 months','5 months','1 month','3 months'], a:2, x:'Heart at 1 month; limbs at 2 months.'},
+    {q:'Colostrum is rich in:', o:['IgA','IgG','IgM','IgE'], a:0, x:'IgA protects the newborn.'}
   ]
 },
 'pu2-ch3': {
@@ -64,15 +64,15 @@ Object.assign(window.NT, {
   ],
   traps:['Lactational amenorrhoea works only up to <b>6 months</b> after birth with full breastfeeding.','Hormone-releasing IUDs make the <b>uterus unsuitable</b> for implantation and the cervix hostile to sperm.','Saheli is <b>non-steroidal</b> and taken once a week.','Infertility can be due to the <b>male</b> partner as well.','ZIFT ≤ 8 cells → tube; IUT > 8 cells → uterus.'],
   quiz:[
-    {q:'Saheli is a:', o:['Copper IUD','Once-a-week non-steroidal pill','Hormonal implant','Daily estrogen pill'], a:1, x:'Developed at CDRI, Lucknow.'},
-    {q:'A copper-releasing IUD is:', o:['Lippes loop','Progestasert','Multiload 375','LNG-20'], a:2, x:'CuT, Cu7, Multiload 375.'},
-    {q:'An embryo with more than 8 blastomeres is transferred by:', o:['ZIFT','GIFT','IUT','ICSI'], a:2, x:'IUT → uterus.'},
-    {q:'An STI that is NOT completely curable:', o:['Gonorrhoea','Syphilis','Hepatitis-B','Trichomoniasis'], a:2, x:'Hepatitis-B, genital herpes, HIV.'},
-    {q:'Lactational amenorrhoea is effective up to:', o:['2 months','6 months','12 months','24 months'], a:1, x:'Up to 6 months after parturition.'},
-    {q:'MTP is relatively safe up to:', o:['6 weeks','12 weeks','20 weeks','24 weeks'], a:1, x:'First trimester.'},
-    {q:'Injecting a sperm directly into an ovum is:', o:['IUI','GIFT','ICSI','ZIFT'], a:2, x:'Intra-cytoplasmic sperm injection.'},
-    {q:'Progestasert and LNG-20 are:', o:['Copper IUDs','Hormone-releasing IUDs','Barrier methods','Oral pills'], a:1, x:'Hormone-releasing IUDs.'},
-    {q:'Emergency contraception must be used within:', o:['24 hours','48 hours','72 hours','7 days'], a:2, x:'Within 72 hours of coitus.'}
+    {q:'Saheli is a:', o:['Daily estrogen pill','Hormonal implant','Once-a-week non-steroidal pill','Copper IUD'], a:2, x:'Developed at CDRI, Lucknow.'},
+    {q:'A copper-releasing IUD is:', o:['LNG-20','Multiload 375','Progestasert','Lippes loop'], a:1, x:'CuT, Cu7, Multiload 375.'},
+    {q:'An embryo with more than 8 blastomeres is transferred by:', o:['IUT','ICSI','ZIFT','GIFT'], a:0, x:'IUT → uterus.'},
+    {q:'An STI that is NOT completely curable:', o:['Gonorrhoea','Hepatitis-B','Trichomoniasis','Syphilis'], a:1, x:'Hepatitis-B, genital herpes, HIV.'},
+    {q:'Lactational amenorrhoea is effective up to:', o:['12 months','2 months','24 months','6 months'], a:3, x:'Up to 6 months after parturition.'},
+    {q:'MTP is relatively safe up to:', o:['20 weeks','6 weeks','24 weeks','12 weeks'], a:3, x:'First trimester.'},
+    {q:'Injecting a sperm directly into an ovum is:', o:['GIFT','ZIFT','ICSI','IUI'], a:2, x:'Intra-cytoplasmic sperm injection.'},
+    {q:'Progestasert and LNG-20 are:', o:['Hormone-releasing IUDs','Copper IUDs','Oral pills','Barrier methods'], a:0, x:'Hormone-releasing IUDs.'},
+    {q:'Emergency contraception must be used within:', o:['72 hours','24 hours','7 days','48 hours'], a:0, x:'Within 72 hours of coitus.'}
   ]
 },
 'pu2-ch4': {
@@ -88,15 +88,15 @@ Object.assign(window.NT, {
   ],
   traps:['2ⁿ, 9 : 3 : 3 : 1 and the product rule assume <b>independent assortment</b>.','Dihybrid F₂: 9 genotypes but only 4 phenotypes.','3 : 1 means ¾ show the dominant trait (not ⅓).','Homozygous pairs add no variety to gametes (AABbCC → 2 gametes).','Male honey bees (drones) are haploid — they develop from unfertilised eggs.'],
   quiz:[
-    {q:'Kinds of gametes from AaBbCCDd:', o:['4','6','8','16'], a:2, x:'n = 3 (Aa, Bb, Dd) → 2³ = 8.'},
-    {q:'AaBbCc × AaBbCc → fraction AABBCC:', o:['1/8','1/16','1/32','1/64'], a:3, x:'¼ × ¼ × ¼.'},
-    {q:'Trihybrid F₂ showing all three dominant traits:', o:['9/64','27/64','1/64','3/64'], a:1, x:'¾ × ¾ × ¾.'},
-    {q:'AaBb × aabb gives the phenotypic ratio:', o:['9:3:3:1','3:1','1:1:1:1','1:2:1'], a:2, x:'Test cross = gamete ratio.'},
-    {q:'Genotypes in F₂ for 4 independently assorting genes:', o:['16','64','81','256'], a:2, x:'3⁴ = 81.'},
-    {q:'AaBb × AaBb → fraction A–bb:', o:['1/16','3/16','9/16','1/4'], a:1, x:'¾ × ¼.'},
-    {q:'Genotypes from AaBbCc × AaBbcc:', o:['8','12','18','27'], a:2, x:'3 × 3 × 2.'},
-    {q:'Snapdragon Rr × Rr phenotypic ratio:', o:['3:1','1:2:1','1:1','9:3:3:1'], a:1, x:'Incomplete dominance.'},
-    {q:'In (½T + ½t)², the fraction of Tt is:', o:['1/4','1/2','3/4','1/3'], a:1, x:'Coefficient of Tt = ½.'}
+    {q:'Kinds of gametes from AaBbCCDd:', o:['8','4','6','16'], a:0, x:'n = 3 (Aa, Bb, Dd) → 2³ = 8.'},
+    {q:'AaBbCc × AaBbCc → fraction AABBCC:', o:['1/32','1/16','1/64','1/8'], a:2, x:'¼ × ¼ × ¼.'},
+    {q:'Trihybrid F₂ showing all three dominant traits:', o:['1/64','27/64','9/64','3/64'], a:1, x:'¾ × ¾ × ¾.'},
+    {q:'AaBb × aabb gives the phenotypic ratio:', o:['1:1:1:1','1:2:1','3:1','9:3:3:1'], a:0, x:'Test cross = gamete ratio.'},
+    {q:'Genotypes in F₂ for 4 independently assorting genes:', o:['64','81','256','16'], a:1, x:'3⁴ = 81.'},
+    {q:'AaBb × AaBb → fraction A–bb:', o:['1/16','1/4','9/16','3/16'], a:3, x:'¾ × ¼.'},
+    {q:'Genotypes from AaBbCc × AaBbcc:', o:['8','27','18','12'], a:2, x:'3 × 3 × 2.'},
+    {q:'Snapdragon Rr × Rr phenotypic ratio:', o:['3:1','1:1','9:3:3:1','1:2:1'], a:3, x:'Incomplete dominance.'},
+    {q:'In (½T + ½t)², the fraction of Tt is:', o:['1/2','3/4','1/3','1/4'], a:0, x:'Coefficient of Tt = ½.'}
   ]
 },
 'pu2-ch5': {
@@ -112,16 +112,16 @@ Object.assign(window.NT, {
   ],
   traps:['The coding strand does <b>not</b> code; it matches mRNA.','In bacteria transcription and translation can be coupled; in eukaryotes they are separated.','RNA was probably the first genetic material; DNA is more stable (no 2′-OH, has thymine).','DNA fingerprinting uses <b>VNTRs</b> (satellite DNA) — they do not code for proteins.','Okazaki fragments are on the <b>lagging</b> strand, joined by DNA ligase.'],
   quiz:[
-    {q:'Length of DNA with 6.6 × 10⁹ bp is about:', o:['1.36 mm','2.2 m','3.4 nm','22 m'], a:1, x:'6.6 × 10⁹ × 0.34 × 10⁻⁹ m ≈ 2.2 m.'},
-    {q:'If A = 30% in a DNA, G is:', o:['30%','20%','40%','70%'], a:1, x:'A + G = 50% → G = 20%.'},
-    {q:'Semi-conservative replication was proved by:', o:['Hershey & Chase','Meselson & Stahl','Griffith','Watson & Crick'], a:1, x:'¹⁵N and CsCl density gradient.'},
-    {q:'In Hershey–Chase, ³⁵S labelled the:', o:['DNA','Protein coat','RNA','Lipid'], a:1, x:'Sulphur is in protein, not DNA.'},
-    {q:'Okazaki fragments are formed on the:', o:['Leading strand','Lagging strand','Template of RNA','Coding strand of mRNA'], a:1, x:'Discontinuous synthesis on the lagging strand.'},
-    {q:'RNA polymerase III transcribes:', o:['rRNA 28S','hnRNA','tRNA, 5S rRNA, snRNA','mRNA only'], a:2, x:'I → rRNA, II → hnRNA, III → tRNA, 5S rRNA, snRNA.'},
-    {q:'Which is a stop codon?', o:['AUG','UAA','UUU','GUG'], a:1, x:'UAA, UAG, UGA.'},
+    {q:'Length of DNA with 6.6 × 10⁹ bp is about:', o:['2.2 m','1.36 mm','3.4 nm','22 m'], a:0, x:'6.6 × 10⁹ × 0.34 × 10⁻⁹ m ≈ 2.2 m.'},
+    {q:'If A = 30% in a DNA, G is:', o:['40%','20%','30%','70%'], a:1, x:'A + G = 50% → G = 20%.'},
+    {q:'Semi-conservative replication was proved by:', o:['Hershey & Chase','Watson & Crick','Griffith','Meselson & Stahl'], a:3, x:'¹⁵N and CsCl density gradient.'},
+    {q:'In Hershey–Chase, ³⁵S labelled the:', o:['Lipid','DNA','Protein coat','RNA'], a:2, x:'Sulphur is in protein, not DNA.'},
+    {q:'Okazaki fragments are formed on the:', o:['Lagging strand','Coding strand of mRNA','Leading strand','Template of RNA'], a:0, x:'Discontinuous synthesis on the lagging strand.'},
+    {q:'RNA polymerase III transcribes:', o:['tRNA, 5S rRNA, snRNA','hnRNA','mRNA only','rRNA 28S'], a:0, x:'I → rRNA, II → hnRNA, III → tRNA, 5S rRNA, snRNA.'},
+    {q:'Which is a stop codon?', o:['GUG','UAA','UUU','AUG'], a:1, x:'UAA, UAG, UGA.'},
     {q:'In bacteria, peptidyl transferase activity is due to:', o:['A protein','23S rRNA','16S rRNA','tRNA'], a:1, x:'23S rRNA — a ribozyme.'},
     {q:'lac z codes for:', o:['Permease','Transacetylase','β-galactosidase','Repressor'], a:2, x:'z → β-galactosidase.'},
-    {q:'The histone octamer contains two each of:', o:['H1, H2A, H2B, H3','H2A, H2B, H3, H4','H1, H3, H4, H5','H2A, H3, H4, H5'], a:1, x:'H1 is the linker histone, not in the octamer.'}
+    {q:'The histone octamer contains two each of:', o:['H1, H3, H4, H5','H2A, H3, H4, H5','H1, H2A, H2B, H3','H2A, H2B, H3, H4'], a:3, x:'H1 is the linker histone, not in the octamer.'}
   ]
 },
 'pu2-ch6': {
@@ -137,15 +137,15 @@ Object.assign(window.NT, {
   ],
   traps:['Thorn of <i>Bougainvillea</i> and tendril of <i>Cucurbita</i> are <b>homologous</b>.','Sweet potato and potato are <b>analogous</b>.','Saltation = de Vries, not Darwin.','<i>Homo habilis</i> did not eat meat; <i>Homo erectus</i> did.','Neanderthals buried their dead.'],
   quiz:[
-    {q:'Thorn of Bougainvillea and tendril of Cucurbita are:', o:['Analogous','Homologous','Vestigial','Convergent'], a:1, x:'Same origin (axillary bud), different function.'},
-    {q:'Wings of a butterfly and a bird show:', o:['Divergent evolution','Convergent evolution','Adaptive radiation','Saltation'], a:1, x:'Analogous organs → convergent.'},
-    {q:'Industrial melanism was seen in:', o:['Drosophila','Biston betularia','Darwin\'s finches','Oenothera'], a:1, x:'Peppered moth in England.'},
-    {q:'If q² = 0.09, the heterozygote frequency is:', o:['0.21','0.42','0.49','0.09'], a:1, x:'q = 0.3, p = 0.7 → 2pq = 0.42.'},
-    {q:'Brain capacity of about 900 cc belongs to:', o:['Homo habilis','Homo erectus','Neanderthal man','Australopithecus'], a:1, x:'650–800 → 900 → 1400.'},
-    {q:'The term saltation was used by:', o:['Darwin','Lamarck','Hugo de Vries','Wallace'], a:2, x:'Single-step large mutation.'},
-    {q:'Miller made amino acids from:', o:['CO₂, O₂, N₂','CH₄, H₂, NH₃, water vapour','Glucose and water','Proteins'], a:1, x:'At 800 °C with electric discharge.'},
-    {q:'The first amphibians evolved from:', o:['Jawless fish','Lobefins','Sharks','Reptiles'], a:1, x:'Lobefins (e.g., coelacanth).'},
-    {q:'Selection favouring both extremes is:', o:['Stabilising','Directional','Disruptive','Artificial'], a:2, x:'Disruptive selection.'}
+    {q:'Thorn of Bougainvillea and tendril of Cucurbita are:', o:['Convergent','Homologous','Analogous','Vestigial'], a:1, x:'Same origin (axillary bud), different function.'},
+    {q:'Wings of a butterfly and a bird show:', o:['Saltation','Divergent evolution','Adaptive radiation','Convergent evolution'], a:3, x:'Analogous organs → convergent.'},
+    {q:'Industrial melanism was seen in:', o:['Oenothera','Biston betularia','Darwin\'s finches','Drosophila'], a:1, x:'Peppered moth in England.'},
+    {q:'If q² = 0.09, the heterozygote frequency is:', o:['0.21','0.09','0.42','0.49'], a:2, x:'q = 0.3, p = 0.7 → 2pq = 0.42.'},
+    {q:'Brain capacity of about 900 cc belongs to:', o:['Homo erectus','Neanderthal man','Homo habilis','Australopithecus'], a:0, x:'650–800 → 900 → 1400.'},
+    {q:'The term saltation was used by:', o:['Wallace','Lamarck','Darwin','Hugo de Vries'], a:3, x:'Single-step large mutation.'},
+    {q:'Miller made amino acids from:', o:['Proteins','CO₂, O₂, N₂','CH₄, H₂, NH₃, water vapour','Glucose and water'], a:2, x:'At 800 °C with electric discharge.'},
+    {q:'The first amphibians evolved from:', o:['Lobefins','Jawless fish','Reptiles','Sharks'], a:0, x:'Lobefins (e.g., coelacanth).'},
+    {q:'Selection favouring both extremes is:', o:['Disruptive','Stabilising','Artificial','Directional'], a:0, x:'Disruptive selection.'}
   ]
 },
 'pu2-ch7': {
@@ -161,15 +161,15 @@ Object.assign(window.NT, {
   ],
   traps:['Haemozoin causes the chills and fever of malaria.','T-cells do not make antibodies.','HIV does not spread by touch or casual contact.','Interferons protect <b>non-infected</b> cells from viruses.','Morphine is medically used as a sedative and painkiller.'],
   quiz:[
-    {q:'The Widal test confirms:', o:['Malaria','Typhoid','Pneumonia','Dengue'], a:1, x:'Typhoid — <i>Salmonella typhi</i>.'},
-    {q:'The vector of filariasis is:', o:['Female Anopheles','Female Culex','Aedes','Housefly'], a:1, x:'<i>Wuchereria</i> spread by female <i>Culex</i>.'},
-    {q:'Haemozoin is released when:', o:['Liver cells burst','Infected RBCs burst','Mosquito bites','Gametocytes form'], a:1, x:'Ruptured RBCs → chills and fever.'},
-    {q:'The antibody involved in allergy is:', o:['IgA','IgG','IgE','IgM'], a:2, x:'IgE.'},
-    {q:'Primary lymphoid organs are:', o:['Spleen and lymph nodes','Bone marrow and thymus','Tonsils and appendix','Peyer\'s patches'], a:1, x:'Bone marrow and thymus.'},
-    {q:'Antibodies in colostrum provide:', o:['Active immunity','Passive immunity','Innate immunity','Autoimmunity'], a:1, x:'Ready-made IgA → passive.'},
-    {q:'HIV mainly reduces:', o:['B-cells','Helper T-cells','RBCs','Platelets'], a:1, x:'Helper T-lymphocytes decrease.'},
-    {q:'Heroin is chemically:', o:['Diacetylmorphine','Cocaine','Cannabinol','Atropine'], a:0, x:'Acetylation of morphine.'},
-    {q:'Cancer cells have lost:', o:['DNA','Contact inhibition','Mitochondria','Cell membrane'], a:1, x:'Uncontrolled division.'}
+    {q:'The Widal test confirms:', o:['Pneumonia','Malaria','Typhoid','Dengue'], a:2, x:'Typhoid — <i>Salmonella typhi</i>.'},
+    {q:'The vector of filariasis is:', o:['Aedes','Female Anopheles','Female Culex','Housefly'], a:2, x:'<i>Wuchereria</i> spread by female <i>Culex</i>.'},
+    {q:'Haemozoin is released when:', o:['Liver cells burst','Gametocytes form','Mosquito bites','Infected RBCs burst'], a:3, x:'Ruptured RBCs → chills and fever.'},
+    {q:'The antibody involved in allergy is:', o:['IgA','IgE','IgG','IgM'], a:1, x:'IgE.'},
+    {q:'Primary lymphoid organs are:', o:['Bone marrow and thymus','Spleen and lymph nodes','Tonsils and appendix','Peyer\'s patches'], a:0, x:'Bone marrow and thymus.'},
+    {q:'Antibodies in colostrum provide:', o:['Autoimmunity','Active immunity','Innate immunity','Passive immunity'], a:3, x:'Ready-made IgA → passive.'},
+    {q:'HIV mainly reduces:', o:['RBCs','Helper T-cells','Platelets','B-cells'], a:1, x:'Helper T-lymphocytes decrease.'},
+    {q:'Heroin is chemically:', o:['Diacetylmorphine','Cocaine','Atropine','Cannabinol'], a:0, x:'Acetylation of morphine.'},
+    {q:'Cancer cells have lost:', o:['Contact inhibition','Cell membrane','Mitochondria','DNA'], a:0, x:'Uncontrolled division.'}
   ]
 },
 'pu2-ch8': {
@@ -185,15 +185,15 @@ Object.assign(window.NT, {
   ],
   traps:['<i>Trichoderma polysporum</i> → cyclosporin A; other <i>Trichoderma</i> → biocontrol.','Swiss cheese holes = <i>Propionibacterium</i> (a bacterium); Roquefort cheese is ripened by fungi.','Primary treatment is <b>physical</b>, not biological.','Distilled: whisky, brandy, rum. Undistilled: wine, beer.','Toddy is made by fermenting palm sap.'],
   quiz:[
-    {q:'Large holes in Swiss cheese are made by:', o:['Penicillium','Propionibacterium sharmanii','Lactobacillus','Saccharomyces'], a:1, x:'CO₂ from <i>Propionibacterium</i>.'},
+    {q:'Large holes in Swiss cheese are made by:', o:['Lactobacillus','Penicillium','Saccharomyces','Propionibacterium sharmanii'], a:3, x:'CO₂ from <i>Propionibacterium</i>.'},
     {q:'Statins are produced by:', o:['Monascus purpureus','Trichoderma polysporum','Aspergillus niger','Streptococcus'], a:0, x:'<i>Monascus</i> yeast.'},
     {q:'The "clot buster" streptokinase comes from:', o:['Streptomyces','Streptococcus','Staphylococcus','Salmonella'], a:1, x:'<i>Streptococcus</i>.'},
-    {q:'Cyclosporin A is obtained from:', o:['Monascus','Trichoderma polysporum','Penicillium','Clostridium'], a:1, x:'Used as an immunosuppressant.'},
-    {q:'The main gas in biogas is:', o:['CO₂','H₂S','Methane','Hydrogen'], a:2, x:'Methane from methanogens.'},
-    {q:'Flocs are formed during:', o:['Primary treatment','Secondary treatment','Sludge digestion','Chlorination'], a:1, x:'Aeration tanks.'},
-    {q:'Baculoviruses used in biocontrol belong to the genus:', o:['Nucleopolyhedrovirus','Bacillus','Trichoderma','Glomus'], a:0, x:'Narrow-spectrum insecticides.'},
-    {q:'Citric acid is produced by:', o:['Acetobacter aceti','Aspergillus niger','Clostridium butylicum','Lactobacillus'], a:1, x:'<i>Aspergillus niger</i>.'},
-    {q:'A free-living nitrogen-fixing bacterium is:', o:['Rhizobium','Azotobacter','Glomus','Frankia only'], a:1, x:'<i>Azotobacter</i>, <i>Azospirillum</i>.'}
+    {q:'Cyclosporin A is obtained from:', o:['Clostridium','Monascus','Trichoderma polysporum','Penicillium'], a:2, x:'Used as an immunosuppressant.'},
+    {q:'The main gas in biogas is:', o:['Hydrogen','CO₂','Methane','H₂S'], a:2, x:'Methane from methanogens.'},
+    {q:'Flocs are formed during:', o:['Secondary treatment','Chlorination','Sludge digestion','Primary treatment'], a:0, x:'Aeration tanks.'},
+    {q:'Baculoviruses used in biocontrol belong to the genus:', o:['Glomus','Bacillus','Trichoderma','Nucleopolyhedrovirus'], a:3, x:'Narrow-spectrum insecticides.'},
+    {q:'Citric acid is produced by:', o:['Clostridium butylicum','Aspergillus niger','Acetobacter aceti','Lactobacillus'], a:1, x:'<i>Aspergillus niger</i>.'},
+    {q:'A free-living nitrogen-fixing bacterium is:', o:['Azotobacter','Glomus','Frankia only','Rhizobium'], a:0, x:'<i>Azotobacter</i>, <i>Azospirillum</i>.'}
   ]
 },
 'pu2-ch9': {
@@ -209,15 +209,15 @@ Object.assign(window.NT, {
   ],
   traps:['Endonucleases cut <b>inside</b> DNA; exonucleases remove nucleotides from the ends.','In gels, <b>smaller</b> fragments travel farther.','DNA moves towards the <b>anode</b> (positive).','A disarmed Ti plasmid still transfers genes but causes no tumour.','Blue colonies are <b>non-recombinant</b>.'],
   quiz:[
-    {q:'The first restriction endonuclease isolated was:', o:['EcoRI','Hind II','BamHI','Taq'], a:1, x:'Hind II.'},
-    {q:'In EcoRI, "R" stands for:', o:['Restriction','Strain RY13','Recombinant','Resistance'], a:1, x:'Strain RY13.'},
-    {q:'During electrophoresis DNA moves towards the:', o:['Cathode','Anode','Well','Centre'], a:1, x:'Negatively charged DNA → anode.'},
-    {q:'Taq polymerase is obtained from:', o:['E. coli','Thermus aquaticus','Agrobacterium','Bacillus thuringiensis'], a:1, x:'Thermostable.'},
-    {q:'Insertion at the BamHI site of pBR322 inactivates resistance to:', o:['Ampicillin','Tetracycline','Kanamycin','Chloramphenicol'], a:1, x:'BamHI site lies in tet<sup>R</sup>.'},
-    {q:'With a chromogenic substrate, blue colonies are:', o:['Recombinant','Non-recombinant','Dead','Mutant'], a:1, x:'Intact lacZ → blue → no insert.'},
-    {q:'The gene gun uses particles of:', o:['Silver or copper','Gold or tungsten','Iron or zinc','Calcium'], a:1, x:'Biolistics.'},
-    {q:'Ethidium-bromide-stained DNA under UV appears:', o:['Blue','Orange','Green','Colourless'], a:1, x:'Bright orange bands.'},
-    {q:'Chilled ethanol is used to:', o:['Cut DNA','Precipitate DNA','Denature DNA','Stain DNA'], a:1, x:'DNA comes out as fine threads.'}
+    {q:'The first restriction endonuclease isolated was:', o:['Taq','BamHI','Hind II','EcoRI'], a:2, x:'Hind II.'},
+    {q:'In EcoRI, "R" stands for:', o:['Strain RY13','Resistance','Recombinant','Restriction'], a:0, x:'Strain RY13.'},
+    {q:'During electrophoresis DNA moves towards the:', o:['Cathode','Well','Centre','Anode'], a:3, x:'Negatively charged DNA → anode.'},
+    {q:'Taq polymerase is obtained from:', o:['Agrobacterium','Thermus aquaticus','Bacillus thuringiensis','E. coli'], a:1, x:'Thermostable.'},
+    {q:'Insertion at the BamHI site of pBR322 inactivates resistance to:', o:['Kanamycin','Ampicillin','Tetracycline','Chloramphenicol'], a:2, x:'BamHI site lies in tet<sup>R</sup>.'},
+    {q:'With a chromogenic substrate, blue colonies are:', o:['Non-recombinant','Dead','Recombinant','Mutant'], a:0, x:'Intact lacZ → blue → no insert.'},
+    {q:'The gene gun uses particles of:', o:['Calcium','Iron or zinc','Silver or copper','Gold or tungsten'], a:3, x:'Biolistics.'},
+    {q:'Ethidium-bromide-stained DNA under UV appears:', o:['Orange','Green','Colourless','Blue'], a:0, x:'Bright orange bands.'},
+    {q:'Chilled ethanol is used to:', o:['Denature DNA','Precipitate DNA','Cut DNA','Stain DNA'], a:1, x:'DNA comes out as fine threads.'}
   ]
 },
 'pu2-ch10': {
@@ -233,15 +233,15 @@ Object.assign(window.NT, {
   ],
   traps:['The Bt protoxin does <b>not</b> kill the bacterium itself.','RNAi works by <b>dsRNA</b> blocking translation of a specific mRNA.','ADA lymphocyte therapy is <b>not</b> a permanent cure.','Rosie\'s milk had <b>human α-lactalbumin</b>, not insulin.','Over 95% of transgenic animals are <b>mice</b>.'],
   quiz:[
-    {q:'Bt genes against cotton bollworms are:', o:['cryIAb only','cryIAc and cryIIAb','cryIIIAa','cry1F'], a:1, x:'cryIAb → corn borer.'},
-    {q:'Nematode resistance in tobacco was produced by:', o:['Bt toxin','RNA interference','Gene therapy','Antisense DNA vaccine'], a:1, x:'dsRNA silencing.'},
-    {q:'Meloidogyne incognita infects the roots of:', o:['Cotton','Tobacco','Rice','Maize'], a:1, x:'Tobacco.'},
-    {q:'The first clinical gene therapy treated:', o:['Diabetes','ADA deficiency','Haemophilia','Sickle-cell anaemia'], a:1, x:'1990, a 4-year-old girl.'},
+    {q:'Bt genes against cotton bollworms are:', o:['cryIAc and cryIIAb','cryIIIAa','cryIAb only','cry1F'], a:0, x:'cryIAb → corn borer.'},
+    {q:'Nematode resistance in tobacco was produced by:', o:['Bt toxin','Gene therapy','Antisense DNA vaccine','RNA interference'], a:3, x:'dsRNA silencing.'},
+    {q:'Meloidogyne incognita infects the roots of:', o:['Rice','Tobacco','Maize','Cotton'], a:1, x:'Tobacco.'},
+    {q:'The first clinical gene therapy treated:', o:['Sickle-cell anaemia','Haemophilia','Diabetes','ADA deficiency'], a:3, x:'1990, a 4-year-old girl.'},
     {q:'Rosie\'s milk contained human:', o:['Insulin','α-lactalbumin','α-1-antitrypsin','Growth hormone'], a:1, x:'2.4 g per litre.'},
-    {q:'GEAC stands for:', o:['Gene Expression Analysis Centre','Genetic Engineering Approval Committee','Genome Editing Advisory Council','General Environment Approval Committee'], a:1, x:'Indian regulatory body.'},
-    {q:'Insulin chains A and B are joined by:', o:['Peptide bonds','Disulphide bridges','Hydrogen bonds','Ester bonds'], a:1, x:'Disulphide bridges.'},
-    {q:'Bt protoxin becomes active due to:', o:['Acidic pH of gut','Alkaline pH of insect gut','High temperature','Light'], a:1, x:'Alkaline midgut.'},
-    {q:'Very low concentrations of HIV are detected by:', o:['ELISA only','PCR','Biopsy','X-ray'], a:1, x:'PCR amplifies nucleic acid.'}
+    {q:'GEAC stands for:', o:['Genetic Engineering Approval Committee','Genome Editing Advisory Council','Gene Expression Analysis Centre','General Environment Approval Committee'], a:0, x:'Indian regulatory body.'},
+    {q:'Insulin chains A and B are joined by:', o:['Ester bonds','Peptide bonds','Disulphide bridges','Hydrogen bonds'], a:2, x:'Disulphide bridges.'},
+    {q:'Bt protoxin becomes active due to:', o:['Alkaline pH of insect gut','High temperature','Light','Acidic pH of gut'], a:0, x:'Alkaline midgut.'},
+    {q:'Very low concentrations of HIV are detected by:', o:['X-ray','Biopsy','PCR','ELISA only'], a:2, x:'PCR amplifies nucleic acid.'}
   ]
 },
 'pu2-ch11': {
@@ -257,15 +257,15 @@ Object.assign(window.NT, {
   ],
   traps:['Sea anemone and clown fish is <b>commensalism</b> (anemone gets nothing).','Cuckoo laying eggs in a crow\'s nest = <b>brood parasitism</b>.','Each fig species is pollinated only by its own wasp species.','Logistic growth is more realistic than exponential.','<i>Cuscuta</i> is a parasitic plant with no chlorophyll.'],
   quiz:[
-    {q:'The logistic growth equation is:', o:['dN/dt = rN','dN/dt = rN (K − N)/K','N = rt','dN/dt = K/N'], a:1, x:'Verhulst–Pearl; S-shaped curve.'},
-    {q:'One species benefits, the other is unaffected:', o:['Mutualism','Commensalism','Amensalism','Parasitism'], a:1, x:'+ 0.'},
-    {q:'Cattle egret and grazing cattle show:', o:['Mutualism','Commensalism','Predation','Competition'], a:1, x:'Egret gains, cattle unaffected.'},
-    {q:'Ophrys gets pollinated by:', o:['Wind','Sexual deceit of a bee','Water','Birds'], a:1, x:'Petal looks like a female bee.'},
-    {q:'Competitive exclusion principle was given by:', o:['MacArthur','Gause','Connell','Verhulst'], a:1, x:'Gause.'},
-    {q:'Monarch butterfly is distasteful because of a chemical from:', o:['Calotropis seeds','Milkweed eaten as a caterpillar','Its own glands','Nectar'], a:1, x:'Milkweed.'},
-    {q:'20 lotus plants produce 8 new plants. Birth rate:', o:['0.2','0.4','0.8','8'], a:1, x:'8 ÷ 20 = 0.4.'},
-    {q:'A cuckoo laying eggs in a crow\'s nest is:', o:['Commensalism','Brood parasitism','Mutualism','Predation'], a:1, x:'Brood parasitism.'},
-    {q:'A J-shaped growth curve represents:', o:['Logistic growth','Exponential growth','Zero growth','Declining population'], a:1, x:'Unlimited resources.'}
+    {q:'The logistic growth equation is:', o:['dN/dt = rN (K − N)/K','dN/dt = K/N','N = rt','dN/dt = rN'], a:0, x:'Verhulst–Pearl; S-shaped curve.'},
+    {q:'One species benefits, the other is unaffected:', o:['Parasitism','Mutualism','Commensalism','Amensalism'], a:2, x:'+ 0.'},
+    {q:'Cattle egret and grazing cattle show:', o:['Competition','Predation','Commensalism','Mutualism'], a:2, x:'Egret gains, cattle unaffected.'},
+    {q:'Ophrys gets pollinated by:', o:['Sexual deceit of a bee','Birds','Wind','Water'], a:0, x:'Petal looks like a female bee.'},
+    {q:'Competitive exclusion principle was given by:', o:['Verhulst','Connell','MacArthur','Gause'], a:3, x:'Gause.'},
+    {q:'Monarch butterfly is distasteful because of a chemical from:', o:['Its own glands','Milkweed eaten as a caterpillar','Calotropis seeds','Nectar'], a:1, x:'Milkweed.'},
+    {q:'20 lotus plants produce 8 new plants. Birth rate:', o:['0.4','8','0.2','0.8'], a:0, x:'8 ÷ 20 = 0.4.'},
+    {q:'A cuckoo laying eggs in a crow\'s nest is:', o:['Commensalism','Brood parasitism','Predation','Mutualism'], a:1, x:'Brood parasitism.'},
+    {q:'A J-shaped growth curve represents:', o:['Zero growth','Declining population','Logistic growth','Exponential growth'], a:3, x:'Unlimited resources.'}
   ]
 },
 'pu2-ch12': {
@@ -281,15 +281,15 @@ Object.assign(window.NT, {
   ],
   traps:['The pyramid of <b>energy</b> is never inverted.','Earthworm = detritivore (fragmentation), not a decomposer microbe.','Humus is <b>resistant</b> to microbial action.','Only 2–10% of PAR is captured, not 2–10% of all sunlight.','Ocean productivity is low despite large area.'],
   quiz:[
-    {q:'Annual NPP of the whole biosphere is about:', o:['55 billion tons','170 billion tons','1700 billion tons','17 billion tons'], a:1, x:'Oceans alone ≈ 55 billion tons.'},
-    {q:'Which pyramid is always upright?', o:['Numbers','Biomass','Energy','All of these'], a:2, x:'Energy decreases at each level.'},
-    {q:'Percentage of PAR captured by plants:', o:['50%','10–20%','2–10%','1%'], a:2, x:'2–10% of PAR.'},
-    {q:'Release of inorganic nutrients from humus is:', o:['Leaching','Humification','Mineralisation','Fragmentation'], a:2, x:'Mineralisation.'},
-    {q:'Water-soluble nutrients moving into soil is called:', o:['Leaching','Catabolism','Humification','Fragmentation'], a:0, x:'Leaching.'},
-    {q:'An inverted pyramid of biomass is seen in:', o:['Grassland','Forest','Sea','Desert'], a:2, x:'Phytoplankton standing crop is small.'},
-    {q:'NPP equals:', o:['GPP + R','GPP − R','R − GPP','GPP × R'], a:1, x:'Net = gross minus respiration.'},
-    {q:'Decomposition is slow when detritus is rich in:', o:['Nitrogen','Sugars','Lignin and chitin','Water'], a:2, x:'Lignin and chitin resist decay.'},
-    {q:'Energy passed to the next trophic level is about:', o:['1%','10%','50%','90%'], a:1, x:'10% rule.'}
+    {q:'Annual NPP of the whole biosphere is about:', o:['1700 billion tons','17 billion tons','170 billion tons','55 billion tons'], a:2, x:'Oceans alone ≈ 55 billion tons.'},
+    {q:'Which pyramid is always upright?', o:['Numbers','Energy','Biomass','All of these'], a:1, x:'Energy decreases at each level.'},
+    {q:'Percentage of PAR captured by plants:', o:['1%','2–10%','50%','10–20%'], a:1, x:'2–10% of PAR.'},
+    {q:'Release of inorganic nutrients from humus is:', o:['Mineralisation','Humification','Leaching','Fragmentation'], a:0, x:'Mineralisation.'},
+    {q:'Water-soluble nutrients moving into soil is called:', o:['Fragmentation','Humification','Catabolism','Leaching'], a:3, x:'Leaching.'},
+    {q:'An inverted pyramid of biomass is seen in:', o:['Sea','Desert','Forest','Grassland'], a:0, x:'Phytoplankton standing crop is small.'},
+    {q:'NPP equals:', o:['R − GPP','GPP − R','GPP + R','GPP × R'], a:1, x:'Net = gross minus respiration.'},
+    {q:'Decomposition is slow when detritus is rich in:', o:['Nitrogen','Water','Lignin and chitin','Sugars'], a:2, x:'Lignin and chitin resist decay.'},
+    {q:'Energy passed to the next trophic level is about:', o:['10%','90%','1%','50%'], a:0, x:'10% rule.'}
   ]
 },
 'pu2-ch13': {
@@ -305,16 +305,16 @@ Object.assign(window.NT, {
   ],
   traps:['Hotspots cover less than 2% of land but hold very high species richness.','Sacred groves are <b>in situ</b>; cryopreservation is <b>ex situ</b>.','Z ≈ 0.1–0.2 regardless of taxonomic group or region (for small areas).','Habitat loss is the <b>most important</b> cause of extinction.','The Amazon is called the "lungs of the planet".'],
   quiz:[
-    {q:'The species–area relationship was given by:', o:['Robert May','Alexander von Humboldt','Paul Ehrlich','David Tilman'], a:1, x:'log S = log C + Z log A.'},
-    {q:'Z for frugivorous birds and mammals in tropical forests across continents:', o:['0.1','0.2','1.15','0.6'], a:2, x:'1.15.'},
-    {q:'Number of biodiversity hotspots in the world:', o:['12','25','34','14'], a:2, x:'34; three cover India.'},
-    {q:'The Nile perch caused extinction of cichlid fish in:', o:['Lake Victoria','Lake Baikal','Chilika Lake','Lake Tanganyika'], a:0, x:'Over 200 cichlid species lost.'},
-    {q:'The rivet popper hypothesis was proposed by:', o:['David Tilman','Paul Ehrlich','Robert May','Humboldt'], a:1, x:'Paul Ehrlich.'},
-    {q:'Which is ex situ conservation?', o:['National park','Sacred grove','Cryopreservation','Biosphere reserve'], a:2, x:'Off-site storage of gametes.'},
-    {q:'India\'s share of global species diversity is:', o:['2.4%','8.1%','12%','5%'], a:1, x:'2.4% of land, 8.1% of species.'},
-    {q:'The most important cause of biodiversity loss is:', o:['Over-exploitation','Alien species','Habitat loss and fragmentation','Co-extinction'], a:2, x:'First of the Evil Quartet.'},
-    {q:'Sacred groves of Meghalaya are in the:', o:['Aravalli hills','Khasi and Jaintia Hills','Western Ghats','Bastar'], a:1, x:'Khasi and Jaintia Hills.'},
-    {q:'The Earth Summit was held in:', o:['Johannesburg 2002','Rio de Janeiro 1992','Kyoto 1997','Stockholm 1972'], a:1, x:'Rio de Janeiro, 1992.'}
+    {q:'The species–area relationship was given by:', o:['David Tilman','Paul Ehrlich','Robert May','Alexander von Humboldt'], a:3, x:'log S = log C + Z log A.'},
+    {q:'Z for frugivorous birds and mammals in tropical forests across continents:', o:['1.15','0.6','0.2','0.1'], a:0, x:'1.15.'},
+    {q:'Number of biodiversity hotspots in the world:', o:['34','25','14','12'], a:0, x:'34; three cover India.'},
+    {q:'The Nile perch caused extinction of cichlid fish in:', o:['Lake Baikal','Lake Victoria','Chilika Lake','Lake Tanganyika'], a:1, x:'Over 200 cichlid species lost.'},
+    {q:'The rivet popper hypothesis was proposed by:', o:['Paul Ehrlich','Humboldt','David Tilman','Robert May'], a:0, x:'Paul Ehrlich.'},
+    {q:'Which is ex situ conservation?', o:['Biosphere reserve','Cryopreservation','National park','Sacred grove'], a:1, x:'Off-site storage of gametes.'},
+    {q:'India\'s share of global species diversity is:', o:['2.4%','5%','8.1%','12%'], a:2, x:'2.4% of land, 8.1% of species.'},
+    {q:'The most important cause of biodiversity loss is:', o:['Over-exploitation','Habitat loss and fragmentation','Alien species','Co-extinction'], a:1, x:'First of the Evil Quartet.'},
+    {q:'Sacred groves of Meghalaya are in the:', o:['Western Ghats','Bastar','Khasi and Jaintia Hills','Aravalli hills'], a:2, x:'Khasi and Jaintia Hills.'},
+    {q:'The Earth Summit was held in:', o:['Johannesburg 2002','Stockholm 1972','Kyoto 1997','Rio de Janeiro 1992'], a:3, x:'Rio de Janeiro, 1992.'}
   ]
 }
 });
