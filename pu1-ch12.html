@@ -4298,13 +4298,15 @@ function cnPayWaLink(){
   return 'https://wa.me/919008968389?text='+encodeURIComponent(msg);
 }
 function cnDownloadBox(){
-  if(cnQualifies()) return `<div class="cn-buy ok"><div><b>🔓 Download unlocked</b><div class="cn-small">Thank you! The PDF is yours to study offline.</div></div><button type="button" class="dl-btn dl" id="cnDlBtn" onclick="cnDownload()">⬇ Download PDF</button></div>`;
+  if(cnQualifies()) return `<div class="cn-buy ok"><div><b>🔓 Download unlocked</b><div class="cn-small">Thank you! The PDF is yours to study offline.</div></div><button type="button" class="dl-btn dl" id="cnDlBtn" onclick="cnDownload()">⬇ Download PDF</button></div><div style="text-align:right;margin:-4px 0 10px;"><a href="#" onclick="cnRelock(); return false;" style="font-size:11px;color:var(--ink-dim);text-decoration:underline;cursor:pointer;">Re-lock download on this device</a></div>`;
   const st=cnStudent(), payReady = CN_RAZORPAY_LINK.indexOf('YOUR_')!==0;
   return `<div class="cn-buy"><div class="cn-buy-h">🔒 Download PDF – ₹${CN_PRICE_RUPEES}</div>
     <div class="cn-small">Reading here is free. To keep the notes offline, pay ₹${CN_PRICE_RUPEES}, then send Narendra Sir the payment screenshot on WhatsApp. He'll send your personal unlock code.</div>
     <div class="cn-buy-btns">${payReady?`<a class="dl-btn dl" href="${CN_RAZORPAY_LINK}" target="_blank" rel="noopener">Pay ₹${CN_PRICE_RUPEES}</a>`:''}<a class="dl-btn view" href="${cnPayWaLink()}" target="_blank" rel="noopener">💬 Send payment on WhatsApp</a></div>
     <div class="cn-form"><input id="cnName" placeholder="Full name" value="${cnEscape(st.name||'')}"><input id="cnSection" placeholder="Section" value="${cnEscape(st.section||'')}"><input id="cnRoll" placeholder="Roll number" value="${cnEscape(st.roll||'')}"><input id="cnCode" placeholder="Unlock code (e.g. ABCD-EFGH)" autocomplete="off"><button type="button" class="dl-btn dl" onclick="cnSubmit()">Unlock</button><div class="cn-msg" id="cnMsg"></div></div></div>`;
 }
+function cnRelock(){ try{ localStorage.removeItem(CN_UNLOCK_KEY); }catch(e){} renderColourNotes(); }
+window.cnRelock = cnRelock;
 function cnSave(o){ try{ localStorage.setItem(CN_UNLOCK_KEY, JSON.stringify(Object.assign({unlocked:true,ts:Date.now()},o))); }catch(e){} }
 function cnSubmit(){
   const v=id=>((document.getElementById(id)||{}).value||'').trim();

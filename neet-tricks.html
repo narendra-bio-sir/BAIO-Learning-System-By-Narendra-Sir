@@ -169,12 +169,15 @@ function code(name, roll, section, ck){
   return c.slice(0, 4) + '-' + c.slice(4, 8);
 }
 function store(){ try{ return JSON.parse(localStorage.getItem(STORE) || '{}') || {}; }catch(e){ return {}; } }
-function save(id, o){ try{ const s = store(); s[id] = Object.assign({ts: Date.now()}, o); localStorage.setItem(STORE, JSON.stringify(s)); }catch(e){} }
+function save(id, o){ try{ const s = store(); s[id] = Object.assign({ts: Date.now()}, o); localStorage.setItem(STORE, JSON.stringify(s)); localStorage.removeItem(OWNER_LOCK); }catch(e){} }
+const RL = '<div style="text-align:right;margin:6px 0 4px"><a href="#" onclick="baioRelock(); return false;" style="font-size:11px;color:var(--ink-dim);text-decoration:underline;cursor:pointer">Re-lock Premium</a></div>';
+window.baioRelock = () => { try{ localStorage.removeItem(STORE); localStorage.setItem(OWNER_LOCK, '1'); }catch(e){} route(); window.scrollTo(0, 0); };   /* also hides chapter Premium unlocks here until a code is entered again */
 function readJSON(k){ try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }
 function unlocked(id){
   const s = store();
   if(s['*'] || s[id]) return true;
   if(NT[id] && s[bundleOf(id)]) return true;
+  if(ownerLocked()) return false;   /* Re-lock / Lock again pressed on this phone */
   if(id === 'pu2-ch4'){ const u = readJSON('pu2ch4_neettricks_unlock'); if(u && u.unlocked && !(u.method === 'master' && ownerLocked())) return true; }
   const p = PREMIUM[id], u = p && readJSON(p[0]);   /* chapter Premium bought with a real code (not demo / trial) */
   return !!(u && u.unlocked && (u.method === 'code' || (u.method === 'master' && !ownerLocked())));
@@ -218,7 +221,7 @@ function openBundle(b){
   const list = bIds(b), n = list.length;
   const head = `<div class="nt-head"><span class="ic" style="background:linear-gradient(150deg,#C79A2A,#0b1b14)">🎁</span><div><div class="k">🎯 NEET Tricks &amp; Tips · bundle</div><h2>All ${n} ${B.short} chapters</h2><p>One payment, one code: tricks, traps and practice questions for every ${B.cls} chapter.</p></div></div>`;
   if(bundleOwned(b)){
-    $('#body').innerHTML = head + `<div class="okbar">✅ All ${n} ${B.short} chapters are unlocked on this phone</div><div class="acts"><button class="btn primary" id="bndBack">📚 Open the chapters</button></div>`;
+    $('#body').innerHTML = head + `<div class="okbar">✅ All ${n} ${B.short} chapters are unlocked on this phone</div>${RL}<div class="acts"><button class="btn primary" id="bndBack">📚 Open the chapters</button></div>`;
     $('#bndBack').onclick = () => { location.hash = ''; };
     window.scrollTo(0, 0); return;
   }
@@ -240,7 +243,7 @@ function openCh(id){
 }
 function full(id){
   const A = NT[id];
-  return `<div class="okbar">✅ Unlocked on this phone</div>`
+  return `<div class="okbar">✅ Unlocked on this phone</div>${RL}`
     + A.tricks.map((t, i) => `<div class="trk"><span class="n">Trick ${i + 1}</span><h4>${esc(t.t)}</h4>${t.h}</div>`).join('')
     + `<div class="traps"><h4>⚠️ NEET traps</h4><ul>${A.traps.map(x => `<li>${x}</li>`).join('')}</ul></div>`
     + `<div class="qz" id="qz"><h4>🎯 Practice: use the shortcuts</h4><div class="sc" id="qsc"></div><div id="qs"></div><div class="acts"><button class="btn" id="qreset">↺ Try again</button><a class="btn teal" href="${A.href}">📘 Open chapter</a></div></div>`;

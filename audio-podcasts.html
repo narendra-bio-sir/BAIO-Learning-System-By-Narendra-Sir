@@ -171,12 +171,15 @@ function code(name, roll, section, ck){
   return c.slice(0, 4) + '-' + c.slice(4, 8);
 }
 function store(){ try{ return JSON.parse(localStorage.getItem(STORE) || '{}') || {}; }catch(e){ return {}; } }
-function save(id, o){ try{ const s = store(); s[id] = Object.assign({ts: Date.now()}, o); localStorage.setItem(STORE, JSON.stringify(s)); }catch(e){} }
+function save(id, o){ try{ const s = store(); s[id] = Object.assign({ts: Date.now()}, o); localStorage.setItem(STORE, JSON.stringify(s)); localStorage.removeItem(OWNER_LOCK); }catch(e){} }
+const RL = '<div style="text-align:right;margin:6px 0 4px"><a href="#" onclick="baioRelock(); return false;" style="font-size:11px;color:var(--ink-dim);text-decoration:underline;cursor:pointer">Re-lock Premium</a></div>';
+window.baioRelock = () => { try{ localStorage.removeItem(STORE); localStorage.setItem(OWNER_LOCK, '1'); }catch(e){} route(); window.scrollTo(0, 0); };   /* also hides chapter Premium unlocks here until a code is entered again */
 function readJSON(k){ try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }
 function ownerLocked(){ try{ return localStorage.getItem(OWNER_LOCK) === '1'; }catch(e){ return false; } }
 function unlocked(id){
   const s = store();
   if(s['*'] || s[id] || (POD[id] && s[bundleOf(id)])) return true;
+  if(ownerLocked()) return false;   /* Re-lock / Lock again pressed on this phone */
   const p = PREMIUM[id], u = p && readJSON(p[0]);   /* chapter Premium bought with a real code (not demo / trial) */
   return !!(u && u.unlocked && (u.method === 'code' || (u.method === 'master' && !ownerLocked())));
 }
@@ -221,7 +224,7 @@ function openCh(id){
   const head = `<div class="hd"><span class="ic" style="background:linear-gradient(150deg,${A.c},#0b1b14)">🎧</span><div><div class="k">🎧 Audio Podcast · ${esc(A.ch)}</div><h2>${esc(A.t)}</h2><p>A full audio walkthrough of the chapter by Narendra Sir — revise on the bus, at home or before the exam.</p></div></div>`;
   const player = `<div class="pl"><div class="langs" id="langs">${A.langs.map((l, i) => `<button type="button" data-l="${l}" class="${i ? '' : 'on'}">${LANG[l] || l}</button>`).join('')}</div>`
     + `<audio id="au" controls preload="metadata" controlsList="nodownload" oncontextmenu="return false"></audio><div class="tr" id="tr"></div></div>`;
-  $('#body').innerHTML = head + (ok ? `<div class="okbar">✅ Unlocked on this phone · every language</div>` : `<div class="pv">🎧 <b>Free preview</b> — the first 2 minutes in any language. Unlock the full podcast for ₹${PRICE}.</div>`)
+  $('#body').innerHTML = head + (ok ? `<div class="okbar">✅ Unlocked on this phone · every language</div>${RL}` : `<div class="pv">🎧 <b>Free preview</b> — the first 2 minutes in any language. Unlock the full podcast for ₹${PRICE}.</div>`)
     + player
     + (ok ? `<div class="acts"><a class="btn teal" href="${A.href}">📘 Open chapter</a></div>` : locked(id));
   wirePlayer(id, ok);
@@ -255,7 +258,7 @@ function openBundle(b){
   $('#cch').textContent = B.cls + ' · all chapters';
   const head = `<div class="hd"><span class="ic" style="background:linear-gradient(150deg,#C79A2A,#0b1b14)">🎁</span><div><div class="k">🎧 Audio Podcasts · bundle</div><h2>All ${n} ${B.short} podcasts</h2><p>One payment, one code: every ${B.cls} chapter's full podcast in all its languages.</p></div></div>`;
   if(bundleOwned(b)){
-    $('#body').innerHTML = head + `<div class="okbar">✅ All ${n} ${B.short} podcasts are unlocked on this phone</div><div class="acts"><button class="btn primary" id="bndBack">🎧 Open the podcasts</button></div>`;
+    $('#body').innerHTML = head + `<div class="okbar">✅ All ${n} ${B.short} podcasts are unlocked on this phone</div>${RL}<div class="acts"><button class="btn primary" id="bndBack">🎧 Open the podcasts</button></div>`;
     $('#bndBack').onclick = () => { location.hash = ''; };
     window.scrollTo(0, 0); return;
   }

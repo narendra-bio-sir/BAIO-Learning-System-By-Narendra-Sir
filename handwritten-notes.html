@@ -152,11 +152,16 @@ function code(nm, roll, section, ck){
 }
 const readJSON = k => { try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } };
 const store = () => readJSON(STORE) || {};
-function save(slot, o){ try{ const s = store(); s[slot] = Object.assign({ts: Date.now()}, o); localStorage.setItem(STORE, JSON.stringify(s)); }catch(e){} }
+function save(slot, o){ try{ const s = store(); s[slot] = Object.assign({ts: Date.now()}, o); localStorage.setItem(STORE, JSON.stringify(s)); localStorage.removeItem(RELOCK); }catch(e){} }
+const RELOCK = STORE + '_relocked';   /* "Re-lock Premium" pressed: ignore chapter Premium / owner unlocks here until a code is entered again */
+const relocked = () => { try{ return localStorage.getItem(RELOCK) === '1'; }catch(e){ return false; } };
+const RL = '<div style="text-align:right;margin:6px 0 4px"><a href="#" onclick="baioRelock(); return false;" style="font-size:11px;color:var(--ink-dim);text-decoration:underline;cursor:pointer">Re-lock Premium</a></div>';
+window.baioRelock = () => { try{ localStorage.removeItem(STORE); localStorage.setItem(RELOCK, '1'); }catch(e){} route(); window.scrollTo(0, 0); };
 const isMaster = k => { const u = readJSON(k); return !!(u && u.unlocked && u.method === 'master'); };
-function isOwner(){ return PREM_KEYS.some(isMaster) || IDS.some(id => isMaster(HWN[id].uk)); }
+function isOwner(){ if(relocked()) return false; return PREM_KEYS.some(isMaster) || IDS.some(id => isMaster(HWN[id].uk)); }
 function unlocked(id){
   const s = store(); if(s['*'] || s[id] || s[bundleOf(id)]) return true;
+  if(relocked()) return false;
   const u = readJSON(HWN[id].uk);   /* bought on the chapter page with a real code */
   return !!(u && u.unlocked && (u.method === 'code' || u.method === 'master')) || isOwner();
 }
@@ -228,7 +233,7 @@ function wireBuy(target, price, note){
 function head(id){ return `<button type="button" class="btn back" id="bk">← All handwritten notes</button><div class="vh"><span class="ic" style="background:linear-gradient(150deg,${col(id)},#0b1b14)">${icon(id)}</span><div><small>${cls(id)} · Chapter ${chNo(id)} · Handwritten Notes</small><h1>${esc(name(id))}</h1></div></div>`; }
 function full(id){
   const h = HWN[id], fn = 'BAIO-Handwritten-Notes-' + short(id).replace(/ /g, '-') + '.pdf';
-  return `<div class="okbar">✅ Unlocked on this phone. Read online or save the PDF to keep it offline.</div>
+  return `<div class="okbar">✅ Unlocked on this phone. Read online or save the PDF to keep it offline.</div>${RL}
   <div class="doc"><img src="handwritten-notes/thumbs/${id}.jpg" alt=""><div><b>${esc(name(id))} · Handwritten Notes</b><small>${h.pages} pages · PDF · ${(h.kb / 1024).toFixed(1)} MB</small>
     <div class="btns"><a class="btn primary" href="${h.f}" target="_blank" rel="noopener">📖 Read notes</a><a class="btn" href="${h.f}" download="${fn}">⬇ Download PDF</a></div></div></div>` +
     (isOwner() && !store()[id] ? '<div class="owner">👤 Owner view: your master code is saved on this phone, so every chapter is open. Students see a blurred preview and the price.</div>' : '');
@@ -249,7 +254,7 @@ function drawChapter(id){
 function drawBundle(b){
   const B = BUNDLES[b], L = bundleIds(b), n = L.length, own = bundleOwned(b);
   $('#view').innerHTML = `<button type="button" class="btn back" id="bk">← All handwritten notes</button><div class="vh"><span class="ic" style="background:${B.grad}">🎁</span><div><small>Handwritten Notes · bundle · ${n} chapters</small><h1>${esc(B.t)}</h1></div></div>` +
-    (own ? '<div class="okbar">✅ Every chapter in this bundle is unlocked on this phone. Tap a chapter to open it.</div>' : '') +
+    (own ? '<div class="okbar">✅ Every chapter in this bundle is unlocked on this phone. Tap a chapter to open it.</div>' + RL : '') +
     `<div class="inc">${L.map(id => `<a href="#${id}">${icon(id)} ${esc(short(id))} · ${esc(name(id))}${unlocked(id) ? '<em>✓</em>' : ''}</a>`).join('')}</div>` +
     (own ? '' : buyBox(b, B.price, n * PRICE, 'one-time · all ' + n + ' chapters · one code · yours to keep', B.t, ''));
   $('#bk').onclick = () => { location.hash = ''; };
