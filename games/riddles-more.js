@@ -112,6 +112,16 @@ const MORE = {
   ['Bolting',['I am sudden internode elongation.','I happen just before flowering.','Gibberellins cause me in cabbage and beet.'],['Abscission','Ripening','Dormancy']],
   ['Respiratory climacteric',['I am a rise in respiration.','I happen while fruits ripen.','Ethylene brings me on.'],['Photorespiration','Glycolysis','Dormancy']],
  ],
+ 'pu1-ch18':[
+  ['Node of Ranvier',['I am a gap.','I lie between two myelin sheaths.','Impulses jump from one of me to the next.'],['Synaptic cleft','Schwann cell','Axon terminal']],
+  ['Neurotransmitter',['I am a chemical.','Synaptic vesicles release me.','I bind to receptors on the next neuron.'],['Hormone','Enzyme','Myelin']],
+  ['Bipolar neuron',['I have one axon and one dendrite.','I am found in the retina of the eye.','I am neither multipolar nor unipolar.'],['Multipolar neuron','Unipolar neuron','Schwann cell']],
+  ['Sodium-potassium pump',['I am a membrane protein.','I send 3 Na⁺ out for 2 K⁺ in.','I keep the resting potential.'],['Proton pump','Calcium channel','Receptor']],
+  ['Action potential',['I appear when Na⁺ rushes in.','The inside of the axon turns positive in me.','I am also called the nerve impulse.'],['Resting potential','Synaptic delay','Osmosis']],
+  ['Thalamus',['I am part of the forebrain.','I am wrapped by the cerebrum.','I coordinate sensory and motor signals.'],['Hypothalamus','Medulla','Pons']],
+  ['Cerebellum',['I am part of the hindbrain.','My surface is very convoluted.','I hold space for many more neurons.'],['Cerebrum','Thalamus','Midbrain']],
+  ['Limbic system',['I include the amygdala and hippocampus.','I am in the inner parts of the cerebrum.','I deal with emotions and motivation.'],['Brain stem','Corpora quadrigemina','Cerebral aqueduct']],
+ ],
  'pu2-ch1':[
   ['Endothecium',['I am a wall layer of the microsporangium.','I lie just below the epidermis.','I help the anther split open.'],['Tapetum','Middle layer','Epidermis']],
   ['Megaspore mother cell',['I am a large cell in the nucellus.','I have dense cytoplasm and a big nucleus.','I divide by meiosis to form four megaspores.'],['Microspore mother cell','Functional megaspore','Egg cell']],

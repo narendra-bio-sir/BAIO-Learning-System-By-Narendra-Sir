@@ -38,6 +38,12 @@ ZONE.FACTS = [
  {t:'Spraying gibberellins on sugarcane can raise the yield by up to 20 tonnes per acre.', c:'pu1-ch13'},
  {t:'Kinetin, the first cytokinin, was found in autoclaved herring sperm DNA and does not occur naturally in plants.', c:'pu1-ch13'},
  {t:'Ethylene is the most widely used plant growth regulator in agriculture.', c:'pu1-ch13'},
+ {t:'The Na⁺-K⁺ pump sends out 3 sodium ions for every 2 potassium ions it brings into a neuron.', c:'pu1-ch18'},
+ {t:'In a myelinated fibre the impulse jumps from one node of Ranvier to the next, which makes conduction faster.', c:'pu1-ch18'},
+ {t:'The neural system of Hydra is just a network of neurons, with no brain at all.', c:'pu1-ch18'},
+ {t:'Bipolar neurons, with one axon and one dendrite, are found in the retina of the eye.', c:'pu1-ch18'},
+ {t:'The corpus callosum is a thick band of nerve fibres that joins the left and right cerebral hemispheres.', c:'pu1-ch18'},
+ {t:'The cerebellum is so deeply folded that it gives extra space for many more neurons.', c:'pu1-ch18'},
  {t:'Robert Brown discovered the nucleus in 1831.', c:'pu1-ch8'},
  {t:'Camillo Golgi first saw the Golgi apparatus in 1898.', c:'pu1-ch8'},
  {t:'Lysosomes are called "suicide bags": their hydrolytic enzymes work best at acidic pH.', c:'pu1-ch8'},
@@ -139,7 +145,11 @@ ZONE.CLUES = [
  {a:'Meristem', o:['Meristem','Xylem','Cork','Epidermis'], c:['I am a plant tissue','My cells keep dividing','I am found at root and shoot tips','I make plant growth open'], ch:'pu1-ch13', e:'🌱'},
  {a:'Auxin', o:['Auxin','Gibberellin','Cytokinin','Ethylene'], c:['I am a plant hormone','I was first isolated from human urine','Went found me in oat tips','I cause apical dominance'], ch:'pu1-ch13', e:'🌿'},
  {a:'Ethylene', o:['Ethylene','Oxygen','ABA','Zeatin'], c:['I am a plant hormone','I am a gas','Ripening fruits release me','Ethephon releases me slowly'], ch:'pu1-ch13', e:'🍌'},
- {a:'Abscisic acid', o:['Abscisic acid','Gibberellin','Auxin','Kinetin'], c:['I am a plant hormone','I am a growth inhibitor','I close stomata in stress','I keep seeds dormant'], ch:'pu1-ch13', e:'⛔'}
+ {a:'Abscisic acid', o:['Abscisic acid','Gibberellin','Auxin','Kinetin'], c:['I am a plant hormone','I am a growth inhibitor','I close stomata in stress','I keep seeds dormant'], ch:'pu1-ch13', e:'⛔'},
+ {a:'Neuron', o:['Neuron','Nephron','Alveolus','Muscle fibre'], c:['I am a cell','I detect, receive and transmit stimuli','I have dendrites and an axon','I am the unit of the neural system'], ch:'pu1-ch18', e:'🔬'},
+ {a:'Synapse', o:['Synapse','Node of Ranvier','Ganglion','Myelin'], c:['I am a junction','I link two neurons','I can be electrical or chemical','Neurotransmitters cross me'], ch:'pu1-ch18', e:'🔌'},
+ {a:'Hypothalamus', o:['Hypothalamus','Cerebellum','Pons','Medulla'], c:['I am part of the forebrain','I lie at the base of the thalamus','I control body temperature','I make you hungry and thirsty'], ch:'pu1-ch18', e:'🌡️'},
+ {a:'Medulla', o:['Medulla','Thalamus','Cerebrum','Corpus callosum'], c:['I am part of the hindbrain','I connect to the spinal cord','I control breathing','I run cardiovascular reflexes'], ch:'pu1-ch18', e:'🫁'}
 ];
 
 /* Meme of the week: images in zone/memes/, newest first. The first one is "this week's meme". */

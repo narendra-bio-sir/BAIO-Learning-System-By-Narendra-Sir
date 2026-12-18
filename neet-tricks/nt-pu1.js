@@ -267,6 +267,30 @@ Object.assign(window.NT, {
     {q:'The PGR that closes stomata under water stress is:', o:['Gibberellin','Auxin','ABA','Cytokinin'], a:2, x:'ABA is the stress hormone.'},
     {q:'Ethephon increases the number of:', o:['Lateral roots','Seeds per fruit','Male flowers in cucumber','Female flowers in cucumber'], a:3, x:'Ethylene promotes female flowers in cucumbers.'}
   ]
+},
+'pu1-ch18': {
+  title:'Neural Control and Coordination', ch:'I PUC · Chapter 18', icon:'🧠', color:'#7B1FA2', href:'pu1-ch18.html',
+  intro:'Neuron types and their locations, the resting and action potential, the direction of current flow, electrical vs chemical synapse, and the parts of the brain with their jobs: the facts NEET checks again and again.',
+  tricks:[
+    {t:'Neuron types and where they are', h:'<div class="tb"><table><tr><th>Type</th><th>Processes</th><th>Found in</th></tr><tr><td>Multipolar</td><td>1 axon + 2 or more dendrites</td><td><b>Cerebral cortex</b></td></tr><tr><td>Bipolar</td><td>1 axon + 1 dendrite</td><td><b>Retina</b> of the eye</td></tr><tr><td>Unipolar</td><td>Cell body with 1 axon only</td><td><b>Embryonic</b> stage</td></tr></table></div><p><b>Nissl\'s granules</b>: cell body and dendrites, <b>not</b> the axon.</p>'},
+    {t:'Resting membrane in one look', h:'<div class="tb"><table><tr><th></th><th>Axoplasm (inside)</th><th>ECF (outside)</th></tr><tr><td>K⁺</td><td><b>High</b></td><td>Low</td></tr><tr><td>Na⁺</td><td>Low</td><td><b>High</b></td></tr><tr><td>Charge</td><td><b>Negative</b></td><td><b>Positive</b></td></tr></table></div><p>Membrane at rest is more permeable to <b>K⁺</b>. <b>Na⁺/K⁺ pump</b>: <b>3 Na⁺ out, 2 K⁺ in</b> (uses ATP).</p>'},
+    {t:'Action potential and current flow', h:'<ul><li>Stimulus at A → membrane freely permeable to <b>Na⁺</b> → Na⁺ rushes in → polarity reversed (<b>depolarised</b>): outside −, inside +.</li><li>This potential difference = <b>action potential</b> = <b>nerve impulse</b>.</li><li>Current flows <b>A → B on the inner surface</b> and <b>B → A on the outer surface</b>.</li><li>Rise in Na⁺ permeability is short-lived; then <b>K⁺ diffuses out</b> and restores the resting potential.</li></ul>'},
+    {t:'Electrical vs chemical synapse', h:'<div class="tb"><table><tr><th></th><th>Electrical</th><th>Chemical</th></tr><tr><td>Gap</td><td>Membranes very close</td><td>Fluid-filled <b>synaptic cleft</b></td></tr><tr><td>Carrier</td><td>Electric current directly</td><td><b>Neurotransmitters</b></td></tr><tr><td>Speed</td><td><b>Faster</b></td><td>Slower</td></tr><tr><td>In humans</td><td><b>Rare</b></td><td>Common</td></tr></table></div><p>Receptors are on the <b>post-synaptic</b> membrane; the new potential may be <b>excitatory or inhibitory</b>.</p>'},
+    {t:'Brain parts and their jobs', h:'<ul><li><b>Cerebrum</b>: two hemispheres joined by the <b>corpus callosum</b>; cortex = grey matter with motor, sensory and association areas.</li><li><b>Thalamus</b>: coordinating centre for sensory and motor signalling.</li><li><b>Hypothalamus</b>: body temperature, eating and drinking; secretes hypothalamic hormones.</li><li><b>Limbic system</b> (amygdala, hippocampus): sexual behaviour, emotions, motivation.</li><li><b>Midbrain</b>: cerebral aqueduct, <b>corpora quadrigemina</b>.</li><li><b>Cerebellum</b>: very convoluted surface. <b>Medulla</b>: respiration, cardiovascular reflexes, gastric secretion.</li></ul>'},
+    {t:'Meninges and the brain stem', h:'<p>Meninges, outside to inside: <b>dura mater → arachnoid → pia mater</b> ("Don\'t Annoy Parents").</p><p><b>Brain stem = midbrain + pons + medulla oblongata</b>. The <b>cerebellum</b> belongs to the hindbrain but is <b>not</b> part of the brain stem.</p>'}
+  ],
+  traps:['Afferent fibres carry impulses <b>to</b> the CNS; efferent fibres carry them <b>away</b>.','At rest the membrane is more permeable to <b>K⁺</b>, not Na⁺.','Repolarisation is due to <b>K⁺ efflux</b>, not Na⁺ efflux.','Electrical synapses are <b>faster</b> but <b>rare</b> in our system.','The <b>hypothalamus</b>, not the thalamus, regulates temperature, hunger and thirst.','Non-myelinated fibres still have <b>Schwann cells</b>; they just do not form a myelin sheath.'],
+  quiz:[
+    {q:'Bipolar neurons are found in the:', o:['Cerebral cortex','Embryonic stage','Retina of the eye','Spinal cord'], a:2, x:'Multipolar: cortex; bipolar: retina; unipolar: embryo.'},
+    {q:'Nissl\'s granules are absent from the:', o:['Axon','Cell body','Dendrites','Cyton'], a:0, x:'They occur in the cell body and dendrites only.'},
+    {q:'The sodium-potassium pump transports:', o:['2 Na⁺ out and 3 K⁺ in','3 Na⁺ out and 2 K⁺ in','3 K⁺ out and 2 Na⁺ in','Equal Na⁺ and K⁺'], a:1, x:'3 Na⁺ out for every 2 K⁺ in, using ATP.'},
+    {q:'In a resting neuron, the axonal membrane is more permeable to:', o:['Na⁺','Cl⁻','Ca²⁺','K⁺'], a:3, x:'More permeable to K⁺ and nearly impermeable to Na⁺.'},
+    {q:'During conduction, on the outer surface current flows from:', o:['A to B','B to A','Inside to outside','No current flows'], a:1, x:'Inner surface A → B; outer surface B → A completes the circuit.'},
+    {q:'The resting potential is restored mainly by:', o:['Na⁺ influx','Ca²⁺ influx','K⁺ diffusing out','Cl⁻ influx'], a:2, x:'A rise in K⁺ permeability lets K⁺ out and restores rest.'},
+    {q:'Which statement about electrical synapses is correct?', o:['They are common in humans','They use neurotransmitters','They have a wide synaptic cleft','Transmission is faster than at chemical synapses'], a:3, x:'Electrical synapses are fast but rare.'},
+    {q:'The two cerebral hemispheres are connected by the:', o:['Corpus callosum','Pons','Cerebral aqueduct','Corpora quadrigemina'], a:0, x:'A tract of nerve fibres called the corpus callosum.'},
+    {q:'The brain stem is made of:', o:['Cerebrum, thalamus and hypothalamus','Midbrain, pons and medulla oblongata','Pons, cerebellum and medulla','Cerebellum and medulla only'], a:1, x:'The cerebellum is not part of the brain stem.'}
+  ]
 }
 
 });
