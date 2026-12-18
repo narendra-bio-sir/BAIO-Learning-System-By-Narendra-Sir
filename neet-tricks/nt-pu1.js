@@ -16,16 +16,16 @@ Object.assign(window.NT, {
   ],
   traps:['Viruses, viroids and lichens are <b>not</b> placed in Whittaker\'s five kingdoms.','<i>Euglena</i> has a <b>pellicle</b>, not a cell wall.','Yeast is a <b>unicellular ascomycete</b>, not a separate group.','<b>Slime moulds are protists</b>, not fungi.','<i>Neurospora</i> (ascomycete) is used widely in biochemical and genetic work.'],
   quiz:[
-    {q:'The five-kingdom classification was proposed by:', o:['Linnaeus','R.H. Whittaker','Ernst Haeckel','Copeland'], a:1, x:'Whittaker, 1969. Remember the order: My Pet Fish Plays Alone.'},
-    {q:'Methanogens are found in:', o:['Hot springs','Salty lakes','Gut of ruminants','Deep sea vents only'], a:2, x:'Methanogens live in marshes and the gut of ruminants and make methane (biogas).'},
-    {q:'Red tide in the sea is caused by:', o:['Gonyaulax','Euglena','Diatoms','Nostoc'], a:0, x:'Red tide = dinoflagellate <i>Gonyaulax</i>.'},
-    {q:'The smallest living cells that lack a cell wall are:', o:['Viroids','Mycoplasma','Cyanobacteria','Diatoms'], a:1, x:'<i>Mycoplasma</i>: no cell wall, smallest living cell. (Viroids are not cells.)'},
-    {q:'Fungi in which only the asexual phase is known are:', o:['Phycomycetes','Ascomycetes','Basidiomycetes','Deuteromycetes'], a:3, x:'Deuteromycetes = "imperfect fungi" (only conidia known).'},
-    {q:'A viroid differs from a virus in lacking:', o:['RNA','Protein coat','Nucleic acid','Infectivity'], a:1, x:'Viroid = free RNA with no protein coat (Diener, 1971).'},
-    {q:'Which of these is a sac fungus?', o:['Agaricus','Mucor','Neurospora','Alternaria'], a:2, x:'Sac fungi = Ascomycetes: <i>Neurospora</i>, <i>Penicillium</i>, <i>Aspergillus</i>, <i>Claviceps</i>.'},
-    {q:'Sleeping sickness is caused by:', o:['Plasmodium','Trypanosoma','Entamoeba','Paramoecium'], a:1, x:'Flagellated protozoan <i>Trypanosoma</i>.'},
-    {q:'Rust disease of wheat is caused by:', o:['Ustilago','Puccinia','Albugo','Claviceps'], a:1, x:'Basidiomycetes: <i>Puccinia</i> = rust, <i>Ustilago</i> = smut.'},
-    {q:'In a lichen the algal partner is called:', o:['Mycobiont','Phycobiont','Symbiont','Saprobiont'], a:1, x:'Phyco = alga → phycobiont; myco = fungus → mycobiont.'}
+    {q:'The five-kingdom classification was proposed by:', o:['Linnaeus','Ernst Haeckel','Copeland','R.H. Whittaker'], a:3, x:'Whittaker, 1969. Remember the order: My Pet Fish Plays Alone.'},
+    {q:'Methanogens are found in:', o:['Hot springs','Salty lakes','Deep sea vents only','Gut of ruminants'], a:3, x:'Methanogens live in marshes and the gut of ruminants and make methane (biogas).'},
+    {q:'Red tide in the sea is caused by:', o:['Diatoms','Gonyaulax','Euglena','Nostoc'], a:1, x:'Red tide = dinoflagellate <i>Gonyaulax</i>.'},
+    {q:'The smallest living cells that lack a cell wall are:', o:['Cyanobacteria','Diatoms','Mycoplasma','Viroids'], a:2, x:'<i>Mycoplasma</i>: no cell wall, smallest living cell. (Viroids are not cells.)'},
+    {q:'Fungi in which only the asexual phase is known are:', o:['Deuteromycetes','Basidiomycetes','Ascomycetes','Phycomycetes'], a:0, x:'Deuteromycetes = "imperfect fungi" (only conidia known).'},
+    {q:'A viroid differs from a virus in lacking:', o:['Protein coat','Infectivity','RNA','Nucleic acid'], a:0, x:'Viroid = free RNA with no protein coat (Diener, 1971).'},
+    {q:'Which of these is a sac fungus?', o:['Alternaria','Agaricus','Neurospora','Mucor'], a:2, x:'Sac fungi = Ascomycetes: <i>Neurospora</i>, <i>Penicillium</i>, <i>Aspergillus</i>, <i>Claviceps</i>.'},
+    {q:'Sleeping sickness is caused by:', o:['Trypanosoma','Paramoecium','Entamoeba','Plasmodium'], a:0, x:'Flagellated protozoan <i>Trypanosoma</i>.'},
+    {q:'Rust disease of wheat is caused by:', o:['Albugo','Puccinia','Ustilago','Claviceps'], a:1, x:'Basidiomycetes: <i>Puccinia</i> = rust, <i>Ustilago</i> = smut.'},
+    {q:'In a lichen the algal partner is called:', o:['Symbiont','Phycobiont','Saprobiont','Mycobiont'], a:1, x:'Phyco = alga → phycobiont; myco = fungus → mycobiont.'}
   ]
 },
 'pu1-ch3': {
@@ -41,15 +41,15 @@ Object.assign(window.NT, {
   ],
   traps:['<i>Fucus</i> is an alga with a <b>diplontic</b> life cycle.','Agar comes from red algae <i>Gelidium</i> and <i>Gracilaria</i>; algin from brown algae; carrageen from red algae.','The bryophyte sporophyte is <b>not free-living</b>.','<i>Chlorella</i> is a protein-rich food supplement, even for space travellers.','Gymnosperm seeds are not covered — there is no fruit wall.'],
   quiz:[
-    {q:'Floridean starch is the stored food of:', o:['Chlorophyceae','Phaeophyceae','Rhodophyceae','Cyanophyceae'], a:2, x:'Red algae → floridean starch.'},
-    {q:'Algin is obtained from:', o:['Red algae','Brown algae','Green algae','Blue-green algae'], a:1, x:'Brown algae (Phaeophyceae) cell walls contain algin.'},
-    {q:'Heterospory is seen in:', o:['Funaria','Selaginella','Marchantia','Equisetum'], a:1, x:'<i>Selaginella</i> and <i>Salvinia</i> are heterosporous — precursor to the seed habit.'},
-    {q:'The dominant phase in bryophytes is:', o:['Sporophyte','Gametophyte','Both equal','Protonema only'], a:1, x:'Bryophytes: gametophyte dominant, sporophyte dependent.'},
-    {q:'Coralloid roots with N₂-fixing cyanobacteria are found in:', o:['Pinus','Cycas','Sequoia','Ginkgo'], a:1, x:'<i>Cycas</i> = coralloid roots; <i>Pinus</i> = mycorrhiza.'},
-    {q:'Gemmae are asexual buds of:', o:['Marchantia','Funaria','Sphagnum','Dryopteris'], a:0, x:'Liverwort <i>Marchantia</i> — gemmae in gemma cups.'},
-    {q:'The endosperm of gymnosperms is:', o:['Haploid','Diploid','Triploid','Tetraploid'], a:0, x:'It is the female gametophyte tissue → n. Angiosperm endosperm is 3n.'},
-    {q:'Which alga shows a diplontic life cycle?', o:['Volvox','Spirogyra','Fucus','Ectocarpus'], a:2, x:'<i>Fucus</i> is diplontic; <i>Ectocarpus</i> is haplo-diplontic.'},
-    {q:'Peat is formed from:', o:['Sphagnum','Marchantia','Polytrichum','Salvinia'], a:0, x:'<i>Sphagnum</i> moss → peat (fuel, packing material).'}
+    {q:'Floridean starch is the stored food of:', o:['Chlorophyceae','Cyanophyceae','Rhodophyceae','Phaeophyceae'], a:2, x:'Red algae → floridean starch.'},
+    {q:'Algin is obtained from:', o:['Red algae','Brown algae','Blue-green algae','Green algae'], a:1, x:'Brown algae (Phaeophyceae) cell walls contain algin.'},
+    {q:'Heterospory is seen in:', o:['Funaria','Marchantia','Equisetum','Selaginella'], a:3, x:'<i>Selaginella</i> and <i>Salvinia</i> are heterosporous — precursor to the seed habit.'},
+    {q:'The dominant phase in bryophytes is:', o:['Sporophyte','Both equal','Gametophyte','Protonema only'], a:2, x:'Bryophytes: gametophyte dominant, sporophyte dependent.'},
+    {q:'Coralloid roots with N₂-fixing cyanobacteria are found in:', o:['Cycas','Ginkgo','Sequoia','Pinus'], a:0, x:'<i>Cycas</i> = coralloid roots; <i>Pinus</i> = mycorrhiza.'},
+    {q:'Gemmae are asexual buds of:', o:['Marchantia','Sphagnum','Dryopteris','Funaria'], a:0, x:'Liverwort <i>Marchantia</i> — gemmae in gemma cups.'},
+    {q:'The endosperm of gymnosperms is:', o:['Tetraploid','Haploid','Diploid','Triploid'], a:1, x:'It is the female gametophyte tissue → n. Angiosperm endosperm is 3n.'},
+    {q:'Which alga shows a diplontic life cycle?', o:['Spirogyra','Volvox','Ectocarpus','Fucus'], a:3, x:'<i>Fucus</i> is diplontic; <i>Ectocarpus</i> is haplo-diplontic.'},
+    {q:'Peat is formed from:', o:['Sphagnum','Polytrichum','Marchantia','Salvinia'], a:0, x:'<i>Sphagnum</i> moss → peat (fuel, packing material).'}
   ]
 },
 'pu1-ch4': {
@@ -65,15 +65,15 @@ Object.assign(window.NT, {
   ],
   traps:['Echinoderm <b>adults are radial</b> but <b>larvae are bilateral</b>; excretory system is absent.','Hemichordata is now a separate phylum of non-chordates.','<i>Pteropus</i> (flying fox) is a mammal; <i>Hyla</i> (tree frog) is an amphibian.','Crocodile is the reptile with a <b>4-chambered</b> heart.','In Aschelminthes the female is <b>longer</b> than the male.'],
   quiz:[
-    {q:'Choanocytes (collar cells) are characteristic of:', o:['Cnidaria','Porifera','Ctenophora','Platyhelminthes'], a:1, x:'Porifera — choanocytes line the spongocoel and canals.'},
-    {q:'Metagenesis is seen in:', o:['Obelia','Pleurobrachia','Taenia','Ascaris'], a:0, x:'<i>Obelia</i>: polyp → medusa → polyp alternation.'},
-    {q:'Flame cells help excretion in:', o:['Annelida','Platyhelminthes','Arthropoda','Mollusca'], a:1, x:'Flame cells → flatworms.'},
-    {q:'Water vascular system is a feature of:', o:['Mollusca','Echinodermata','Hemichordata','Cnidaria'], a:1, x:'Echinoderms move and feed using tube feet of the water vascular system.'},
-    {q:'Placoid scales and claspers are found in:', o:['Osteichthyes','Chondrichthyes','Cyclostomata','Amphibia'], a:1, x:'Cartilaginous fishes: placoid scales; males have claspers.'},
-    {q:'The reptile with a four-chambered heart is:', o:['Calotes','Naja','Crocodilus','Chelone'], a:2, x:'Crocodile — exception among reptiles.'},
-    {q:'An egg-laying mammal is:', o:['Macropus','Pteropus','Ornithorhynchus','Balaenoptera'], a:2, x:'Platypus (<i>Ornithorhynchus</i>) is oviparous.'},
-    {q:'Which is NOT a fish?', o:['Exocoetus','Hippocampus','Cuttlefish','Catla'], a:2, x:'Cuttlefish is a mollusc.'},
-    {q:'Pseudocoelom is found in:', o:['Platyhelminthes','Aschelminthes','Annelida','Arthropoda'], a:1, x:'Aschelminthes (roundworms) are pseudocoelomates.'}
+    {q:'Choanocytes (collar cells) are characteristic of:', o:['Platyhelminthes','Cnidaria','Porifera','Ctenophora'], a:2, x:'Porifera — choanocytes line the spongocoel and canals.'},
+    {q:'Metagenesis is seen in:', o:['Taenia','Pleurobrachia','Obelia','Ascaris'], a:2, x:'<i>Obelia</i>: polyp → medusa → polyp alternation.'},
+    {q:'Flame cells help excretion in:', o:['Arthropoda','Mollusca','Annelida','Platyhelminthes'], a:3, x:'Flame cells → flatworms.'},
+    {q:'Water vascular system is a feature of:', o:['Cnidaria','Mollusca','Hemichordata','Echinodermata'], a:3, x:'Echinoderms move and feed using tube feet of the water vascular system.'},
+    {q:'Placoid scales and claspers are found in:', o:['Chondrichthyes','Cyclostomata','Amphibia','Osteichthyes'], a:0, x:'Cartilaginous fishes: placoid scales; males have claspers.'},
+    {q:'The reptile with a four-chambered heart is:', o:['Chelone','Crocodilus','Naja','Calotes'], a:1, x:'Crocodile — exception among reptiles.'},
+    {q:'An egg-laying mammal is:', o:['Balaenoptera','Ornithorhynchus','Pteropus','Macropus'], a:1, x:'Platypus (<i>Ornithorhynchus</i>) is oviparous.'},
+    {q:'Which is NOT a fish?', o:['Cuttlefish','Catla','Hippocampus','Exocoetus'], a:0, x:'Cuttlefish is a mollusc.'},
+    {q:'Pseudocoelom is found in:', o:['Aschelminthes','Platyhelminthes','Annelida','Arthropoda'], a:0, x:'Aschelminthes (roundworms) are pseudocoelomates.'}
   ]
 },
 'pu1-ch5': {
@@ -89,15 +89,15 @@ Object.assign(window.NT, {
   ],
   traps:['Potato is a <b>stem</b> (has eyes = nodes); sweet potato is a <b>root</b>.','Pea tendril = modified <b>leaflet</b>; cucumber tendril = modified <b>stem</b>.','Fabaceae stamens are <b>diadelphous</b> (9 + 1).','Pneumatophores grow <b>upward</b> to get oxygen in swamps.','Tomato and lemon have <b>axile</b> placentation; mustard has <b>parietal</b>.'],
   quiz:[
-    {q:'Placentation in mustard is:', o:['Marginal','Axile','Parietal','Basal'], a:2, x:'Mustard and <i>Argemone</i> → parietal.'},
-    {q:'Vexillary aestivation is found in:', o:['Calotropis','Pea','China rose','Cassia'], a:1, x:'Papilionaceous (vexillary) = pea and bean.'},
-    {q:'Sweet potato is a modified:', o:['Stem','Tap root','Adventitious root','Leaf'], a:2, x:'Sweet potato = adventitious root; potato = stem tuber.'},
-    {q:'Tendrils of pea are modified:', o:['Stems','Leaflets','Stipules','Roots'], a:1, x:'Pea tendrils are leaf (leaflet) modifications.'},
-    {q:'A perigynous flower is found in:', o:['Mustard','Guava','Plum','Cucumber'], a:2, x:'Perigynous: plum, rose, peach.'},
-    {q:'Phylloclade is found in:', o:['Opuntia','Citrus','Pistia','Mint'], a:0, x:'<i>Opuntia</i>: flattened green stem.'},
-    {q:'In coconut the mesocarp is:', o:['Fleshy','Fibrous','Stony','Absent'], a:1, x:'Coconut drupe: fibrous mesocarp; mango: fleshy.'},
-    {q:'⊕ ⚥ K(5) C(5) A5 (epipetalous) G(2) superior is the floral formula of:', o:['Fabaceae','Solanaceae','Liliaceae','Brassicaceae'], a:1, x:'Solanaceae — 5 fused sepals, 5 fused petals, epipetalous stamens, bicarpellary ovary.'},
-    {q:'Offsets are seen in:', o:['Pistia','Mint','Banana','Grass'], a:0, x:'Offset: <i>Pistia</i>, <i>Eichhornia</i>. Sucker: banana. Stolon: mint. Runner: grass.'}
+    {q:'Placentation in mustard is:', o:['Basal','Axile','Parietal','Marginal'], a:2, x:'Mustard and <i>Argemone</i> → parietal.'},
+    {q:'Vexillary aestivation is found in:', o:['Calotropis','China rose','Cassia','Pea'], a:3, x:'Papilionaceous (vexillary) = pea and bean.'},
+    {q:'Sweet potato is a modified:', o:['Tap root','Leaf','Stem','Adventitious root'], a:3, x:'Sweet potato = adventitious root; potato = stem tuber.'},
+    {q:'Tendrils of pea are modified:', o:['Stems','Leaflets','Roots','Stipules'], a:1, x:'Pea tendrils are leaf (leaflet) modifications.'},
+    {q:'A perigynous flower is found in:', o:['Guava','Plum','Cucumber','Mustard'], a:1, x:'Perigynous: plum, rose, peach.'},
+    {q:'Phylloclade is found in:', o:['Opuntia','Mint','Citrus','Pistia'], a:0, x:'<i>Opuntia</i>: flattened green stem.'},
+    {q:'In coconut the mesocarp is:', o:['Fleshy','Stony','Fibrous','Absent'], a:2, x:'Coconut drupe: fibrous mesocarp; mango: fleshy.'},
+    {q:'⊕ ⚥ K(5) C(5) A5 (epipetalous) G(2) superior is the floral formula of:', o:['Solanaceae','Brassicaceae','Fabaceae','Liliaceae'], a:0, x:'Solanaceae — 5 fused sepals, 5 fused petals, epipetalous stamens, bicarpellary ovary.'},
+    {q:'Offsets are seen in:', o:['Pistia','Mint','Grass','Banana'], a:0, x:'Offset: <i>Pistia</i>, <i>Eichhornia</i>. Sucker: banana. Stolon: mint. Runner: grass.'}
   ]
 },
 'pu1-ch6': {
@@ -137,15 +137,15 @@ Object.assign(window.NT, {
   ],
   traps:['Ribosomes have no membrane but are found <b>inside</b> mitochondria and chloroplasts.','Mesosomes (prokaryotes) help in respiration, secretion and DNA replication.','Plasmids give phenotypes like antibiotic resistance.','<i>Mycoplasma</i> ≈ 0.3 µm (smallest); largest single cell = ostrich egg.','Prokaryotic DNA is in a nucleoid, with no nuclear membrane.'],
   quiz:[
-    {q:'"Omnis cellula-e cellula" was proposed by:', o:['Schleiden','Schwann','Virchow','Robert Brown'], a:2, x:'Rudolf Virchow, 1855.'},
-    {q:'The fluid mosaic model was proposed by:', o:['Watson & Crick','Singer & Nicolson','Danielli & Davson','Schleiden & Schwann'], a:1, x:'Singer and Nicolson, 1972.'},
-    {q:'A 70S ribosome is made of:', o:['60S + 40S','50S + 30S','50S + 20S','40S + 30S'], a:1, x:'Prokaryotic 70S = 50S + 30S.'},
-    {q:'Semi-autonomous organelles are:', o:['ER and Golgi','Mitochondria and chloroplasts','Lysosomes and vacuoles','Nucleus and ribosomes'], a:1, x:'They have their own DNA and 70S ribosomes.'},
-    {q:'The arrangement of microtubules in a cilium is:', o:['9 + 0','9 + 2','9 + 3','8 + 2'], a:1, x:'Axoneme = 9 + 2.'},
-    {q:'A chromosome with one extremely short arm is:', o:['Metacentric','Sub-metacentric','Acrocentric','Telocentric'], a:2, x:'Acrocentric: centromere close to one end.'},
-    {q:'Steroid hormones are synthesised in:', o:['RER','SER','Golgi','Lysosome'], a:1, x:'SER makes lipids and steroids.'},
-    {q:'Enzymes that work at acidic pH are found in:', o:['Mitochondria','Lysosomes','Ribosomes','Peroxisomes'], a:1, x:'Lysosomal hydrolases are active at acidic pH.'},
-    {q:'Mesosomes are found in:', o:['Plant cells','Animal cells','Prokaryotes','Fungi'], a:2, x:'Infoldings of the bacterial plasma membrane.'}
+    {q:'"Omnis cellula-e cellula" was proposed by:', o:['Robert Brown','Schwann','Virchow','Schleiden'], a:2, x:'Rudolf Virchow, 1855.'},
+    {q:'The fluid mosaic model was proposed by:', o:['Danielli & Davson','Singer & Nicolson','Watson & Crick','Schleiden & Schwann'], a:1, x:'Singer and Nicolson, 1972.'},
+    {q:'A 70S ribosome is made of:', o:['50S + 30S','50S + 20S','40S + 30S','60S + 40S'], a:0, x:'Prokaryotic 70S = 50S + 30S.'},
+    {q:'Semi-autonomous organelles are:', o:['Mitochondria and chloroplasts','Nucleus and ribosomes','ER and Golgi','Lysosomes and vacuoles'], a:0, x:'They have their own DNA and 70S ribosomes.'},
+    {q:'The arrangement of microtubules in a cilium is:', o:['8 + 2','9 + 0','9 + 2','9 + 3'], a:2, x:'Axoneme = 9 + 2.'},
+    {q:'A chromosome with one extremely short arm is:', o:['Sub-metacentric','Telocentric','Metacentric','Acrocentric'], a:3, x:'Acrocentric: centromere close to one end.'},
+    {q:'Steroid hormones are synthesised in:', o:['Golgi','SER','Lysosome','RER'], a:1, x:'SER makes lipids and steroids.'},
+    {q:'Enzymes that work at acidic pH are found in:', o:['Lysosomes','Ribosomes','Mitochondria','Peroxisomes'], a:0, x:'Lysosomal hydrolases are active at acidic pH.'},
+    {q:'Mesosomes are found in:', o:['Plant cells','Animal cells','Fungi','Prokaryotes'], a:3, x:'Infoldings of the bacterial plasma membrane.'}
   ]
 },
 'pu1-ch9': {
@@ -161,15 +161,15 @@ Object.assign(window.NT, {
   ],
   traps:['Lipids are not true macromolecules (below ~800 Da) but come in the acid-insoluble fraction because they form membranes.','Lecithin is a phospholipid.','Ribozymes: RNA that acts as an enzyme.','Oils (e.g., gingelly oil) have low melting points.','Palmitic acid has <b>16</b> carbons including the carboxyl carbon; arachidonic acid has 20.'],
   quiz:[
-    {q:'Malonate is a competitive inhibitor of:', o:['Catalase','Succinic dehydrogenase','Amylase','Carboxypeptidase'], a:1, x:'Malonate resembles succinate.'},
-    {q:'Zinc is the cofactor of:', o:['Catalase','Carboxypeptidase','Peroxidase','Hexokinase'], a:1, x:'Zinc → carboxypeptidase.'},
-    {q:'Haem is the prosthetic group of:', o:['Peroxidase and catalase','Amylase','Lipase','DNA polymerase'], a:0, x:'Haem in peroxidase and catalase.'},
-    {q:'Inulin is a polymer of:', o:['Glucose','Fructose','Galactose','Ribose'], a:1, x:'Inulin = fructose polymer.'},
-    {q:'Which is a pyrimidine?', o:['Adenine','Guanine','Thymine','Caffeine'], a:2, x:'CUT the Py: Cytosine, Uracil, Thymine.'},
-    {q:'The most abundant protein in the animal world is:', o:['RuBisCO','Collagen','Keratin','Haemoglobin'], a:1, x:'Collagen (animals); RuBisCO (whole biosphere).'},
-    {q:'Enzymes that catalyse joining of two compounds are:', o:['Lyases','Ligases','Hydrolases','Isomerases'], a:1, x:'Ligases join.'},
+    {q:'Malonate is a competitive inhibitor of:', o:['Amylase','Succinic dehydrogenase','Catalase','Carboxypeptidase'], a:1, x:'Malonate resembles succinate.'},
+    {q:'Zinc is the cofactor of:', o:['Carboxypeptidase','Catalase','Peroxidase','Hexokinase'], a:0, x:'Zinc → carboxypeptidase.'},
+    {q:'Haem is the prosthetic group of:', o:['Peroxidase and catalase','Amylase','DNA polymerase','Lipase'], a:0, x:'Haem in peroxidase and catalase.'},
+    {q:'Inulin is a polymer of:', o:['Glucose','Ribose','Fructose','Galactose'], a:2, x:'Inulin = fructose polymer.'},
+    {q:'Which is a pyrimidine?', o:['Guanine','Adenine','Caffeine','Thymine'], a:3, x:'CUT the Py: Cytosine, Uracil, Thymine.'},
+    {q:'The most abundant protein in the animal world is:', o:['Collagen','RuBisCO','Keratin','Haemoglobin'], a:0, x:'Collagen (animals); RuBisCO (whole biosphere).'},
+    {q:'Enzymes that catalyse joining of two compounds are:', o:['Lyases','Hydrolases','Ligases','Isomerases'], a:2, x:'Ligases join.'},
     {q:'An α-helix is an example of:', o:['Primary structure','Secondary structure','Tertiary structure','Quaternary structure'], a:1, x:'Secondary structure.'},
-    {q:'Number of carbons in palmitic acid (including carboxyl carbon):', o:['14','16','18','20'], a:1, x:'Palmitic acid = 16 C.'}
+    {q:'Number of carbons in palmitic acid (including carboxyl carbon):', o:['18','20','14','16'], a:3, x:'Palmitic acid = 16 C.'}
   ]
 },
 'pu1-ch10': {
@@ -185,15 +185,15 @@ Object.assign(window.NT, {
   ],
   traps:['In S phase DNA doubles but the <b>chromosome number does not</b>.','Centrioles duplicate in S phase (animal cells only).','There is no DNA replication between meiosis I and II.','Meiosis II is like mitosis.','Haploid cells (e.g., gametophytes) can divide by mitosis.'],
   quiz:[
-    {q:'DNA replication occurs in:', o:['G1','S','G2','M'], a:1, x:'S = synthesis phase.'},
-    {q:'Synapsis occurs during:', o:['Leptotene','Zygotene','Pachytene','Diplotene'], a:1, x:'Zygotene → synaptonemal complex.'},
-    {q:'Chiasmata first become visible in:', o:['Zygotene','Pachytene','Diplotene','Diakinesis'], a:2, x:'Diplotene.'},
-    {q:'Crossing over occurs in:', o:['Leptotene','Pachytene','Diakinesis','Metaphase I'], a:1, x:'Pachytene.'},
-    {q:'Cell plate formation is a feature of cytokinesis in:', o:['Animal cells','Plant cells','Bacteria','Yeast only'], a:1, x:'Plant cells form a cell plate.'},
-    {q:'A G1 cell has 2C DNA. After S phase it has:', o:['C','2C','4C','8C'], a:2, x:'DNA doubles: 4C.'},
-    {q:'Chromosome morphology is best studied at:', o:['Prophase','Metaphase','Anaphase','Telophase'], a:1, x:'Metaphase — most condensed and aligned.'},
-    {q:'Terminalisation of chiasmata occurs in:', o:['Pachytene','Diplotene','Diakinesis','Anaphase I'], a:2, x:'Diakinesis.'},
-    {q:'Cells that stop dividing enter:', o:['G0','G2','S','M'], a:0, x:'G0 = quiescent stage.'}
+    {q:'DNA replication occurs in:', o:['G1','G2','M','S'], a:3, x:'S = synthesis phase.'},
+    {q:'Synapsis occurs during:', o:['Diplotene','Zygotene','Pachytene','Leptotene'], a:1, x:'Zygotene → synaptonemal complex.'},
+    {q:'Chiasmata first become visible in:', o:['Diakinesis','Diplotene','Zygotene','Pachytene'], a:1, x:'Diplotene.'},
+    {q:'Crossing over occurs in:', o:['Leptotene','Metaphase I','Pachytene','Diakinesis'], a:2, x:'Pachytene.'},
+    {q:'Cell plate formation is a feature of cytokinesis in:', o:['Plant cells','Animal cells','Bacteria','Yeast only'], a:0, x:'Plant cells form a cell plate.'},
+    {q:'A G1 cell has 2C DNA. After S phase it has:', o:['8C','C','4C','2C'], a:2, x:'DNA doubles: 4C.'},
+    {q:'Chromosome morphology is best studied at:', o:['Anaphase','Telophase','Prophase','Metaphase'], a:3, x:'Metaphase — most condensed and aligned.'},
+    {q:'Terminalisation of chiasmata occurs in:', o:['Diakinesis','Pachytene','Diplotene','Anaphase I'], a:0, x:'Diakinesis.'},
+    {q:'Cells that stop dividing enter:', o:['G0','S','M','G2'], a:0, x:'G0 = quiescent stage.'}
   ]
 },
 'pu1-ch11': {
@@ -209,15 +209,15 @@ Object.assign(window.NT, {
   ],
   traps:['O₂ released in photosynthesis comes from <b>water</b>.','Cyclic photophosphorylation makes ATP but <b>no NADPH and no O₂</b>.','The "dark reaction" still depends on light products (ATP, NADPH).','In C4 plants the Calvin cycle runs in <b>bundle-sheath</b> cells.','Kranz means "wreath".'],
   quiz:[
-    {q:'The primary CO₂ acceptor in C4 mesophyll cells is:', o:['RuBP','PEP','OAA','3-PGA'], a:1, x:'PEP (3C) → OAA by PEP carboxylase.'},
-    {q:'The first stable product of the C3 cycle is:', o:['OAA','3-PGA','Malic acid','RuBP'], a:1, x:'3-phosphoglyceric acid.'},
-    {q:'P680 is the reaction centre of:', o:['PS I','PS II','Cytochrome complex','ATP synthase'], a:1, x:'PS II = P680, PS I = P700.'},
-    {q:'ATP and NADPH needed to make one glucose:', o:['12 ATP, 18 NADPH','18 ATP, 12 NADPH','6 ATP, 6 NADPH','3 ATP, 2 NADPH'], a:1, x:'6 × (3 ATP + 2 NADPH).'},
-    {q:'Cyclic photophosphorylation occurs in:', o:['Grana lamellae','Stroma lamellae','Bundle sheath only','Mitochondria'], a:1, x:'Stroma lamellae lack PS II and NADP reductase.'},
-    {q:'Photorespiration does not occur in:', o:['Wheat','Rice','Maize','Bean'], a:2, x:'C4 plants (maize) avoid photorespiration.'},
-    {q:'Engelmann\'s experiment used the alga:', o:['Chlorella','Cladophora','Spirogyra','Volvox'], a:1, x:'<i>Cladophora</i> + prism + aerobic bacteria.'},
-    {q:'O₂ evolved in photosynthesis comes from:', o:['CO₂','Water','Glucose','RuBP'], a:1, x:'Water (van Niel).'},
-    {q:'Kranz anatomy shows large:', o:['Palisade cells','Bundle-sheath cells','Guard cells','Epidermal cells'], a:1, x:'Kranz = wreath of bundle-sheath cells.'}
+    {q:'The primary CO₂ acceptor in C4 mesophyll cells is:', o:['OAA','RuBP','3-PGA','PEP'], a:3, x:'PEP (3C) → OAA by PEP carboxylase.'},
+    {q:'The first stable product of the C3 cycle is:', o:['Malic acid','RuBP','3-PGA','OAA'], a:2, x:'3-phosphoglyceric acid.'},
+    {q:'P680 is the reaction centre of:', o:['PS II','ATP synthase','PS I','Cytochrome complex'], a:0, x:'PS II = P680, PS I = P700.'},
+    {q:'ATP and NADPH needed to make one glucose:', o:['6 ATP, 6 NADPH','18 ATP, 12 NADPH','3 ATP, 2 NADPH','12 ATP, 18 NADPH'], a:1, x:'6 × (3 ATP + 2 NADPH).'},
+    {q:'Cyclic photophosphorylation occurs in:', o:['Stroma lamellae','Bundle sheath only','Mitochondria','Grana lamellae'], a:0, x:'Stroma lamellae lack PS II and NADP reductase.'},
+    {q:'Photorespiration does not occur in:', o:['Rice','Maize','Wheat','Bean'], a:1, x:'C4 plants (maize) avoid photorespiration.'},
+    {q:'Engelmann\'s experiment used the alga:', o:['Spirogyra','Chlorella','Cladophora','Volvox'], a:2, x:'<i>Cladophora</i> + prism + aerobic bacteria.'},
+    {q:'O₂ evolved in photosynthesis comes from:', o:['Water','CO₂','Glucose','RuBP'], a:0, x:'Water (van Niel).'},
+    {q:'Kranz anatomy shows large:', o:['Epidermal cells','Palisade cells','Guard cells','Bundle-sheath cells'], a:3, x:'Kranz = wreath of bundle-sheath cells.'}
   ]
 },
 'pu1-ch12': {
@@ -233,15 +233,15 @@ Object.assign(window.NT, {
   ],
   traps:['Glycolysis happens in the <b>cytoplasm</b>, not in mitochondria.','Lactic acid fermentation releases <b>no CO₂</b>.','The link reaction is <b>not</b> part of the Krebs cycle.','Fats have RQ <b>less than 1</b> (0.7); RQ = CO₂ ÷ O₂.','Respiration is <b>amphibolic</b>: fatty acids enter as acetyl CoA, glycerol as PGAL.'],
   quiz:[
-    {q:'The net gain of ATP in glycolysis per glucose is:', o:['4','2','8','38'], a:1, x:'4 made − 2 used = 2 ATP (plus 2 NADH).'},
+    {q:'The net gain of ATP in glycolysis per glucose is:', o:['8','2','4','38'], a:1, x:'4 made − 2 used = 2 ATP (plus 2 NADH).'},
     {q:'Which fermentation releases no CO₂?', o:['Alcoholic','Lactic acid','Both','Neither'], a:1, x:'Pyruvic acid → lactic acid by lactate dehydrogenase.'},
-    {q:'GTP is formed in the Krebs cycle when:', o:['Citric acid → isocitric acid','Succinyl CoA → succinic acid','Malic acid → OAA','Fumaric acid → malic acid'], a:1, x:'Substrate-level phosphorylation at succinyl CoA.'},
-    {q:'The final electron acceptor in aerobic respiration is:', o:['NAD⁺','Cytochrome c','Oxygen','Ubiquinone'], a:2, x:'O₂ is reduced to water at complex IV.'},
-    {q:'Electrons from FADH₂ enter the ETS at:', o:['Complex I','Complex II','Complex III','Complex IV'], a:1, x:'Succinate dehydrogenase (complex II).'},
-    {q:'RQ of tripalmitin (fat) is about:', o:['1','0.9','0.7','1.3'], a:2, x:'102 CO₂ ÷ 145 O₂ ≈ 0.7.'},
-    {q:'Net ATP per glucose in aerobic respiration (NCERT balance sheet):', o:['2','36','38','24'], a:2, x:'8 + 6 + 24 = 38.'},
-    {q:'Pyruvic acid is converted to acetyl CoA by:', o:['Pyruvic acid decarboxylase','Pyruvate dehydrogenase','Citrate synthase','Hexokinase'], a:1, x:'Oxidative decarboxylation in the matrix.'},
-    {q:'Fatty acids enter the respiratory pathway as:', o:['PGAL','Pyruvic acid','Acetyl CoA','OAA'], a:2, x:'Glycerol enters as PGAL; fatty acids as acetyl CoA.'}
+    {q:'GTP is formed in the Krebs cycle when:', o:['Citric acid → isocitric acid','Fumaric acid → malic acid','Succinyl CoA → succinic acid','Malic acid → OAA'], a:2, x:'Substrate-level phosphorylation at succinyl CoA.'},
+    {q:'The final electron acceptor in aerobic respiration is:', o:['Oxygen','NAD⁺','Cytochrome c','Ubiquinone'], a:0, x:'O₂ is reduced to water at complex IV.'},
+    {q:'Electrons from FADH₂ enter the ETS at:', o:['Complex II','Complex III','Complex IV','Complex I'], a:0, x:'Succinate dehydrogenase (complex II).'},
+    {q:'RQ of tripalmitin (fat) is about:', o:['1','1.3','0.9','0.7'], a:3, x:'102 CO₂ ÷ 145 O₂ ≈ 0.7.'},
+    {q:'Net ATP per glucose in aerobic respiration (NCERT balance sheet):', o:['2','38','24','36'], a:1, x:'8 + 6 + 24 = 38.'},
+    {q:'Pyruvic acid is converted to acetyl CoA by:', o:['Pyruvate dehydrogenase','Citrate synthase','Pyruvic acid decarboxylase','Hexokinase'], a:0, x:'Oxidative decarboxylation in the matrix.'},
+    {q:'Fatty acids enter the respiratory pathway as:', o:['OAA','PGAL','Acetyl CoA','Pyruvic acid'], a:2, x:'Glycerol enters as PGAL; fatty acids as acetyl CoA.'}
   ]
 },
 'pu1-ch13': {
@@ -257,15 +257,15 @@ Object.assign(window.NT, {
   ],
   traps:['Kinetin is <b>not</b> found naturally; <b>zeatin</b> is the natural cytokinin (corn kernels, coconut milk).','Auxin <b>prevents early</b> drop but <b>promotes</b> abscission of older leaves and fruits.','Ethylene is a <b>gas</b>; ethephon is the liquid that releases it.','Removing the shoot tip (decapitation) makes the <b>lateral</b> buds grow, which is used in tea plantations and hedges.','ABA is the stress hormone and closes stomata; it works against GA.'],
   quiz:[
-    {q:'The sigmoid growth curve is typical of:', o:['Arithmetic growth','Geometric growth','Only root growth','Determinate growth only'], a:1, x:'Lag, log (exponential) and stationary phases.'},
-    {q:'In W₁ = W₀ e^rt, "r" is the:', o:['Absolute growth rate','Relative growth rate','Final size','Time'], a:1, x:'r = relative growth rate, also called the efficiency index.'},
-    {q:'Interfascicular cambium is an example of:', o:['Differentiation','Dedifferentiation','Redifferentiation','Senescence'], a:1, x:'Mature parenchyma regains the capacity to divide.'},
-    {q:'Bakanae disease of rice led to the discovery of:', o:['Auxin','Gibberellin','Cytokinin','Ethylene'], a:1, x:'Kurosawa; Gibberella fujikuroi.'},
-    {q:'Kinetin was first isolated from:', o:['Coconut milk','Corn kernels','Autoclaved herring sperm DNA','Human urine'], a:2, x:'Skoog and Miller; kinetin is a modified form of adenine.'},
-    {q:'Which PGR is used as a herbicide against dicot weeds?', o:['IAA','2,4-D','GA₃','Zeatin'], a:1, x:'2,4-D is a synthetic auxin; mature monocots are not affected.'},
-    {q:'Bolting in cabbage is caused by:', o:['Auxin','Ethylene','Gibberellin','ABA'], a:2, x:'GA causes internode elongation just before flowering.'},
-    {q:'The PGR that closes stomata under water stress is:', o:['Cytokinin','Gibberellin','ABA','Auxin'], a:2, x:'ABA is the stress hormone.'},
-    {q:'Ethephon increases the number of:', o:['Male flowers in cucumber','Female flowers in cucumber','Lateral roots','Seeds per fruit'], a:1, x:'Ethylene promotes female flowers in cucumbers.'}
+    {q:'The sigmoid growth curve is typical of:', o:['Geometric growth','Determinate growth only','Arithmetic growth','Only root growth'], a:0, x:'Lag, log (exponential) and stationary phases.'},
+    {q:'In W₁ = W₀ e^rt, "r" is the:', o:['Relative growth rate','Final size','Time','Absolute growth rate'], a:0, x:'r = relative growth rate, also called the efficiency index.'},
+    {q:'Interfascicular cambium is an example of:', o:['Differentiation','Dedifferentiation','Senescence','Redifferentiation'], a:1, x:'Mature parenchyma regains the capacity to divide.'},
+    {q:'Bakanae disease of rice led to the discovery of:', o:['Cytokinin','Ethylene','Auxin','Gibberellin'], a:3, x:'Kurosawa; Gibberella fujikuroi.'},
+    {q:'Kinetin was first isolated from:', o:['Corn kernels','Human urine','Autoclaved herring sperm DNA','Coconut milk'], a:2, x:'Skoog and Miller; kinetin is a modified form of adenine.'},
+    {q:'Which PGR is used as a herbicide against dicot weeds?', o:['GA₃','2,4-D','IAA','Zeatin'], a:1, x:'2,4-D is a synthetic auxin; mature monocots are not affected.'},
+    {q:'Bolting in cabbage is caused by:', o:['Gibberellin','ABA','Ethylene','Auxin'], a:0, x:'GA causes internode elongation just before flowering.'},
+    {q:'The PGR that closes stomata under water stress is:', o:['Gibberellin','Auxin','ABA','Cytokinin'], a:2, x:'ABA is the stress hormone.'},
+    {q:'Ethephon increases the number of:', o:['Lateral roots','Seeds per fruit','Male flowers in cucumber','Female flowers in cucumber'], a:3, x:'Ethylene promotes female flowers in cucumbers.'}
   ]
 }
 
