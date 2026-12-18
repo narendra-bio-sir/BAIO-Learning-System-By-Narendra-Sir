@@ -44,8 +44,8 @@
   ];
   /* Class sets: II PUC keeps its original storage keys ("ch-set"); I PUC keys start with "pu1:". */
   var SETS = {
-    pu2: {dir: '', glob: 'DPUE_MCQ', index: INDEX, pre: '', label: 'II PUC'},
-    pu1: {dir: 'pu1/', glob: 'DPUE_MCQ1', index: INDEX1, pre: 'pu1:', label: 'I PUC'}
+    pu2: {dir: '', glob: 'DPUE_MCQ', index: INDEX, pre: '', label: 'II PUC', pdf: 'dpue-cet-mcq/dpue-cet-mcq'},
+    pu1: {dir: 'pu1/', glob: 'DPUE_MCQ1', index: INDEX1, pre: 'pu1:', label: 'I PUC', pdf: 'dpue-cet-mcq-pu1/dpue-cet-mcq-pu1'}
   };
   function set(c){ return SETS[c] || SETS.pu2; }
   var CSS = '' +
@@ -81,6 +81,7 @@
     '.dq-nums button{border:1.5px solid var(--dq-line);background:var(--dq-p);color:var(--dq-ink);border-radius:9px;padding:6px 0;font:700 12.5px Inter,sans-serif;cursor:pointer}' +
     '.dq-nums button.ok{background:var(--dq-okbg);border-color:var(--dq-ok);color:var(--dq-ok)}.dq-nums button.no{background:var(--dq-nobg);border-color:var(--dq-no);color:var(--dq-no)}.dq-nums button.cur{outline:2.5px solid var(--dq-acc);outline-offset:1px}' +
     '.dq-msg{padding:14px;text-align:center;color:var(--dq-dim);font-size:14px}' +
+    '.dq-syn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--dq-p2);border:1.5px solid var(--dq-line);border-radius:14px;padding:9px 11px;margin:0 0 10px}.dq-syn>span:first-child{flex:1 1 170px;min-width:0;font-size:13px;line-height:1.35;color:var(--dq-dim)}.dq-syn>span:first-child b{display:block;color:var(--dq-ink);font:700 14px/1.3 "Space Grotesk",Inter,sans-serif}.dq-synb{display:flex;gap:6px;flex-wrap:wrap}.dq-syn a.dq-btn{text-decoration:none;display:inline-flex;align-items:center}' +
     '.dq-done{background:var(--dq-p2);border-radius:14px;padding:12px;margin:0 0 10px;font-size:14px;line-height:1.45}';
   function addCss(){
     if (document.getElementById('dqCss')) return;
@@ -126,6 +127,18 @@
     return '<span class="dq-cells" style="grid-template-columns:repeat(' + cells.length + ',minmax(0,1fr))">' + cells.map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('') + '</span>';
   }
 
+  /* Typed chapter synopsis PDF (BAIO-Media), opened in the in-app reader (notes/free/reader.js) */
+  var MEDIA = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? BASE.replace(/dpue-mcq\/$/, '') + '../BAIO-Media/' : 'https://narendra-bio-sir.github.io/BAIO-Media/';
+  function synFile(S, ch){ return S.pdf + '-synopsis-ch' + (ch < 10 ? '0' : '') + ch + '.pdf'; }
+  function synUrl(S, ch){ return MEDIA + 'exam-corner/' + synFile(S, ch); }
+  function openSyn(S, ch, title){
+    var url = synUrl(S, ch), fname = 'BAIO-' + synFile(S, ch).split('/').pop();
+    function show(){ window.baioPdfReader({url: url, title: 'DPUE CET synopsis · ' + S.label + ' · Chapter ' + ch, sub: title + ' · quick revision notes', fname: fname}); }
+    if (window.baioPdfReader) return show();
+    var s = document.createElement('script'); s.src = BASE.replace(/dpue-mcq\/$/, '') + 'notes/free/reader.js?v=1';
+    s.onload = show; s.onerror = function(){ window.open(url, '_blank', 'noopener'); };
+    document.head.appendChild(s);
+  }
   function mount(el, opt){
     addCss();
     opt = opt || {};
@@ -146,6 +159,7 @@
         var h = '';
         if (!opt.hideHead) h += '<div class="dq-hd"><i>' + info[2] + '</i><div><b>DPUE CET MCQs · ' + S.label + ' Chapter ' + ch + '</b><small>' + esc(D.t) + ' · ' + info[3] + ' questions</small></div></div>' +
           '<p class="dq-note">Chapter-wise MCQs from the DPUE 2026-27 ' + S.label + ' Biology CET material, typed for practice. Tap an option to check it against the DPUE answer key. Your answers stay on this phone.</p>';
+        h += '<div class="dq-syn"><span><b>📝 Chapter ' + ch + ' synopsis</b>Typed from the DPUE material. Read it before the MCQs.</span><span class="dq-synb"><button type="button" class="dq-btn pri" data-act="syn" aria-label="View Chapter ' + ch + ' synopsis PDF">View</button><a class="dq-btn" href="' + synUrl(S, ch) + '" download="BAIO-' + synFile(S, ch).split('/').pop() + '" target="_blank" rel="noopener" aria-label="Download Chapter ' + ch + ' synopsis PDF">⬇ Download</a></span></div>';
         if (D.s.length > 1) h += '<div class="dq-seg" role="group" aria-label="Question set">' + D.s.map(function(s, i){ return '<button type="button" data-sec="' + i + '" class="' + (i === sec ? 'on' : '') + '">' + esc(s.name) + ' · ' + s.q.length + '</button>'; }).join('') + '</div>';
         h += '<div class="dq-stat"><div><b>' + att + '/' + qs.length + '</b><span>Attempted</span></div><div><b>' + ok + '</b><span>Correct</span></div><div><b>' + (att ? Math.round(ok * 100 / att) : 0) + '%</b><span>Score</span></div></div>';
         h += '<div class="dq-acts">' + (filter ? '<button type="button" class="dq-btn pri" data-act="all">Show all questions</button>' : '<button type="button" class="dq-btn" data-act="wrong"' + (wrong ? '' : ' disabled') + '>Retry wrong (' + wrong + ')</button>') +
@@ -185,6 +199,7 @@
         if (b.hasAttribute('data-sec')) { sec = +b.getAttribute('data-sec'); pos = 0; filter = null; render(); return; }
         if (b.hasAttribute('data-go')) { pos = +b.getAttribute('data-go'); render(); top(); return; }
         var a = b.getAttribute('data-act');
+        if (a === 'syn') { openSyn(S, ch, D.t || info[1]); return; }
         if (a === 'next') { pos++; render(); top(); }
         else if (a === 'prev') { pos--; render(); top(); }
         else if (a === 'all') { filter = null; pos = 0; render(); }
