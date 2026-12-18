@@ -35,6 +35,8 @@ setConst('GLOSSARY_DATA', '[]');
 setConst('GLOSSARY_TRANSLATIONS_CH18', '{}');
 setConst('OS_DROP', JSON.stringify(M.osDrop || {}));
 setConst('OS_PARTS', JSON.stringify(M.osParts || []));
+/* Ch19 is free for now (only the Class Presentation exists): nothing is behind the Premium lock */
+setConst('PREMIUM_LOCKED_TABS', '[]');
 
 /* ---- only the Class Presentation tab ---- */
 h = h.replace(/const TABS = \[[\s\S]*?\n\];/, "const TABS = [\n  {id:'classppt', label:'Class Presentation'},\n];");
@@ -55,6 +57,11 @@ rep("fetch('pu1-ch18-assets/narration.json?v=2')", "fetch('pu1-ch18-assets/narra
 rep("fetch('pu1-ch18-assets/spot-cues.json?v=12')", "fetch('pu1-ch18-assets/spot-cues.json?v=1')");
 
 /* ---- chapter jump list: Ch18 becomes a link, Ch19 is "You're here" ---- */
+/* the Ch18 page links to Ch19 right after its own entry: drop that link here */
+rep(`\n      <a class="notif-modal-item chapter-jump-item" href="pu1-ch19.html">
+        <span class="chapter-jump-icon">🧪</span>
+        <span><b>Chapter 19</b><span class="chapter-jump-title">Chemical Coordination and Integration</span></span>
+      </a>`, '');
 rep(`      <div class="notif-modal-item chapter-jump-item chapter-jump-current">
         <span class="chapter-jump-icon">🧠</span>
         <span><b>Chapter 18</b><span class="chapter-jump-title">Neural Control and Coordination</span></span>
