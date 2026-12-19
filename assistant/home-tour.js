@@ -14,7 +14,7 @@
     ['#bhPromo', 'Swipe these cards: your NEET daily plan, fact of the day, exam countdown, Narendra Sir’s quote and more.', 'ಈ ಕಾರ್ಡ್‌ಗಳನ್ನು ಸ್ವೈಪ್ ಮಾಡಿ: NEET ದೈನಂದಿನ ಯೋಜನೆ, ದಿನದ ಸಂಗತಿ, ಪರೀಕ್ಷಾ ಕೌಂಟ್‌ಡೌನ್, ನರೇಂದ್ರ ಸರ್ ಅವರ ನುಡಿ ಮತ್ತು ಇನ್ನಷ್ಟು.', 'इन कार्ड्स को स्वाइप करो: NEET डेली प्लान, आज का तथ्य, परीक्षा काउंटडाउन, नरेंद्र सर का विचार और बहुत कुछ।'],
     ['.bh-chips', 'Quick buttons to every BAIO feature: Exam Corner, Reels, Game Zone, Storybooks, Flash Cards, Notes and more.', 'ಎಲ್ಲ BAIO ವೈಶಿಷ್ಟ್ಯಗಳ ತ್ವರಿತ ಬಟನ್‌ಗಳು: Exam Corner, Reels, Game Zone, ಕಥಾ ಪುಸ್ತಕಗಳು, ಫ್ಲ್ಯಾಶ್ ಕಾರ್ಡ್‌ಗಳು, ಟಿಪ್ಪಣಿಗಳು ಮತ್ತು ಇನ್ನಷ್ಟು.', 'हर BAIO फ़ीचर के झटपट बटन: Exam Corner, Reels, Game Zone, कहानी की किताबें, फ़्लैश कार्ड, नोट्स और भी बहुत कुछ।'],
     ['#bhMyClass', 'All the chapters live here. Tap My Classes, pick I PUC or II PUC, then a chapter.', 'ಎಲ್ಲ ಅಧ್ಯಾಯಗಳು ಇಲ್ಲಿವೆ. ಓದಲು Open Chapter ಒತ್ತಿ.', 'सारे अध्याय यहाँ हैं। पढ़ाई शुरू करने के लिए Open Chapter दबाओ।'],
-    ['#faqChatBtn', 'Have a quick question? This chat bubble answers common questions. That’s the tour — happy learning!', 'ತ್ವರಿತ ಪ್ರಶ್ನೆಯೇ? ಈ ಚಾಟ್ ಬಬಲ್ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುತ್ತದೆ. ಪ್ರವಾಸ ಮುಗಿಯಿತು — ಸಂತೋಷದಿಂದ ಕಲಿಯಿರಿ!', 'कोई छोटा सवाल? यह चैट बबल आम सवालों के जवाब देता है। टूर पूरा — मज़े से सीखो!']
+    ['#bhFavTab', 'Tap this star for My Favourites: the tools you use most, saved in one place. That’s the tour — happy learning!', 'ಈ ನಕ್ಷತ್ರ ಒತ್ತಿ ನನ್ನ ಮೆಚ್ಚಿನವುಗಳನ್ನು ತೆರೆಯಿರಿ: ನೀವು ಹೆಚ್ಚು ಬಳಸುವ ಸಾಧನಗಳು ಒಂದೇ ಕಡೆ. ಪ್ರವಾಸ ಮುಗಿಯಿತು — ಸಂತೋಷದಿಂದ ಕಲಿಯಿರಿ!', 'यह स्टार दबाओ, My Favourites खुलेगा: तुम्हारे सबसे ज़्यादा इस्तेमाल होने वाले टूल एक ही जगह। टूर पूरा — मज़े से सीखो!']
   ];
   const LI = { en:1, kn:2, hi:3 }[LANG];
 
