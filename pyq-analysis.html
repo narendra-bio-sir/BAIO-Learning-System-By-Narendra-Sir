@@ -157,6 +157,31 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
 .q .os span{min-width:0;overflow-x:auto}
 .q .epi{display:inline-block;border-top:1.5px solid currentColor;border-radius:50% 50% 0 0/9px 9px 0 0;padding:2px 2px 0}
 @media(max-width:400px){.q .os.two{grid-template-columns:1fr}}
+/* Class 11 vs Class 12 split (I PUC vs II PUC) */
+:root{--c11:#FF5FA2;--c12:#8B6CFF}
+[data-theme="light"]{--c11:#D6337A;--c12:#5B3CD0}
+.sp{margin-top:10px;padding:14px 12px 12px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.sp .ex{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--off)}
+.sp .ex button{border:0;border-radius:9px;padding:6px 16px;background:transparent;color:var(--ink);font:700 13px 'Space Grotesk',sans-serif;cursor:pointer}
+.sp .ex button[aria-pressed="true"]{background:linear-gradient(135deg,var(--vio),var(--vio2));color:#fff}
+.sp .big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 6px}
+.sp .big div{border-radius:14px;padding:10px;text-align:center;background:var(--off)}
+.sp .big b{display:block;font:800 28px/1.05 'Space Grotesk',sans-serif}
+.sp .big span{display:block;font-size:11.5px;color:var(--ink-dim);margin-top:3px}
+.sp .c11{color:var(--c11)}.sp .c12{color:var(--c12)}
+.sp .tk{margin:6px 0 10px;font-size:13px;line-height:1.5;color:var(--ink)}
+.sp .tk b{color:var(--gold)}
+.sp .yr{display:grid;grid-template-columns:auto 1fr;white-space:nowrap;gap:6px 8px;align-items:center;font:700 11.5px Inter,sans-serif;color:var(--ink-dim)}
+.sp .bar{display:flex;height:22px;border-radius:99px;overflow:hidden;background:var(--off)}
+.sp .bar i{box-sizing:border-box;flex:none;display:flex;align-items:center;font:800 11px 'Space Grotesk',sans-serif;color:#fff;font-style:normal;padding:0 8px;min-width:26px}
+.sp .bar i.a{background:var(--c11)}.sp .bar i.b{background:var(--c12);justify-content:flex-end}
+.sp .lgd{display:flex;gap:14px;margin:4px 0 8px;font-size:11.5px;color:var(--ink-dim)}
+.sp .lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.sp .tc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sp .tc h4{margin:0 0 6px;font:700 13px 'Space Grotesk',sans-serif}
+.sp .tc a{display:flex;justify-content:space-between;gap:6px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.3;color:var(--ink);text-decoration:none}
+.sp .tc a em{font-style:normal;font-weight:800;white-space:nowrap}
+@media(max-width:360px){.sp .tc{grid-template-columns:1fr}}
 </style>
 <script src="baio-theme.js?v=8"></script>
 </head>
@@ -178,6 +203,16 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
       <div class="vh">▶️ Watch: how to use PYQ Analysis (2:07)</div>
       <video controls playsinline preload="none" poster="reels/promo-pyq-analysis-cover.jpg?v=1" src="https://narendra-bio-sir.github.io/BAIO---Videos/reels/promo-pyq-analysis.mp4?v=2"></video>
       <div class="vs">Chapter weightage, year strip, stars and the most asked topics, with Narendra Sir · Hinglish</div>
+    </div>
+    <h3 class="sh">Class 11 or Class 12?</h3>
+    <p class="sd">Where do the Biology questions come from: I PUC (NCERT XI) or II PUC (NCERT XII)? Every paper, split by class.</p>
+    <div class="sp" id="split">
+      <div class="ex" role="group" aria-label="Choose the exam"><button type="button" data-ex="n" aria-pressed="true">NEET</button><button type="button" data-ex="k" aria-pressed="false">KCET</button></div>
+      <div class="big" id="spBig"></div>
+      <p class="tk" id="spTk"></p>
+      <div class="lgd"><span><i style="background:var(--c11)"></i>Class 11 · I PUC</span><span><i style="background:var(--c12)"></i>Class 12 · II PUC</span></div>
+      <div class="yr" id="spYr"></div>
+      <div class="tc" id="spTc"></div>
     </div>
     <h3 class="sh">Chapter weightage</h3>
     <p class="sd">Sorted by how many questions each chapter gets in a paper. Each bar shows the average for one exam. Tap a chapter for its topic-by-topic analysis and questions.</p>
@@ -337,6 +372,36 @@ function route(){
   }
 }
 $('#back').addEventListener('click', () => { location.hash = ''; });
+/* Class 11 vs Class 12: count each paper's questions by class from the two analyses (question ids name the paper) */
+(function(){
+  const PL = {n2013: 'NEET 2013', a2014: 'AIPMT 2014', a2015: 'AIPMT 2015', n2016a: 'NEET-I 2016', n2016b: 'NEET-II 2016', nre2026: 'RE-NEET 2026'};
+  const label = p => PL[p] || (p[0] === 'k' ? 'KCET ' : 'NEET ') + p.replace(/^[a-z]+/, '').replace(/b$/, '');
+  const yr = p => +p.replace(/[^0-9]/g, '').slice(0, 4);
+  const per = {}, chs = {pu1: {}, pu2: {}};
+  ['pu1', 'pu2'].forEach(k => SETS[k].ch.forEach(c => {
+    const ids = new Set(); c.s.forEach(t => t[8].forEach(i => ids.add(i)));
+    ids.forEach(id => { const p = id.split('-')[0]; (per[p] = per[p] || {pu1: 0, pu2: 0})[k]++; const e = p[0] === 'k' ? 'k' : 'n'; const r = chs[k][c.k] = chs[k][c.k] || {c, n: 0, k: 0}; r[e]++; });
+  }));
+  const papers = e => Object.keys(per).filter(p => (p[0] === 'k') === (e === 'k')).sort((a, b) => yr(a) - yr(b) || (a < b ? -1 : 1));
+  function show(e){
+    document.querySelectorAll('#split .ex button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ex === e ? 'true' : 'false'));
+    const ps = papers(e), last = ps.filter(p => !/^nre/.test(p)).slice(-5), y0 = yr(last[0]), y1 = yr(last[last.length - 1]);
+    const s1 = last.reduce((s, p) => s + per[p].pu1, 0), s2 = last.reduce((s, p) => s + per[p].pu2, 0), pc = Math.round(s1 / (s1 + s2) * 100);
+    const ex = e === 'k' ? 'KCET' : 'NEET';
+    $('#spBig').innerHTML = '<div><b class="c11">' + s1 + '</b><span>Class 11 questions · ' + pc + '%</span></div><div><b class="c12">' + s2 + '</b><span>Class 12 questions · ' + (100 - pc) + '%</span></div>';
+    const a = ps.filter(p => !/^nre/.test(p)), avg = (q, k) => q.reduce((s, p) => s + per[p][k], 0) / q.length, early = avg(a.slice(0, -2), 'pu1'), late = avg(a.slice(-2), 'pu1');
+    let tk = 'In the last 5 ' + ex + ' papers (' + y0 + '–' + y1 + '), ' + (Math.abs(pc - 50) <= 5 ? '<b>Class 11 and Class 12 are almost equal</b>: study both with the same care.' : pc < 50 ? '<b>Class 12 brings about ' + (100 - pc) + '%</b> of the Biology questions.' : '<b>Class 11 brings about ' + pc + '%</b> of the Biology questions.');
+    if(late > early * 1.3) tk += ' Class 11 is rising: ' + a.slice(-2).map(p => per[p].pu1 + ' in ' + yr(p)).join(' and ') + ', up from about ' + Math.round(early) + ' a paper before.';
+    $('#spTk').innerHTML = tk;
+    $('#spYr').innerHTML = ps.map(p => { const v = per[p], t = v.pu1 + v.pu2;
+      return '<span>' + esc(label(p)) + '</span><span class="bar" aria-label="' + esc(label(p)) + ': Class 11 ' + v.pu1 + ', Class 12 ' + v.pu2 + '"><i class="a" style="width:' + (v.pu1 / t * 100).toFixed(1) + '%">' + v.pu1 + '</i><i class="b" style="width:' + (v.pu2 / t * 100).toFixed(1) + '%">' + v.pu2 + '</i></span>'; }).join('');
+    const top = k => Object.values(chs[k]).sort((x, y) => y[e] - x[e]).slice(0, 5).map(r => '<a href="#' + r.c.k + '"><span>' + esc(r.c.t) + '</span><em class="' + (k === 'pu1' ? 'c11' : 'c12') + '">' + r[e] + '</em></a>').join('');
+    $('#spTc').innerHTML = '<div><h4 class="c11">Top Class 11 chapters</h4>' + top('pu1') + '</div><div><h4 class="c12">Top Class 12 chapters</h4>' + top('pu2') + '</div>'
+      + '<p class="sd" style="grid-column:1/-1;margin-top:2px">Questions in all ' + ex + ' papers above, ' + yr(ps[0]) + '–' + yr(ps[ps.length - 1]) + '. Tap a chapter for its topics.</p>';
+  }
+  document.querySelectorAll('#split .ex button').forEach(b => b.addEventListener('click', () => show(b.dataset.ex)));
+  show('n');
+})();
 document.querySelectorAll('.cls button').forEach(b => b.addEventListener('click', () => { if(b.dataset.cls !== cls){ cls = b.dataset.cls; renderHome(); } }));
 $('#vbody').addEventListener('toggle', e => { if(e.target.open) fill(e.target); }, true);
 $('#vbody').addEventListener('click', e => {
