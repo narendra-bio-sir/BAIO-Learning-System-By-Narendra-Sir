@@ -5051,6 +5051,112 @@ window.indexHardRefresh = indexHardRefresh;
   });
 })();
 </script>
+<style>
+/* Press and hold a Home tool to share its link */
+.bh-chip,.bh-dlpill{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.bh-chip.bh-held,.bh-dlpill.bh-held{transform:scale(.94);transition:transform .15s}
+#bhHoldShare{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,6,30,.55)}
+#bhHoldShare[hidden]{display:none}
+#bhHoldShare .hs{width:100%;max-width:480px;background:var(--bh-card,#1E1742);color:var(--bh-ink,#F1EEFF);border-radius:22px 22px 0 0;padding:18px 16px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+#bhHoldShare .hs-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#bhHoldShare .hs-ic{font-size:28px;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(124,77,255,.16);flex:none}
+#bhHoldShare .hs-h b{display:block;font-size:16px}
+#bhHoldShare .hs-h small{display:block;font-size:12px;color:var(--bh-muted,#A9A3CF)}
+#bhHoldShare .hs-url{font-size:12px;word-break:break-all;padding:10px 12px;border-radius:12px;background:rgba(124,77,255,.10);border:1px solid var(--bh-line,rgba(124,77,255,.22));margin-bottom:12px}
+#bhHoldShare .hs-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#bhHoldShare .hs-b button,#bhHoldShare .hs-b a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:14px;border:0;font:700 14px inherit;font-family:inherit;text-decoration:none;cursor:pointer;color:#fff;background:var(--bh-p1,#7C4DFF)}
+#bhHoldShare .hs-b .wa{background:#1FA855}
+#bhHoldShare .hs-b .tg{background:#2AA3DF}
+#bhHoldShare .hs-b .cl{background:transparent;color:var(--bh-ink,#F1EEFF);border:1px solid var(--bh-line,rgba(124,77,255,.22))}
+</style>
+<div id="bhHoldShare" hidden role="dialog" aria-modal="true" aria-labelledby="bhHsTitle">
+  <div class="hs">
+    <div class="hs-h"><span class="hs-ic" id="bhHsIc">🔗</span><span><b id="bhHsTitle">Share</b><small>Send this link on WhatsApp, Instagram or any app</small></span></div>
+    <div class="hs-url" id="bhHsUrl"></div>
+    <div class="hs-b">
+      <button type="button" id="bhHsShare">📤 Share</button>
+      <button type="button" id="bhHsCopy">🔗 Copy link</button>
+      <a class="wa" id="bhHsWa" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="tg" id="bhHsTg" target="_blank" rel="noopener">✈️ Telegram</a>
+    </div>
+    <div class="hs-b" style="grid-template-columns:1fr;margin-top:8px"><button type="button" class="cl" id="bhHsClose">Close</button></div>
+  </div>
+</div>
+<script>
+/* Press and hold any Home tool chip (More tools, Free Tools) or the Free Notes pill to get its link to share.
+   Chips that are links share that page; chips that open a sheet on Home share index.html#go=<chip id>,
+   and Home opens that sheet when the link is opened. */
+(function(){
+  var SITE = 'https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/';
+  var SEL = '.bh-chip, .bh-dlpill', HOLD = 550, timer = null, start = null, held = null, suppressUntil = 0;
+  var box = document.getElementById('bhHoldShare'), cur = null;
+  function linkFor(el){
+    var href = el.getAttribute('href');
+    if(href && href.charAt(0) !== '#' && !/^(javascript|upi|tel|mailto):/i.test(href)) return new URL(href, SITE).href;
+    if(el.id) return SITE + 'index.html#go=' + encodeURIComponent(el.id);
+    return SITE;
+  }
+  function nameOf(el){
+    var s = el.querySelector('.tx b') || el.querySelector('span:not(.ic):not(.ar):not(.fr)');
+    return ((s ? s.textContent : el.textContent) || 'BAIO Learning System').replace(/\s+/g, ' ').trim();
+  }
+  function iconOf(el){ var i = el.querySelector('i, .ic'); return el.getAttribute('data-ic') || (i ? i.textContent.trim() : '🔗'); }
+  function msg(c){ return c.name + ' · BAIO Learning System by Narendra Sir'; }
+  function open(el){
+    cur = { url: linkFor(el), name: nameOf(el) };
+    document.getElementById('bhHsTitle').textContent = cur.name;
+    document.getElementById('bhHsIc').textContent = iconOf(el);
+    document.getElementById('bhHsUrl').textContent = cur.url;
+    var t = encodeURIComponent(msg(cur) + '\n' + cur.url);
+    document.getElementById('bhHsWa').href = 'https://wa.me/?text=' + t;
+    document.getElementById('bhHsTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(cur.url) + '&text=' + encodeURIComponent(msg(cur));
+    document.getElementById('bhHsShare').hidden = !navigator.share;
+    box.hidden = false;
+  }
+  function close(){ box.hidden = true; cur = null; }
+  function copy(text){
+    if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return false; });
+    try{ var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); return Promise.resolve(ok); }catch(e){ return Promise.resolve(false); }
+  }
+  document.getElementById('bhHsClose').onclick = close;
+  box.addEventListener('click', function(e){ if(e.target === box) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !box.hidden) close(); });
+  document.getElementById('bhHsShare').onclick = function(){ if(cur && navigator.share) navigator.share({ title: cur.name, text: msg(cur), url: cur.url }).catch(function(){}); };
+  document.getElementById('bhHsCopy').onclick = function(){
+    if(!cur) return; var b = this;
+    copy(cur.url).then(function(ok){ b.textContent = ok ? '✅ Copied' : '⚠️ Copy failed'; setTimeout(function(){ b.textContent = '🔗 Copy link'; }, 1600); });
+  };
+
+  function cancel(){ clearTimeout(timer); timer = null; if(held){ held.classList.remove('bh-held'); held = null; } }
+  document.addEventListener('pointerdown', function(e){
+    var el = e.target.closest && e.target.closest(SEL); if(!el || (e.button && e.button !== 0)) return;
+    cancel(); start = { x: e.clientX, y: e.clientY }; held = el; el.classList.add('bh-held');
+    timer = setTimeout(function(){
+      timer = null; el.classList.remove('bh-held'); held = null; suppressUntil = Date.now() + 800;
+      try{ if(navigator.vibrate) navigator.vibrate(18); }catch(x){}
+      open(el);
+    }, HOLD);
+  }, true);
+  document.addEventListener('pointermove', function(e){ if(timer && start && (Math.abs(e.clientX - start.x) > 10 || Math.abs(e.clientY - start.y) > 10)) cancel(); }, true);
+  ['pointerup', 'pointercancel'].forEach(function(ev){ document.addEventListener(ev, cancel, true); });
+  /* scrolling the page or the row under the finger cancels; the auto-sliding carousel elsewhere does not */
+  document.addEventListener('scroll', function(e){ var t = e.target; if(held && (t === document || (t.contains && t.contains(held)))) cancel(); }, true);
+  /* after a hold, the finger lifting must not also open the tool */
+  document.addEventListener('click', function(e){
+    if(Date.now() < suppressUntil && e.target.closest && e.target.closest(SEL)){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); suppressUntil = 0; }
+  }, true);
+  /* no browser long-press menu on the tools */
+  document.addEventListener('contextmenu', function(e){ if(e.target.closest && e.target.closest(SEL)) e.preventDefault(); }, true);
+
+  /* a shared link to a Home tool that opens a sheet: index.html#go=<chip id> */
+  var m = /^#go=([A-Za-z0-9_-]+)$/.exec(location.hash);
+  if(m){
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+    var go = function(){ var el = document.getElementById(decodeURIComponent(m[1])); if(el && el.matches(SEL)){ el.scrollIntoView({ block: 'center' }); el.click(); } };
+    if(document.readyState === 'complete') setTimeout(go, 400); else window.addEventListener('load', function(){ setTimeout(go, 400); });
+  }
+})();
+</script>
 <script src="pay/upi.js?v=6"></script>
 </body>
 </html>
