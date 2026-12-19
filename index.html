@@ -1418,8 +1418,6 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     <script src="home-season.js?v=4"></script>
 
 
-    <div class="bh-sec" id="bhFavSec"><h2>⭐ My Favourites</h2><a href="#bhFavSec" id="bhFavEdit" aria-haspopup="dialog">Edit</a></div>
-    <div class="bh-chips bh-favs" id="bhFavs"></div>
     <div class="bh-sec"><h2>Study</h2><a href="#bhTools" data-allfeat aria-haspopup="dialog">See all</a></div>
     <div class="bh-grid">
       <button type="button" class="bh-tile bh-y" id="bhMyClass" aria-haspopup="dialog"><div class="ic">🎓</div><b>My Classes</b><span>I PUC · II PUC</span></button>
@@ -4713,6 +4711,7 @@ window.indexHardRefresh = indexHardRefresh;
       <a class="bh-mrow" href="offline.html"><span class="e">📴</span><span class="t"><b>Use offline</b><small>Save chapters to study without internet</small></span><span class="ar">›</span></a>
       <button class="bh-mrow" type="button" data-act="update"><span class="e">🔄</span><span class="t"><b>Check for updates</b><small>Load the newest version of BAIO</small></span><span class="ar">›</span></button>
       <div class="bh-grp">My study</div>
+      <button class="bh-mrow" type="button" id="bhMenuFav"><span class="e">⭐</span><span class="t"><b>My Favourites</b><small>Your saved tools in the side menu</small></span><span class="ar">›</span></button>
       <a class="bh-mrow" href="my-progress.html"><span class="e">📈</span><span class="t"><b>My Progress</b><small>Chapters done, scores and streaks</small></span><span class="ar">›</span></a>
       <a class="bh-mrow" href="analytics.html"><span class="e">📊</span><span class="t"><b>Performance Analysis</b><small>Your test results and reports</small></span><span class="ar">›</span></a>
       <a class="bh-mrow" href="badges.html"><span class="e">🏅</span><span class="t"><b>Badges &amp; Rewards</b><small>See what you have earned</small></span><span class="ar">›</span></a>
@@ -5414,7 +5413,7 @@ window.indexHardRefresh = indexHardRefresh;
   /* ---------- press and hold ---------- */
   function cancel(){ clearTimeout(timer); timer = null; if(held){ held.classList.remove('bh-held'); held = null; } }
   document.addEventListener('pointerdown', function(e){
-    var el = e.target.closest && e.target.closest(SEL); if(!el || el.classList.contains('bh-fav-add') || (e.button && e.button !== 0)) return;
+    var el = e.target.closest && e.target.closest(SEL); if(!el || (e.button && e.button !== 0)) return;
     cancel(); start = { x: e.clientX, y: e.clientY }; held = el; el.classList.add('bh-held');
     timer = setTimeout(function(){
       timer = null; el.classList.remove('bh-held'); held = null; suppressUntil = Date.now() + 800;
@@ -5443,15 +5442,28 @@ window.indexHardRefresh = indexHardRefresh;
 })();
 </script>
 <style>
-/* My Favourites: the tools a student uses most, in one row at the top of Home */
-.bh-favs .bh-chip.bh-fav{border-color:rgba(245,158,11,.45)}
-.bh-favs .bh-fav-add{background:transparent;border:1.5px dashed rgba(124,77,255,.45);color:var(--bh-ink);cursor:pointer;font:inherit}
-.bh-favs .bh-fav-add i{background:rgba(124,77,255,.12)}
-.bh-fav-empty{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:var(--bh-card);border:1.5px dashed rgba(245,158,11,.55);border-radius:18px;padding:12px 14px;color:var(--bh-ink);text-align:left;font:inherit;cursor:pointer}
-.bh-fav-empty .s{font-size:26px;flex:none}
-.bh-fav-empty b{display:block;font-size:14px;font-weight:700}
-.bh-fav-empty small{display:block;font-size:12px;color:var(--bh-muted);line-height:1.4;margin-top:2px}
-.bh-fav-empty .go{flex:none;font-size:12px;font-weight:800;padding:7px 12px;border-radius:99px;background:#F59E0B;color:#fff}
+/* My Favourites: a hidden side menu with the tools a student uses most; the ⭐ tab on the right edge opens it */
+#bhFavTab{position:fixed;right:0;top:42%;z-index:900;width:34px;height:58px;border:0;border-radius:16px 0 0 16px;padding:0 0 0 4px;
+  background:linear-gradient(160deg,#FBBF24,#F59E0B 60%,#EA580C);color:#fff;font-size:18px;cursor:pointer;box-shadow:-3px 4px 14px rgba(120,60,0,.28);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .2s,opacity .2s;opacity:.92}
+#bhFavTab b{font-size:10px;font-weight:800;line-height:1}
+#bhFavTab:active{transform:translateX(-3px)}
+#bhFavDrawer{position:fixed;inset:0;z-index:2147481000;background:rgba(12,6,40,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+#bhFavDrawer.open{opacity:1;pointer-events:auto}
+#bhFavDrawer .fvp{position:absolute;top:0;right:0;bottom:0;width:min(310px,84vw);background:var(--bh-bg);color:var(--bh-ink);
+  border-radius:24px 0 0 24px;padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s ease;box-shadow:-10px 0 30px rgba(0,0,0,.25);font-family:'Poppins','Inter',sans-serif}
+#bhFavDrawer.open .fvp{transform:none}
+#bhFavDrawer .fvh{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+#bhFavDrawer .fvh b{flex:1;font-size:18px;font-weight:700}
+#bhFavDrawer .fvh button{width:38px;height:38px;border-radius:12px;border:0;background:var(--bh-card);color:var(--bh-ink);font-size:17px;cursor:pointer;box-shadow:0 3px 10px var(--bh-sh)}
+#bhFavDrawer .fvs{font-size:12px;color:var(--bh-muted);margin:0 2px 12px}
+#bhFavDrawer .fvl{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px 2px 8px}
+#bhFavDrawer .bh-ch{border:0;width:100%;text-align:left;font:inherit;cursor:pointer}
+#bhFavDrawer .bh-ch .ar{font-size:18px;font-weight:700;color:#7C4DFF}
+#bhFavDrawer .fve{text-align:center;padding:26px 8px;color:var(--bh-muted);font-size:13.5px;line-height:1.5}
+#bhFavDrawer .fve .s{display:block;font-size:40px;margin-bottom:8px}
+#bhFavDrawer .fvb{flex:none;margin-top:10px;min-height:48px;border:0;border-radius:16px;background:#F59E0B;color:#fff;font:800 15px inherit;font-family:inherit;cursor:pointer}
 #bhFavSheet .bh-chs{display:flex}
 #bhFavSheet .bh-ch{cursor:default}
 #bhFavSheet .fv-tg,#bhFavSheet .fv-up{flex:none;border:0;background:transparent;color:var(--bh-ink);cursor:pointer;font-size:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
@@ -5459,11 +5471,20 @@ window.indexHardRefresh = indexHardRefresh;
 #bhFavSheet .fv-up[disabled]{opacity:.3;cursor:default}
 #bhFavSheet .fv-hint{font-size:12.5px;color:var(--bh-muted);margin:0 2px 10px;line-height:1.45}
 </style>
+<button type="button" id="bhFavTab" aria-label="Open My Favourites" aria-haspopup="dialog" aria-controls="bhFavDrawer">⭐<b id="bhFavN"></b></button>
+<div id="bhFavDrawer" role="dialog" aria-modal="true" aria-label="My Favourites" aria-hidden="true">
+  <div class="fvp">
+    <div class="fvh"><b>⭐ My Favourites</b><button type="button" id="bhFavDClose" aria-label="Close">✕</button></div>
+    <p class="fvs">Your saved tools, one tap away</p>
+    <div class="fvl" id="bhFavs"></div>
+    <button type="button" class="fvb" id="bhFavEdit">✏️ Edit favourites</button>
+  </div>
+</div>
 <div class="bh-sheet list" id="bhFavSheet" role="dialog" aria-modal="true" aria-label="My Favourites" aria-hidden="true">
   <div class="bh-sbox">
     <div class="bh-grab"></div>
     <div class="bh-shead"><b>⭐ My Favourites</b><button type="button" id="bhFavClose" aria-label="Close">✕</button></div>
-    <p class="fv-hint">Tap ☆ to keep a tool in your Favourites row at the top of Home. Tap ⭐ again to remove it. You can also press and hold any tool on Home.</p>
+    <p class="fv-hint">Tap ☆ to keep a tool in your Favourites side menu (the ⭐ tab on the right edge of Home). Tap ⭐ again to remove it. You can also press and hold any tool on Home.</p>
     <label class="bh-asrch"><span aria-hidden="true">🔍</span><input type="search" id="bhFavQ" placeholder="Search tools" aria-label="Search tools" autocomplete="off"></label>
     <div class="bh-chs" id="bhFavList"></div>
   </div>
@@ -5498,26 +5519,40 @@ window.indexHardRefresh = indexHardRefresh;
   function has(k){ return load().indexOf(k) > -1; }
   function toggle(k){ var a = load(), i = a.indexOf(k); if(i > -1) a.splice(i, 1); else a.push(k); save(a); paint(); return i < 0; }
 
-  /* the Favourites row on Home */
+  /* the side menu: one row per favourite */
+  var dr = document.getElementById('bhFavDrawer'), tab = document.getElementById('bhFavTab');
   function paint(){
     var favs = load().map(byKey).filter(Boolean);
     row.innerHTML = '';
+    document.getElementById('bhFavN').textContent = favs.length ? favs.length : '';
+    document.getElementById('bhFavEdit').textContent = favs.length ? '✏️ Edit favourites' : '＋ Add favourites';
     if(!favs.length){
-      var e = document.createElement('button'); e.type = 'button'; e.className = 'bh-fav-empty';
-      e.innerHTML = '<span class="s">⭐</span><span style="flex:1;min-width:0"><b>Keep your top tools here</b><small>Choose the tools you use most. They stay at the top of Home.</small></span><span class="go">＋ Add</span>';
-      e.onclick = open; row.appendChild(e); return;
+      row.innerHTML = '<div class="fve"><span class="s">⭐</span>No favourites yet.<br>Add the tools you use most and they will wait for you here.</div>';
+      return;
     }
     favs.forEach(function(t){
       var href = t.el.getAttribute('href'), c = document.createElement(href ? 'a' : 'button');
       if(href){ c.href = href; if(t.el.target) c.target = t.el.target; } else c.type = 'button';
-      c.className = 'bh-chip bh-fav'; c.setAttribute('data-fav', t.k);
-      c.innerHTML = '<i style="' + esc(t.bg) + '">' + esc(t.ic) + '</i><span>' + esc(t.name) + '</span>';
-      if(!href) c.addEventListener('click', function(){ t.el.click(); });
+      c.className = 'bh-ch'; c.setAttribute('data-fav', t.k);
+      c.innerHTML = '<span class="e" style="' + esc(t.bg) + '">' + esc(t.ic) + '</span><span class="t"><small>' + esc(t.g) + '</small><b>' + esc(t.name) + '</b></span><span class="ar">›</span>';
+      /* a tool that opens a sheet on Home: close the menu, then tap the original */
+      if(!href) c.addEventListener('click', function(){ shut(); setTimeout(function(){ t.el.click(); }, 260); });
       row.appendChild(c);
     });
-    var add = document.createElement('button'); add.type = 'button'; add.className = 'bh-chip bh-fav-add';
-    add.innerHTML = '<i>✏️</i><span>Edit</span>'; add.onclick = open; row.appendChild(add);
   }
+  function show(){ paint(); dr.classList.add('open'); dr.setAttribute('aria-hidden', 'false'); tab.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; }
+  function shut(){ dr.classList.remove('open'); dr.setAttribute('aria-hidden', 'true'); tab.setAttribute('aria-expanded', 'false'); if(!sh.classList.contains('open')) document.body.style.overflow = ''; }
+  tab.addEventListener('click', show);
+  document.getElementById('bhFavDClose').addEventListener('click', shut);
+  dr.addEventListener('click', function(e){ if(e.target === dr) shut(); });
+  /* swipe the menu to the right to close it */
+  (function(){
+    var p = dr.querySelector('.fvp'), x0 = null, y0 = 0;
+    p.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    p.addEventListener('touchend', function(e){ if(x0 === null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0); x0 = null; if(dx > 70 && dy < 60) shut(); }, { passive: true });
+  })();
+  var menuFav = document.getElementById('bhMenuFav');
+  if(menuFav) menuFav.addEventListener('click', function(){ var c = document.getElementById('bhMenuClose'); if(c) c.click(); setTimeout(show, 240); });
 
   /* the picker sheet: your favourites first (move up, remove), then every tool with a star */
   function render(){
@@ -5542,15 +5577,16 @@ window.indexHardRefresh = indexHardRefresh;
     if(!n){ var e = document.createElement('div'); e.className = 'bh-aempty'; e.textContent = 'No tool matches "' + q.value + '"'; list.appendChild(e); }
   }
   function open(e){ if(e && e.preventDefault) e.preventDefault(); q.value = ''; render(); sh.classList.add('open'); sh.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; list.scrollTop = 0; }
-  function close(){ sh.classList.remove('open'); sh.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+  var back = false;   /* the edit sheet was opened from the side menu: go back to it */
+  function close(){ sh.classList.remove('open'); sh.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if(back){ back = false; setTimeout(show, 200); } }
   q.addEventListener('input', render);
-  document.getElementById('bhFavEdit').addEventListener('click', open);
+  document.getElementById('bhFavEdit').addEventListener('click', function(){ back = true; shut(); setTimeout(open, 200); });
   document.getElementById('bhFavClose').addEventListener('click', close);
   sh.addEventListener('click', function(e){ if(e.target === sh) close(); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && sh.classList.contains('open')) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key !== 'Escape') return; if(sh.classList.contains('open')) close(); else if(dr.classList.contains('open')) shut(); });
   /* another tab or the share sheet changed the list */
   window.addEventListener('storage', function(e){ if(e.key === KEY) paint(); });
-  window.baioFav = { keyOf: keyOf, has: has, toggle: toggle, open: open,
+  window.baioFav = { keyOf: keyOf, has: has, toggle: toggle, open: open, show: show,
     orig: function(k){ var t = byKey(k); return t ? t.el : null; } };
   paint();
 })();
