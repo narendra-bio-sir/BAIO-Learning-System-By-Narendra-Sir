@@ -5052,12 +5052,12 @@ window.indexHardRefresh = indexHardRefresh;
 })();
 </script>
 <style>
-/* Press and hold a Home tool to share its link */
+/* Press and hold a Home tool to share its link and a social media banner */
 .bh-chip,.bh-dlpill{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .bh-chip.bh-held,.bh-dlpill.bh-held{transform:scale(.94);transition:transform .15s}
 #bhHoldShare{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,6,30,.55)}
 #bhHoldShare[hidden]{display:none}
-#bhHoldShare .hs{width:100%;max-width:480px;background:var(--bh-card,#1E1742);color:var(--bh-ink,#F1EEFF);border-radius:22px 22px 0 0;padding:18px 16px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+#bhHoldShare .hs{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--bh-card,#1E1742);color:var(--bh-ink,#F1EEFF);border-radius:22px 22px 0 0;padding:18px 16px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.35)}
 #bhHoldShare .hs-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 #bhHoldShare .hs-ic{font-size:28px;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(124,77,255,.16);flex:none}
 #bhHoldShare .hs-h b{display:block;font-size:16px}
@@ -5068,28 +5068,47 @@ window.indexHardRefresh = indexHardRefresh;
 #bhHoldShare .hs-b .wa{background:#1FA855}
 #bhHoldShare .hs-b .tg{background:#2AA3DF}
 #bhHoldShare .hs-b .cl{background:transparent;color:var(--bh-ink,#F1EEFF);border:1px solid var(--bh-line,rgba(124,77,255,.22))}
+#bhHoldShare .hs-bn{display:flex;gap:12px;align-items:center;margin:14px 0 10px;padding:12px;border-radius:16px;background:rgba(124,77,255,.08);border:1px solid var(--bh-line,rgba(124,77,255,.22))}
+#bhHoldShare .hs-bn img{width:96px;height:96px;object-fit:contain;border-radius:10px;background:#1A0F3D;flex:none}
+#bhHoldShare .hs-bn b{display:block;font-size:14px;margin-bottom:2px}
+#bhHoldShare .hs-bn small{display:block;font-size:11.5px;color:var(--bh-muted,#A9A3CF);margin-bottom:8px}
+#bhHoldShare .hs-fmt{display:flex;gap:6px}
+#bhHoldShare .hs-fmt button{flex:1;min-height:34px;border-radius:999px;border:1px solid var(--bh-line,rgba(124,77,255,.22));background:transparent;color:var(--bh-ink,#F1EEFF);font:600 12px inherit;font-family:inherit;cursor:pointer}
+#bhHoldShare .hs-fmt button.on{background:var(--bh-p1,#7C4DFF);border-color:transparent;color:#fff}
+#bhHoldShare .hs-b .bn{background:#E2A72E;color:#1E1442}
 </style>
 <div id="bhHoldShare" hidden role="dialog" aria-modal="true" aria-labelledby="bhHsTitle">
   <div class="hs">
     <div class="hs-h"><span class="hs-ic" id="bhHsIc">🔗</span><span><b id="bhHsTitle">Share</b><small>Send this link on WhatsApp, Instagram or any app</small></span></div>
     <div class="hs-url" id="bhHsUrl"></div>
     <div class="hs-b">
-      <button type="button" id="bhHsShare">📤 Share</button>
+      <button type="button" id="bhHsShare">📤 Share link</button>
       <button type="button" id="bhHsCopy">🔗 Copy link</button>
       <a class="wa" id="bhHsWa" target="_blank" rel="noopener">💬 WhatsApp</a>
       <a class="tg" id="bhHsTg" target="_blank" rel="noopener">✈️ Telegram</a>
+    </div>
+    <div class="hs-bn">
+      <img id="bhHsBnImg" alt="Social media banner preview">
+      <div style="flex:1;min-width:0"><b>🖼️ Social media banner</b><small>For Instagram, WhatsApp Status and Facebook</small>
+        <div class="hs-fmt"><button type="button" data-f="post" class="on">Post 1:1</button><button type="button" data-f="story">Status 9:16</button></div></div>
+    </div>
+    <div class="hs-b">
+      <button type="button" class="bn" id="bhHsBnShare">📤 Share banner</button>
+      <button type="button" class="bn" id="bhHsBnSave">⬇️ Download</button>
     </div>
     <div class="hs-b" style="grid-template-columns:1fr;margin-top:8px"><button type="button" class="cl" id="bhHsClose">Close</button></div>
   </div>
 </div>
 <script>
-/* Press and hold any Home tool chip (More tools, Free Tools) or the Free Notes pill to get its link to share.
+/* Press and hold any Home tool chip (More tools, Free Tools) or the Free Notes pill to get its link to share,
+   and a ready-made social media banner (square post or 9:16 status) drawn on a canvas.
    Chips that are links share that page; chips that open a sheet on Home share index.html#go=<chip id>,
    and Home opens that sheet when the link is opened. */
 (function(){
   var SITE = 'https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/';
   var SEL = '.bh-chip, .bh-dlpill', HOLD = 550, timer = null, start = null, held = null, suppressUntil = 0;
-  var box = document.getElementById('bhHoldShare'), cur = null;
+  var box = document.getElementById('bhHoldShare'), cur = null, fmt = 'post', bnBlob = null, bnJob = 0;
+  function $id(i){ return document.getElementById(i); }
   function linkFor(el){
     var href = el.getAttribute('href');
     if(href && href.charAt(0) !== '#' && !/^(javascript|upi|tel|mailto):/i.test(href)) return new URL(href, SITE).href;
@@ -5101,32 +5120,140 @@ window.indexHardRefresh = indexHardRefresh;
     return ((s ? s.textContent : el.textContent) || 'BAIO Learning System').replace(/\s+/g, ' ').trim();
   }
   function iconOf(el){ var i = el.querySelector('i, .ic'); return el.getAttribute('data-ic') || (i ? i.textContent.trim() : '🔗'); }
+  function badgeOf(el){ var e = el.querySelector('em, .fr'); return e ? e.textContent.trim().toUpperCase() : ''; }
+  function lineOf(el){   /* a short description: the chip's aria-label, else the pill's small text */
+    var a = el.getAttribute('aria-label') || '', sm = el.querySelector('.tx small');
+    if(sm) return sm.textContent.replace(/\s+/g, ' ').trim();
+    a = a.replace(/,? *special:.*$/i, '').trim();
+    if(!a || a.toLowerCase() === nameOf(el).toLowerCase()) return 'I PUC & II PUC Biology · NEET · KCET';
+    return a.charAt(0).toUpperCase() + a.slice(1);
+  }
   function msg(c){ return c.name + ' · BAIO Learning System by Narendra Sir'; }
   function open(el){
-    cur = { url: linkFor(el), name: nameOf(el) };
-    document.getElementById('bhHsTitle').textContent = cur.name;
-    document.getElementById('bhHsIc').textContent = iconOf(el);
-    document.getElementById('bhHsUrl').textContent = cur.url;
+    cur = { url: linkFor(el), name: nameOf(el), icon: iconOf(el), badge: badgeOf(el), line: lineOf(el) };
+    $id('bhHsTitle').textContent = cur.name;
+    $id('bhHsIc').textContent = cur.icon;
+    $id('bhHsUrl').textContent = cur.url;
     var t = encodeURIComponent(msg(cur) + '\n' + cur.url);
-    document.getElementById('bhHsWa').href = 'https://wa.me/?text=' + t;
-    document.getElementById('bhHsTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(cur.url) + '&text=' + encodeURIComponent(msg(cur));
-    document.getElementById('bhHsShare').hidden = !navigator.share;
+    $id('bhHsWa').href = 'https://wa.me/?text=' + t;
+    $id('bhHsTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(cur.url) + '&text=' + encodeURIComponent(msg(cur));
+    $id('bhHsShare').hidden = !navigator.share;
     box.hidden = false;
+    makeBanner();
   }
-  function close(){ box.hidden = true; cur = null; }
+  function close(){ box.hidden = true; cur = null; bnBlob = null; }
   function copy(text){
     if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return false; });
     try{ var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); return Promise.resolve(ok); }catch(e){ return Promise.resolve(false); }
   }
-  document.getElementById('bhHsClose').onclick = close;
+
+  /* ---------- banner ---------- */
+  var imgs = {};
+  function img(src){
+    if(!imgs[src]) imgs[src] = new Promise(function(res){ var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; });
+    return imgs[src];
+  }
+  function rr(x, X, Y, W, H, R){ x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); }
+  function wrap(x, text, maxW, maxLines){
+    var words = text.split(' '), lines = [], line = '';
+    words.forEach(function(w){ var t = line ? line + ' ' + w : w; if(x.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; });
+    if(line) lines.push(line);
+    if(lines.length > maxLines){ lines = lines.slice(0, maxLines); lines[maxLines - 1] += '…'; }
+    return lines;
+  }
+  var FONT = "Poppins, Inter, 'Noto Sans', sans-serif", EMOJI = "'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif";
+  function draw(c, f, logo, qr){
+    var W = 1080, H = f === 'story' ? 1920 : 1080, story = f === 'story';
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
+    var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#1A0F3D'); g.addColorStop(.55, '#2D1A6E'); g.addColorStop(1, '#4A2BA8'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    [[W * .9, H * .08, 420, 'rgba(255,196,64,.20)'], [W * .05, H * .7, 520, 'rgba(45,212,191,.16)'], [W * .7, H * .95, 460, 'rgba(255,90,160,.14)']].forEach(function(b){
+      var r = x.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]); r.addColorStop(0, b[3]); r.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = r; x.fillRect(0, 0, W, H); });
+    var M = 72, y = story ? 120 : 70;
+    /* brand row */
+    if(logo){ x.save(); rr(x, M, y, 96, 96, 24); x.fillStyle = '#fff'; x.fill(); rr(x, M + 4, y + 4, 88, 88, 21); x.clip(); x.drawImage(logo, M + 4, y + 4, 88, 88); x.restore(); }
+    x.textBaseline = 'alphabetic'; x.fillStyle = '#F5C451'; x.font = '700 26px ' + FONT;
+    if('letterSpacing' in x) x.letterSpacing = '5px';
+    x.fillText('BAIO LEARNING SYSTEM', M + 122, y + 42); if('letterSpacing' in x) x.letterSpacing = '0px';
+    x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '500 28px ' + FONT; x.fillText('by Narendra Sir · Biology Educator', M + 122, y + 82);
+    /* icon tile + badge */
+    y += story ? 420 : 140;
+    var T = story ? 260 : 190;
+    x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 40; x.shadowOffsetY = 16; rr(x, M, y, T, T, T * .24); x.fillStyle = 'rgba(255,255,255,.12)'; x.fill(); x.restore();
+    rr(x, M, y, T, T, T * .24); x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 3; x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = Math.round(T * .56) + 'px ' + EMOJI; x.fillStyle = '#fff'; x.fillText(c.icon, M + T / 2, y + T / 2 + 6);
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    if(c.badge){
+      var bc = c.badge === 'FREE' ? '#22C55E' : (c.badge === 'SPECIAL' ? '#F59E0B' : '#EC4899');
+      x.font = '800 30px ' + FONT; var bw = x.measureText(c.badge).width + 48, bx = M + T + 36, by = y + (story ? 30 : 18);
+      rr(x, bx, by, bw, 56, 28); x.fillStyle = bc; x.fill(); x.fillStyle = '#fff'; x.fillText(c.badge, bx + 24, by + 39);
+    }
+    /* tool name */
+    y += T + (story ? 120 : 84);
+    x.fillStyle = '#FFFFFF'; var fs = story ? 104 : 86; x.font = '800 ' + fs + 'px ' + FONT;
+    var lines = wrap(x, c.name, W - 2 * M, 3);
+    if(lines.length > 2){ fs = story ? 88 : 70; x.font = '800 ' + fs + 'px ' + FONT; lines = wrap(x, c.name, W - 2 * M, 3); }
+    lines.forEach(function(l, i){ x.fillText(l, M, y + i * fs * 1.12); });
+    y += (lines.length - 1) * fs * 1.12 + (story ? 80 : 62);
+    x.fillStyle = 'rgba(255,255,255,.82)'; x.font = '500 ' + (story ? 40 : 34) + 'px ' + FONT;
+    var subMax = story ? 2 : (lines.length >= 3 ? 0 : (lines.length === 2 ? 1 : 2));   /* keep clear of the pills on the square post */
+    if(subMax) wrap(x, c.line, W - 2 * M, subMax).forEach(function(l, i){ x.fillText(l, M, y + i * (story ? 54 : 46)); });
+    /* footer card: QR to the app + where to find this tool */
+    var CH = story ? 330 : 240, cy = H - CH - (story ? 140 : 56);
+    /* pills just above the footer */
+    var PH = story ? 72 : 60, py = cy - PH - (story ? 60 : 34), px = M;
+    x.font = '600 ' + (story ? 30 : 25) + 'px ' + FONT;
+    ['📘 I PUC & II PUC', '🎯 NEET · KCET', '🗣️ English · ಕನ್ನಡ · हिंदी'].forEach(function(t){
+      var w = x.measureText(t).width + (story ? 44 : 36); if(px + w > W - M) return;
+      rr(x, px, py, w, PH, PH / 2); x.fillStyle = 'rgba(255,255,255,.12)'; x.fill(); x.strokeStyle = 'rgba(255,255,255,.28)'; x.lineWidth = 2; x.stroke();
+      x.fillStyle = '#fff'; x.fillText(t, px + (story ? 22 : 18), py + PH / 2 + (story ? 11 : 9)); px += w + 14; });
+    rr(x, M, cy, W - 2 * M, CH, 34); x.fillStyle = '#FFFFFF'; x.fill();
+    var q = CH - 52;
+    if(qr) x.drawImage(qr, M + 26, cy + 26, q, q);
+    var tx = M + 26 + (qr ? q + 32 : 10), tw = W - M - 30 - tx;
+    x.fillStyle = '#1E1442'; x.font = '800 ' + (story ? 44 : 36) + 'px ' + FONT;
+    x.fillText(c.badge === 'FREE' ? 'Free on BAIO' : 'Now on BAIO', tx, cy + (story ? 84 : 66));
+    x.fillStyle = '#4B4470'; x.font = '500 ' + (story ? 30 : 25) + 'px ' + FONT;
+    wrap(x, 'Scan the QR to open the BAIO app, then find "' + c.name + '" on Home.', tw, 3)
+      .forEach(function(l, i){ x.fillText(l, tx, cy + (story ? 140 : 110) + i * (story ? 42 : 34)); });
+    if(story){ x.fillStyle = 'rgba(255,255,255,.9)'; x.font = '600 32px ' + FONT; x.textAlign = 'center'; x.fillText('Tap the link in the caption to open it', W / 2, H - 70); x.textAlign = 'left'; }
+    return cv;
+  }
+  function makeBanner(){
+    var job = ++bnJob, c = cur; if(!c) return; bnBlob = null;
+    $id('bhHsBnImg').removeAttribute('src');
+    var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('800 80px Poppins'), document.fonts.load('500 30px Poppins'), document.fonts.load('700 26px Poppins')]).catch(function(){}) : Promise.resolve();
+    Promise.all([img('zone/baio-logo.png'), img('qr-code.png?v=2'), fontsReady]).then(function(r){
+      if(job !== bnJob || !cur) return;
+      var cv = draw(c, fmt, r[0], r[1]);
+      $id('bhHsBnImg').src = cv.toDataURL('image/jpeg', .7);
+      cv.toBlob(function(b){ if(job === bnJob) bnBlob = b; }, 'image/png');
+    });
+  }
+  function fileName(){ return 'BAIO-' + (cur ? cur.name : 'banner').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + (fmt === 'story' ? '-status' : '-post') + '.png'; }
+  function withBlob(fn){ if(bnBlob) return fn(bnBlob); var n = 0, t = setInterval(function(){ if(bnBlob || ++n > 40){ clearInterval(t); if(bnBlob) fn(bnBlob); } }, 100); }
+  function saveBlob(b){ var u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = fileName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); }
+  $id('bhHsBnSave').onclick = function(){ withBlob(saveBlob); };
+  $id('bhHsBnShare').onclick = function(){
+    var c = cur; if(!c) return;
+    withBlob(function(b){
+      var file = null; try{ file = new File([b], fileName(), { type: 'image/png' }); }catch(e){}
+      if(file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: c.name, text: msg(c) + '\n' + c.url }).catch(function(){});
+      else saveBlob(b);   /* this phone cannot share images from a web page: save it instead */
+    });
+  };
+  box.querySelectorAll('.hs-fmt button').forEach(function(b){ b.onclick = function(){
+    fmt = b.getAttribute('data-f'); box.querySelectorAll('.hs-fmt button').forEach(function(o){ o.classList.toggle('on', o === b); }); makeBanner(); }; });
+
+  $id('bhHsClose').onclick = close;
   box.addEventListener('click', function(e){ if(e.target === box) close(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !box.hidden) close(); });
-  document.getElementById('bhHsShare').onclick = function(){ if(cur && navigator.share) navigator.share({ title: cur.name, text: msg(cur), url: cur.url }).catch(function(){}); };
-  document.getElementById('bhHsCopy').onclick = function(){
+  $id('bhHsShare').onclick = function(){ if(cur && navigator.share) navigator.share({ title: cur.name, text: msg(cur), url: cur.url }).catch(function(){}); };
+  $id('bhHsCopy').onclick = function(){
     if(!cur) return; var b = this;
     copy(cur.url).then(function(ok){ b.textContent = ok ? '✅ Copied' : '⚠️ Copy failed'; setTimeout(function(){ b.textContent = '🔗 Copy link'; }, 1600); });
   };
 
+  /* ---------- press and hold ---------- */
   function cancel(){ clearTimeout(timer); timer = null; if(held){ held.classList.remove('bh-held'); held = null; } }
   document.addEventListener('pointerdown', function(e){
     var el = e.target.closest && e.target.closest(SEL); if(!el || (e.button && e.button !== 0)) return;
