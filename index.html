@@ -5052,12 +5052,12 @@ window.indexHardRefresh = indexHardRefresh;
 })();
 </script>
 <style>
-/* Press and hold a Home tool to share its link */
+/* Press and hold a Home tool to share its link and a social media banner */
 .bh-chip,.bh-dlpill{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .bh-chip.bh-held,.bh-dlpill.bh-held{transform:scale(.94);transition:transform .15s}
 #bhHoldShare{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,6,30,.55)}
 #bhHoldShare[hidden]{display:none}
-#bhHoldShare .hs{width:100%;max-width:480px;background:var(--bh-card,#1E1742);color:var(--bh-ink,#F1EEFF);border-radius:22px 22px 0 0;padding:18px 16px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+#bhHoldShare .hs{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--bh-card,#1E1742);color:var(--bh-ink,#F1EEFF);border-radius:22px 22px 0 0;padding:18px 16px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.35)}
 #bhHoldShare .hs-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 #bhHoldShare .hs-ic{font-size:28px;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(124,77,255,.16);flex:none}
 #bhHoldShare .hs-h b{display:block;font-size:16px}
@@ -5068,28 +5068,47 @@ window.indexHardRefresh = indexHardRefresh;
 #bhHoldShare .hs-b .wa{background:#1FA855}
 #bhHoldShare .hs-b .tg{background:#2AA3DF}
 #bhHoldShare .hs-b .cl{background:transparent;color:var(--bh-ink,#F1EEFF);border:1px solid var(--bh-line,rgba(124,77,255,.22))}
+#bhHoldShare .hs-bn{display:flex;gap:12px;align-items:center;margin:14px 0 10px;padding:12px;border-radius:16px;background:rgba(124,77,255,.08);border:1px solid var(--bh-line,rgba(124,77,255,.22))}
+#bhHoldShare .hs-bn img{width:96px;height:96px;object-fit:contain;border-radius:10px;background:#1A0F3D;flex:none}
+#bhHoldShare .hs-bn b{display:block;font-size:14px;margin-bottom:2px}
+#bhHoldShare .hs-bn small{display:block;font-size:11.5px;color:var(--bh-muted,#A9A3CF);margin-bottom:8px}
+#bhHoldShare .hs-fmt{display:flex;gap:6px}
+#bhHoldShare .hs-fmt button{flex:1;min-height:34px;border-radius:999px;border:1px solid var(--bh-line,rgba(124,77,255,.22));background:transparent;color:var(--bh-ink,#F1EEFF);font:600 12px inherit;font-family:inherit;cursor:pointer}
+#bhHoldShare .hs-fmt button.on{background:var(--bh-p1,#7C4DFF);border-color:transparent;color:#fff}
+#bhHoldShare .hs-b .bn{background:#E2A72E;color:#1E1442}
 </style>
 <div id="bhHoldShare" hidden role="dialog" aria-modal="true" aria-labelledby="bhHsTitle">
   <div class="hs">
     <div class="hs-h"><span class="hs-ic" id="bhHsIc">🔗</span><span><b id="bhHsTitle">Share</b><small>Send this link on WhatsApp, Instagram or any app</small></span></div>
     <div class="hs-url" id="bhHsUrl"></div>
     <div class="hs-b">
-      <button type="button" id="bhHsShare">📤 Share</button>
+      <button type="button" id="bhHsShare">📤 Share link</button>
       <button type="button" id="bhHsCopy">🔗 Copy link</button>
       <a class="wa" id="bhHsWa" target="_blank" rel="noopener">💬 WhatsApp</a>
       <a class="tg" id="bhHsTg" target="_blank" rel="noopener">✈️ Telegram</a>
+    </div>
+    <div class="hs-bn">
+      <img id="bhHsBnImg" alt="Social media banner preview">
+      <div style="flex:1;min-width:0"><b>🖼️ Social media banner</b><small>For Instagram, WhatsApp Status and Facebook</small>
+        <div class="hs-fmt"><button type="button" data-f="post" class="on">Post 1:1</button><button type="button" data-f="story">Status 9:16</button></div></div>
+    </div>
+    <div class="hs-b">
+      <button type="button" class="bn" id="bhHsBnShare">📤 Share banner</button>
+      <button type="button" class="bn" id="bhHsBnSave">⬇️ Download</button>
     </div>
     <div class="hs-b" style="grid-template-columns:1fr;margin-top:8px"><button type="button" class="cl" id="bhHsClose">Close</button></div>
   </div>
 </div>
 <script>
-/* Press and hold any Home tool chip (More tools, Free Tools) or the Free Notes pill to get its link to share.
+/* Press and hold any Home tool chip (More tools, Free Tools) or the Free Notes pill to get its link to share,
+   and a ready-made social media banner (square post or 9:16 status) drawn on a canvas.
    Chips that are links share that page; chips that open a sheet on Home share index.html#go=<chip id>,
    and Home opens that sheet when the link is opened. */
 (function(){
   var SITE = 'https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/';
   var SEL = '.bh-chip, .bh-dlpill', HOLD = 550, timer = null, start = null, held = null, suppressUntil = 0;
-  var box = document.getElementById('bhHoldShare'), cur = null;
+  var box = document.getElementById('bhHoldShare'), cur = null, fmt = 'post', bnBlob = null, bnJob = 0;
+  function $id(i){ return document.getElementById(i); }
   function linkFor(el){
     var href = el.getAttribute('href');
     if(href && href.charAt(0) !== '#' && !/^(javascript|upi|tel|mailto):/i.test(href)) return new URL(href, SITE).href;
@@ -5101,32 +5120,251 @@ window.indexHardRefresh = indexHardRefresh;
     return ((s ? s.textContent : el.textContent) || 'BAIO Learning System').replace(/\s+/g, ' ').trim();
   }
   function iconOf(el){ var i = el.querySelector('i, .ic'); return el.getAttribute('data-ic') || (i ? i.textContent.trim() : '🔗'); }
+  function badgeOf(el){ var e = el.querySelector('em, .fr'); return e ? e.textContent.trim().toUpperCase() : ''; }
+  function lineOf(el){   /* a short description: the chip's aria-label, else the pill's small text */
+    var a = el.getAttribute('aria-label') || '', sm = el.querySelector('.tx small');
+    if(sm) return sm.textContent.replace(/\s+/g, ' ').trim();
+    a = a.replace(/,? *special:.*$/i, '').trim();
+    if(!a || a.toLowerCase() === nameOf(el).toLowerCase()) return 'I PUC & II PUC Biology · NEET · KCET';
+    return a.charAt(0).toUpperCase() + a.slice(1);
+  }
+  function keyOf(el){ return el.id || (el.getAttribute('href') || '').replace(/\.html/, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function msg(c){ return c.name + ' · BAIO Learning System by Narendra Sir'; }
   function open(el){
-    cur = { url: linkFor(el), name: nameOf(el) };
-    document.getElementById('bhHsTitle').textContent = cur.name;
-    document.getElementById('bhHsIc').textContent = iconOf(el);
-    document.getElementById('bhHsUrl').textContent = cur.url;
+    var k = keyOf(el);
+    cur = { url: linkFor(el), name: nameOf(el), icon: iconOf(el), badge: badgeOf(el), line: lineOf(el), key: k, feats: FEAT[k] || null };
+    $id('bhHsTitle').textContent = cur.name;
+    $id('bhHsIc').textContent = cur.icon;
+    $id('bhHsUrl').textContent = cur.url;
     var t = encodeURIComponent(msg(cur) + '\n' + cur.url);
-    document.getElementById('bhHsWa').href = 'https://wa.me/?text=' + t;
-    document.getElementById('bhHsTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(cur.url) + '&text=' + encodeURIComponent(msg(cur));
-    document.getElementById('bhHsShare').hidden = !navigator.share;
+    $id('bhHsWa').href = 'https://wa.me/?text=' + t;
+    $id('bhHsTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(cur.url) + '&text=' + encodeURIComponent(msg(cur));
+    $id('bhHsShare').hidden = !navigator.share;
     box.hidden = false;
+    makeBanner();
   }
-  function close(){ box.hidden = true; cur = null; }
+  function close(){ box.hidden = true; cur = null; bnBlob = null; }
   function copy(text){
     if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return false; });
     try{ var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); return Promise.resolve(ok); }catch(e){ return Promise.resolve(false); }
   }
-  document.getElementById('bhHsClose').onclick = close;
+
+  /* ---------- banner ---------- */
+  var imgs = {};
+  function img(src){
+    if(!imgs[src]) imgs[src] = new Promise(function(res){ var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; });
+    return imgs[src];
+  }
+  function rr(x, X, Y, W, H, R){ x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); }
+  function wrap(x, text, maxW, maxLines){
+    var words = text.split(' '), lines = [], line = '';
+    words.forEach(function(w){ var t = line ? line + ' ' + w : w; if(x.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; });
+    if(line) lines.push(line);
+    if(lines.length > maxLines){ lines = lines.slice(0, maxLines); lines[maxLines - 1] += '…'; }
+    return lines;
+  }
+  var FONT = "Poppins, Inter, 'Noto Sans', sans-serif", EMOJI = "'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif";
+  /* three features per tool for the banner, keyed like the sample images in share/samples/ */
+  var FEAT = {
+    bhFreeNotes: ['Typed notes for every chapter', 'I PUC & II PUC Biology PDFs', 'Download free and read offline'],
+    bhGmChip: ["Narendra Sir's mantras", 'Memory tricks and exam tips', 'A new mantra every day'],
+    bhStoreChip: ['E-books, notes and mind maps', 'Podcasts, flash cards, NEET Tricks', 'Pay online or by UPI'],
+    bhUpiChip: ['Scan the UPI QR code', 'Pay from any UPI app', 'Unlock what you bought'],
+    bhSolChip: ['Every question answered', 'NCERT diagrams and answer keys', 'II PUC ₹50 · I PUC ₹25'],
+    bhBookChip: ['NCERT revision notes', 'Model papers and unit test papers', 'Worked solutions and blueprints'],
+    bhMmChip: ['A whole chapter on one page', 'HD: zoom, save and print', '₹49 a chapter or class bundles'],
+    bhHwChip: ["Narendra Sir's own handwriting", 'Read, save and print the PDF', 'Every chapter, or one bundle'],
+    bhNtChip: ['Shortcuts and memory tables', 'NEET traps to avoid', 'Practice questions per chapter'],
+    bhPyqaBook: ['941 NEET and KCET questions', 'Mapped to NCERT topic and page', 'Weightage and year-wise trends'],
+    bhPyqaBook1: ['696 NEET and KCET questions', 'Mapped to NCERT topic and page', 'Weightage and year-wise trends'],
+    podcasts: ['Short Biology podcasts', 'English, Kannada and Hindi', 'Captions and a quick quiz'],
+    timetable: ['Your class time table', 'Every day and period', 'Always on your phone'],
+    analytics: ['Your slip test marks', 'Subject-wise analysis', 'See where to improve'],
+    pyq: ['NEET and KCET past questions', 'Physics, Chemistry, Maths, Biology', 'Chapter-wise, with answers'],
+    'pyq-analysis': ['Every NEET and KCET Biology PYQ', 'Mapped to NCERT topic and page', 'How often each topic is asked'],
+    'board-pyq-analysis': ['2024, 2025 and 2026 board papers', 'Chapter-wise marks vs blueprint', 'Topics repeated every year'],
+    bhQpChip: ['II PUC board question papers', 'Previous years in one place', 'View or download the PDF'],
+    'dpue-cet-mcq': ['DPUE CET MCQs, typed', 'Tap an answer, see if it is right', 'Chapter synopsis PDFs'],
+    'exam-corner': ['Topics to practise per chapter', 'Must-draw diagrams', 'Tips to score high'],
+    careers: ['Medical, engineering and more', 'Exams, fees and scholarships', 'Colleges and a career quiz'],
+    'games-microscope': ['Your phone becomes a microscope', 'Zoom, light and measuring', 'Guided practicals'],
+    'diagram-mcq': ['NCERT diagram MCQs', 'Identify labelled parts', 'Instant answers, timed tests'],
+    bhGalChip: ['The BAIO theme song', "Songs for Narendra Sir", 'Video songs to watch'],
+    bhThemeChip: ['Pick your BAIO colours', 'Light or dark mode', 'Changes the whole app'],
+    bhProgChip: ['Your study record', 'Scores and streak', 'Every chapter, last 7 days'],
+    bhBadgeChip: ['Earn badges in every chapter', 'Streak Scholar, BAIO Mastermind', 'Track your rewards'],
+    bhPlanChip: ["Today's NEET study plan", 'A short daily routine', 'Tick off as you go'],
+    bhCdChip: ['Days left to your exam', 'Board, NEET and KCET dates', 'Plan your revision'],
+    bhFactChip: ['A new Biology fact daily', 'Easy to remember', 'Share with friends'],
+    bhQuoteChip: ["Narendra Sir's quote of the day", 'Stay motivated', 'Share with friends'],
+    bhTipsChip: ['How to study Biology theory', 'NEET exam strategy', 'Chapter-specific tips'],
+    bhFreeNotesChip: ['Typed notes for every chapter', 'I PUC & II PUC Biology PDFs', 'Download free and read offline'],
+    bhWsChip: ['Topic-wise and chapter worksheets', 'Board pattern, Parts A to D', 'Print or download the PDF'],
+    bhRfChip: ['10 seconds per question', '20 questions a round', 'A fresh set every time'],
+    bhPaChip: ['Chapter-wise projects', 'Home and lab activities', 'Digital simulators'],
+    bhLecChip: ['Ready 40 and 60 minute class plans', 'Teaching toolkit', 'Messages for your class'],
+    bhGzChip: ['Puzzle of the Day', 'Who Am I? riddles, Genetics Lab', 'Learn Biology by playing'],
+    bhStoryChip: ['Chapter-wise storybooks', 'Terms made easy to remember', 'Read aloud, quiz and PDF'],
+    bhInChip: ['Labelled diagram slides', 'Key features and functions', 'Share as images or PDF'],
+    bhArtChip: ['1,515 past NEET and KCET questions', 'Chapter weightage', 'A study plan for PU students'],
+    assistant: ['Ask how to use any feature', 'Narrated slides', 'English, Kannada and Hindi'],
+    bhLibChip: ['NCERT textbooks', 'Model papers and blueprints', 'KCET previous papers'],
+    bhQbChip: ['PU Biology question bank', 'Chapter-wise questions', 'View or download'],
+    'ncert-library-bio-exam-papers': ['Official model papers', 'I PUC and II PUC Biology', 'View or download'],
+    bhBpChip: ['Official exam blueprints', 'Marks per chapter', 'Plan what to study'],
+    'important-cards': ['One card per chapter', 'Board-important topics', 'NEET high-yield facts'],
+    reels: ['One-minute revision reels', 'Board-important topics', 'Chapter by chapter'],
+    tricks: ['One-page short notes', 'Memory tricks', 'Exam traps to avoid'],
+    offline: ['Save chapters on your phone', 'Open them without internet', 'Study anywhere'],
+    'reels-updates': ['Latest BAIO video updates', 'New features explained', 'Watch in the app'],
+    'install-guide': ['Install BAIO on Android', 'iPhone, iPad and laptop', 'Or just scan the QR code'],
+    guide: ['What BAIO is', 'Your section and codes', 'How to redeem a code'],
+    'download-notes-guide': ['Find the Downloads tab', 'Typed and handwritten notes', 'Where your files go'],
+    'ncert-library-kcet': ['KCET previous papers', 'Biology year by year', 'View or download'],
+    'app-walkthrough': ['A tour of every BAIO feature', 'Home, chapters and progress', 'Study Mode and more'],
+    'practical-plasmolysis': ['Plasmolysis in a Rhoeo leaf', 'Step-by-step procedure', 'Real microscope views'],
+    'call-whatsapp-help': ['Automated voice call help', 'WhatsApp auto-bot', 'Then a human if needed'],
+    about: ['About BAIO Learning System', 'Meet Narendra Sir', 'Our mission for PU students'],
+    bhFcChip: ['114 Biology flash cards', 'Definitions, terms and tables', 'Share as images'],
+    pcm: ['Physics, Chemistry, Maths, Electronics', 'Notes, formulas, solved problems', 'MCQs and board answers']
+  };
+  function phone(x, X, Y, w, h, shot){   /* a phone frame with the tool's sample screen inside */
+    var b = Math.round(w * .045), R = w * .16;
+    x.save(); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 50; x.shadowOffsetY = 24; rr(x, X, Y, w, h, R); x.fillStyle = '#0B0820'; x.fill(); x.restore();
+    rr(x, X, Y, w, h, R); x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 3; x.stroke();
+    var sw = w - 2 * b, sh = h - 2 * b, r = shot.width / shot.height, cw = sw, ch = sw / r;
+    if(ch < sh){ ch = sh; cw = sh * r; }
+    x.save(); rr(x, X + b, Y + b, sw, sh, R - b); x.clip(); x.fillStyle = '#fff'; x.fillRect(X + b, Y + b, sw, sh);
+    x.drawImage(shot, X + b + (sw - cw) / 2, Y + b, cw, ch); x.restore();
+  }
+  function ticks(x, list, X, Y, w, fs, maxY){   /* the ✓ feature list; returns the y it ends at, or -1 if it does not fit */
+    var lh = Math.round(fs * 1.3), d = Math.round(fs * 1.25), y = Y;
+    x.font = '600 ' + fs + 'px ' + FONT;
+    var rows = list.map(function(t){ return wrap(x, t, w - d - 20, 2); });
+    var need = rows.reduce(function(s, l){ return s + l.length * lh + fs * .7; }, 0);
+    if(maxY && Y + need > maxY) return -1;
+    rows.forEach(function(lines){
+      x.beginPath(); x.arc(X + d / 2, y + d / 2 - 2, d / 2, 0, Math.PI * 2); x.fillStyle = '#22C55E'; x.fill();
+      x.strokeStyle = '#fff'; x.lineWidth = Math.max(3, fs / 8); x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath();
+      x.moveTo(X + d * .28, y + d * .5 - 2); x.lineTo(X + d * .44, y + d * .66 - 2); x.lineTo(X + d * .74, y + d * .34 - 2); x.stroke();
+      x.fillStyle = '#fff'; x.font = '600 ' + fs + 'px ' + FONT;
+      lines.forEach(function(l, i){ x.fillText(l, X + d + 20, y + fs * .95 + i * lh); });
+      y += lines.length * lh + fs * .7;
+    });
+    return y;
+  }
+  function draw(c, f, logo, qr, shot){
+    var W = 1080, H = f === 'story' ? 1920 : 1080, story = f === 'story';
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
+    var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#1A0F3D'); g.addColorStop(.55, '#2D1A6E'); g.addColorStop(1, '#4A2BA8'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    [[W * .9, H * .08, 420, 'rgba(255,196,64,.20)'], [W * .05, H * .7, 520, 'rgba(45,212,191,.16)'], [W * .7, H * .95, 460, 'rgba(255,90,160,.14)']].forEach(function(b){
+      var r = x.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]); r.addColorStop(0, b[3]); r.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = r; x.fillRect(0, 0, W, H); });
+    var M = 64, y = story ? 110 : 56, L = story ? 96 : 84;
+    /* brand row */
+    if(logo){ x.save(); rr(x, M, y, L, L, L * .25); x.fillStyle = '#fff'; x.fill(); rr(x, M + 4, y + 4, L - 8, L - 8, L * .22); x.clip(); x.drawImage(logo, M + 4, y + 4, L - 8, L - 8); x.restore(); }
+    x.textBaseline = 'alphabetic'; x.fillStyle = '#F5C451'; x.font = '700 ' + (story ? 26 : 24) + 'px ' + FONT;
+    if('letterSpacing' in x) x.letterSpacing = '5px';
+    x.fillText('BAIO LEARNING SYSTEM', M + L + 24, y + L * .44); if('letterSpacing' in x) x.letterSpacing = '0px';
+    x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '500 ' + (story ? 28 : 26) + 'px ' + FONT; x.fillText('by Narendra Sir · Biology Educator', M + L + 24, y + L * .84);
+    /* footer card: QR to the app + where to find this tool */
+    var CH = story ? 280 : 186, cy = H - CH - (story ? 130 : 40);
+    /* the sample screen: right of the text on the post, below the name on the status */
+    var pw = 0, ph = 0, top = y + L + (story ? 70 : 44);
+    if(shot && !story){ ph = cy - 34 - top; pw = Math.round(ph * .52); }
+    var colR = pw ? W - M - pw - 44 : W - M, colW = colR - M;
+    /* icon tile + badge */
+    var T = story ? 150 : 112; y = top;
+    x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 36; x.shadowOffsetY = 14; rr(x, M, y, T, T, T * .24); x.fillStyle = 'rgba(255,255,255,.12)'; x.fill(); x.restore();
+    rr(x, M, y, T, T, T * .24); x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 3; x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = Math.round(T * .56) + 'px ' + EMOJI; x.fillStyle = '#fff'; x.fillText(c.icon, M + T / 2, y + T / 2 + 5);
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    if(c.badge){
+      var bc = c.badge === 'FREE' ? '#22C55E' : (c.badge === 'SPECIAL' ? '#F59E0B' : '#EC4899');
+      x.font = '800 ' + (story ? 30 : 26) + 'px ' + FONT; var bh = story ? 56 : 48, bw = x.measureText(c.badge).width + 44, bx = M + T + 28, by = y + (T - bh) / 2;
+      rr(x, bx, by, bw, bh, bh / 2); x.fillStyle = bc; x.fill(); x.fillStyle = '#fff'; x.fillText(c.badge, bx + 22, by + bh * .7);
+    }
+    /* tool name */
+    var fs = story ? 92 : 62; x.fillStyle = '#FFFFFF'; x.font = '800 ' + fs + 'px ' + FONT;
+    var lines = wrap(x, c.name, colW, 3);
+    if(lines.length > 2){ fs = story ? 76 : 52; x.font = '800 ' + fs + 'px ' + FONT; lines = wrap(x, c.name, colW, 3); }
+    y += T + fs * (story ? 1.25 : 1.15);
+    lines.forEach(function(l, i){ x.fillText(l, M, y + i * fs * 1.12); });
+    y += (lines.length - 1) * fs * 1.12 + (story ? 64 : 44);
+    var feats = c.feats && c.feats.length ? c.feats : [c.line];
+    if(story && shot){
+      /* phone on the left, features beside it */
+      ph = Math.min(840, cy - 50 - y); pw = Math.round(ph * .52);
+      phone(x, M, y, pw, ph, shot);
+      var fx = M + pw + 44, fw = W - M - fx, fy, fsz = 38;
+      while(fsz > 26 && measure(fsz) > ph) fsz -= 2;
+      fy = y + Math.max(0, (ph - measure(fsz)) / 2);
+      ticks(x, feats, fx, fy, fw, fsz);
+    } else {
+      if(pw) phone(x, W - M - pw, top, pw, ph, shot);
+      var limit = cy - 24, done = -1;
+      for(var s = story ? 44 : 32; s >= 22 && done === -1; s -= 2) done = ticks(x, feats, M, y, colW, s, limit);
+      /* no sample: the class and language pills fill the space */
+      if(!pw && done !== -1){
+        var PH = story ? 72 : 56, py = cy - PH - (story ? 60 : 30), px = M;
+        if(py > done + 10){
+          x.font = '600 ' + (story ? 30 : 24) + 'px ' + FONT;
+          ['📘 I PUC & II PUC', '🎯 NEET · KCET', '🗣️ English · ಕನ್ನಡ · हिंदी'].forEach(function(t){
+            var w = x.measureText(t).width + (story ? 44 : 36); if(px + w > W - M) return;
+            rr(x, px, py, w, PH, PH / 2); x.fillStyle = 'rgba(255,255,255,.12)'; x.fill(); x.strokeStyle = 'rgba(255,255,255,.28)'; x.lineWidth = 2; x.stroke();
+            x.fillStyle = '#fff'; x.fillText(t, px + (story ? 22 : 18), py + PH / 2 + (story ? 11 : 8)); px += w + 14; });
+        }
+      }
+    }
+    function measure(s){ x.font = '600 ' + s + 'px ' + FONT; var lh = Math.round(s * 1.3), d = Math.round(s * 1.25);
+      return feats.reduce(function(t, f){ return t + wrap(x, f, fw - d - 20, 2).length * lh + s * .7; }, 0); }
+    rr(x, M, cy, W - 2 * M, CH, 30); x.fillStyle = '#FFFFFF'; x.fill();
+    var q = CH - (story ? 52 : 36), qp = (CH - q) / 2;
+    if(qr) x.drawImage(qr, M + qp, cy + qp, q, q);
+    var tx = M + qp + (qr ? q + 28 : 10), tw = W - M - 26 - tx;
+    x.fillStyle = '#1E1442'; x.font = '800 ' + (story ? 44 : 34) + 'px ' + FONT;
+    x.fillText(c.badge === 'FREE' ? 'Free on BAIO' : 'Now on BAIO', tx, cy + (story ? 80 : 56));
+    x.fillStyle = '#4B4470'; x.font = '500 ' + (story ? 30 : 23) + 'px ' + FONT;
+    wrap(x, 'Scan the QR to open the BAIO app, then find "' + c.name + '" on Home.', tw, 3)
+      .forEach(function(l, i){ x.fillText(l, tx, cy + (story ? 134 : 96) + i * (story ? 42 : 31)); });
+    if(story){ x.fillStyle = 'rgba(255,255,255,.9)'; x.font = '600 32px ' + FONT; x.textAlign = 'center'; x.fillText('Tap the link in the caption to open it', W / 2, H - 60); x.textAlign = 'left'; }
+    return cv;
+  }
+  function makeBanner(){
+    var job = ++bnJob, c = cur; if(!c) return; bnBlob = null;
+    $id('bhHsBnImg').removeAttribute('src');
+    var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('800 80px Poppins'), document.fonts.load('500 30px Poppins'), document.fonts.load('700 26px Poppins')]).catch(function(){}) : Promise.resolve();
+    Promise.all([img('zone/baio-logo.png'), img('qr-code.png?v=2'), fontsReady, c.key ? img('share/samples/' + c.key + '.jpg') : null]).then(function(r){
+      if(job !== bnJob || !cur) return;
+      var cv = draw(c, fmt, r[0], r[1], r[3]);
+      $id('bhHsBnImg').src = cv.toDataURL('image/jpeg', .7);
+      cv.toBlob(function(b){ if(job === bnJob) bnBlob = b; }, 'image/png');
+    });
+  }
+  function fileName(){ return 'BAIO-' + (cur ? cur.name : 'banner').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + (fmt === 'story' ? '-status' : '-post') + '.png'; }
+  function withBlob(fn){ if(bnBlob) return fn(bnBlob); var n = 0, t = setInterval(function(){ if(bnBlob || ++n > 40){ clearInterval(t); if(bnBlob) fn(bnBlob); } }, 100); }
+  function saveBlob(b){ var u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = fileName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); }
+  $id('bhHsBnSave').onclick = function(){ withBlob(saveBlob); };
+  $id('bhHsBnShare').onclick = function(){
+    var c = cur; if(!c) return;
+    withBlob(function(b){
+      var file = null; try{ file = new File([b], fileName(), { type: 'image/png' }); }catch(e){}
+      if(file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: c.name, text: msg(c) + '\n' + c.url }).catch(function(){});
+      else saveBlob(b);   /* this phone cannot share images from a web page: save it instead */
+    });
+  };
+  box.querySelectorAll('.hs-fmt button').forEach(function(b){ b.onclick = function(){
+    fmt = b.getAttribute('data-f'); box.querySelectorAll('.hs-fmt button').forEach(function(o){ o.classList.toggle('on', o === b); }); makeBanner(); }; });
+
+  $id('bhHsClose').onclick = close;
   box.addEventListener('click', function(e){ if(e.target === box) close(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !box.hidden) close(); });
-  document.getElementById('bhHsShare').onclick = function(){ if(cur && navigator.share) navigator.share({ title: cur.name, text: msg(cur), url: cur.url }).catch(function(){}); };
-  document.getElementById('bhHsCopy').onclick = function(){
+  $id('bhHsShare').onclick = function(){ if(cur && navigator.share) navigator.share({ title: cur.name, text: msg(cur), url: cur.url }).catch(function(){}); };
+  $id('bhHsCopy').onclick = function(){
     if(!cur) return; var b = this;
     copy(cur.url).then(function(ok){ b.textContent = ok ? '✅ Copied' : '⚠️ Copy failed'; setTimeout(function(){ b.textContent = '🔗 Copy link'; }, 1600); });
   };
 
+  /* ---------- press and hold ---------- */
   function cancel(){ clearTimeout(timer); timer = null; if(held){ held.classList.remove('bh-held'); held = null; } }
   document.addEventListener('pointerdown', function(e){
     var el = e.target.closest && e.target.closest(SEL); if(!el || (e.button && e.button !== 0)) return;
