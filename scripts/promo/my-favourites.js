@@ -80,6 +80,6 @@ window.PROMO = {
         ch: [{ img: 'icons/youtube.svg', n: 'YouTube', h: '@biogurunarendrasir', d: 4.0 },
              { img: 'icons/instagram.svg', n: 'Instagram', h: '@new_gen_bioguru', d: 4.95 },
              { img: 'icons/telegram.svg', n: 'Telegram', h: 't.me/BAIO_Learning_System', d: 5.75 },
-             { img: 'icons/whatsapp.svg', n: 'WhatsApp Channel', h: 'BAIO Learning System', d: 6.3 }] } }
+             { img: 'icons/whatsapp.svg', n: 'WhatsApp Channel', h: 'BioGuru Narendra Sir', d: 6.3 }] } }
   ]
 };
