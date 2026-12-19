@@ -1418,6 +1418,8 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     <script src="home-season.js?v=4"></script>
 
 
+    <div class="bh-sec" id="bhFavSec"><h2>⭐ My Favourites</h2><a href="#bhFavSec" id="bhFavEdit" aria-haspopup="dialog">Edit</a></div>
+    <div class="bh-chips bh-favs" id="bhFavs"></div>
     <div class="bh-sec"><h2>Study</h2><a href="#bhTools" data-allfeat aria-haspopup="dialog">See all</a></div>
     <div class="bh-grid">
       <button type="button" class="bh-tile bh-y" id="bhMyClass" aria-haspopup="dialog"><div class="ic">🎓</div><b>My Classes</b><span>I PUC · II PUC</span></button>
@@ -4916,7 +4918,7 @@ window.indexHardRefresh = indexHardRefresh;
     }
     document.querySelectorAll('.bh-grid .bh-tile').forEach(function(t){ add('Study',t,txt(t.querySelector('.ic')),txt(t.querySelector('b')),txt(t.querySelector('span'))); });
     document.querySelectorAll('.bh-dlpill').forEach(function(t){ add('Study',t,t.querySelector('.ic img')?'📲':txt(t.querySelector('.ic')),txt(t.querySelector('.tx b')),txt(t.querySelector('.tx small'))); });
-    document.querySelectorAll('.bh-chips:not(.bh-ftc) .bh-chip').forEach(function(t){ var em=t.querySelector('em'); add('More tools',t,txt(t.querySelector('i')),txt(t.querySelector('span')),'',!!(em&&/new/i.test(em.textContent))); });
+    document.querySelectorAll('.bh-chips:not(.bh-ftc):not(.bh-favs) .bh-chip').forEach(function(t){ var em=t.querySelector('em'); add('More tools',t,txt(t.querySelector('i')),txt(t.querySelector('span')),'',!!(em&&/new/i.test(em.textContent))); });
     document.querySelectorAll('.bh-ft-c').forEach(function(t){ add('Free Tools',t,t.getAttribute('data-ic')||'🆓',txt(t.querySelector('span')),''); });
     return out;
   }
@@ -5067,6 +5069,8 @@ window.indexHardRefresh = indexHardRefresh;
 #bhHoldShare .hs-b button,#bhHoldShare .hs-b a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:14px;border:0;font:700 14px inherit;font-family:inherit;text-decoration:none;cursor:pointer;color:#fff;background:var(--bh-p1,#7C4DFF)}
 #bhHoldShare .hs-b .wa{background:#1FA855}
 #bhHoldShare .hs-b .tg{background:#2AA3DF}
+#bhHoldShare .hs-b .fv{background:#F59E0B;color:#fff}
+#bhHoldShare .hs-b .fv.on{background:transparent;color:var(--bh-ink,#F1EEFF);border:1.5px solid #F59E0B}
 #bhHoldShare .hs-b .cl{background:transparent;color:var(--bh-ink,#F1EEFF);border:1px solid var(--bh-line,rgba(124,77,255,.22))}
 #bhHoldShare .hs-bn{display:flex;gap:12px;align-items:center;margin:14px 0 10px;padding:12px;border-radius:16px;background:rgba(124,77,255,.08);border:1px solid var(--bh-line,rgba(124,77,255,.22))}
 #bhHoldShare .hs-bn img{width:96px;height:96px;object-fit:contain;border-radius:10px;background:#1A0F3D;flex:none}
@@ -5090,6 +5094,7 @@ window.indexHardRefresh = indexHardRefresh;
       <a class="wa" id="bhHsWa" target="_blank" rel="noopener">💬 WhatsApp</a>
       <a class="tg" id="bhHsTg" target="_blank" rel="noopener">✈️ Telegram</a>
     </div>
+    <div class="hs-b" style="grid-template-columns:1fr;margin-top:8px"><button type="button" class="fv" id="bhHsFav">☆ Add to My Favourites</button></div>
     <div class="hs-bn">
       <img id="bhHsBnImg" alt="Social media banner preview">
       <div style="flex:1;min-width:0"><b>🖼️ Social media banner</b><small>For Instagram, WhatsApp Status and Facebook</small>
@@ -5135,7 +5140,14 @@ window.indexHardRefresh = indexHardRefresh;
   }
   function keyOf(el){ return el.id || (el.getAttribute('href') || '').replace(/\.html/, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function msg(c){ return c.name + ' · BAIO Learning System by Narendra Sir'; }
+  function favBtn(){
+    var b = $id('bhHsFav'), F = window.baioFav, on = !!(F && cur && F.has(cur.key));
+    b.hidden = !F; b.classList.toggle('on', on); b.textContent = on ? '⭐ In My Favourites · tap to remove' : '☆ Add to My Favourites';
+  }
+  $id('bhHsFav').onclick = function(){ if(cur && window.baioFav){ window.baioFav.toggle(cur.key); favBtn(); } };
   function open(el){
+    /* a chip in the Favourites row stands for the original tool */
+    if(el.hasAttribute('data-fav') && window.baioFav){ var o = window.baioFav.orig(el.getAttribute('data-fav')); if(o) el = o; }
     var k = keyOf(el);
     cur = { url: linkFor(el), name: nameOf(el), icon: iconOf(el), badge: badgeOf(el), line: lineOf(el), key: k, feats: FEAT[k] || null };
     $id('bhHsTitle').textContent = cur.name;
@@ -5146,6 +5158,7 @@ window.indexHardRefresh = indexHardRefresh;
     $id('bhHsTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(cur.url) + '&text=' + encodeURIComponent(msg(cur));
     $id('bhHsShare').hidden = !navigator.share;
     box.hidden = false;
+    favBtn();
     makeBanner();
   }
   function close(){ box.hidden = true; cur = null; bnBlob = null; }
@@ -5401,7 +5414,7 @@ window.indexHardRefresh = indexHardRefresh;
   /* ---------- press and hold ---------- */
   function cancel(){ clearTimeout(timer); timer = null; if(held){ held.classList.remove('bh-held'); held = null; } }
   document.addEventListener('pointerdown', function(e){
-    var el = e.target.closest && e.target.closest(SEL); if(!el || (e.button && e.button !== 0)) return;
+    var el = e.target.closest && e.target.closest(SEL); if(!el || el.classList.contains('bh-fav-add') || (e.button && e.button !== 0)) return;
     cancel(); start = { x: e.clientX, y: e.clientY }; held = el; el.classList.add('bh-held');
     timer = setTimeout(function(){
       timer = null; el.classList.remove('bh-held'); held = null; suppressUntil = Date.now() + 800;
@@ -5427,6 +5440,119 @@ window.indexHardRefresh = indexHardRefresh;
     var go = function(){ var el = document.getElementById(decodeURIComponent(m[1])); if(el && el.matches(SEL)){ el.scrollIntoView({ block: 'center' }); el.click(); } };
     if(document.readyState === 'complete') setTimeout(go, 400); else window.addEventListener('load', function(){ setTimeout(go, 400); });
   }
+})();
+</script>
+<style>
+/* My Favourites: the tools a student uses most, in one row at the top of Home */
+.bh-favs .bh-chip.bh-fav{border-color:rgba(245,158,11,.45)}
+.bh-favs .bh-fav-add{background:transparent;border:1.5px dashed rgba(124,77,255,.45);color:var(--bh-ink);cursor:pointer;font:inherit}
+.bh-favs .bh-fav-add i{background:rgba(124,77,255,.12)}
+.bh-fav-empty{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:var(--bh-card);border:1.5px dashed rgba(245,158,11,.55);border-radius:18px;padding:12px 14px;color:var(--bh-ink);text-align:left;font:inherit;cursor:pointer}
+.bh-fav-empty .s{font-size:26px;flex:none}
+.bh-fav-empty b{display:block;font-size:14px;font-weight:700}
+.bh-fav-empty small{display:block;font-size:12px;color:var(--bh-muted);line-height:1.4;margin-top:2px}
+.bh-fav-empty .go{flex:none;font-size:12px;font-weight:800;padding:7px 12px;border-radius:99px;background:#F59E0B;color:#fff}
+#bhFavSheet .bh-chs{display:flex}
+#bhFavSheet .bh-ch{cursor:default}
+#bhFavSheet .fv-tg,#bhFavSheet .fv-up{flex:none;border:0;background:transparent;color:var(--bh-ink);cursor:pointer;font-size:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+#bhFavSheet .fv-up{font-size:15px;background:rgba(124,77,255,.10)}
+#bhFavSheet .fv-up[disabled]{opacity:.3;cursor:default}
+#bhFavSheet .fv-hint{font-size:12.5px;color:var(--bh-muted);margin:0 2px 10px;line-height:1.45}
+</style>
+<div class="bh-sheet list" id="bhFavSheet" role="dialog" aria-modal="true" aria-label="My Favourites" aria-hidden="true">
+  <div class="bh-sbox">
+    <div class="bh-grab"></div>
+    <div class="bh-shead"><b>⭐ My Favourites</b><button type="button" id="bhFavClose" aria-label="Close">✕</button></div>
+    <p class="fv-hint">Tap ☆ to keep a tool in your Favourites row at the top of Home. Tap ⭐ again to remove it. You can also press and hold any tool on Home.</p>
+    <label class="bh-asrch"><span aria-hidden="true">🔍</span><input type="search" id="bhFavQ" placeholder="Search tools" aria-label="Search tools" autocomplete="off"></label>
+    <div class="bh-chs" id="bhFavList"></div>
+  </div>
+</div>
+<script>
+/* My Favourites: students star the Home tools (More tools, Free Tools, the Free Notes pill) they use most,
+   and those tools show in one row at the top of Home. Saved on this phone (localStorage 'baio_favs', a list of keys).
+   A key is the tool's id, else its link without .html (the same key the share sheet uses).
+   A favourite that is a link opens that page; one that opens a sheet on Home taps the original tool. */
+(function(){
+  var KEY = 'baio_favs', row = document.getElementById('bhFavs'), sh = document.getElementById('bhFavSheet');
+  if(!row || !sh) return;
+  var list = document.getElementById('bhFavList'), q = document.getElementById('bhFavQ');
+  function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+  function txt(el){ return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function keyOf(el){ return el.id || (el.getAttribute('href') || '').replace(/\.html/, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function load(){ try{ var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a.filter(function(k){ return typeof k === 'string'; }) : []; }catch(e){ return []; } }
+  function save(a){ try{ localStorage.setItem(KEY, JSON.stringify(a)); }catch(e){} }
+  /* every tool on Home that can be a favourite */
+  function tools(){
+    var out = [], seen = {};
+    document.querySelectorAll('.bh-dlpill, .bh-chips:not(.bh-favs) .bh-chip').forEach(function(el){
+      var k = keyOf(el); if(!k || seen[k]) return; seen[k] = 1;
+      var pill = el.classList.contains('bh-dlpill'), i = el.querySelector(pill ? '.ic' : 'i');
+      out.push({ k: k, el: el, g: pill ? 'Study' : (el.closest('.bh-ftc') ? 'Free Tools' : 'More tools'),
+        ic: el.getAttribute('data-ic') || txt(i) || '⭐', bg: i && !pill ? (i.getAttribute('style') || '') : 'background:#FFF1C9',
+        name: txt(el.querySelector('.tx b') || el.querySelector('span:not(.ic):not(.ar):not(.fr)')) });
+    });
+    return out;
+  }
+  function byKey(k){ var t = tools(); for(var i = 0; i < t.length; i++) if(t[i].k === k) return t[i]; return null; }
+  function has(k){ return load().indexOf(k) > -1; }
+  function toggle(k){ var a = load(), i = a.indexOf(k); if(i > -1) a.splice(i, 1); else a.push(k); save(a); paint(); return i < 0; }
+
+  /* the Favourites row on Home */
+  function paint(){
+    var favs = load().map(byKey).filter(Boolean);
+    row.innerHTML = '';
+    if(!favs.length){
+      var e = document.createElement('button'); e.type = 'button'; e.className = 'bh-fav-empty';
+      e.innerHTML = '<span class="s">⭐</span><span style="flex:1;min-width:0"><b>Keep your top tools here</b><small>Choose the tools you use most. They stay at the top of Home.</small></span><span class="go">＋ Add</span>';
+      e.onclick = open; row.appendChild(e); return;
+    }
+    favs.forEach(function(t){
+      var href = t.el.getAttribute('href'), c = document.createElement(href ? 'a' : 'button');
+      if(href){ c.href = href; if(t.el.target) c.target = t.el.target; } else c.type = 'button';
+      c.className = 'bh-chip bh-fav'; c.setAttribute('data-fav', t.k);
+      c.innerHTML = '<i style="' + esc(t.bg) + '">' + esc(t.ic) + '</i><span>' + esc(t.name) + '</span>';
+      if(!href) c.addEventListener('click', function(){ t.el.click(); });
+      row.appendChild(c);
+    });
+    var add = document.createElement('button'); add.type = 'button'; add.className = 'bh-chip bh-fav-add';
+    add.innerHTML = '<i>✏️</i><span>Edit</span>'; add.onclick = open; row.appendChild(add);
+  }
+
+  /* the picker sheet: your favourites first (move up, remove), then every tool with a star */
+  function render(){
+    var f = (q.value || '').trim().toLowerCase(), favs = load(), all = tools(), g = '', n = 0;
+    list.innerHTML = '';
+    function rowFor(t, grp){
+      if(grp !== g){ g = grp; var h = document.createElement('div'); h.className = 'bh-grp'; h.textContent = grp; list.appendChild(h); }
+      var on = favs.indexOf(t.k) > -1, idx = favs.indexOf(t.k), d = document.createElement('div'); d.className = 'bh-ch';
+      d.innerHTML = '<span class="e">' + esc(t.ic) + '</span><span class="t"><b>' + esc(t.name) + '</b></span>' +
+        (grp === 'Your favourites' ? '<button type="button" class="fv-up" aria-label="Move ' + esc(t.name) + ' up"' + (idx === 0 ? ' disabled' : '') + '>▲</button>' : '') +
+        '<button type="button" class="fv-tg" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove ' : 'Add ') + esc(t.name) + (on ? ' from' : ' to') + ' favourites">' + (on ? '⭐' : '☆') + '</button>';
+      d.querySelector('.fv-tg').onclick = function(){ toggle(t.k); render(); };
+      var up = d.querySelector('.fv-up');
+      if(up) up.onclick = function(){ var a = load(), i = a.indexOf(t.k); if(i > 0){ a.splice(i, 1); a.splice(i - 1, 0, t.k); save(a); paint(); render(); } };
+      list.appendChild(d); n++;
+    }
+    if(!f) favs.forEach(function(k){ var t = all.filter(function(x){ return x.k === k; })[0]; if(t) rowFor(t, 'Your favourites'); });
+    all.forEach(function(t){
+      if(f ? (t.name + ' ' + t.g).toLowerCase().indexOf(f) < 0 : favs.indexOf(t.k) > -1) return;
+      rowFor(t, f ? 'Matching tools' : t.g);
+    });
+    if(!n){ var e = document.createElement('div'); e.className = 'bh-aempty'; e.textContent = 'No tool matches "' + q.value + '"'; list.appendChild(e); }
+  }
+  function open(e){ if(e && e.preventDefault) e.preventDefault(); q.value = ''; render(); sh.classList.add('open'); sh.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; list.scrollTop = 0; }
+  function close(){ sh.classList.remove('open'); sh.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+  q.addEventListener('input', render);
+  document.getElementById('bhFavEdit').addEventListener('click', open);
+  document.getElementById('bhFavClose').addEventListener('click', close);
+  sh.addEventListener('click', function(e){ if(e.target === sh) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && sh.classList.contains('open')) close(); });
+  /* another tab or the share sheet changed the list */
+  window.addEventListener('storage', function(e){ if(e.key === KEY) paint(); });
+  window.baioFav = { keyOf: keyOf, has: has, toggle: toggle, open: open,
+    orig: function(k){ var t = byKey(k); return t ? t.el : null; } };
+  paint();
 })();
 </script>
 <script src="pay/upi.js?v=6"></script>
