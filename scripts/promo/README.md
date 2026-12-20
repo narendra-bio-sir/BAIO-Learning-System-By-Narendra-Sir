@@ -10,6 +10,7 @@ Short vertical (1080×1920) ads that film the real BAIO pages, in the style of a
 | `my-favourites.js` | The My Favourites promo (app demo, 13 beats). It shows the ⭐ star, the side menu, starring tools in the edit sheet, the count badge, one-tap open, press-and-hold → Add to My Favourites, the end card and the Follow card. The last clip reuses the PYQ promo's Follow line. |
 | `data-stage.html` | The data-reel engine: an animated infographic with no page inside. Each beat has a `scene` (`text`, `dots`, `bars`, `chs`, `cards`) drawn fresh from `frame(t)`, so frames can be drawn in any order. Used when the script sets `stage: 'data'`. |
 | `class11-vs-class12.js` | The "Class 11 or Class 12?" data reel (14 beats): NEET 2022–26 split (231 vs 223), year-wise bars, KCET split (83 vs 193) with Class 11 rising in 2025–26, top chapters per class, takeaways, the end card and the Follow card. Numbers come from `pyq/pyq-analysis*.js`. |
+| `board-pyq-analysis.js` | The II PUC Board PYQs Analysis promo (17 beats): KSEAB March 2024–26 papers, 135 questions, free PDFs, ₹50 solutions, the 2026 paper matching the blueprint (13/13), Ch 4 + Ch 5 at 13 marks each, genetics 26 of 105, the 10 topics in all 3 papers, diagrams 5 → 6 → 8, plant breeding out, a question with its NCERT figure, the end card and the Follow card. Uses `prep` to press the "All 3 years" filter and open an answer. The last clip reuses the PYQ promo's Follow line. |
 | `render.js` | Renders the frames to MP4, mixes the soundtrack (`../explainer/mix.py`) and saves a cover JPG. |
 | `icons/` | YouTube, Instagram, Telegram and WhatsApp logos for the Follow card. Built from the [simple-icons](https://simpleicons.org) paths (CC0) in brand colours. |
 | `voice/<id>/bNN.mp3` | One ElevenLabs clip per beat. These are gitignored; a backup is in BAIO-Media at `promo-voice/<id>/`. |
@@ -29,6 +30,14 @@ With every clip present, each beat lasts its clip length plus 0.45 s. Without th
 - Model: `eleven_v4`, one take per line.
 - Prompt: `[tone] say`.
 - Numbers and years are written out in words so they are read naturally, e.g. "twenty twenty-six", "नौ सौ इकतालीस".
+
+## Header tag
+
+`tag` sets the grey tab in the header (default "NEET + KCET"), e.g. `tag: 'KSEAB · 2024–26'`.
+
+## Page prep
+
+`prep: {key: ['open:<selector>', 'click:<selector>']}` runs on a page once it loads, before filming: `open` opens matching `<details>` (and loads their images at once), `click` presses matching buttons, e.g. a filter.
 
 ## Beat fields
 
