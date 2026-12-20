@@ -97,6 +97,13 @@ const view = document.getElementById('view');
 try { localStorage.setItem('baio_theme', P.theme || 'light'); } catch (e) {}
 Object.entries(P.pages).forEach(([k, url]) => {
   const f = document.createElement('iframe'); f.src = '../../' + url; f.style.height = '2000px'; view.appendChild(f); FR[k] = { f, h: 2000 };
+  /* prep: 'open:<sel>' opens matching <details> (and loads their images now), 'click:<sel>' clicks matching elements */
+  f.addEventListener('load', () => setTimeout(() => (P.prep && P.prep[k] || []).forEach(a => {
+    const i = a.indexOf(':'), how = a.slice(0, i), d = f.contentDocument;
+    d.querySelectorAll(a.slice(i + 1)).forEach(x => {
+      if (how === 'open') { x.open = true; x.querySelectorAll('img').forEach(m => m.loading = 'eager'); } else x.click();
+    });
+  }), 300));
 });
 function settle(){
   Object.values(FR).forEach(o => {
@@ -254,6 +261,7 @@ function frame(t){
   place(c.main, c.a, c.s);
   const b = BEATS.find(b => t >= b.t && t < b.t + b.d) || BEATS[BEATS.length - 1];
   document.getElementById('tab').textContent = (b.shot && P.tabs && P.tabs[b.shot.p]) || P.tabs.home;
+  if (P.tag) document.getElementById('tab2').textContent = P.tag;
   document.getElementById('zm').textContent = Math.round(c.main.z * 100) + '%';
   fxFrame(t); capFrame(t); endFrame(t);
 }
