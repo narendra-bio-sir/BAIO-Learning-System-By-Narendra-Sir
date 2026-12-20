@@ -488,6 +488,13 @@ footer{text-align:center; color:var(--ink-dim); font-size:11px; margin-top:40px;
 /* --fv-1/--fv-2: the My Favourites accent (star button, Edit, arrows). Here in <head>, before baio-theme.js runs, so BAIO Theme
    recolours them on its first pass and the star never flashes the default purple while Home loads or refreshes */
 :root{--fv-1:#7C4DFF;--fv-2:#B39BFF}[data-theme="light"]{--fv-1:#5B2EE0;--fv-2:#A47BFF}
+/* My Favourites ⭐ button: its markup sits right after the bottom nav, so it is drawn with the first frame and never pops in late */
+#bhFavTab{position:fixed;right:16px;bottom:94px;z-index:500;width:44px;height:44px;border:0;border-radius:50%;padding:0;
+  background:linear-gradient(145deg,var(--fv-2),var(--fv-1) 70%);color:#fff;font-size:21px;line-height:1;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.32),0 0 0 2px var(--bh-bg);
+  display:grid;place-items:center;transition:transform .15s}
+#bhFavTab:active{transform:scale(.92)}
+#bhFavTab b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#FF3D71;color:#fff;font:800 10.5px/18px Poppins,Inter,sans-serif;box-shadow:0 0 0 2px var(--bh-bg,#fff)}
+#bhFavTab b:empty{display:none}
 body{background:var(--bh-bg);}
 .hexbg{display:none;}
 .wrap > header{display:none;}
@@ -1378,6 +1385,9 @@ html.baio-launch body{overflow:hidden}
   <a href="pcm.html"><em>⚛️</em>PCME</a>
   <a href="#bhTools"><em>☰</em>More</a>
 </nav>
+<button type="button" id="bhFavTab" aria-label="Open My Favourites" aria-haspopup="dialog" aria-controls="bhFavDrawer">⭐<b id="bhFavN"></b></button>
+<script>/* the count straight away (the Favourites script further down corrects it once the tools are known) */
+try{ (function(){ var a = JSON.parse(localStorage.getItem('baio_favs') || '[]'); if(Array.isArray(a) && a.length) document.getElementById('bhFavN').textContent = a.length; })(); }catch(e){}</script>
 <button id="faqChatBtn" class="faq-chat-btn" aria-label="Open help chat">
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1a1406" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
@@ -5450,12 +5460,7 @@ window.indexHardRefresh = indexHardRefresh;
 <style>
 /* My Favourites: a hidden side menu with the tools a student uses most; the ⭐ tab on the right edge opens it */
 /* --fv-1/--fv-2 (the Favourites accent) are defined in <head> with the other Home colours */
-#bhFavTab{position:fixed;right:16px;bottom:94px;z-index:500;width:44px;height:44px;border:0;border-radius:50%;padding:0;
-  background:linear-gradient(145deg,var(--fv-2),var(--fv-1) 70%);color:#fff;font-size:21px;line-height:1;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.32),0 0 0 2px var(--bh-bg);
-  display:grid;place-items:center;transition:transform .15s}
-#bhFavTab:active{transform:scale(.92)}
-#bhFavTab b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#FF3D71;color:#fff;font:800 10.5px/18px Poppins,Inter,sans-serif;box-shadow:0 0 0 2px var(--bh-bg,#fff)}
-#bhFavTab b:empty{display:none}
+/* the ⭐ button's styles are in <head> (drawn with the first frame) */
 #bhFavDrawer{position:fixed;inset:0;z-index:2147481000;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s}
 #bhFavDrawer.open{opacity:1;pointer-events:auto}
 #bhFavDrawer .fvp{position:absolute;top:0;right:0;bottom:0;width:min(310px,84vw);background:var(--bh-bg);color:var(--bh-ink);
@@ -5479,7 +5484,6 @@ window.indexHardRefresh = indexHardRefresh;
 #bhFavSheet .fv-up[disabled]{opacity:.3;cursor:default}
 #bhFavSheet .fv-hint{font-size:12.5px;color:var(--bh-muted);margin:0 2px 10px;line-height:1.45}
 </style>
-<button type="button" id="bhFavTab" aria-label="Open My Favourites" aria-haspopup="dialog" aria-controls="bhFavDrawer">⭐<b id="bhFavN"></b></button>
 <div id="bhFavDrawer" role="dialog" aria-modal="true" aria-label="My Favourites" aria-hidden="true">
   <div class="fvp">
     <div class="fvh"><b>⭐ My Favourites</b><button type="button" id="bhFavDClose" aria-label="Close">✕</button></div>
