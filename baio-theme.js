@@ -15,7 +15,7 @@
     festive: { bg: 346, a: 38,  b: 352, sat: .34, p: 'lights', c: ['#ffe58a', '#ff9f43'] }
   };
   var BG = ['--navy', '--navy2', '--bg', '--bg-0', '--bg-1', '--bg-2', '--panel', '--panel2', '--panel-2', '--card', '--card2', '--bh-bg', '--bh-card'];
-  var GOLD = ['--gold', '--gold2', '--gold-2', '--p1', '--p3', '--hs-p1', '--hs-p3'], TEAL = ['--teal', '--teal2', '--teal-2', '--teal-soft', '--sel'], LINE = ['--line', '--border'];
+  var GOLD = ['--gold', '--gold2', '--gold-2', '--p1', '--p3', '--hs-p1', '--hs-p3', '--fv-1', '--fv-2'], TEAL = ['--teal', '--teal2', '--teal-2', '--teal-soft', '--sel'], LINE = ['--line', '--border'];
   var ALL = BG.concat(GOLD, TEAL, LINE), root = document.documentElement;
 
   function choice() {
