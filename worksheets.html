@@ -85,14 +85,18 @@ body{font-family:Inter,'Noto Sans Kannada','Noto Sans Devanagari',system-ui,sans
   .ws .box{height:250px}.ws .box.big{height:340px}
   .wsr{flex-wrap:wrap}.wsr .a{width:100%}.wsr .a>*{flex:1;text-align:center}
 }
-@page{size:A4;margin:12mm 12mm 14mm}
+/* Margins live inside the paper (side padding + thead/tfoot spacers that repeat on every page), because the Android
+   print path (app WebView / Save as PDF) ignores @page margins and printed the paper edge to edge, cut at the sides. */
+@page{size:A4;margin:0}
+.pgt{width:100%;border-collapse:collapse;border-spacing:0}.pgt td{padding:0}.pgm{display:none}
 @media print{
   html,body{background:#fff!important}
   body *{visibility:hidden}
   #viewer,#viewer *{visibility:visible}
   #viewer{position:absolute;left:0;top:0;width:100%}
   .vbar,.top,footer{display:none!important}
-  .paper{box-shadow:none;padding:0;margin:0;max-width:none;border-radius:0}
+  .paper{box-shadow:none;padding:0 12mm;margin:0;max-width:none;border-radius:0}
+  .pgm{display:block;height:12mm}.pgm.b{height:14mm}
   .ws{font-size:12.5px}.ws .op{grid-template-columns:1fr 1fr}.ws .fields{grid-template-columns:2fr 1fr 1fr}
   .ws .lines i{height:8mm}.ws .box{height:80mm}.ws .box.big{height:112mm}
   .ws .ft{display:none}
@@ -100,6 +104,7 @@ body{font-family:Inter,'Noto Sans Kannada','Noto Sans Devanagari',system-ui,sans
 }
 body.print-only .top,body.print-only main>*:not(#viewer),body.print-only footer,body.print-only .vbar{display:none!important}
 body.print-only .paper{box-shadow:none;padding:0;margin:0;max-width:none}
+body.print-only .pgm{display:none!important}
 body.print-only main.wrap{padding:0;max-width:none}
 </style>
 <script src="baio-theme.js?v=8"></script>
@@ -124,7 +129,7 @@ body.print-only main.wrap{padding:0;max-width:none}
   <section id="viewer" hidden>
     <div class="vbar"><button class="btn ghost" id="vBack" type="button"></button><span class="sp"></span>
       <button class="btn teal" id="vPrint" type="button"></button><a class="btn gold" id="vPdf" href="#" download></a></div>
-    <div class="paper"><div class="ws" id="ws"></div></div>
+    <div class="paper"><table class="pgt" role="presentation"><thead><tr><td><div class="pgm"></div></td></tr></thead><tfoot><tr><td><div class="pgm b"></div></td></tr></tfoot><tbody><tr><td><div class="ws" id="ws"></div></td></tr></tbody></table></div>
   </section>
   <footer>BAIO Learning System · Narendra Sir · Free Worksheets</footer>
 </main>
@@ -277,7 +282,8 @@ body.print-only main.wrap{padding:0;max-width:none}
   $('vPrint').onclick = function(){ window.print(); };
   window.addEventListener('popstate', function(){ var hh = location.hash.slice(1); if(/\//.test(hh)) openSheet(hh, false); else closeSheet(); });
 
-  if(PRINT){ document.body.classList.add('print-only'); openSheet(PRINT, false); return; }
+  if(PRINT){ document.body.classList.add('print-only'); var pm = document.createElement('style'); pm.textContent = '@page{size:A4;margin:12mm 12mm 14mm}'; document.head.appendChild(pm);   /* scripts/worksheets/pdf.js: page margins + footer as before */
+    openSheet(PRINT, false); return; }
   render();
   if(hm && hm[3]) openSheet(hm[1] + '-' + hm[2] + '/' + hm[3], false);
   else if(hm) setTimeout(function(){ var el = $('c' + hm[1] + '-' + hm[2]); if(el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }, 150);
