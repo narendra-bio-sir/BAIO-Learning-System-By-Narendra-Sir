@@ -164,14 +164,18 @@ ul.tips{margin:0;padding-left:20px}ul.tips li{margin:6px 0;font-size:14px;line-h
   .ws{font-size:13.5px}.ws .op{grid-template-columns:1fr}.ws .fields{grid-template-columns:1fr 1fr}
   .ws .q .c{display:none}
 }
-@page{size:A4;margin:12mm 12mm 14mm}
+/* Margins live inside the paper (side padding + thead/tfoot spacers that repeat on every page), because the Android
+   print path (app WebView / Save as PDF) ignores @page margins and printed the paper edge to edge, cut at the sides. */
+@page{size:A4;margin:0}
+.pgt{width:100%;border-collapse:collapse;border-spacing:0}.pgt td{padding:0}.pgm{display:none}
 @media print{
   html,body{background:#fff!important}
   body *{visibility:hidden}
   #viewer,#viewer *{visibility:visible}
   #viewer{position:absolute;left:0;top:0;width:100%}
   .vbar,.top,footer{display:none!important}
-  .paper{box-shadow:none;padding:0;margin:0;max-width:none;border-radius:0}
+  .paper{box-shadow:none;padding:0 12mm;margin:0;max-width:none;border-radius:0}
+  .pgm{display:block;height:12mm}.pgm.b{height:14mm}
   .ws{font-size:12.5px}.ws .op{grid-template-columns:1fr 1fr}.ws .fields{grid-template-columns:2fr 1fr 1fr}
   .ws .ft{display:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -208,7 +212,7 @@ ul.tips{margin:0;padding-left:20px}ul.tips li{margin:6px 0;font-size:14px;line-h
   <section id="viewer" hidden>
     <div class="vbar"><button class="btn ghost" id="vBack" type="button"></button><span class="sp"></span>
       <button class="btn teal" id="vPrint" type="button"></button></div>
-    <div class="paper"><div class="ws" id="ws"></div></div>
+    <div class="paper"><table class="pgt" role="presentation"><thead><tr><td><div class="pgm"></div></td></tr></thead><tfoot><tr><td><div class="pgm b"></div></td></tr></tfoot><tbody><tr><td><div class="ws" id="ws"></div></td></tr></tbody></table></div>
   </section>
   <footer>BAIO Learning System · Narendra Sir · II PUC Board Exam Planner</footer>
 </main>
