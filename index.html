@@ -5545,8 +5545,26 @@ window.indexHardRefresh = indexHardRefresh;
       row.appendChild(c);
     });
   }
-  function show(){ paint(); dr.classList.add('open'); dr.setAttribute('aria-hidden', 'false'); tab.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; }
-  function shut(){ dr.classList.remove('open'); dr.setAttribute('aria-hidden', 'true'); tab.setAttribute('aria-expanded', 'false'); if(!sh.classList.contains('open')) document.body.style.overflow = ''; }
+  function show(){ paint(); dr.classList.add('open'); dr.setAttribute('aria-hidden', 'false'); tab.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; sync(); }
+  function shut(){ dr.classList.remove('open'); dr.setAttribute('aria-hidden', 'true'); tab.setAttribute('aria-expanded', 'false'); if(!sh.classList.contains('open')) document.body.style.overflow = ''; sync(); }
+  /* the phone's Back button closes the side menu (and the edit sheet) instead of leaving the app:
+     while either is open there is one extra history entry; closing them with ✕ or a tap removes it */
+  var hist = false, syncT = 0;
+  function anyOpen(){ return dr.classList.contains('open') || sh.classList.contains('open'); }
+  function sync(){
+    clearTimeout(syncT);
+    if(anyOpen()){ if(!hist){ try{ history.pushState({ bhFav: 1 }, ''); hist = true; }catch(x){} } return; }
+    /* closed: wait a moment, the edit button closes the menu and opens the sheet straight after */
+    syncT = setTimeout(function(){ if(!anyOpen() && hist){ hist = false; try{ if(history.state && history.state.bhFav) history.back(); }catch(x){} } }, 320);
+  }
+  window.addEventListener('popstate', function(e){
+    if(!hist || (e.state && e.state.bhFav)) return;
+    hist = false; clearTimeout(syncT);
+    if(sh.classList.contains('open')){ back = false; close(); }
+    if(dr.classList.contains('open')) shut();
+  });
+  /* came back to Home from a favourite (page reloaded on the menu's history entry): show the menu again so Back closes it */
+  if(history.state && history.state.bhFav){ hist = true; window.addEventListener('load', function(){ if(!anyOpen()) show(); }); }
   tab.addEventListener('click', show);
   document.getElementById('bhFavDClose').addEventListener('click', shut);
   dr.addEventListener('click', function(e){ if(e.target === dr) shut(); });
@@ -5581,9 +5599,9 @@ window.indexHardRefresh = indexHardRefresh;
     });
     if(!n){ var e = document.createElement('div'); e.className = 'bh-aempty'; e.textContent = 'No tool matches "' + q.value + '"'; list.appendChild(e); }
   }
-  function open(e){ if(e && e.preventDefault) e.preventDefault(); q.value = ''; render(); sh.classList.add('open'); sh.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; list.scrollTop = 0; }
+  function open(e){ if(e && e.preventDefault) e.preventDefault(); q.value = ''; render(); sh.classList.add('open'); sh.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; list.scrollTop = 0; sync(); }
   var back = false;   /* the edit sheet was opened from the side menu: go back to it */
-  function close(){ sh.classList.remove('open'); sh.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if(back){ back = false; setTimeout(show, 200); } }
+  function close(){ sh.classList.remove('open'); sh.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if(back){ back = false; setTimeout(show, 200); } sync(); }
   q.addEventListener('input', render);
   document.getElementById('bhFavEdit').addEventListener('click', function(){ back = true; shut(); setTimeout(open, 200); });
   document.getElementById('bhFavClose').addEventListener('click', close);
