@@ -11,6 +11,7 @@ Short vertical (1080×1920) ads that film the real BAIO pages, in the style of a
 | `data-stage.html` | The data-reel engine: an animated infographic with no page inside. Each beat has a `scene` (`text`, `dots`, `bars`, `chs`, `cards`) drawn fresh from `frame(t)`, so frames can be drawn in any order. Used when the script sets `stage: 'data'`. |
 | `class11-vs-class12.js` | The "Class 11 or Class 12?" data reel (14 beats): NEET 2022–26 split (231 vs 223), year-wise bars, KCET split (83 vs 193) with Class 11 rising in 2025–26, top chapters per class, takeaways, the end card and the Follow card. Numbers come from `pyq/pyq-analysis*.js`. |
 | `board-pyq-analysis.js` | The II PUC Board PYQs Analysis promo (17 beats): KSEAB March 2024–26 papers, 135 questions, free PDFs, ₹50 solutions, the 2026 paper matching the blueprint (13/13), Ch 4 + Ch 5 at 13 marks each, genetics 26 of 105, the 10 topics in all 3 papers, diagrams 5 → 6 → 8, plant breeding out, a question with its NCERT figure, the end card and the Follow card. Uses `prep` to press the "All 3 years" filter and open an answer. The last clip reuses the PYQ promo's Follow line. |
+| `board-diagrams.js` | The "13 diagrams asked in the II PUC board" reel (11 beats, data stage): a swipe carousel of the NCERT figures asked in the KSEAB March 2024–26 papers, each card with its year · marks chips and the labels to practise (they light up one by one), a "comment the number" slide, the end card and the Follow card. Years and marks come from `board-pyq/board-pyq-pu2.js`. |
 | `render.js` | Renders the frames to MP4, mixes the soundtrack (`../explainer/mix.py`) and saves a cover JPG. |
 | `icons/` | YouTube, Instagram, Telegram and WhatsApp logos for the Follow card. Built from the [simple-icons](https://simpleicons.org) paths (CC0) in brand colours. |
 | `voice/<id>/bNN.mp3` | One ElevenLabs clip per beat. These are gitignored; a backup is in BAIO-Media at `promo-voice/<id>/`. |
@@ -72,6 +73,16 @@ With every clip present, each beat lasts its clip length plus 0.45 s. Without th
 - `capY`: caption position for the beat (default 1560), e.g. 290 when a bottom sheet is open.
 - `sec`: a new section, which plays the whoosh.
 - Script keys: `page`, `storage` (localStorage set before loading), `remove` (selectors to delete), `cover` (seconds; the cover is captured during the render).
+
+## Diagram carousel scenes (`data-stage.html`)
+
+- `preload`: image paths (from the repo root) loaded before filming starts.
+- `swipe: 1` on a beat slides it in from the right while the previous slide leaves to the left.
+- `cover: {lines:[{t, cls, y, d}], thumbs:[paths], t0, step, swipe, swipeT}`: title lines and numbered thumbnails.
+- `dia: {i, n, eb, sec, title, cards:[...]}`: a light sheet with one or two diagram cards and page dots (`i` of `n`).
+  - Each card: `no`, `nm`, `ys` ([[year, marks]]), `img` + `ar` (width / height), or `imgs` + `ars` with `stack: 1`, and `lbs` (labels).
+  - Layout: `cuts` splits one tall image into side-by-side slices (e.g. `[0, .5, 1]`); `lay: 'side'` puts the labels beside the figure, otherwise they go below; `fw` caps the figure width.
+- `vote: {eb, title, items, by, bd, bt, bs}`: numbered list plus a banner.
 
 ## Data-reel beat fields (`data-stage.html`)
 
