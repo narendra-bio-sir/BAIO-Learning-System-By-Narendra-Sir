@@ -6,8 +6,10 @@ Short vertical (1080×1920) ads that film the real BAIO pages, in the style of a
 |---|---|
 | `stage.html` | The engine. It loads the pages listed in `<id>.js` into same-origin iframes at 390 px width (light theme) and draws one frame with `frame(t)`. |
 | `pyq-analysis.js` | The PYQ Analysis promo: 17 beats. Each beat has `say` (the voice line), `cap` (Roman caption), `shot` (camera) and `fx` (effects). |
-| `app-stage.html` | The app-demo engine. It loads ONE page (`page`) in a 390×764 phone and uses it: taps, holds, scrolls and types (`act`), with a zoom camera (`cam`), tap rings, stickers and captions. The page's CSS transitions and animations are stepped by video time, so frames come out the same on every render. Frames must be drawn in order. Used when the script sets `stage: 'app'`. |
+| `app-stage.html` | The app-demo engine. It loads ONE page (`page`) in a 390×764 phone and uses it: taps, holds, scrolls and types (`act`), with a zoom camera (`cam`), tap rings, stickers and captions. The page's CSS transitions and animations are stepped by video time, so frames come out the same on every render. Frames must be drawn in order. Used when the script sets `stage: 'app'`. `render.js` picks `<stage>-stage.html` from the script's `stage` key, or `stage.html` when there is none. |
 | `my-favourites.js` | The My Favourites promo (app demo, 13 beats). It shows the ⭐ star, the side menu, starring tools in the edit sheet, the count badge, one-tap open, press-and-hold → Add to My Favourites, the end card and the Follow card. The last clip reuses the PYQ promo's Follow line. |
+| `data-stage.html` | The data-reel engine: an animated infographic with no page inside. Each beat has a `scene` (`text`, `dots`, `bars`, `chs`, `cards`) drawn fresh from `frame(t)`, so frames can be drawn in any order. Used when the script sets `stage: 'data'`. |
+| `class11-vs-class12.js` | The "Class 11 or Class 12?" data reel (14 beats): NEET 2022–26 split (231 vs 223), year-wise bars, KCET split (83 vs 193) with Class 11 rising in 2025–26, top chapters per class, takeaways, the end card and the Follow card. Numbers come from `pyq/pyq-analysis*.js`. |
 | `render.js` | Renders the frames to MP4, mixes the soundtrack (`../explainer/mix.py`) and saves a cover JPG. |
 | `icons/` | YouTube, Instagram, Telegram and WhatsApp logos for the Follow card. Built from the [simple-icons](https://simpleicons.org) paths (CC0) in brand colours. |
 | `voice/<id>/bNN.mp3` | One ElevenLabs clip per beat. These are gitignored; a backup is in BAIO-Media at `promo-voice/<id>/`. |
@@ -61,3 +63,14 @@ With every clip present, each beat lasts its clip length plus 0.45 s. Without th
 - `capY`: caption position for the beat (default 1560), e.g. 290 when a bottom sheet is open.
 - `sec`: a new section, which plays the whoosh.
 - Script keys: `page`, `storage` (localStorage set before loading), `remove` (selectors to delete), `cover` (seconds; the cover is captured during the render).
+
+## Data-reel beat fields (`data-stage.html`)
+
+- `scene` with its own object:
+  - `text`: `lines: [{t, cls, y, f|d}]`. Each line fades in at `f` (fraction of the voice line) or `d` (seconds).
+  - `dots`: `{eb, total, a, per, sub}`. `total` questions, `a` of them Class 11; one dot = `per` questions. `split` (fraction) is when the cloud splits into the Class 11 (pink, left) and Class 12 (violet, right) clusters; `from: 'cloud'` starts already shown.
+  - `bars`: `{eb, title, rows: [[year, c11, c12]], f0, step, hi: {y: [...], f}, note}`. Rows grow one by one from `f0`; `hi` rings the listed years.
+  - `chs`: `{c: 11|12, eb, rows: [[name, sub, count, f]]}`. Ranked chapter rows, each appearing at `f`.
+  - `cards`: takeaway cards.
+- `cap` (karaoke caption), `sec` (whoosh), `cont: 1` (no fade-in; continues the last scene), `end` (end card), `follow` (Follow card).
+- Script keys: `stage: 'data'`, `out`, `tag` (top-right label), `cover` (seconds).

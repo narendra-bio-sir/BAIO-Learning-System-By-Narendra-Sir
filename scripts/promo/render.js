@@ -13,8 +13,8 @@ function len(f) { return +execFileSync('ffprobe', ['-v', 'error', '-show_entries
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', e => console.log('page error:', e.message));
-  const app = /stage:\s*'app'/.test(fs.readFileSync(path.join(__dirname, id + '.js'), 'utf8'));   // app demo: app-stage.html
-  const url = `http://127.0.0.1:8785/scripts/promo/${app ? 'app-stage' : 'stage'}.html?c=${id}`;
+  const sm = /stage:\s*'(\w+)'/.exec(fs.readFileSync(path.join(__dirname, id + '.js'), 'utf8'));   // stage:'app' → app-stage.html, 'data' → data-stage.html
+  const url = `http://127.0.0.1:8785/scripts/promo/${sm ? sm[1] + '-stage' : 'stage'}.html?c=${id}`;
   await p.goto(url); const n = await p.evaluate(() => BEATS.length);
   const clips = [...Array(n).keys()].map(clip), voiced = clips.every(Boolean);
   if (voiced) {
