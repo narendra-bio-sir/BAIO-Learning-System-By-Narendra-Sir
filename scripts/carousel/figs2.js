@@ -7,20 +7,25 @@
 
   /* Human sperm */
   (function(){
-    var s = '<ellipse cx="150" cy="180" rx="92" ry="62" fill="#E7DEFC" stroke="' + VD + '" stroke-width="4"/>';
-    s += '<path d="M70,150 C70,105 140,104 160,118 C120,124 92,140 82,190 Z" fill="#FFC861" stroke="#D99A00" stroke-width="3"/>';
-    s += '<ellipse cx="160" cy="180" rx="64" ry="42" fill="#9C7BEA"/>';
-    s += '<rect x="240" y="166" width="34" height="28" rx="8" fill="#CFE9DF" stroke="' + T + '" stroke-width="3"/>';
-    s += '<rect x="274" y="160" width="210" height="40" rx="18" fill="#FFD6E3" stroke="' + P + '" stroke-width="3"/>';
-    for(var x = 284; x < 476; x += 22) s += '<ellipse cx="' + x + '" cy="180" rx="10" ry="12" fill="#F28AAE" stroke="' + P + '" stroke-width="1.5"/>';
-    s += '<path d="M484,180 C540,130 580,230 636,180 S732,130 788,180 S880,230 936,176" stroke="' + V + '" stroke-width="7" fill="none" stroke-linecap="round"/>';
-    s += lab(96, 130, 150, 40, 'Acrosome', 'enzymes to enter the ovum');
-    s += lab(178, 196, 200, 300, 'Nucleus (n)', 'haploid · 23 chromosomes');
-    s += lab(257, 166, 430, 60, 'Neck');
-    s += lab(400, 200, 520, 300, 'Middle piece', 'mitochondria = energy');
-    s += lab(760, 160, 640, 60, 'Tail', 'for swimming');
-    s += tx(150, 270, 'HEAD', { s: 18, w: 800, c: M, a: 'middle' });
-    F.sperm = svg(340, s);
+    var s = '<ellipse cx="200" cy="170" rx="120" ry="70" fill="#E7DEFC" stroke="' + VD + '" stroke-width="4"/>';
+    s += '<ellipse cx="218" cy="170" rx="86" ry="50" fill="#9C7BEA"/>';
+    s += '<path d="M196,100 A120,70 0 0,0 196,240 A96,70 0 0,1 196,100 Z" fill="#FFC861" stroke="#D99A00" stroke-width="3"/>';
+    s += '<rect x="318" y="156" width="32" height="28" rx="6" fill="#CFE9DF" stroke="' + T + '" stroke-width="3"/>';
+    s += '<rect x="350" y="150" width="220" height="40" rx="16" fill="#FFD6E3" stroke="' + P + '" stroke-width="3"/>';
+    var z = 'M360,156'; for(var x = 360, k = 0; x < 560; x += 16, k++) z += ' L' + (x + 16) + ',' + (k % 2 ? 156 : 184);
+    s += '<path d="' + z + '" stroke="#E0457B" stroke-width="5" fill="none" stroke-linejoin="round"/>';
+    var t = 'M570,170', ty = function(x){ return 170 + 34 * Math.sin((x - 570) / 360 * 5 * Math.PI) * (1 - (x - 570) / 900); };
+    for(var x2 = 570; x2 <= 930; x2 += 6) t += ' L' + x2 + ',' + ty(x2).toFixed(1);
+    s += '<path d="' + t + '" stroke="' + V + '" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    s += lab(118, 128, 150, 40, 'Acrosome', 'cap of enzymes to enter the ovum');
+    s += lab(334, 156, 520, 66, 'Neck');
+    s += lab(846, ty(846), 820, 54, 'Tail', 'beats to swim');
+    s += lab(238, 186, 262, 286, 'Nucleus (n)', 'haploid · 23 chromosomes');
+    s += lab(468, 190, 600, 286, 'Middle piece', 'spiral of mitochondria = energy');
+    [['Head', 80, 318, VD], ['Neck', 318, 350, T], ['Middle piece', 350, 570, P], ['Tail', 570, 930, V]].forEach(function(r){
+      s += '<rect x="' + (r[1] + 3) + '" y="336" width="' + (r[2] - r[1] - 6) + '" height="10" rx="5" fill="' + r[3] + '"/>' + tx((r[1] + r[2]) / 2, 376, r[0], { s: 20, w: 800, c: r[3], a: 'middle' });
+    });
+    F.sperm = svg(390, s);
   })();
 
   /* Antibody (Y shape: 2 heavy + 2 light chains) */
