@@ -5458,8 +5458,7 @@ window.indexHardRefresh = indexHardRefresh;
     'call-whatsapp-help': ['Automated voice call help', 'WhatsApp auto-bot', 'Then a human if needed'],
     about: ['About BAIO Learning System', 'Meet Narendra Sir', 'Our mission for PU students'],
     bhFcChip: ['114 Biology flash cards', 'Definitions, terms and tables', 'Share as images'],
-    pcm: ['Physics, Chemistry, Maths, Electronics', 'Notes, formulas, solved problems', 'MCQs and board answers'],
-    bhRsChip: ['158 quick revision slides', 'All 13 II PUC Biology chapters', 'Diagrams, exam traps, one-liners']
+    pcm: ['Physics, Chemistry, Maths, Electronics', 'Notes, formulas, solved problems', 'MCQs and board answers']
   };
   /* banner colour schemes: bg gradient, glows, accent, text, soft text, glass fill and line */
   var SCHEMES = [
@@ -5500,7 +5499,7 @@ window.indexHardRefresh = indexHardRefresh;
     });
     return y;
   }
-  function draw(c, f, logo, qr, shot, sch, sir){
+  function draw(c, f, logo, qr, shot, sch){
     P = SCHEMES.filter(function(s){ return s.id === sch; })[0] || SCHEMES[0];
     var W = 1080, H = f === 'story' ? 1920 : 1080, story = f === 'story';
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
@@ -5519,18 +5518,7 @@ window.indexHardRefresh = indexHardRefresh;
     /* the sample screen: right of the text on the post, below the name on the status */
     var pw = 0, ph = 0, top = y + L + (story ? 70 : 44);
     if(shot && !story){ ph = cy - 34 - top; pw = Math.round(ph * .52); }
-    /* no sample screen: Narendra Sir stands on the footer card at the right */
-    var sH = 0, sW = 0, sX = 0, sY = 0;
-    function drawSir(){   /* the photo fades out at the bottom so no hard edge shows beside the card */
-      sW = Math.round(sH * sir.width / sir.height); sX = W - sW + Math.round(sW * .04);
-      var o = document.createElement('canvas'); o.width = sW; o.height = sH; var ox = o.getContext('2d'); ox.drawImage(sir, 0, 0, sW, sH);
-      var fg = ox.createLinearGradient(0, sH * .86, 0, sH); fg.addColorStop(0, 'rgba(0,0,0,1)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
-      ox.globalCompositeOperation = 'destination-in'; ox.fillStyle = fg; ox.fillRect(0, 0, sW, sH);
-      x.save(); x.shadowColor = 'rgba(0,0,0,.3)'; x.shadowBlur = 40; x.shadowOffsetY = 10; x.drawImage(o, sX, sY); x.restore();
-    }
-    /* post: beside the text; status: below the features (drawn later) */
-    if(!shot && sir && !story){ sY = y + L + 12; sH = cy + 36 - sY; drawSir(); }
-    var colR = pw ? W - M - pw - 44 : (sW ? sX + Math.round(sW * .06) : W - M), colW = colR - M;
+    var colR = pw ? W - M - pw - 44 : W - M, colW = colR - M;
     /* icon tile + badge */
     var T = story ? 150 : 112; y = top;
     x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 36; x.shadowOffsetY = 14; rr(x, M, y, T, T, T * .24); x.fillStyle = P.glass; x.fill(); x.restore();
@@ -5563,20 +5551,12 @@ window.indexHardRefresh = indexHardRefresh;
       var limit = cy - 24, done = -1;
       for(var s = story ? 44 : 32; s >= 22 && done === -1; s -= 2) done = ticks(x, feats, M, y, colW, s, limit);
       /* no sample: the class and language pills fill the space */
-      if(!pw && done !== -1 && story && sir && cy + 36 - (done + 30) >= 360){
-        sY = done + 30; sH = Math.min(cy + 36 - sY, 900); sY = cy + 36 - sH; drawSir();
-        var SPH = 68, spy = cy - 40 - 3 * (SPH + 16);
-        x.font = '600 28px ' + FONT;
-        ['📘 I PUC & II PUC', '🎯 NEET · KCET', '🗣️ English · ಕನ್ನಡ · हिंदी'].forEach(function(t){
-          var w = x.measureText(t).width + 44; if(spy < done + 10 || M + w > sX + sW * .2) return;
-          x.save(); rr(x, M, spy, w, SPH, SPH / 2); x.fillStyle = P.light ? 'rgba(255,255,255,.85)' : 'rgba(20,12,50,.55)'; x.fill(); x.strokeStyle = P.line; x.lineWidth = 2; x.stroke(); x.restore();
-          x.fillStyle = P.ink; x.fillText(t, M + 22, spy + SPH / 2 + 10); spy += SPH + 16; });
-      } else if(!pw && done !== -1){
+      if(!pw && done !== -1){
         var PH = story ? 72 : 56, py = cy - PH - (story ? 60 : 30), px = M;
         if(py > done + 10){
           x.font = '600 ' + (story ? 30 : 24) + 'px ' + FONT;
           ['📘 I PUC & II PUC', '🎯 NEET · KCET', '🗣️ English · ಕನ್ನಡ · हिंदी'].forEach(function(t){
-            var w = x.measureText(t).width + (story ? 44 : 36); if(px + w > colR) return;
+            var w = x.measureText(t).width + (story ? 44 : 36); if(px + w > W - M) return;
             rr(x, px, py, w, PH, PH / 2); x.fillStyle = P.glass; x.fill(); x.strokeStyle = P.line; x.lineWidth = 2; x.stroke();
             x.fillStyle = P.ink; x.fillText(t, px + (story ? 22 : 18), py + PH / 2 + (story ? 11 : 8)); px += w + 14; });
         }
@@ -5601,9 +5581,9 @@ window.indexHardRefresh = indexHardRefresh;
     var job = ++bnJob, c = cur; if(!c) return; bnBlob = null;
     $id('bhHsBnImg').removeAttribute('src');
     var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('800 80px Poppins'), document.fonts.load('500 30px Poppins'), document.fonts.load('700 26px Poppins')]).catch(function(){}) : Promise.resolve();
-    Promise.all([img('zone/baio-logo.png'), img('qr-code.png?v=2'), fontsReady, c.key ? img('share/samples/' + c.key + '.jpg') : null, img('share/sir.webp')]).then(function(r){
+    Promise.all([img('zone/baio-logo.png'), img('qr-code.png?v=2'), fontsReady, c.key ? img('share/samples/' + c.key + '.jpg') : null]).then(function(r){
       if(job !== bnJob || !cur) return;
-      var cv = draw(c, fmt, r[0], r[1], r[3], sch, r[4]);
+      var cv = draw(c, fmt, r[0], r[1], r[3], sch);
       $id('bhHsBnImg').src = cv.toDataURL('image/jpeg', .7);
       cv.toBlob(function(b){ if(job === bnJob) bnBlob = b; }, 'image/png');
     });
