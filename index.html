@@ -1446,6 +1446,11 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     #bhExam .ex-cd b{display:block;font-size:24px;line-height:1;font-weight:900}
     #bhExam .ex-cd small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;margin-top:3px;color:#7A2440}
     #bhExam .ex-sub{font-size:12px;margin-top:8px;background:rgba(0,0,0,.16);border-radius:10px;padding:6px 10px}
+    #bhExam .ex-qb{display:none;align-items:flex-start;gap:8px;margin-top:8px;background:#FFE07A;color:#5A1430 !important;text-decoration:none;border-radius:12px;padding:8px 10px;font-size:12.5px;line-height:1.35}
+    #bhExam .ex-qb b{font-weight:800}
+    #bhExamSheet .es-qb{display:none;gap:10px;align-items:flex-start;text-decoration:none;background:#FFE07A;color:#5A1430 !important;border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:1.35}
+    #bhExamSheet .es-qb b{display:block;font-weight:800}
+    #bhExamSheet .es-qb small{display:block;font-size:12px;margin-top:2px;color:#6B2A40}
     #bhExam .ex-h{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 6px;opacity:.95}
     #bhExam .ex-links{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
     #bhExam .ex-links::-webkit-scrollbar{display:none}
@@ -1474,6 +1479,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
       <span class="ex-tag">⏰ Exam alert · II PUC Biology</span>
       <div class="ex-top"><div><h3 id="bhExT"></h3><div class="ex-when" id="bhExW"></div></div><div class="ex-cd"><b id="bhExN"></b><small id="bhExU"></small></div></div>
       <div class="ex-sub" id="bhExS"></div>
+      <a class="ex-qb" id="bhExQ" target="_blank" rel="noopener">📌 <span><b>All questions are taken from the PUE Question Bank.</b> Open it →</span></a>
       <div class="ex-h">What to read</div>
       <div class="ex-links" id="bhExL"></div>
       <button type="button" class="ex-go" id="bhExGo" aria-haspopup="dialog">📋 Step-by-step: what to read →</button>
@@ -1482,7 +1488,8 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
       <div class="es">
         <div class="es-hd"><button type="button" class="es-x" id="bhEsX" aria-label="Close">✕</button>
           <small>⏰ Exam alert · II PUC Biology</small><h3 id="bhEsT"></h3><p id="bhEsW"></p><span class="es-big" id="bhEsN"></span></div>
-        <div class="es-b"><h4>What to read, step by step</h4><ol id="bhEsL"></ol></div>
+        <div class="es-b"><a class="es-qb" id="bhEsQ" target="_blank" rel="noopener">📌 <span><b>All questions are taken from the PUE Question Bank.</b><small>Read it fully. Tap to open the Question Bank 2025–26 (PDF).</small></span></a>
+          <h4>What to read, step by step</h4><ol id="bhEsL"></ol></div>
         <button type="button" class="es-ok" id="bhEsOk">Got it, I'll start now 💪</button>
       </div>
     </div>
@@ -1490,18 +1497,19 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     (function(){
       var MEDIA = 'https://narendra-bio-sir.github.io/BAIO-Media/exam-corner/pu-board-2026-27/';
       /* the steps: [icon, title, detail, link] (bp = this exam's blueprint) */
-      var STEPS = function(e){ return [
+      var QB = MEDIA + 'biology-ii-puc-question-bank-2025-26.pdf';
+      var STEPS = function(e){ return (e.qb ? [['📚','Read the PUE Question Bank','Every question in this exam comes from it', QB]] : []).concat([
         ['📄','Open the blueprint', e.bpNote, e.bp],
         ['🔁','Revise the topics that repeat','10 topics came in all 3 board papers (2024–26)','board-pyq-analysis.html#rep'],
         ['✏️','Practise the must-draw diagrams','Female system, embryos, pollen grain, pyramids and more','board-pyq-analysis.html#find'],
         ['📝','Write one full board paper in 3 hours','March 2024, 2025, 2026 papers · free PDF','board-pyq-analysis.html#papers'],
         ['📊','Chapter-wise marks','Which chapter gives how many marks','board-pyq-analysis.html#wt'],
         ['🗓️','Check the timetable','Your papers and the study days in between','exam-corner.html#ii-puc-preparatory']
-      ]; };
+      ]); };
       var EXAMS = [
         { id:'prep1-2026-12-22', d:'2026-12-22', t:'Preparatory Exam – I', w:'Tue 22 Dec · 10:00 AM – 1:00 PM',
           s:'Full syllabus · all 13 chapters · 70 marks · 44 questions', bp: MEDIA + 'biology-ii-puc-preparatory-exam-1-blueprint.pdf?v=20261204d',
-          bpNote:'How many questions come from each chapter' },
+          bpNote:'How many questions come from each chapter', qb:1 },
         { id:'dpue1-2027-01-08', d:'2027-01-08', t:'DPUE Preparatory Exam 1', w:'Fri 8 Jan · 10:30 AM – 1:30 PM',
           s:'Biology · 70 marks · KSEAB 2026-27 pattern', bp:'pu2-board-planner.html', bpNote:'Chapter-wise blueprint and plan in the Board Exam Planner' },
         { id:'dpue2-2027-01-16', d:'2027-01-16', t:'DPUE Preparatory Exam 2', w:'Sat 16 Jan · 10:30 AM – 1:30 PM',
@@ -1522,6 +1530,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
       document.getElementById('bhExW').textContent = ex.w;
       document.getElementById('bhExN').textContent = N; document.getElementById('bhExU').textContent = U;
       document.getElementById('bhExS').textContent = ex.s;
+      if(ex.qb){ ['bhExQ','bhEsQ'].forEach(function(id){ var a = document.getElementById(id); a.href = QB; a.style.display = 'flex'; }); }
       document.getElementById('bhExL').innerHTML = st.map(function(x){ return '<a href="' + x[3] + '"' + (/^https?:/.test(x[3]) ? ' target="_blank" rel="noopener"' : '') + '><span>' + x[0] + '</span>' + x[1] + '</a>'; }).join('');
       document.getElementById('bhEsT').textContent = ex.t;
       document.getElementById('bhEsW').textContent = ex.w + ' · ' + ex.s;
