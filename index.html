@@ -1584,8 +1584,9 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
       function left(n){ return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n + ' days'; }
       function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
       function short(e){ return e.w.replace(/^\w+ \d+ \w+ · /, e.w.slice(0, 3) + ' · '); }
-      function rows(up, curId, cls2){ return up.map(function(u, i){ return '<button type="button" class="up-r' + (u.e.id === curId ? ' nx' : '') + '" data-ex="' + u.e.id + '"><span class="up-d"><b>' + u.dd + '</b><small>' + u.mm + '</small></span>'
-        + '<span class="up-t"><b>' + (i ? '' : 'NEXT · ') + esc(u.e.t) + '</b><small>' + esc(short(u.e)) + '</small></span>'
+      /* showCls: add I PUC / II PUC to each row (the Exam Centre's all-classes list) */
+      function rows(up, curId, showCls){ return up.map(function(u, i){ return '<button type="button" class="up-r' + (u.e.id === curId ? ' nx' : '') + '" data-ex="' + u.e.id + '"><span class="up-d"><b>' + u.dd + '</b><small>' + u.mm + '</small></span>'
+        + '<span class="up-t"><b>' + (i ? '' : 'NEXT · ') + esc(u.e.t) + '</b><small>' + (showCls ? (u.e.c === 'pu1' ? 'I PUC · ' : 'II PUC · ') : '') + esc(short(u.e)) + '</small></span>'
         + '<span class="up-n">' + left(u.n) + '</span></button>'; }).join(''); }
       function link(x){ return '<a href="' + x[3] + '"' + (/^https?:/.test(x[3]) ? ' target="_blank" rel="noopener"' : '') + '>'; }
       /* fill the details sheet for one exam */
@@ -5090,9 +5091,9 @@ window.indexHardRefresh = indexHardRefresh;
   function relLabel(t){ try{ return new Date(t).toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}); }catch(e){ return t; } }
   var X=window.bhExams;
   /* upcoming exams block: tap a row for that exam's details */
-  function upBlock(c, max){
+  function upBlock(c, max){   /* c: one class, or none for every class */
     if(!X) return ''; var up=X.upcoming(c); if(!up.length) return ''; if(max) up=up.slice(0,max);
-    return '<div class="bh-grp">📅 Upcoming exams</div><div class="bh-upx">'+X.rows(up, up[0].e.id)+'</div>';
+    return '<div class="bh-grp">📅 Upcoming exams'+(c?'':' · I PUC & II PUC')+'</div><div class="bh-upx">'+X.rows(up, up[0].e.id, !c)+'</div>';
   }
   function row(it){
     var out=!it.from || Date.now()>=Date.parse(it.from), locked=!out && !owner;
@@ -5103,7 +5104,7 @@ window.indexHardRefresh = indexHardRefresh;
     a.innerHTML='<span class="e">'+esc(it.e)+'</span><span class="t"><small>'+esc(sub)+'</small><b>'+esc(it.b)+(isNew(it.n)&&!locked?'<span class="nw">NEW</span>':'')+'</b></span><span class="st">'+esc(st)+'</span>';
     return a;
   }
-  function home(){ sh.classList.remove('list'); title.textContent='Exam Centre'; document.getElementById('bhMockUp0').innerHTML=upBlock(X?X.cls:'pu2'); }
+  function home(){ sh.classList.remove('list'); title.textContent='Exam Centre'; document.getElementById('bhMockUp0').innerHTML=upBlock(); }
   function open(){ home(); sh.classList.add('open'); sh.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
   function close(){ sh.classList.remove('open'); sh.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
   function show(k){
