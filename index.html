@@ -5486,8 +5486,11 @@ window.indexHardRefresh = indexHardRefresh;
     'call-whatsapp-help': ['Automated voice call help', 'WhatsApp auto-bot', 'Then a human if needed'],
     about: ['About BAIO Learning System', 'Meet Narendra Sir', 'Our mission for PU students'],
     bhFcChip: ['114 Biology flash cards', 'Definitions, terms and tables', 'Share as images'],
-    pcm: ['Physics, Chemistry, Maths, Electronics', 'Notes, formulas, solved problems', 'MCQs and board answers']
+    pcm: ['Physics, Chemistry, Maths, Electronics', 'Notes, formulas, solved problems', 'MCQs and board answers'],
+    bhRsChip: ['158 quick revision slides', 'All 13 II PUC Biology chapters', 'Diagrams, exam traps, one-liners']
   };
+  /* tools shown on the banner as fanned slide pictures instead of a phone screen (back-left, back-right, front) */
+  var FAN = { bhRsChip: ['share/rs/2.jpg', 'share/rs/3.jpg', 'share/rs/1.jpg'] };
   /* banner colour schemes: bg gradient, glows, accent, text, soft text, glass fill and line */
   var SCHEMES = [
     { id: 'purple', name: 'BAIO Purple', bg: ['#1A0F3D', '#2D1A6E', '#4A2BA8'], glow: ['rgba(255,196,64,.20)', 'rgba(45,212,191,.16)', 'rgba(255,90,160,.14)'], acc: '#F5C451' },
@@ -5527,7 +5530,17 @@ window.indexHardRefresh = indexHardRefresh;
     });
     return y;
   }
-  function draw(c, f, logo, qr, shot, sch){
+  function fan(x, pics, X, Y, w, h){   /* three slide pictures, two tilted behind one in front */
+    var cw = Math.min(w / 1.75, h * .84 * .8), ch = cw / .8, cx = X + w / 2, cy0 = Y + h / 2;
+    [[-1, -9, .9], [1, 9, .9], [0, 0, 1]].forEach(function(s, i){
+      var im = pics[i]; if(!im) return; var k = s[2], ww = cw * k, hh = ch * k;
+      x.save(); x.translate(cx + s[0] * cw * .5, cy0 + (s[0] ? hh * .04 : 0)); x.rotate(s[1] * Math.PI / 180);
+      x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 36; x.shadowOffsetY = 16;
+      rr(x, -ww / 2, -hh / 2, ww, hh, 18); x.fillStyle = '#fff'; x.fill(); x.shadowColor = 'transparent';
+      rr(x, -ww / 2 + 5, -hh / 2 + 5, ww - 10, hh - 10, 14); x.clip(); x.drawImage(im, -ww / 2 + 5, -hh / 2 + 5, ww - 10, hh - 10); x.restore();
+    });
+  }
+  function draw(c, f, logo, qr, shot, sch, pics){
     P = SCHEMES.filter(function(s){ return s.id === sch; })[0] || SCHEMES[0];
     var W = 1080, H = f === 'story' ? 1920 : 1080, story = f === 'story';
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
@@ -5546,7 +5559,10 @@ window.indexHardRefresh = indexHardRefresh;
     /* the sample screen: right of the text on the post, below the name on the status */
     var pw = 0, ph = 0, top = y + L + (story ? 70 : 44);
     if(shot && !story){ ph = cy - 34 - top; pw = Math.round(ph * .52); }
-    var colR = pw ? W - M - pw - 44 : W - M, colW = colR - M;
+    /* slide pictures: at the right of the text on the post; below the features on the status */
+    var fanOn = !shot && pics && pics.filter(Boolean).length === 3, fw0 = fanOn && !story ? 430 : 0;
+    if(fw0) fan(x, pics, W - M - fw0 + 50, top, fw0 - 30, cy - 30 - top);
+    var colR = pw ? W - M - pw - 44 : (fw0 ? W - M - fw0 - 10 : W - M), colW = colR - M;
     /* icon tile + badge */
     var T = story ? 150 : 112; y = top;
     x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 36; x.shadowOffsetY = 14; rr(x, M, y, T, T, T * .24); x.fillStyle = P.glass; x.fill(); x.restore();
@@ -5581,10 +5597,11 @@ window.indexHardRefresh = indexHardRefresh;
       /* no sample: the class and language pills fill the space */
       if(!pw && done !== -1){
         var PH = story ? 72 : 56, py = cy - PH - (story ? 60 : 30), px = M;
+        if(fanOn && story && py - 40 - (done + 30) >= 420) fan(x, pics, M, done + 30, W - 2 * M, py - 40 - (done + 30));
         if(py > done + 10){
           x.font = '600 ' + (story ? 30 : 24) + 'px ' + FONT;
           ['📘 I PUC & II PUC', '🎯 NEET · KCET', '🗣️ English · ಕನ್ನಡ · हिंदी'].forEach(function(t){
-            var w = x.measureText(t).width + (story ? 44 : 36); if(px + w > W - M) return;
+            var w = x.measureText(t).width + (story ? 44 : 36); if(px + w > colR) return;
             rr(x, px, py, w, PH, PH / 2); x.fillStyle = P.glass; x.fill(); x.strokeStyle = P.line; x.lineWidth = 2; x.stroke();
             x.fillStyle = P.ink; x.fillText(t, px + (story ? 22 : 18), py + PH / 2 + (story ? 11 : 8)); px += w + 14; });
         }
@@ -5609,9 +5626,9 @@ window.indexHardRefresh = indexHardRefresh;
     var job = ++bnJob, c = cur; if(!c) return; bnBlob = null;
     $id('bhHsBnImg').removeAttribute('src');
     var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('800 80px Poppins'), document.fonts.load('500 30px Poppins'), document.fonts.load('700 26px Poppins')]).catch(function(){}) : Promise.resolve();
-    Promise.all([img('zone/baio-logo.png'), img('qr-code.png?v=2'), fontsReady, c.key ? img('share/samples/' + c.key + '.jpg') : null]).then(function(r){
+    Promise.all([img('zone/baio-logo.png'), img('qr-code.png?v=2'), fontsReady, c.key ? img('share/samples/' + c.key + '.jpg') : null, Promise.all((FAN[c.key] || []).map(img))]).then(function(r){
       if(job !== bnJob || !cur) return;
-      var cv = draw(c, fmt, r[0], r[1], r[3], sch);
+      var cv = draw(c, fmt, r[0], r[1], r[3], sch, r[4]);
       $id('bhHsBnImg').src = cv.toDataURL('image/jpeg', .7);
       cv.toBlob(function(b){ if(job === bnJob) bnBlob = b; }, 'image/png');
     });
@@ -5878,15 +5895,15 @@ window.indexHardRefresh = indexHardRefresh;
     setTimeout(function(){ if(isOpen(el)){ el.classList.remove('open', 'on'); if(el.hasAttribute('aria-hidden')) el.setAttribute('aria-hidden', 'true');
       if(isOpen(el)) el.style.display = 'none'; if(!openList().length) document.body.style.overflow = ''; } }, 80);
   }
-  var mine = false, ignore = 0, t = 0;
+  var mine = false, ignore = 0, t = 0, keepY = 0;
   function sync(){
     t = 0; var any = openList().length > 0;
     if(any && !mine){ try{ history.pushState({ bhPop: 1 }, ''); mine = true; }catch(e){} }
-    else if(!any && mine){ mine = false; try{ if(history.state && history.state.bhPop){ ignore++; history.back(); } }catch(e){} }
+    else if(!any && mine){ mine = false; try{ if(history.state && history.state.bhPop){ ignore++; keepY = window.scrollY; history.back(); } }catch(e){} }
   }
   function later(){ if(!t) t = setTimeout(sync, 120); }
   window.addEventListener('popstate', function(){
-    if(ignore){ ignore--; return; }
+    if(ignore){ ignore--; var y = keepY; window.scrollTo(0, y); requestAnimationFrame(function(){ window.scrollTo(0, y); }); return; }   /* keep the page where it was */
     if(!mine) return;
     mine = false;
     var el = top(openList()); if(el) closeEl(el);
