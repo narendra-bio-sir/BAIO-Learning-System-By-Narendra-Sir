@@ -1433,6 +1433,126 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     </div>
     <script src="home-season.js?v=4"></script>
 
+    <!-- Exam alert: the next II PUC Biology exam with a countdown and what to read. It also opens as a pop-up once a day
+         while that exam is coming (EXAMS below; each one shows until the end of its exam day). Hidden for I PUC students. -->
+    <style>
+    #bhExam{display:none;margin-top:14px;border-radius:24px;padding:16px 16px 14px;color:#fff;position:relative;overflow:hidden;
+      background:radial-gradient(circle at 100% 0,rgba(255,214,90,.45),transparent 45%),linear-gradient(135deg,#E8335E 0%,#F2643D 60%,#F79A2E 100%);box-shadow:0 12px 28px rgba(232,51,94,.35)}
+    #bhExam .ex-tag{display:inline-flex;gap:6px;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.18);padding:4px 10px;border-radius:99px}
+    #bhExam .ex-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:10px}
+    #bhExam h3{margin:0;font-size:20px;line-height:1.15;font-weight:800;color:#fff}
+    #bhExam .ex-when{font-size:12.5px;opacity:.95;margin-top:4px}
+    #bhExam .ex-cd{flex:none;text-align:center;background:#fff;color:#E8335E;border-radius:16px;padding:8px 12px;min-width:84px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+    #bhExam .ex-cd b{display:block;font-size:24px;line-height:1;font-weight:900}
+    #bhExam .ex-cd small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;margin-top:3px;color:#7A2440}
+    #bhExam .ex-sub{font-size:12px;margin-top:8px;background:rgba(0,0,0,.16);border-radius:10px;padding:6px 10px}
+    #bhExam .ex-qb{display:none;align-items:flex-start;gap:8px;margin-top:8px;background:#FFE07A;color:#5A1430 !important;text-decoration:none;border-radius:12px;padding:8px 10px;font-size:12.5px;line-height:1.35}
+    #bhExam .ex-qb b{font-weight:800}
+    #bhExamSheet .es-qb{display:none;gap:10px;align-items:flex-start;text-decoration:none;background:#FFE07A;color:#5A1430 !important;border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:1.35}
+    #bhExamSheet .es-qb b{display:block;font-weight:800}
+    #bhExamSheet .es-qb small{display:block;font-size:12px;margin-top:2px;color:#6B2A40}
+    #bhExam .ex-h{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 6px;opacity:.95}
+    #bhExam .ex-links{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
+    #bhExam .ex-links::-webkit-scrollbar{display:none}
+    #bhExam .ex-links a{flex:none;display:flex;align-items:center;gap:6px;background:#fff;color:#3B1530 !important;text-decoration:none;font-size:12px;font-weight:700;border-radius:12px;padding:8px 11px}
+    #bhExam .ex-go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;padding:11px;font:inherit;font-size:14px;font-weight:800;color:#E8335E;background:#FFE07A;cursor:pointer}
+    #bhExamSheet{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(10,6,25,.6)}
+    #bhExamSheet.on{display:flex}
+    #bhExamSheet .es{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--bh-card,#1E1742);color:var(--bh-ink,#F1EEFF);border-radius:26px 26px 0 0;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
+    #bhExamSheet .es-hd{background:linear-gradient(135deg,#E8335E 0%,#F2643D 60%,#F79A2E 100%);color:#fff;padding:18px 18px 16px;border-radius:26px 26px 0 0;position:relative}
+    #bhExamSheet .es-hd small{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.95}
+    #bhExamSheet .es-hd h3{margin:6px 0 0;font-size:22px;line-height:1.15;color:#fff}
+    #bhExamSheet .es-hd p{margin:4px 0 0;font-size:13px;opacity:.95}
+    #bhExamSheet .es-big{display:inline-block;margin-top:10px;background:#fff;color:#E8335E;font-weight:900;font-size:20px;border-radius:12px;padding:4px 14px}
+    #bhExamSheet .es-x{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.2);color:#fff;font-size:16px;cursor:pointer}
+    #bhExamSheet .es-b{padding:14px 16px 0}
+    #bhExamSheet .es-b h4{margin:0 0 8px;font-size:15px}
+    #bhExamSheet ol{list-style:none;margin:0;padding:0;counter-reset:st}
+    #bhExamSheet li a{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit !important;background:rgba(124,77,255,.10);border:1px solid var(--bh-line,rgba(124,77,255,.22));border-radius:16px;padding:10px 12px;margin-bottom:8px}
+    #bhExamSheet li a::before{counter-increment:st;content:counter(st);flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#5B2EE0,#8E5CF7);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+    #bhExamSheet li b{display:block;font-size:14px}
+    #bhExamSheet li small{display:block;font-size:12px;color:var(--bh-muted,#A9A3CF);margin-top:2px}
+    #bhExamSheet li em{margin-left:auto;font-style:normal;opacity:.6}
+    #bhExamSheet .es-ok{display:block;width:calc(100% - 32px);margin:8px 16px 0;border:0;border-radius:14px;padding:12px;font:inherit;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#5B2EE0,#8E5CF7);cursor:pointer}
+    </style>
+    <div id="bhExam" role="region" aria-label="Upcoming exam">
+      <span class="ex-tag">⏰ Exam alert · II PUC Biology</span>
+      <div class="ex-top"><div><h3 id="bhExT"></h3><div class="ex-when" id="bhExW"></div></div><div class="ex-cd"><b id="bhExN"></b><small id="bhExU"></small></div></div>
+      <div class="ex-sub" id="bhExS"></div>
+      <a class="ex-qb" id="bhExQ" target="_blank" rel="noopener">📌 <span><b>All questions are taken from the PUE Question Bank.</b> Open it →</span></a>
+      <div class="ex-h">What to read</div>
+      <div class="ex-links" id="bhExL"></div>
+      <button type="button" class="ex-go" id="bhExGo" aria-haspopup="dialog">📋 Step-by-step: what to read →</button>
+    </div>
+    <div id="bhExamSheet" role="dialog" aria-modal="true" aria-labelledby="bhEsT">
+      <div class="es">
+        <div class="es-hd"><button type="button" class="es-x" id="bhEsX" aria-label="Close">✕</button>
+          <small>⏰ Exam alert · II PUC Biology</small><h3 id="bhEsT"></h3><p id="bhEsW"></p><span class="es-big" id="bhEsN"></span></div>
+        <div class="es-b"><a class="es-qb" id="bhEsQ" target="_blank" rel="noopener">📌 <span><b>All questions are taken from the PUE Question Bank.</b><small>Read it fully. Tap to open the Question Bank 2025–26 (PDF).</small></span></a>
+          <h4>What to read, step by step</h4><ol id="bhEsL"></ol></div>
+        <button type="button" class="es-ok" id="bhEsOk">Got it, I'll start now 💪</button>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var MEDIA = 'https://narendra-bio-sir.github.io/BAIO-Media/exam-corner/pu-board-2026-27/';
+      /* the steps: [icon, title, detail, link] (bp = this exam's blueprint) */
+      var QB = MEDIA + 'biology-ii-puc-question-bank-2025-26.pdf';
+      var STEPS = function(e){ return (e.qb ? [['📚','Read the PUE Question Bank','Every question in this exam comes from it', QB]] : []).concat([
+        ['📄','Open the blueprint', e.bpNote, e.bp],
+        ['🔁','Revise the topics that repeat','10 topics came in all 3 board papers (2024–26)','board-pyq-analysis.html#rep'],
+        ['✏️','Practise the must-draw diagrams','Female system, embryos, pollen grain, pyramids and more','board-pyq-analysis.html#find'],
+        ['📝','Write one full board paper in 3 hours','March 2024, 2025, 2026 papers · free PDF','board-pyq-analysis.html#papers'],
+        ['📊','Chapter-wise marks','Which chapter gives how many marks','board-pyq-analysis.html#wt'],
+        ['🗓️','Check the timetable','Your papers and the study days in between','exam-corner.html#ii-puc-preparatory']
+      ]); };
+      var EXAMS = [
+        { id:'prep1-2026-12-22', d:'2026-12-22', t:'Preparatory Exam – I', w:'Tue 22 Dec · 10:00 AM – 1:00 PM',
+          s:'Full syllabus · all 13 chapters · 70 marks · 44 questions', bp: MEDIA + 'biology-ii-puc-preparatory-exam-1-blueprint.pdf?v=20261204d',
+          bpNote:'How many questions come from each chapter', qb:1 },
+        { id:'dpue1-2027-01-08', d:'2027-01-08', t:'DPUE Preparatory Exam 1', w:'Fri 8 Jan · 10:30 AM – 1:30 PM',
+          s:'Biology · 70 marks · KSEAB 2026-27 pattern', bp:'pu2-board-planner.html', bpNote:'Chapter-wise blueprint and plan in the Board Exam Planner' },
+        { id:'dpue2-2027-01-16', d:'2027-01-16', t:'DPUE Preparatory Exam 2', w:'Sat 16 Jan · 10:30 AM – 1:30 PM',
+          s:'Biology · 70 marks · KSEAB 2026-27 pattern', bp:'pu2-board-planner.html', bpNote:'Chapter-wise blueprint and plan in the Board Exam Planner' }
+      ];
+      var box = document.getElementById('bhExam'), sh = document.getElementById('bhExamSheet'); if(!box || !sh) return;
+      document.body.appendChild(sh);   /* out of the Home section's stacking context, above the bottom bar */
+      /* I PUC students do not get the II PUC alert */
+      try{ var p = JSON.parse(localStorage.getItem('baio_student') || 'null'), y = p && String(p.year || '').toUpperCase().replace(/\s+/g, '');
+        if(y && !/II|PU-?2|PUC-?2|2ND|12/.test(y) && /I|PU-?1|PUC-?1|1ST|11/.test(y)) return; }catch(e){}
+      var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var ex = null, days = 0;
+      for(var i = 0; i < EXAMS.length; i++){ var q = EXAMS[i].d.split('-'), d = new Date(+q[0], q[1] - 1, +q[2]); var n = Math.round((d - today) / 864e5); if(n >= 0){ ex = EXAMS[i]; days = n; break; } }
+      if(!ex) return;
+      var big = days === 0 ? 'TODAY' : days === 1 ? 'TOMORROW' : days + ' days', N = days === 0 ? '🍀' : days === 1 ? '1' : String(days), U = days === 0 ? 'ALL THE BEST' : days === 1 ? 'DAY LEFT' : 'DAYS LEFT';
+      var st = STEPS(ex);
+      document.getElementById('bhExT').textContent = ex.t;
+      document.getElementById('bhExW').textContent = ex.w;
+      document.getElementById('bhExN').textContent = N; document.getElementById('bhExU').textContent = U;
+      document.getElementById('bhExS').textContent = ex.s;
+      if(ex.qb){ ['bhExQ','bhEsQ'].forEach(function(id){ var a = document.getElementById(id); a.href = QB; a.style.display = 'flex'; }); }
+      document.getElementById('bhExL').innerHTML = st.map(function(x){ return '<a href="' + x[3] + '"' + (/^https?:/.test(x[3]) ? ' target="_blank" rel="noopener"' : '') + '><span>' + x[0] + '</span>' + x[1] + '</a>'; }).join('');
+      document.getElementById('bhEsT').textContent = ex.t;
+      document.getElementById('bhEsW').textContent = ex.w + ' · ' + ex.s;
+      document.getElementById('bhEsN').textContent = days === 0 ? 'TODAY · All the best! 🍀' : days === 1 ? 'TOMORROW ⏰' : 'In ' + days + ' days ⏰';
+      document.getElementById('bhEsL').innerHTML = st.map(function(x){ return '<li><a href="' + x[3] + '"' + (/^https?:/.test(x[3]) ? ' target="_blank" rel="noopener"' : '') + '><span><b>' + x[0] + ' ' + x[1] + '</b><small>' + x[2] + '</small></span><em>›</em></a></li>'; }).join('');
+      box.style.display = 'block';
+      function open(){ sh.classList.add('on'); document.body.style.overflow = 'hidden'; }
+      function close(){ sh.classList.remove('on'); document.body.style.overflow = ''; }
+      document.getElementById('bhExGo').addEventListener('click', open);
+      document.getElementById('bhEsX').addEventListener('click', close);
+      document.getElementById('bhEsOk').addEventListener('click', close);
+      sh.addEventListener('click', function(e){ if(e.target === sh) close(); });
+      /* pop up once a day while the exam is coming, after the student has a profile (not over the welcome prompt) */
+      var key = 'baio_exam_alert', stamp = ex.id + '|' + today.toDateString();
+      /* waits while the announcement pop-up is open, so the two never stack */
+      function tryOpen(){ var a = document.getElementById('announcementModalOverlay');
+        if(a && getComputedStyle(a).display !== 'none') return setTimeout(tryOpen, 800);
+        try{ localStorage.setItem(key, stamp); }catch(e){} open(); }
+      try{ if(localStorage.getItem('baio_student') && localStorage.getItem(key) !== stamp) setTimeout(tryOpen, 1500); }catch(e){}
+    })();
+    </script>
+
 
     <div class="bh-sec"><h2>Study</h2><a href="#bhTools" data-allfeat aria-haspopup="dialog">See all</a></div>
     <div class="bh-grid">
