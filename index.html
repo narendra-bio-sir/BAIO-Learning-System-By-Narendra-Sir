@@ -1175,6 +1175,26 @@ button.bh-tile{border:0;text-align:left;font:inherit;cursor:pointer;width:100%;}
 .bh-ch .t b{display:block;font-size:14px;font-weight:600;line-height:1.25;}
 .bh-ch .st{font-size:11px;font-weight:700;color:#1F9D6C;white-space:nowrap;}
 /* Exam Centre sheet (was Mock Tests): group headings, NEW tag and locked rows */
+/* Exam Centre: upcoming exams, drop-downs by exam type, Board / NEET-KCET sub-heads */
+#bhMockSheet .bh-opts{overflow-y:auto;gap:10px}
+.bh-upw:empty{display:none}.bh-upw{display:grid;gap:8px}
+.bh-upx{display:grid;gap:8px;flex:none}
+.bh-upx .up-r{display:flex;align-items:center;gap:10px;width:100%;border:0;font:inherit;text-align:left;cursor:pointer;background:var(--bh-card);color:var(--bh-ink);border-radius:16px;padding:9px 12px;box-shadow:0 3px 10px var(--bh-sh)}
+.bh-upx .up-r.nx{background:linear-gradient(135deg,#E8335E,#F2643D 60%,#F79A2E);color:#fff}
+.bh-upx .up-d{flex:none;width:44px;text-align:center;border-radius:10px;padding:5px 0;background:linear-gradient(135deg,#5B2EE0,#8E5CF7);color:#fff}
+.bh-upx .up-r.nx .up-d{background:#fff;color:#E8335E}
+.bh-upx .up-t small{color:var(--bh-muted);opacity:1}.bh-upx .up-r.nx .up-t small{color:#fff;opacity:.92}
+.bh-upx .up-n{background:rgba(124,77,255,.15);color:inherit}.bh-upx .up-r.nx .up-n{background:#FFE07A;color:#5A1430}
+.bh-acc{flex:none;background:var(--bh-card);border-radius:18px;box-shadow:0 3px 10px var(--bh-sh);overflow:hidden}
+.bh-acc>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px;cursor:pointer}
+.bh-acc>summary::-webkit-details-marker{display:none}
+.bh-acc .ai{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:none;background:linear-gradient(135deg,rgba(124,77,255,.22),rgba(124,77,255,.08))}
+.bh-acc .an{flex:1;min-width:0}.bh-acc .an b{display:block;font-size:15.5px;font-weight:700;line-height:1.2}.bh-acc .an small{display:block;font-size:12px;color:var(--bh-muted);margin-top:2px}
+.bh-acc .cv{font-size:20px;font-weight:800;color:var(--bh-muted);transition:transform .2s;line-height:1}
+.bh-acc[open] .cv{transform:rotate(180deg)}
+.bh-acc .ab{display:flex;flex-direction:column;gap:8px;padding:0 10px 12px}
+.bh-acc .bh-ch{box-shadow:none;background:rgba(124,77,255,.07)}
+.bh-tr{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7C4DFF;margin:4px 4px 0}
 /* All features sheet (Study "See all", More tools "All 50+") */
 #bhAllSheet .bh-chs,#bhQpSheet .bh-chs{display:flex;}
 .bh-asrch{display:flex;align-items:center;gap:8px;background:var(--bh-card);border-radius:14px;padding:0 12px;margin:0 0 8px;box-shadow:0 3px 10px var(--bh-sh);flex:none;}
@@ -1451,39 +1471,18 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     <!-- Exam alert: the next II PUC Biology exam with a countdown and what to read. It also opens as a pop-up once a day
          while that exam is coming (EXAMS below; each one shows until the end of its exam day). Hidden for I PUC students. -->
     <style>
-    #bhExam{display:none;margin-top:14px;border-radius:24px;padding:16px 16px 14px;color:#fff;position:relative;overflow:hidden;
-      background:radial-gradient(circle at 100% 0,rgba(255,214,90,.45),transparent 45%),linear-gradient(135deg,#E8335E 0%,#F2643D 60%,#F79A2E 100%);box-shadow:0 12px 28px rgba(232,51,94,.35)}
-    #bhExam .ex-tag{display:inline-flex;gap:6px;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.18);padding:4px 10px;border-radius:99px}
-    #bhExam .ex-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:10px}
-    #bhExam h3{margin:0;font-size:20px;line-height:1.15;font-weight:800;color:#fff}
-    #bhExam .ex-when{font-size:12.5px;opacity:.95;margin-top:4px}
-    #bhExam .ex-cd{flex:none;text-align:center;background:#fff;color:#E8335E;border-radius:16px;padding:8px 12px;min-width:84px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
-    #bhExam .ex-cd b{display:block;font-size:24px;line-height:1;font-weight:900}
-    #bhExam .ex-cd small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;margin-top:3px;color:#7A2440}
-    #bhExam .ex-sub{font-size:12px;margin-top:8px;background:rgba(0,0,0,.16);border-radius:10px;padding:6px 10px}
-    #bhExam .ex-qb{display:none;align-items:flex-start;gap:8px;margin-top:8px;background:#FFE07A;color:#5A1430 !important;text-decoration:none;border-radius:12px;padding:8px 10px;font-size:12.5px;line-height:1.35}
-    #bhExam .ex-qb b{font-weight:800}
     #bhExamSheet .es-qb{display:none;gap:10px;align-items:flex-start;text-decoration:none;background:#FFE07A;color:#5A1430 !important;border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:1.35}
     #bhExamSheet .es-qb b{display:block;font-weight:800}
     #bhExamSheet .es-qb small{display:block;font-size:12px;margin-top:2px;color:#6B2A40}
-    #bhExam .ex-h{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 6px;opacity:.95}
-    #bhExam .ex-links{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
-    #bhExam .ex-links::-webkit-scrollbar{display:none}
-    #bhExam .ex-links a{flex:none;display:flex;align-items:center;gap:6px;background:#fff;color:#3B1530 !important;text-decoration:none;font-size:12px;font-weight:700;border-radius:12px;padding:8px 11px}
-    #bhExam .ex-go{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;padding:11px;font:inherit;font-size:14px;font-weight:800;color:#E8335E;background:#FFE07A;cursor:pointer}
-    #bhExam .ex-up{margin-top:6px;display:grid;gap:6px}
-    #bhExam .up-r,#bhExamSheet .up-r{display:flex;align-items:center;gap:10px;border-radius:14px;padding:7px 10px;text-decoration:none}
-    #bhExam .up-r{background:rgba(255,255,255,.16);color:#fff !important}
-    #bhExam .up-r.nx{background:#fff;color:#3B1530 !important}
-    #bhExam .up-d,#bhExamSheet .up-d{flex:none;width:42px;text-align:center;border-radius:10px;padding:4px 0;background:rgba(0,0,0,.2);color:#fff}
-    #bhExam .up-r.nx .up-d,#bhExamSheet .up-r.nx .up-d{background:linear-gradient(135deg,#E8335E,#F2643D)}
+    #bhExamSheet .up-r{display:flex;align-items:center;gap:10px;border-radius:14px;padding:7px 10px;text-decoration:none}
+    #bhExamSheet .up-d{flex:none;width:42px;text-align:center;border-radius:10px;padding:4px 0;background:rgba(0,0,0,.2);color:#fff}
+    #bhExamSheet .up-r.nx .up-d{background:linear-gradient(135deg,#E8335E,#F2643D)}
     .up-d b{display:block;font-size:17px;line-height:1;font-weight:900}
     .up-d small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;margin-top:2px}
     .up-t{flex:1;min-width:0}
     .up-t b{display:block;font-size:13.5px;line-height:1.2;font-weight:800}
     .up-t small{display:block;font-size:11.5px;opacity:.85;margin-top:2px}
     .up-n{flex:none;font-size:11.5px;font-weight:800;border-radius:99px;padding:4px 9px;background:rgba(0,0,0,.2);white-space:nowrap}
-    #bhExam .up-r.nx .up-n{background:#FFE07A;color:#5A1430}
     #bhExamSheet .es-up{display:grid;gap:8px;margin-bottom:16px}
     #bhExamSheet .up-r{background:rgba(124,77,255,.10);border:1px solid var(--bh-line,rgba(124,77,255,.22));color:inherit !important}
     #bhExamSheet .up-r.nx{border:2px solid #F2643D;background:rgba(242,100,61,.12)}
@@ -1491,6 +1490,15 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     #bhExamSheet .up-t small{color:var(--bh-muted,#A9A3CF);opacity:1}
     #bhExamSheet .up-n{background:rgba(124,77,255,.18);color:inherit}
     #bhExamSheet .up-r.nx .up-n{background:#F2643D;color:#fff}
+    #bhExamSheet .up-r{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
+    #bhExamSheet .es-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:10px}
+    #bhExamSheet .es-cd{flex:none;text-align:center;background:#fff;color:#E8335E;border-radius:16px;padding:8px 12px;min-width:84px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+    #bhExamSheet .es-cd b{display:block;font-size:26px;line-height:1;font-weight:900}
+    #bhExamSheet .es-hd .es-cd small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;margin-top:3px;color:#7A2440;text-transform:none;opacity:1}
+    #bhExamSheet .es-sub{font-size:12.5px;margin-top:10px;background:rgba(0,0,0,.16);border-radius:10px;padding:7px 10px}
+    #bhExamSheet .es-hd .es-qb small{text-transform:none;letter-spacing:0;font-weight:500;font-size:12px;opacity:1}
+    #bhExamSheet .es-hd .es-qb{margin:10px 0 0;color:#5A1430 !important;font-size:13px;padding:10px 12px;border-radius:14px}
+    #bhExamSheet .es-b h4:not(:first-child){margin-top:16px}
     #bhExamSheet{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(10,6,25,.6)}
     #bhExamSheet.on{display:flex}
     #bhExamSheet .es{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--bh-card,#1E1742);color:var(--bh-ink,#F1EEFF);border-radius:26px 26px 0 0;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
@@ -1510,24 +1518,15 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     #bhExamSheet li em{margin-left:auto;font-style:normal;opacity:.6}
     #bhExamSheet .es-ok{display:block;width:calc(100% - 32px);margin:8px 16px 0;border:0;border-radius:14px;padding:12px;font:inherit;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#5B2EE0,#8E5CF7);cursor:pointer}
     </style>
-    <div id="bhExam" role="region" aria-label="Upcoming exam">
-      <span class="ex-tag" id="bhExTag">⏰ Exam alert · II PUC Biology</span>
-      <div class="ex-top"><div><h3 id="bhExT"></h3><div class="ex-when" id="bhExW"></div></div><div class="ex-cd"><b id="bhExN"></b><small id="bhExU"></small></div></div>
-      <div class="ex-sub" id="bhExS"></div>
-      <a class="ex-qb" id="bhExQ" target="_blank" rel="noopener">📌 <span><b>All questions are taken from the PUE Question Bank.</b> Open it →</span></a>
-      <div class="ex-h">What to read</div>
-      <div class="ex-links" id="bhExL"></div>
-      <div class="ex-h" id="bhExUpH">📅 All upcoming exams</div>
-      <div class="ex-up" id="bhExUp"></div>
-      <button type="button" class="ex-go" id="bhExGo" aria-haspopup="dialog">📋 Step-by-step: what to read →</button>
-    </div>
     <div id="bhExamSheet" role="dialog" aria-modal="true" aria-labelledby="bhEsT">
       <div class="es">
         <div class="es-hd"><button type="button" class="es-x" id="bhEsX" aria-label="Close">✕</button>
-          <small id="bhEsTag">⏰ Exam alert · II PUC Biology</small><h3 id="bhEsT"></h3><p id="bhEsW"></p><span class="es-big" id="bhEsN"></span></div>
-        <div class="es-b"><a class="es-qb" id="bhEsQ" target="_blank" rel="noopener">📌 <span><b>All questions are taken from the PUE Question Bank.</b><small>Read it fully. Tap to open the Question Bank 2025–26 (PDF).</small></span></a>
-          <h4 id="bhEsUpH">📅 All upcoming exams</h4><div class="es-up" id="bhEsUp"></div>
-          <h4 id="bhEsLH">What to read, step by step</h4><ol id="bhEsL"></ol></div>
+          <small id="bhEsTag">⏰ Exam alert · II PUC Biology</small>
+          <div class="es-top"><div><h3 id="bhEsT"></h3><p id="bhEsW"></p></div><div class="es-cd"><b id="bhEsN"></b><small id="bhEsU"></small></div></div>
+          <div class="es-sub" id="bhEsS"></div>
+          <a class="es-qb" id="bhEsQ" target="_blank" rel="noopener">📌 <span><b>All questions are taken from the PUE Question Bank.</b><small>Read it fully. Tap to open the Question Bank 2025–26 (PDF).</small></span></a></div>
+        <div class="es-b"><h4 id="bhEsLH">What to read, step by step</h4><ol id="bhEsL"></ol>
+          <h4 id="bhEsUpH">📅 All upcoming exams</h4><div class="es-up" id="bhEsUp"></div></div>
         <button type="button" class="es-ok" id="bhEsOk">Got it, I'll start now 💪</button>
       </div>
     </div>
@@ -1555,67 +1554,74 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
       /* every exam, in date order; c = class. Each shows until the end of its exam day. */
       var BP2 = { bp:'pu2-board-planner.html', bpNote:'Chapter-wise blueprint and plan in the Board Exam Planner' };
       var EXAMS = [
-        { c:'pu2', id:'prep1-2026-12-22', d:'2026-12-22', t:'Preparatory Exam – I', w:'Tue 22 Dec · 10:00 AM – 1:00 PM',
+        { c:'pu2', id:'prep1-2026-12-22', cat:'prep', d:'2026-12-22', t:'Preparatory Exam – I', w:'Tue 22 Dec · 10:00 AM – 1:00 PM',
           s:'Full syllabus · all 13 chapters · 70 marks · 44 questions', bp: MEDIA + 'biology-ii-puc-preparatory-exam-1-blueprint.pdf?v=20261204d',
           bpNote:'How many questions come from each chapter', qb:1, topics:'prep1-topics.html' },
-        { c:'pu2', id:'dpue1-2027-01-08', d:'2027-01-08', t:'DPUE Preparatory Exam 1', w:'Fri 8 Jan · 10:30 AM – 1:30 PM',
+        { c:'pu2', id:'dpue1-2027-01-08', cat:'prep', d:'2027-01-08', t:'DPUE Preparatory Exam 1', w:'Fri 8 Jan · 10:30 AM – 1:30 PM',
           s:'Biology · 70 marks · KSEAB 2026-27 pattern', bp:BP2.bp, bpNote:BP2.bpNote },
-        { c:'pu2', id:'dpue2-2027-01-16', d:'2027-01-16', t:'DPUE Preparatory Exam 2', w:'Sat 16 Jan · 10:30 AM – 1:30 PM',
+        { c:'pu2', id:'dpue2-2027-01-16', cat:'prep', d:'2027-01-16', t:'DPUE Preparatory Exam 2', w:'Sat 16 Jan · 10:30 AM – 1:30 PM',
           s:'Biology · 70 marks · KSEAB 2026-27 pattern', bp:BP2.bp, bpNote:BP2.bpNote },
-        { c:'pu1', id:'pu1annual-2027-02-22', d:'2027-02-22', t:'I PUC Annual Exam', w:'Mon 22 Feb · 10:00 AM – 1:00 PM',
+        { c:'pu1', id:'pu1annual-2027-02-22', cat:'annual', d:'2027-02-22', t:'I PUC Annual Exam', w:'Mon 22 Feb · 10:00 AM – 1:00 PM',
           s:'Biology · 70 marks · 3 hours', bp: MEDIA + 'biology-i-puc-blueprint.pdf', bpNote:'Official 2026-27 blueprint: where every question comes from' },
-        { c:'pu2', id:'board1-2027-03-15', d:'2027-03-15', t:'II PUC Board Exam 1', w:'Mon 15 Mar · 10:00 AM – 1:00 PM',
+        { c:'pu2', id:'board1-2027-03-15', cat:'annual', d:'2027-03-15', t:'II PUC Board Exam 1', w:'Mon 15 Mar · 10:00 AM – 1:00 PM',
           s:'Biology · 70 marks · KSEAB Exam 1', bp:BP2.bp, bpNote:BP2.bpNote, tt:'exam-corner.html#ii-puc-timetable' },
-        { c:'pu2', id:'board2-2027-05-04', d:'2027-05-04', t:'II PUC Board Exam 2', w:'Tue 4 May · 10:00 AM – 1:00 PM',
+        { c:'pu2', id:'board2-2027-05-04', cat:'annual', d:'2027-05-04', t:'II PUC Board Exam 2', w:'Tue 4 May · 10:00 AM – 1:00 PM',
           s:'Biology · 70 marks · to improve your Exam 1 score', bp:BP2.bp, bpNote:BP2.bpNote, tt:'exam-corner.html#ii-puc-timetable' }
       ];
-      var box = document.getElementById('bhExam'), sh = document.getElementById('bhExamSheet'); if(!box || !sh) return;
+      var sh = document.getElementById('bhExamSheet'); if(!sh) return;
       document.body.appendChild(sh);   /* out of the Home section's stacking context, above the bottom bar */
-      /* I PUC students see the I PUC exams; everyone else the II PUC ones */
+      /* I PUC students get the I PUC exams; everyone else the II PUC ones */
       var cls = 'pu2';
       try{ var p = JSON.parse(localStorage.getItem('baio_student') || 'null'), y = p && String(p.year || '').toUpperCase().replace(/\s+/g, '');
         if(y && !/II|PU-?2|PUC-?2|2ND|12/.test(y) && /I|PU-?1|PUC-?1|1ST|11/.test(y)) cls = 'pu1'; }catch(e){}
       var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       var MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-      var up = [];
-      EXAMS.forEach(function(e){ if(e.c !== cls) return; var q = e.d.split('-'), d = new Date(+q[0], q[1] - 1, +q[2]); var n = Math.round((d - today) / 864e5);
-        if(n >= 0) up.push({ e:e, n:n, dd:+q[2], mm:MON[q[1] - 1] }); });
-      if(!up.length) return;
-      var ex = up[0].e, days = up[0].n;
-      var tag = '⏰ Exam alert · ' + (cls === 'pu1' ? 'I' : 'II') + ' PUC Biology';
-      document.getElementById('bhExTag').textContent = tag; document.getElementById('bhEsTag').textContent = tag;
+      /* exams from today on (c = 'pu1' / 'pu2', or every class) */
+      function upcoming(c){ var up = [];
+        EXAMS.forEach(function(e){ if(c && e.c !== c) return; var q = e.d.split('-'), d = new Date(+q[0], q[1] - 1, +q[2]); var n = Math.round((d - today) / 864e5);
+          if(n >= 0) up.push({ e:e, n:n, dd:+q[2], mm:MON[q[1] - 1] }); });
+        return up; }
       function left(n){ return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n + ' days'; }
       function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-      var rows = up.map(function(u, i){ return '<div class="up-r' + (i ? '' : ' nx') + '"><span class="up-d"><b>' + u.dd + '</b><small>' + u.mm + '</small></span>'
-        + '<span class="up-t"><b>' + (i ? '' : 'NEXT · ') + esc(u.e.t) + '</b><small>' + esc(u.e.w.replace(/^\w+ \d+ \w+ · /, u.e.w.slice(0, 3) + ' · ')) + '</small></span>'
-        + '<span class="up-n">' + left(u.n) + '</span></div>'; }).join('');
-      document.getElementById('bhExUp').innerHTML = rows; document.getElementById('bhEsUp').innerHTML = rows;
-      document.getElementById('bhEsLH').textContent = 'What to read for ' + ex.t + ', step by step';
-      var N = days === 0 ? '🍀' : String(days), U = days === 0 ? 'ALL THE BEST' : days === 1 ? 'DAY LEFT' : 'DAYS LEFT';
-      var st = STEPS(ex);
-      document.getElementById('bhExT').textContent = ex.t;
-      document.getElementById('bhExW').textContent = ex.w;
-      document.getElementById('bhExN').textContent = N; document.getElementById('bhExU').textContent = U;
-      document.getElementById('bhExS').textContent = ex.s;
-      if(ex.qb){ ['bhExQ','bhEsQ'].forEach(function(id){ var a = document.getElementById(id); a.href = QB; a.style.display = 'flex'; }); }
-      document.getElementById('bhExL').innerHTML = st.map(function(x){ return '<a href="' + x[3] + '"' + (/^https?:/.test(x[3]) ? ' target="_blank" rel="noopener"' : '') + '><span>' + x[0] + '</span>' + x[1] + '</a>'; }).join('');
-      document.getElementById('bhEsT').textContent = ex.t;
-      document.getElementById('bhEsW').textContent = ex.w + ' · ' + ex.s;
-      document.getElementById('bhEsN').textContent = days === 0 ? 'TODAY · All the best! 🍀' : days === 1 ? 'TOMORROW ⏰' : 'In ' + days + ' days ⏰';
-      document.getElementById('bhEsL').innerHTML = st.map(function(x){ return '<li><a href="' + x[3] + '"' + (/^https?:/.test(x[3]) ? ' target="_blank" rel="noopener"' : '') + '><span><b>' + x[0] + ' ' + x[1] + '</b><small>' + x[2] + '</small></span><em>›</em></a></li>'; }).join('');
-      box.style.display = 'block';
-      function open(){ sh.classList.add('on'); document.body.style.overflow = 'hidden'; }
-      function close(){ sh.classList.remove('on'); document.body.style.overflow = ''; }
-      document.getElementById('bhExGo').addEventListener('click', open);
+      function short(e){ return e.w.replace(/^\w+ \d+ \w+ · /, e.w.slice(0, 3) + ' · '); }
+      /* showCls: add I PUC / II PUC to each row (the Exam Centre's all-classes list) */
+      function rows(up, curId, showCls){ return up.map(function(u, i){ return '<button type="button" class="up-r' + (u.e.id === curId ? ' nx' : '') + '" data-ex="' + u.e.id + '"><span class="up-d"><b>' + u.dd + '</b><small>' + u.mm + '</small></span>'
+        + '<span class="up-t"><b>' + (i ? '' : 'NEXT · ') + esc(u.e.t) + '</b><small>' + (showCls ? (u.e.c === 'pu1' ? 'I PUC · ' : 'II PUC · ') : '') + esc(short(u.e)) + '</small></span>'
+        + '<span class="up-n">' + left(u.n) + '</span></button>'; }).join(''); }
+      function link(x){ return '<a href="' + x[3] + '"' + (/^https?:/.test(x[3]) ? ' target="_blank" rel="noopener"' : '') + '>'; }
+      /* fill the details sheet for one exam */
+      function fill(id){
+        var all = upcoming(), u = all.filter(function(x){ return x.e.id === id; })[0]; if(!u) return false;
+        var ex = u.e, days = u.n;
+        document.getElementById('bhEsTag').textContent = '⏰ Exam alert · ' + (ex.c === 'pu1' ? 'I' : 'II') + ' PUC Biology';
+        document.getElementById('bhEsT').textContent = ex.t;
+        document.getElementById('bhEsW').textContent = ex.w;
+        document.getElementById('bhEsN').textContent = days === 0 ? '🍀' : String(days);
+        document.getElementById('bhEsU').textContent = days === 0 ? 'ALL THE BEST' : days === 1 ? 'DAY LEFT' : 'DAYS LEFT';
+        document.getElementById('bhEsS').textContent = ex.s;
+        var q = document.getElementById('bhEsQ'); q.href = QB; q.style.display = ex.qb ? 'flex' : 'none';
+        document.getElementById('bhEsLH').textContent = 'What to read for ' + ex.t + ', step by step';
+        document.getElementById('bhEsL').innerHTML = STEPS(ex).map(function(x){ return '<li>' + link(x) + '<span><b>' + x[0] + ' ' + x[1] + '</b><small>' + x[2] + '</small></span><em>›</em></a></li>'; }).join('');
+        document.getElementById('bhEsUp').innerHTML = rows(all.filter(function(x){ return x.e.c === ex.c; }), ex.id);
+        sh.querySelector('.es').scrollTop = 0;
+        return true;
+      }
+      function open(id){ if(fill(id)){ sh.classList.add('on'); document.body.style.overflow = 'hidden'; } }
+      function close(){ sh.classList.remove('on'); if(!document.querySelector('.bh-sheet.open')) document.body.style.overflow = ''; }
       document.getElementById('bhEsX').addEventListener('click', close);
       document.getElementById('bhEsOk').addEventListener('click', close);
-      sh.addEventListener('click', function(e){ if(e.target === sh) close(); });
+      sh.addEventListener('click', function(e){ if(e.target === sh) return close(); var r = e.target.closest('[data-ex]'); if(r) fill(r.getAttribute('data-ex')); });
+      document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && sh.classList.contains('on')) close(); });
+      /* the Exam Centre sheet lists these and opens the details from here */
+      window.bhExams = { cls: cls, upcoming: upcoming, open: open, left: left, rows: rows };
+      var up = upcoming(cls); if(!up.length) return;
+      var ex = up[0].e;
       /* pop up once a day while the exam is coming, after the student has a profile (not over the welcome prompt) */
       var key = 'baio_exam_alert', stamp = ex.id + '|' + today.toDateString();
       /* waits while the announcement pop-up is open, so the two never stack */
       function tryOpen(){ var a = document.getElementById('announcementModalOverlay');
         if(a && getComputedStyle(a).display !== 'none') return setTimeout(tryOpen, 800);
-        try{ localStorage.setItem(key, stamp); }catch(e){} open(); }
+        try{ localStorage.setItem(key, stamp); }catch(e){} open(ex.id); }
       try{ if(localStorage.getItem('baio_student') && localStorage.getItem(key) !== stamp) setTimeout(tryOpen, 1500); }catch(e){}
     })();
     </script>
@@ -5020,91 +5026,117 @@ window.indexHardRefresh = indexHardRefresh;
       <button type="button" id="bhMockClose" aria-label="Close">✕</button>
     </div>
     <div class="bh-opts">
-      <button type="button" class="bh-opt bh-v" data-mpuc="1"><span class="ic">🌱</span><span><b>I PUC Biology</b><small>Annual exam · new tests</small></span><span class="ar">›</span></button>
-      <button type="button" class="bh-opt bh-pk" data-mpuc="2"><span class="ic">🧬</span><span><b>II PUC Biology</b><small>Annual exam · new tests</small></span><span class="ar">›</span></button>
-      <a class="bh-opt bh-y" href="board-pyq-analysis.html" style="text-decoration:none"><span class="ic">📊</span><span><b>Board PYQs Analysis</b><small>II PUC · 2024, 2025, 2026 papers · chapter-wise</small></span><span class="ar">›</span></a>
+      <div class="bh-upw" id="bhMockUp0"></div>
+      <div class="bh-grp">📚 Choose your class</div>
+      <button type="button" class="bh-opt bh-v" data-mpuc="1"><span class="ic">🌱</span><span><b>I PUC Biology</b><small>Annual · monthly · slip tests · NEET/KCET</small></span><span class="ar">›</span></button>
+      <button type="button" class="bh-opt bh-pk" data-mpuc="2"><span class="ic">🧬</span><span><b>II PUC Biology</b><small>Annual · preparatory · monthly · slip tests · NEET/KCET</small></span><span class="ar">›</span></button>
       <a class="bh-mfoot" href="exam-corner.html">All tests in Exam Centre →</a>
     </div>
     <div class="bh-chs" id="bhMockList"></div>
   </div>
 </div>
 <script>
-/* Mock Tests sheet: for each class, the main annual exam and the new tests.
-   Monthly test rows unlock for students at their release time (owner sees them early, like Exam Corner). */
+/* Exam Centre sheet: upcoming exams at the top (tap = the exam's details sheet), then drop-downs by exam type
+   (annual, preparatory, monthly, slip test), each split into Board and NEET / KCET.
+   Rows with `from` unlock for students at that time (owner sees them early, like Exam Corner). */
 (function(){
   var sh=document.getElementById('bhMockSheet'), list=document.getElementById('bhMockList'), title=document.getElementById('bhMockTitle');
-  var P='exam-corner/pu-board-2026-27/', V='?v=20261126';
+  var P='exam-corner/pu-board-2026-27/', V='?v=20261126', M='https://narendra-bio-sir.github.io/BAIO-Media/exam-corner/pu-board-2026-27/';
   var owner=false; try{ owner=localStorage.getItem('baio_analytics_unlock')==='true'; }catch(e){}
   /* NEW tag: n:1 always; n:'YYYY-MM-DD' until that exam/test day, then it goes away by itself */
   function isNew(n){ if(!n) return false; if(n===1) return true; var d=new Date(), t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); return t<=n; }
+  var CATS=[['annual','🎓','Annual exam'],['prep','📝','Preparatory exam'],['monthly','🗓️','Monthly test'],['slip','⏱️','Slip test']];
+  var TRACKS=[['board','📘 Board exam'],['cet','🎯 NEET / KCET']];
+  /* k: category · tr: track · e: icon · s: small line · b: title · h: link */
   var MOCK={
-    '1':{t:'I PUC Biology', groups:[
-      ['🎓 Main annual exam',[
-        {e:'🎯',s:'Planner · weekly mock tests',b:'I PUC Board Exam Planner (blueprint-wise)',h:'pu1-board-planner.html',n:'2027-02-22'},
-        {e:'📅',s:'Timetable',b:'I PUC annual exam timetable',h:'exam-corner.html#i-puc-timetable'},
-        {e:'📐',s:'Blueprint & model paper · 70 marks',b:'Annual exam blueprint and model question paper',h:P+'biology-i-puc-annual-blueprint-mqp.pdf'},
-        {e:'📘',s:'Official · DSE (PU) 2026-27',b:'Official I PUC Biology Blue Print',h:P+'biology-i-puc-blueprint.pdf'},
-        {e:'📝',s:'Practice paper · 70 marks',b:'Full practice paper (mid-term pattern)',h:'midterm-practice.html'},
-        {e:'🎯',s:'DPUE 2026-27 CET material · 1,778 MCQs',b:'DPUE CET MCQs + chapter synopsis, with PDFs',h:'dpue-cet-mcq.html?class=pu1',n:'2027-01-31'}
-      ]],
-      ['🆕 New tests',[
-        {e:'🧪',s:'Mock test · 30 marks',b:'Biomolecules + Breathing and Exchange of Gases',h:'biomolecules-breathing-mock-practice.html',n:'2026-11-30'},
-        {e:'🗓️',s:'Monthly test · 20 marks · 60 min',b:'Biomolecules + Breathing: paper, blueprint and key',h:'exam-corner.html#monthly-test-bio-breathing',from:'2026-11-30T12:00:00+05:30',n:'2026-11-30'},
-        {e:'🔬',s:'Mock test · 40 marks',b:'Cell + Cell Cycle (slip test practice)',h:'cell-mock-practice.html'},
-        {e:'⏱️',s:'KCET mock · 60 Q in 60 min',b:'KCET mock test (12 Nov)',h:'kcet-mock-12nov.html'},
-        {e:'📚',s:'Unit tests · LBA 2026-27',b:'Unit test prep: practice papers and notes',h:'biology-unittest1-prep.html'}
-      ]]
+    '1':{t:'I PUC Biology', items:[
+      {k:'annual',tr:'board',e:'🎯',s:'Planner · weekly mock tests',b:'I PUC Board Exam Planner (blueprint-wise)',h:'pu1-board-planner.html',n:'2027-02-22'},
+      {k:'annual',tr:'board',e:'📅',s:'Timetable',b:'I PUC annual exam timetable',h:'exam-corner.html#i-puc-timetable'},
+      {k:'annual',tr:'board',e:'📐',s:'Blueprint & model paper · 70 marks',b:'Annual exam blueprint and model question paper',h:P+'biology-i-puc-annual-blueprint-mqp.pdf'},
+      {k:'annual',tr:'board',e:'📘',s:'Official · DSE (PU) 2026-27',b:'Official I PUC Biology Blue Print',h:P+'biology-i-puc-blueprint.pdf'},
+      {k:'annual',tr:'board',e:'📝',s:'Practice paper · 70 marks',b:'Full practice paper (mid-term pattern)',h:'midterm-practice.html'},
+      {k:'annual',tr:'cet',e:'🎯',s:'DPUE 2026-27 CET material · 1,778 MCQs',b:'DPUE CET MCQs + chapter synopsis, with PDFs',h:'dpue-cet-mcq.html?class=pu1',n:'2027-01-31'},
+      {k:'annual',tr:'cet',e:'📝',s:'NEET & KCET · year-wise',b:'Solve NEET and KCET previous year questions',h:'pyq.html'},
+      {k:'annual',tr:'cet',e:'📈',s:'NEET & KCET · chapter-wise',b:'NEET / KCET PYQs Analysis',h:'pyq-analysis.html'},
+      {k:'monthly',tr:'board',e:'🗓️',s:'Monthly test · 20 marks · 60 min',b:'Biomolecules + Breathing: paper, blueprint and key',h:'exam-corner.html#monthly-test-bio-breathing',from:'2026-11-30T12:00:00+05:30',n:'2026-11-30'},
+      {k:'monthly',tr:'board',e:'🧪',s:'Mock test · 30 marks',b:'Biomolecules + Breathing and Exchange of Gases',h:'biomolecules-breathing-mock-practice.html',n:'2026-11-30'},
+      {k:'monthly',tr:'cet',e:'⏱️',s:'KCET mock · 60 Q in 60 min',b:'KCET mock test (12 Nov)',h:'kcet-mock-12nov.html'},
+      {k:'slip',tr:'board',e:'🔬',s:'Slip test · Cell + Cell Cycle',b:'Mock test, 40 marks (slip test practice)',h:'cell-mock-practice.html'},
+      {k:'slip',tr:'board',e:'📚',s:'Unit tests · LBA 2026-27',b:'Unit test prep: practice papers and notes',h:'biology-unittest1-prep.html'}
     ]},
-    '2':{t:'II PUC Biology', groups:[
-      ['🎓 Main annual exam',[
-        {e:'🎯',s:'Planner · weekly mock tests',b:'II PUC Board Exam Planner (blueprint-wise)',h:'pu2-board-planner.html',n:'2027-03-15'},
-        {e:'🗓️',s:'Planner · study plan to exam day',b:'Study plan and weekly timetable (your subjects)',h:'exam-corner.html#my-exam-planner',n:'2027-02-26'},
-        {e:'🗓️',s:'Timetable · 2 – 29 Jan 2027',b:'Preparatory Exam 1 and 2 timetable',h:'exam-corner.html#ii-puc-preparatory',n:'2027-01-29'},
-        {e:'📅',s:'Timetable',b:'II PUC annual exam timetable',h:'exam-corner.html#ii-puc-timetable'},
-        {e:'📊',s:'KSEAB 2024–2026 · chapter-wise',b:'Board PYQs Analysis: every question, repeated topics',h:'board-pyq-analysis.html',n:'2027-01-31'},
-        {e:'📄',s:'PDF · free to view or download · solutions ₹50',b:'Board question papers 2024, 2025, 2026',h:'board-pyq-analysis.html#papers',n:'2027-01-31'},
-        {e:'🎯',s:'DPUE 2026-27 CET material · 1,217 MCQs',b:'DPUE CET MCQs + chapter synopsis, with PDFs',h:'dpue-cet-mcq.html',n:'2027-01-31'},
-        {e:'🎯',s:'All 13 chapters',b:'Exam Scorer: score sure marks in Biology',h:'exam-scorer.html'},
-        {e:'📄',s:'KSEAB · 70 marks · 3 hours',b:'Model Question Papers 1–5',h:'ncert-library.html#bio-exam-papers'},
-        {e:'📘',s:'Official · KSEAB 2026-27',b:'Official II PUC Biology Blue Print',h:P+'biology-ii-puc-blueprint.pdf'}
-      ]],
-      ['🆕 New tests',[
-        {e:'📐',s:'Part Test · 20 marks · blueprint',b:'Human Health + Microbes + Biotechnology',h:P+'biology-ii-puc-part-test-health-microbes-biotech-20m-blueprint.pdf'+V,n:'2026-11-26'},
-        {e:'🔒',s:'Part Test · question paper and key',b:'Part Test paper (only you)',h:P+'biology-ii-puc-part-test-health-microbes-biotech-20m.pdf'+V,ownerOnly:1},
-        {e:'📚',s:'Unit tests · LBA 2026-27',b:'Unit test prep and Unit Test 1 model paper',h:'biology-ii-puc-prep.html'},
-        {e:'⚡',s:'SMART & CHAMPIONS',b:'Rapid revision: slides, handouts, test blueprints',h:'rapid-revision.html'}
-      ]]
+    '2':{t:'II PUC Biology', items:[
+      {k:'annual',tr:'board',e:'🎯',s:'Planner · weekly mock tests',b:'II PUC Board Exam Planner (blueprint-wise)',h:'pu2-board-planner.html',n:'2027-03-15'},
+      {k:'annual',tr:'board',e:'🗓️',s:'Planner · study plan to exam day',b:'Study plan and weekly timetable (your subjects)',h:'exam-corner.html#my-exam-planner',n:'2027-02-26'},
+      {k:'annual',tr:'board',e:'📅',s:'Timetable',b:'II PUC annual exam timetable',h:'exam-corner.html#ii-puc-timetable'},
+      {k:'annual',tr:'board',e:'📘',s:'Official · KSEAB 2026-27',b:'Official II PUC Biology Blue Print',h:P+'biology-ii-puc-blueprint.pdf'},
+      {k:'annual',tr:'board',e:'📄',s:'KSEAB · 70 marks · 3 hours',b:'Model Question Papers 1–5',h:'ncert-library.html#bio-exam-papers'},
+      {k:'annual',tr:'board',e:'📊',s:'KSEAB 2024–2026 · chapter-wise',b:'Board PYQs Analysis: every question, repeated topics',h:'board-pyq-analysis.html',n:'2027-01-31'},
+      {k:'annual',tr:'board',e:'📄',s:'PDF · free to view or download · solutions ₹50',b:'Board question papers 2024, 2025, 2026',h:'board-pyq-analysis.html#papers',n:'2027-01-31'},
+      {k:'annual',tr:'board',e:'🎯',s:'All 13 chapters',b:'Exam Scorer: score sure marks in Biology',h:'exam-scorer.html'},
+      {k:'annual',tr:'cet',e:'🎯',s:'DPUE 2026-27 CET material · 1,217 MCQs',b:'DPUE CET MCQs + chapter synopsis, with PDFs',h:'dpue-cet-mcq.html',n:'2027-01-31'},
+      {k:'annual',tr:'cet',e:'📝',s:'NEET & KCET · year-wise',b:'Solve NEET and KCET previous year questions',h:'pyq.html'},
+      {k:'annual',tr:'cet',e:'📈',s:'NEET & KCET · chapter-wise',b:'NEET / KCET PYQs Analysis',h:'pyq-analysis.html'},
+      {k:'prep',tr:'board',e:'🎯',s:'Preparatory Exam I · 22 Dec',b:'Practise these topics: chapter-wise, with blueprint',h:'prep1-topics.html',n:'2026-12-22'},
+      {k:'prep',tr:'board',e:'📐',s:'Preparatory Exam I · PDF',b:'Preparatory Exam I blueprint',h:M+'biology-ii-puc-preparatory-exam-1-blueprint.pdf?v=20261204d'},
+      {k:'prep',tr:'board',e:'📚',s:'PUE · questions come from it',b:'PUE Question Bank 2025–26',h:M+'biology-ii-puc-question-bank-2025-26.pdf'},
+      {k:'prep',tr:'board',e:'🗓️',s:'Timetable · 2 – 29 Jan 2027',b:'Preparatory Exam 1 and 2 timetable',h:'exam-corner.html#ii-puc-preparatory',n:'2027-01-29'},
+      {k:'prep',tr:'board',e:'🖼️',s:'All 13 chapters · free',b:'Revision Slides: swipe and revise',h:'revision-slides.html'},
+      {k:'prep',tr:'board',e:'⚡',s:'SMART & CHAMPIONS',b:'Rapid revision: slides, handouts, test blueprints',h:'rapid-revision.html'},
+      {k:'monthly',tr:'board',e:'📐',s:'Part Test · 20 marks · blueprint',b:'Human Health + Microbes + Biotechnology',h:P+'biology-ii-puc-part-test-health-microbes-biotech-20m-blueprint.pdf'+V,n:'2026-11-26'},
+      {k:'monthly',tr:'board',e:'🔒',s:'Part Test · question paper and key',b:'Part Test paper (only you)',h:P+'biology-ii-puc-part-test-health-microbes-biotech-20m.pdf'+V,ownerOnly:1},
+      {k:'slip',tr:'board',e:'📚',s:'Unit tests · LBA 2026-27',b:'Unit test prep and Unit Test 1 model paper',h:'biology-ii-puc-prep.html'}
     ]}
   };
   function esc(t){ var d=document.createElement('div'); d.textContent=t==null?'':String(t); return d.innerHTML; }
   function relLabel(t){ try{ return new Date(t).toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}); }catch(e){ return t; } }
-  function home(){ sh.classList.remove('list'); title.textContent='Exam Centre'; }
+  var X=window.bhExams;
+  /* upcoming exams block: tap a row for that exam's details */
+  function upBlock(c, max){   /* c: one class, or none for every class */
+    if(!X) return ''; var up=X.upcoming(c); if(!up.length) return ''; if(max) up=up.slice(0,max);
+    return '<div class="bh-grp">📅 Upcoming exams'+(c?'':' · I PUC & II PUC')+'</div><div class="bh-upx">'+X.rows(up, up[0].e.id, !c)+'</div>';
+  }
+  function row(it){
+    var out=!it.from || Date.now()>=Date.parse(it.from), locked=!out && !owner;
+    var a=document.createElement('a'); a.className='bh-ch'+(locked?' locked':'');
+    if(!locked){ a.href=it.h; if(/\.pdf(\?|$)/.test(it.h)){ a.target='_blank'; a.rel='noopener'; } } else a.setAttribute('aria-disabled','true');
+    var st=locked?'🔒':(!out?'🔒 Only you':(/\.pdf(\?|$)/.test(it.h)?'PDF ›':'Open ›'));
+    var sub=locked?('Opens '+relLabel(it.from)):it.s;
+    a.innerHTML='<span class="e">'+esc(it.e)+'</span><span class="t"><small>'+esc(sub)+'</small><b>'+esc(it.b)+(isNew(it.n)&&!locked?'<span class="nw">NEW</span>':'')+'</b></span><span class="st">'+esc(st)+'</span>';
+    return a;
+  }
+  function home(){ sh.classList.remove('list'); title.textContent='Exam Centre'; document.getElementById('bhMockUp0').innerHTML=upBlock(); }
   function open(){ home(); sh.classList.add('open'); sh.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
   function close(){ sh.classList.remove('open'); sh.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
   function show(k){
-    var c=MOCK[k]; list.innerHTML='';
-    c.groups.forEach(function(g){
-      var h=document.createElement('div'); h.className='bh-grp'; h.textContent=g[0]; list.appendChild(h);
-      g[1].forEach(function(it){
-        if(it.ownerOnly && !owner) return;
-        var out=!it.from || Date.now()>=Date.parse(it.from), locked=!out && !owner;
-        var a=document.createElement('a'); a.className='bh-ch'+(locked?' locked':'');
-        if(!locked){ a.href=it.h; if(/\.pdf(\?|$)/.test(it.h)){ a.target='_blank'; a.rel='noopener'; } } else a.setAttribute('aria-disabled','true');
-        var st=locked?'🔒':(!out?'🔒 Only you':(/\.pdf(\?|$)/.test(it.h)?'PDF ›':'Open ›'));
-        var sub=locked?('Opens '+relLabel(it.from)):it.s;
-        a.innerHTML='<span class="e">'+esc(it.e)+'</span><span class="t"><small>'+esc(sub)+'</small><b>'+esc(it.b)+(isNew(it.n)&&!locked?'<span class="nw">NEW</span>':'')+'</b></span><span class="st">'+esc(st)+'</span>';
-        list.appendChild(a);
+    var c=MOCK[k], cls='pu'+k; list.innerHTML=upBlock(cls,3);
+    var up=X?X.upcoming(cls):[], nextCat=up.length?up[0].e.cat:'annual';
+    var items=c.items.filter(function(it){ return !it.ownerOnly || owner; });
+    CATS.forEach(function(cat){
+      var mine=items.filter(function(it){ return it.k===cat[0]; }); if(!mine.length) return;
+      var nx=up.filter(function(u){ return u.e.cat===cat[0]; })[0];
+      var d=document.createElement('details'); d.className='bh-acc'; d.setAttribute('data-cat',cat[0]); if(cat[0]===nextCat) d.open=true;
+      d.innerHTML='<summary><span class="ai">'+cat[1]+'</span><span class="an"><b>'+cat[2]+'</b><small>'
+        +(nx?'Next: '+esc(nx.e.t)+' · '+esc(X.left(nx.n)):mine.length+(mine.length>1?' items':' item'))+'</small></span><span class="cv" aria-hidden="true">⌄</span></summary>';
+      var body=document.createElement('div'); body.className='ab';
+      TRACKS.forEach(function(tr){
+        var t=mine.filter(function(it){ return it.tr===tr[0]; }); if(!t.length) return;
+        var h=document.createElement('div'); h.className='bh-tr'; h.textContent=tr[1]; body.appendChild(h);
+        t.forEach(function(it){ body.appendChild(row(it)); });
       });
+      d.appendChild(body); list.appendChild(d);
     });
     var f=document.createElement('a'); f.className='bh-mfoot'; f.href='exam-corner.html'; f.textContent='All tests in Exam Centre →'; list.appendChild(f);
     title.textContent=c.t+' · Exam Centre'; sh.classList.add('list'); list.scrollTop=0;
   }
+  /* tapping an upcoming exam opens its details on top of this sheet */
+  sh.addEventListener('click',function(e){ var r=e.target.closest('[data-ex]'); if(r&&X){ X.open(r.getAttribute('data-ex')); return; } if(e.target===sh) close(); });
   document.getElementById('bhMockTests').addEventListener('click',open);
   document.getElementById('bhMockClose').addEventListener('click',close);
   document.getElementById('bhMockBack').addEventListener('click',home);
-  sh.addEventListener('click',function(e){ if(e.target===sh) close(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sh.classList.contains('open')) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sh.classList.contains('open')&&!document.querySelector('#bhExamSheet.on')) close(); });
   sh.querySelectorAll('.bh-opt[data-mpuc]').forEach(function(o){ o.addEventListener('click',function(){ show(o.getAttribute('data-mpuc')); }); });
+  /* Home tile: the next exam and how far away it is */
+  try{ var nu=X&&X.upcoming(X.cls)[0], tl=document.querySelector('#bhMockTests span'); if(nu&&tl) tl.textContent='⏰ '+nu.e.t.replace('Preparatory','Prep')+' · '+X.left(nu.n); }catch(e){}
 })();
 </script>
 <div class="bh-sheet" id="bhAllSheet" role="dialog" aria-modal="true" aria-label="All features" aria-hidden="true">
