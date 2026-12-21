@@ -5851,5 +5851,51 @@ window.indexHardRefresh = indexHardRefresh;
 })();
 </script>
 <script src="pay/upi.js?v=6"></script>
+<script>
+/* Phone Back button: closes the popup on top (sheets, share sheet, exam details, pop-ups, cards) instead of
+   leaving the app. While any popup is open there is one extra history entry; Back removes it and closes the top
+   popup, and if another popup is still open underneath the entry comes back for it. Closing with ✕ or a tap
+   removes the entry. The side menu (My Favourites) keeps its own handler above. */
+(function(){
+  var SEL = '.bh-sheet,#bhExamSheet,#bhHoldShare,#announcementModalOverlay,#qrShowModalOverlay,#studyTimerModalOverlay,'
+    + '#start3VModal,#start3Sheet,.fc-ov,.cd-ov,.bupi-bg,.bg-ov';
+  var SKIP = { bhFavDrawer: 1, bhFavSheet: 1 };
+  var CLOSE = '[id$="Close"],[id$="CloseBtn"],[aria-label^="Close"],.es-x,.fc-x,.cd-x,.bg-later,.start3-vclose';
+  function isOpen(el){
+    if(!el.isConnected || el.hidden || SKIP[el.id]) return false;
+    if(el.classList.contains('bh-sheet')) return el.classList.contains('open');
+    if(el.id === 'bhExamSheet') return el.classList.contains('on');
+    var c = getComputedStyle(el); return c.display !== 'none' && c.visibility !== 'hidden' && c.pointerEvents !== 'none' && +c.opacity > .05;
+  }
+  function openList(){ return Array.prototype.filter.call(document.querySelectorAll(SEL), isOpen); }
+  function top(list){   /* highest z-index wins; on a tie the later one in the page */
+    var best = null, bz = -Infinity;
+    list.forEach(function(el){ var z = parseInt(getComputedStyle(el).zIndex, 10) || 0; if(z >= bz){ bz = z; best = el; } });
+    return best;
+  }
+  function closeEl(el){
+    var b = Array.prototype.filter.call(el.querySelectorAll(CLOSE), function(x){ return x.offsetParent !== null; })[0];
+    if(!b) b = Array.prototype.filter.call(el.querySelectorAll('button'), function(x){ return /^(✕|×|✖|close|cancel)$/i.test(x.textContent.trim()) && x.offsetParent !== null; })[0];
+    if(b) b.click(); else el.click();   /* most popups close on a tap outside the card */
+    setTimeout(function(){ if(isOpen(el)){ el.classList.remove('open', 'on'); if(el.hasAttribute('aria-hidden')) el.setAttribute('aria-hidden', 'true');
+      if(isOpen(el)) el.style.display = 'none'; if(!openList().length) document.body.style.overflow = ''; } }, 80);
+  }
+  var mine = false, ignore = 0, t = 0;
+  function sync(){
+    t = 0; var any = openList().length > 0;
+    if(any && !mine){ try{ history.pushState({ bhPop: 1 }, ''); mine = true; }catch(e){} }
+    else if(!any && mine){ mine = false; try{ if(history.state && history.state.bhPop){ ignore++; history.back(); } }catch(e){} }
+  }
+  function later(){ if(!t) t = setTimeout(sync, 120); }
+  window.addEventListener('popstate', function(){
+    if(ignore){ ignore--; return; }
+    if(!mine) return;
+    mine = false;
+    var el = top(openList()); if(el) closeEl(el);
+    setTimeout(sync, 200);   /* another popup still open underneath: Back closes that next */
+  });
+  new MutationObserver(later).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'style', 'aria-hidden'] });
+})();
+</script>
 </body>
 </html>
