@@ -39,6 +39,20 @@ body{font-family:Inter,system-ui,sans-serif}
 .act .btn{margin:0}
 .tip{max-width:540px;margin:14px auto 0;font-size:13px;color:var(--dim);text-align:center}
 .err{padding:30px 16px;text-align:center;color:#fff;font-size:14px}
+.tr img{cursor:zoom-in}
+.fs{position:fixed;inset:0;z-index:2000;background:#000;display:none}
+.fs.on{display:block}
+.ftr{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:0}
+.ftr::-webkit-scrollbar{display:none}
+.ftr img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always;display:block}
+.fbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 18px;background:linear-gradient(rgba(0,0,0,.65),transparent);color:#fff;pointer-events:none}
+.fbar>*{pointer-events:auto}
+.fbar b{font:700 14px Inter,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.fx{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font:700 20px Inter,sans-serif;cursor:pointer;display:grid;place-items:center}
+.fs .nv{background:rgba(255,255,255,.85)}
+@media (hover:none){.fs .nv{display:none}}
+.fnext{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;border:0;border-radius:999px;padding:12px 20px;background:#FFD86B;color:#24125E;font:800 14px Inter,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;white-space:nowrap}
+.fs.end .fnext{display:block}
 </style>
 <script src="baio-theme.js?v=8"></script>
 </head>
@@ -64,12 +78,19 @@ body{font-family:Inter,system-ui,sans-serif}
   </div>
   <div class="dots" id="dots"></div>
   <div class="act">
-    <a class="btn ghost" id="open" target="_blank" rel="noopener">Open full size</a>
+    <button class="btn ghost" id="open" type="button">Full screen</button>
     <button class="btn teal" id="share" type="button">Share this chapter</button>
   </div>
-  <p class="tip">Swipe left and right. Save a slide by opening it full size and long-pressing it.</p>
+  <p class="tip">Swipe left and right. Tap a slide for full screen, then swipe through the chapter. Long-press a slide to save it.</p>
   <footer>BAIO Learning System · Narendra Sir · Revision Slides</footer>
 </main>
+<div class="fs" id="fs" role="dialog" aria-modal="true" aria-label="Full screen slides">
+  <div class="ftr" id="ftr" tabindex="0"></div>
+  <div class="fbar"><b id="fc"></b><button class="fx" id="fx" type="button" aria-label="Close full screen">✕</button></div>
+  <button class="nv p" id="fp" type="button" aria-label="Previous slide">‹</button>
+  <button class="nv n" id="fn" type="button" aria-label="Next slide">›</button>
+  <button class="fnext" id="fnext" type="button"></button>
+</div>
 <script>
 (function(){
   function $(id){ return document.getElementById(id); }
@@ -94,7 +115,7 @@ body{font-family:Inter,system-ui,sans-serif}
   function show(c, push){
     cur = c; idx = 0; var n = CH[c - 1][1];
     try{ localStorage.setItem('baio_rs_ch', c); }catch(e){}
-    if(push) history.replaceState(null, '', '?ch=' + c);
+    if(push) history.replaceState(history.state, '', '?ch=' + c);
     [].forEach.call($('chs').children, function(b, i){ b.classList.toggle('on', i === c - 1); if(i === c - 1 && push !== 0) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
     $('ct').textContent = 'Chapter ' + c + ': ' + CH[c - 1][0];
     var h = ''; for(var k = 1; k <= n; k++) h += '<img src="' + src(c, k) + '" alt="Chapter ' + c + ' slide ' + k + ' of ' + n + '"' + (k > 2 ? ' loading="lazy"' : '') + ' width="1080" height="1350">';
@@ -108,13 +129,65 @@ body{font-family:Inter,system-ui,sans-serif}
     $('cn').textContent = (idx + 1) + ' / ' + n;
     [].forEach.call($('dots').children, function(d, i){ d.classList.toggle('on', i === idx); });
     $('pv').disabled = idx === 0; $('nx').disabled = idx === n - 1;
-    $('open').href = src(cur, idx + 1);
   }
   function go(i){ var n = CH[cur - 1][1]; i = Math.max(0, Math.min(n - 1, i)); tr.scrollTo({ left: i * tr.clientWidth, behavior: 'smooth' }); }
   tr.addEventListener('scroll', function(){ var i = Math.round(tr.scrollLeft / tr.clientWidth); if(i !== idx){ idx = i; upd(); } }, { passive: true });
   $('pv').onclick = function(){ go(idx - 1); }; $('nx').onclick = function(){ go(idx + 1); };
   $('dots').addEventListener('click', function(e){ var i = [].indexOf.call($('dots').children, e.target); if(i >= 0) go(i); });
   tr.addEventListener('keydown', function(e){ if(e.key === 'ArrowRight') go(idx + 1); if(e.key === 'ArrowLeft') go(idx - 1); });
+  /* full screen viewer: swipe through the whole chapter, phone Back closes it */
+  var fs = $('fs'), ftr = $('ftr'), fi = 0, fsOn = false;
+  function fsBuild(){
+    var n = CH[cur - 1][1], h = '';
+    for(var k = 1; k <= n; k++) h += '<img src="' + src(cur, k) + '" alt="Chapter ' + cur + ' slide ' + k + ' of ' + n + '" loading="lazy" decoding="async">';
+    ftr.innerHTML = h;
+  }
+  function fsUpd(){
+    var n = CH[cur - 1][1], last = fi === n - 1 && cur < 13;
+    $('fc').textContent = 'Chapter ' + cur + ' · ' + (fi + 1) + ' / ' + n;
+    $('fp').disabled = fi === 0; $('fn').disabled = fi === n - 1;
+    fs.classList.toggle('end', last);
+    if(last) $('fnext').textContent = 'Next: Chapter ' + (cur + 1) + ' ›';
+  }
+  function fsJump(i){ fi = i; ftr.scrollLeft = i * ftr.clientWidth; fsUpd(); }
+  function fsGo(i){ var n = CH[cur - 1][1]; i = Math.max(0, Math.min(n - 1, i)); ftr.scrollTo({ left: i * ftr.clientWidth, behavior: 'smooth' }); }
+  function fsOpen(i){
+    if(fsOn) return; fsOn = true;
+    fsBuild(); fs.classList.add('on'); document.body.style.overflow = 'hidden'; fsJump(i);
+    history.pushState({ rsFs: 1 }, '');
+    if(fs.requestFullscreen) fs.requestFullscreen().catch(function(){});
+    try{ ftr.focus({ preventScroll: true }); }catch(e){}
+  }
+  function fsClose(how){
+    if(!fsOn) return; fsOn = false;
+    fs.classList.remove('on'); document.body.style.overflow = '';
+    if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){});
+    idx = fi; tr.scrollLeft = fi * tr.clientWidth; upd();
+    if(how === 'pop') return;
+    /* after leaving browser full screen the same Back press may also pop history, so check before going back */
+    if(how === 'fsexit') setTimeout(function(){ if(history.state && history.state.rsFs) history.back(); }, 200);
+    else if(history.state && history.state.rsFs) history.back();
+  }
+  ftr.addEventListener('scroll', function(){ var i = Math.round(ftr.scrollLeft / ftr.clientWidth); if(i !== fi){ fi = i; fsUpd(); } }, { passive: true });
+  window.addEventListener('resize', function(){ if(fsOn) ftr.scrollLeft = fi * ftr.clientWidth; });
+  window.addEventListener('popstate', function(){
+    if(fsOn) fsClose('pop');
+    /* a chapter changed inside full screen: keep the address on that chapter */
+    if(!(history.state && history.state.rsFs) && q.get('ch') !== null && new URLSearchParams(location.search).get('ch') !== String(cur)) history.replaceState(null, '', '?ch=' + cur);
+  });
+  document.addEventListener('fullscreenchange', function(){ if(!document.fullscreenElement && fsOn) fsClose('fsexit'); });
+  document.addEventListener('keydown', function(e){
+    if(!fsOn) return;
+    if(e.key === 'ArrowRight'){ e.preventDefault(); fsGo(fi + 1); }
+    else if(e.key === 'ArrowLeft'){ e.preventDefault(); fsGo(fi - 1); }
+    else if(e.key === 'Escape') fsClose();
+  });
+  $('fx').onclick = function(){ fsClose(); };
+  $('fp').onclick = function(){ fsGo(fi - 1); }; $('fn').onclick = function(){ fsGo(fi + 1); };
+  $('fnext').onclick = function(){ show(cur + 1, true); fsBuild(); fsJump(0); };
+  $('open').onclick = function(){ fsOpen(idx); };
+  tr.addEventListener('click', function(e){ if(e.target.tagName === 'IMG') fsOpen(idx); });
+
   $('share').onclick = function(){
     var url = location.origin + location.pathname + '?ch=' + cur, t = 'Chapter ' + cur + ' revision slides · ' + CH[cur - 1][0];
     if(navigator.share) navigator.share({ title: t, text: t + ' by Narendra Sir (BAIO)', url: url }).catch(function(){});
@@ -125,7 +198,7 @@ body{font-family:Inter,system-ui,sans-serif}
   fetch(MEDIA + 'index.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if(!j) return; var ch = false;
     CH.forEach(function(c, i){ var n = j['pu2-ch' + (i + 1)]; if(n && n !== c[1]){ c[1] = n; ch = true; } });
-    if(ch){ var keep = idx; show(cur, 0); if(keep) go(keep); }
+    if(ch){ var keep = idx; show(cur, 0); if(keep) go(keep); if(fsOn){ fsBuild(); fsJump(Math.min(fi, CH[cur - 1][1] - 1)); } }
   }).catch(function(){});
 })();
 </script>
