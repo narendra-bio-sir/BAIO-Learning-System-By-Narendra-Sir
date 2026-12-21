@@ -1,12 +1,9 @@
 /* Copy for the BAIO study carousels. **bold** = violet bold, __text__ = yellow highlight.
    Slide types: cover, end, and content slides (h, k, fig | table | rows, pts, box:[trap|tip|next, text]). */
-window.CAROUSELS = {
-  srfp: {
-    title: 'SEXUAL REPRODUCTION IN FLOWERING PLANTS', sub: 'II PUC · NEET · KCET · CHAPTER 1', by: 'Narendra Sir',
-    kicker: 'II PUC BIOLOGY', kicker2: 'NEET · KCET · CHAPTER 1', org: 'BAIO LEARNING SYSTEM', org2: 'BIOLOGY BY NARENDRA SIR',
-    foot: 'BAIO · Biology by Narendra Sir',
-    slides: [
-      { type: 'cover', a: 'SEXUAL<br>REPRODUCTION', b: 'IN FLOWERING PLANTS', pill: 'FLOWER → SEED · IN 13 SLIDES',
+window.CAROUSELS['pu2-ch1'] = {
+  ch: 1, title: 'SEXUAL REPRODUCTION IN FLOWERING PLANTS',
+  slides: [
+      { type: 'cover', a: 'SEXUAL<br>REPRODUCTION', b: 'IN FLOWERING PLANTS',
         list: ['Anther & pollen grain', 'Ovule & embryo sac', 'Pollination & its agents', 'Double fertilisation', 'What becomes what'] },
 
       { h: 'The Anther', k: 'Where pollen grains are made', fig: 'anther',
@@ -68,17 +65,20 @@ window.CAROUSELS = {
                 ['Integuments', 'Seed coat (testa, tegmen)'], ['Zygote', 'Embryo'], ['PEN (3n)', 'Endosperm'], ['Micropyle', 'Pore in the seed coat']],
         box: ['trap', '**Endosperm forms before the embryo.** Coconut water = free-nuclear endosperm; white kernel = cellular endosperm. Leftover nucellus = **perisperm** (black pepper, beet).'] },
 
+      { h: 'Embryo, Seed & Apomixis', k: 'After fertilisation',
+        fig: { flow: [['Zygote', 'at the micropylar end'], ['Proembryo → globular → heart-shaped', 'stages of growth'], ['Mature embryo', 'dicot: 2 cotyledons']] },
+        pts: ['Dicot embryo: **embryonal axis** with **plumule** (shoot tip) and **radicle** (root tip) + 2 cotyledons',
+              'Monocot embryo: 1 cotyledon = **scutellum**; **coleoptile** covers the plumule, **coleorhiza** the radicle',
+              'Seeds: **non-albuminous** (pea, groundnut) use up the endosperm; **albuminous** (wheat, maize, castor) keep it',
+              '**Apomixis** = seed without fertilisation (Asteraceae, grasses) · **polyembryony** = many embryos (citrus, mango)'],
+        box: ['trap', 'Oldest viable seed: **Lupinus arcticus** (~10,000 years). **Date palm** seed from King Herod’s palace near the Dead Sea: ~2,000 years.'] },
+
       { h: 'Quick Revision', k: 'NEET · KCET one-liners',
         table: [['Fact', 'Answer'],
                 ['Hardest organic material', 'Sporopollenin'], ['Nourishes pollen', 'Tapetum'], ['Cells : nuclei in embryo sac', '7 : 8'],
                 ['Guides the pollen tube', 'Filiform apparatus'], ['Always self-pollinated flowers', 'Cleistogamous'],
                 ['Ploidy of endosperm', '3n'], ['Seed without fertilisation', 'Apomixis'], ['Many embryos in one seed', 'Polyembryony (citrus, mango)'],
                 ['Fruit without fertilisation', 'Parthenocarpy (banana)']],
-        box: ['next', 'Part 2: **embryo development**, seed, fruit, apomixis and the **board 5-markers** from this chapter.'] },
-
-      { type: 'end', a: 'Liked this?', b: 'Get every chapter.', p: 'Notes, **diagrams**, board PYQs and NEET / KCET MCQs for every chapter, free in the **BAIO app**.',
-        feat: [['📚', 'Chapter notes & diagrams'], ['📝', 'Board PYQs with answers'], ['🎯', 'NEET / KCET MCQ practice'], ['⏰', 'Exam alerts & timetables']],
-        cta: 'OPEN THE BAIO APP', cta2: 'Link in bio →', foot: 'SAVE · SHARE with your class · FOLLOW for Part 2' }
+        box: ['tip', 'Board 5-markers from this chapter: **anther T.S.**, **embryo sac**, **double fertilisation**, **outbreeding devices**. Draw and label them twice.'] }
     ]
-  }
 };

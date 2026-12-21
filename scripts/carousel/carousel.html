@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <!-- BAIO study carousel slide (1080x1350, Instagram 4:5). carousel.html?c=<id>&s=<n> (n from 1).
-     The copy is in carousels.js and the drawn diagrams in figs.js. render.js writes assets/social/carousel/<id>/NN.jpg. -->
+     The copy is in data/<id>.js and the drawn diagrams in figs.js. render.js writes assets/social/carousel/<id>/NN.jpg. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=block">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -33,6 +33,7 @@ i.h{font-style:normal;background:linear-gradient(transparent 55%,#FFE27A 55%);pa
 .num{flex:none;width:76px;height:76px;border-radius:20px;background:linear-gradient(150deg,#5B2EE0,#3B1E8F);color:#fff;font:800 32px Poppins;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(59,30,143,.3)}
 .ttl h2{font:800 56px/1.05 Poppins;color:var(--ink);letter-spacing:-.01em}
 .ttl small{display:block;font:700 22px/1.2 Poppins;letter-spacing:.12em;color:#D2691E;margin-top:6px;text-transform:uppercase}
+.ct{display:flex;flex-direction:column;gap:22px}
 .card{background:#fff;border-radius:26px;box-shadow:0 8px 28px rgba(59,30,143,.10);border:2px solid #EEE7FF;padding:14px}
 .card svg{display:block;width:100%;height:auto}
 ul.pts{list-style:none;display:flex;flex-direction:column;gap:12px}
@@ -95,10 +96,21 @@ td.a{font-weight:800;color:var(--v)}
 .end-ft .pg{background:var(--y);color:#24125E;font:800 21px Poppins;border-radius:99px;padding:5px 16px}
 </style></head><body>
 <script src="figs.js"></script>
-<script src="carousels.js"></script>
+<script src="figs-gen.js"></script>
+<script src="figs2.js"></script>
+<script>window.CAROUSELS = {}; document.write('<script src="data/' + new URLSearchParams(location.search).get('c').replace(/[^a-z0-9-]/g, '') + '.js"><\/script>');</script>
 <script>
 (function(){
-  var q = new URLSearchParams(location.search), C = window.CAROUSELS[q.get('c')], n = +(q.get('s') || 1), S = C.slides[n - 1], T = C.slides.length;
+  var q = new URLSearchParams(location.search), C = window.CAROUSELS[q.get('c')];
+  /* shared defaults + the standard closing slide */
+  var D = { by:'Narendra Sir', kicker:'II PUC BIOLOGY', kicker2:'NEET · KCET · CHAPTER ' + C.ch, sub:'II PUC · NEET · KCET · CHAPTER ' + C.ch,
+    org:'BAIO LEARNING SYSTEM', org2:'BIOLOGY BY NARENDRA SIR', foot:'BAIO · Biology by Narendra Sir' };
+  for(var k in D) if(!C[k]) C[k] = D[k];
+  if(C.slides[C.slides.length - 1].type !== 'end') C.slides.push({ type:'end', a:'Liked this?', b:'Get every chapter.',
+    p:'Notes, **diagrams**, board PYQs and NEET / KCET MCQs for every chapter, free in the **BAIO app**.',
+    feat:[['📚','Chapter notes & diagrams'],['📝','Board PYQs with answers'],['🎯','NEET / KCET MCQ practice'],['⏰','Exam alerts & timetables']],
+    cta:'OPEN THE BAIO APP', cta2:'Link in bio →', foot:'SAVE · SHARE with your class · FOLLOW for the next chapter' });
+  var n = +(q.get('s') || 1), S = C.slides[n - 1], T = C.slides.length;
   var pg = String(n).padStart(2, '0') + '/' + String(T).padStart(2, '0');
   function rt(t){ return String(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<i class="h">$1</i>'); }
   var LOGO = '<div class="lg"><b>BAIO</b><small>BIOLOGY</small></div>';
@@ -110,7 +122,7 @@ td.a{font-weight:800;color:var(--v)}
     document.body.className = 'dk';
     h = '<div class="abs glow"></div><div class="abs ring"></div>' +
       '<div class="abs cv-top">' + LOGO + '<div class="kt"><b>' + C.kicker + '</b><small>' + C.kicker2 + '</small></div></div>' +
-      '<div class="abs cv-h"><div class="a">' + S.a + '</div><div class="b">' + S.b + '</div><span class="cv-pill">' + S.pill + '</span></div>' +
+      '<div class="abs cv-h"><div class="a">' + S.a + '</div><div class="b">' + S.b + '</div><span class="cv-pill">' + (S.pill || 'NCERT · BOARD · NEET') + ' · ' + T + ' SLIDES</span></div>' +
       '<div class="abs cv-list">' + S.list.map(function(x){ return '<div>' + x + '</div>'; }).join('') + '</div>' +
       '<img class="abs sir" src="sir.webp" alt="">' +
       '<div class="abs cv-ft"><div><b>' + C.by + '</b><small>' + C.org + '</small></div><span class="swp">Swipe to learn →</span></div>';
@@ -125,16 +137,25 @@ td.a{font-weight:800;color:var(--v)}
       '<div class="abs end-ft"><span>' + S.foot + '</span><span class="pg">' + pg + '</span></div>';
   } else {
     h = '<div class="abs hd">' + LOGO + '<div class="tt"><b>' + C.title + '</b><small>' + C.sub + '</small></div><span class="by">' + C.by + '</span></div>' + WM +
-      '<div class="abs body"><div class="ttl"><span class="num">' + String(n - 1).padStart(2, '0') + '</span><div><h2>' + S.h + '</h2><small>' + S.k + '</small></div></div>';
-    if(S.fig) h += '<div class="card">' + window.FIGS[S.fig] + '</div>';
+      '<div class="abs body"><div class="ttl"><span class="num">' + String(n - 1).padStart(2, '0') + '</span><div><h2>' + S.h + '</h2><small>' + S.k + '</small></div></div><div class="ct">';
+    if(S.fig) h += '<div class="card">' + (typeof S.fig === 'string' ? window.FIGS[S.fig] : window.FIGS.build(S.fig, rt)) + '</div>';
     if(S.rows) h += '<div class="rows">' + S.rows.map(function(r){ return '<div class="row" style="--c:' + (r[2] || '#5B2EE0') + '"><span class="pl">' + r[0] + '</span><p>' + rt(r[1]) + '</p></div>'; }).join('') + '</div>';
     if(S.table) h += '<table><tr>' + S.table[0].map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr>' +
       S.table.slice(1).map(function(r){ return '<tr>' + r.map(function(x, i){ return '<td class="' + (i === 0 ? 'k' : i === r.length - 1 ? 'a' : '') + '">' + rt(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
     if(S.pts) h += '<ul class="pts">' + S.pts.map(function(x){ return '<li>' + rt(x) + '</li>'; }).join('') + '</ul>';
     if(S.box) h += '<div class="box ' + S.box[0] + '"><span class="tg">' + ({trap:'BOARD + NEET TRAP', tip:'💡 EASY WAY TO REMEMBER', next:'NEXT'})[S.box[0]] + '</span><div>' + rt(S.box[1]) + '</div></div>';
-    h += '</div><div class="abs ft"><span class="l">' + C.foot + '</span><span class="r">Save for revision · Swipe → <span class="pg">' + pg + '</span></span></div>';
+    h += '</div></div><div class="abs ft"><span class="l">' + C.foot + '</span><span class="r">Save for revision · Swipe → <span class="pg">' + pg + '</span></span></div>';
   }
   document.body.insertAdjacentHTML('beforeend', h);
+  /* grow the content to fill the slide (up to 1.4x) so the text reads well on a phone */
+  var bd = document.querySelector('.body'), ct = document.querySelector('.ct');
+  if(ct) document.fonts.ready.then(function(){
+    function fits(){ var r = bd.getBoundingClientRect(), over = false;
+      ct.querySelectorAll('*').forEach(function(e){ if(e.closest("svg")) return; if(e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow === 'visible' && e.children.length === 0) over = true; if(e.getBoundingClientRect().right > r.right + 2) over = true; });
+      return !over && ct.getBoundingClientRect().bottom <= r.bottom - 4; }
+    for(var z = 1.6; z > 1; z -= 0.02){ ct.style.zoom = z.toFixed(2); if(fits()) return; }
+    ct.style.zoom = 1;
+  });
 })();
 </script>
 </body></html>
