@@ -25,5 +25,9 @@ const IDS = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSyn
     for (const f of fs.readdirSync(OUT)) if (/^\d+\.jpg$/.test(f) && +f.slice(0, -4) > total) fs.unlinkSync(path.join(OUT, f));
     console.log('rendered', id, total, 'slides');
   }
+  /* slide counts for revision-slides.html */
+  const IX = path.join(OUTROOT, 'index.json'), ix = fs.existsSync(IX) ? JSON.parse(fs.readFileSync(IX, 'utf8')) : {};
+  for (const d of fs.readdirSync(OUTROOT)) { const p = path.join(OUTROOT, d); if (fs.statSync(p).isDirectory()) ix[d] = fs.readdirSync(p).filter(f => /^\d+\.jpg$/.test(f)).length; }
+  fs.writeFileSync(IX, JSON.stringify(ix, Object.keys(ix).sort((x, y) => x.localeCompare(y, 'en', { numeric: true })), 1) + '\n');
   await b.close(); srv.close();
 })();
