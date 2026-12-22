@@ -63,6 +63,16 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
 .q .tg span{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:99px;background:var(--panel2);color:var(--gold)}
 .q .tg span.ch{color:var(--ink-dim);font-weight:700}
 .q .qt{font-weight:600;font-size:15px;line-height:1.55;color:var(--ink)}
+.q .tg span.fm{color:#fff;background:var(--vio)}
+.q .qt table.mt{border-collapse:collapse;width:100%;margin:8px 0;font-weight:500;font-size:13.5px}
+.q .qt table.mt th,.q .qt table.mt td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+.q .qt table.mt th{background:var(--panel2);font-weight:700}
+.q .qt table.mt td:nth-child(odd){width:1%;white-space:nowrap;font-weight:700}
+.q .qt .sl{margin:8px 0;font-weight:500;font-size:14px}
+.q .qt .sl p{margin:0 0 5px}
+.q .qt figure.dg{margin:10px auto 4px;max-width:360px;background:#fff;border-radius:10px;padding:8px;box-sizing:border-box;text-align:center}.q .qt figure.dg img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}.q .qt figure.dg figcaption{font-size:11px;color:#555;margin-top:4px}
+.pp .fm{font-size:11.5px;color:var(--ink-dim);margin-top:6px;line-height:1.45}
+.pp .fm b{color:var(--ink)}
 .q .os{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
 .q .os button{display:flex;gap:9px;align-items:flex-start;font:500 14px/1.45 Inter,sans-serif;text-align:left;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
 .q .os button i{flex:none;font-style:normal;font-weight:800;color:var(--ink-dim)}
@@ -123,7 +133,12 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
   #print .ph p{margin:3px 0 0;font-size:10pt}
   #print h2{font:700 13pt 'Space Grotesk',Arial,sans-serif;margin:14px 0 6px;border-bottom:1px solid #999}
   #print .pq{break-inside:avoid;margin:0 0 9px}
-  #print .pq ol{margin:3px 0 0;padding-left:22px;list-style:upper-alpha;columns:2;column-gap:28px}
+  #print .pq ol{margin:3px 0 0;padding-left:22px;list-style:upper-alpha}
+  #print .pq ol.two{columns:2;column-gap:28px}
+  #print table.mt{border-collapse:collapse;margin:5px 0;font-size:10pt}
+  #print table.mt th,#print table.mt td{border:1px solid #666;padding:2px 6px;text-align:left}
+  #print .sl p{margin:1px 0}
+  #print figure.dg{margin:6px 0;break-inside:avoid}#print figure.dg img{display:block;width:auto;max-width:260px;max-height:230px;height:auto}#print figure.dg figcaption{font-size:9pt;color:#333}
   #print .pq li{break-inside:avoid}
   #print .key{columns:6;font-size:10pt}
   #print .sol{font-size:9.5pt;margin:0 0 5px;break-inside:avoid}
@@ -169,9 +184,9 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
 <script src="games/common.js?v=4"></script>
 <script src="pyq/pyq-analysis.js?v=1"></script>
 <script src="pyq/pyq-analysis-pu1.js?v=1"></script>
-<script src="guess/neet-bot.js?v=1"></script>
-<script src="guess/neet-zoo.js?v=1"></script>
-<script src="guess/kcet.js?v=1"></script>
+<script src="guess/neet-bot.js?v=3"></script>
+<script src="guess/neet-zoo.js?v=3"></script>
+<script src="guess/kcet.js?v=3"></script>
 <script>
 GZ.nav();
 (function(){
@@ -208,9 +223,14 @@ function build(ex, p){
       L.slice(p * n, p * n + n).forEach((q, j) => qs.push({sec: s[0], k: k, id: k + '|' + (p * n + j), q: q}));
     });
   });
-  qs.forEach((x, i) => { x.o = order(ex + (p + 1) + '|' + x.id); x.no = i + 1; });
+  qs.forEach((x, i) => { x.t = qtype(x.q); x.o = FIXED[x.t] ? [0, 1, 2, 3] : order(ex + (p + 1) + '|' + x.id); x.no = i + 1; });
   return qs;
 }
+/* question formats, as in NEET and KCET papers. Assertion-Reason, Statement I/II, "how many" and diagram options keep their standard order. */
+const FMT = {mcq: 'Single correct', in: 'Find the wrong one', ar: 'Assertion–Reason', st: 'Statement I & II', mt: 'Match the following', ms: 'Multiple statements', cn: 'How many are correct', sq: 'Correct sequence', dg: 'Diagram / graph'};
+const FIXED = {ar: 1, st: 1, cn: 1, dg: 1};
+const qtype = q => q[5] || (/<b>not<\/b>|incorrect|wrongly/i.test(q[1]) ? 'in' : 'mcq');
+const fmtTag = x => x.t === 'mcq' ? '' : '<span class="fm">' + FMT[x.t] + '</span>';
 /* stable option shuffle so answers are spread over A-D */
 function order(key){
   const idx = [0, 1, 2, 3];
@@ -242,14 +262,20 @@ function renderHome(){
   $('#rules').innerHTML = ex === 'neet'
     ? '<b>NEET pattern:</b> 90 Biology questions (Botany 45 + Zoology 45) in 90 minutes. <b>+4</b> for a right answer, <b>−1</b> for a wrong one, 0 if you leave it. Maximum <b>360</b>. Guess only when you can rule out two options.'
     : '<b>KCET pattern:</b> 60 Biology questions in 80 minutes. <b>+1</b> for a right answer and <b>no negative marking</b>, so answer every question. Maximum <b>60</b>.';
+  $('#rules').innerHTML += '<br><b>All question types:</b> single correct, Assertion–Reason, Statement I &amp; II, Match the following, multiple statements, how many are correct, correct sequence and diagram or graph questions, mixed through every paper like the real exam.';
   $('#papers').innerHTML = [1, 2, 3].map(p => {
     const id = ex + '-' + p, b = best(id), h = HIST[id] || [], live = LIVE && LIVE.id === id;
     return '<div class="pp"><div class="hd"><span class="no">' + p + '</span><div><h4>' + E.name + ' Biology Guess Paper ' + p + '</h4><div class="mt">' + n + ' questions · ' + E.min + ' minutes · ' + max + ' marks' + (ex === 'neet' ? ' · Botany 45 + Zoology 45' : '') + '</div></div></div>'
-      + '<p class="fc"><b>Hot topics:</b> ' + focus(ex, p - 1) + '</p>'
+      + '<p class="fc"><b>Hot topics:</b> ' + focus(ex, p - 1) + '</p>' + fmtLine(ex, p - 1)
       + (b ? '<div class="best">Best: <b>' + b.s + '/' + max + '</b> · ' + b.c + ' right, ' + b.w + ' wrong · ' + h.length + ' attempt' + (h.length > 1 ? 's' : '') + '</div>' : '')
       + '<div class="act"><button type="button" class="go" data-start="' + id + '">' + (live ? 'Resume test (' + mmss(LIVE.left) + ' left)' : b ? 'Take again' : 'Start test') + '</button>'
       + (b ? '<button type="button" data-review="' + id + '">Last result</button>' : '') + '<button type="button" data-print="' + id + '">Print / PDF</button></div></div>';
   }).join('');
+}
+/* how many questions of each type a paper has */
+function fmtLine(ex, p){
+  const c = {}; build(ex, p).forEach(x => { c[x.t] = (c[x.t] || 0) + 1; });
+  return '<div class="fm">' + Object.keys(FMT).filter(t => c[t]).map(t => FMT[t] + ' <b>' + c[t] + '</b>').join(' · ') + '</div>';
 }
 function show(which){
   ['home', 'test', 'result'].forEach(s => { $('#' + s).hidden = s !== which; });
@@ -279,7 +305,7 @@ function renderQ(){
   if(E.secs.length > 1){
     $('#secs').innerHTML = E.secs.map(s => { const f = T.qs.findIndex(y => y.sec === s[0]); return '<button type="button" data-go="' + f + '" aria-pressed="' + (x.sec === s[0]) + '">' + s[0] + '</button>'; }).join('');
   } else $('#secs').innerHTML = '';
-  $('#qbox').innerHTML = '<div class="q"><div class="tg"><span>Q' + x.no + ' of ' + T.qs.length + '</span>' + (E.secs.length > 1 ? '<span>' + x.sec + '</span>' : '') + '<span class="ch">' + esc(chName(x.k)) + '</span></div><div class="qt">' + q[1] + '</div><div class="os">'
+  $('#qbox').innerHTML = '<div class="q"><div class="tg"><span>Q' + x.no + ' of ' + T.qs.length + '</span>' + (E.secs.length > 1 ? '<span>' + x.sec + '</span>' : '') + fmtTag(x) + '<span class="ch">' + esc(chName(x.k)) + '</span></div><div class="qt">' + q[1] + '</div><div class="os">'
     + x.o.map((oi, p) => '<button type="button" data-o="' + oi + '" class="' + (LIVE.a[i] === oi ? 'sel' : '') + '"><i>' + 'ABCD'[p] + '</i><span>' + esc(q[2][oi]) + '</span></button>').join('') + '</div></div>';
   $('#prev').disabled = i === 0;
   $('#next').textContent = i === T.qs.length - 1 ? 'Finish' : 'Next →';
@@ -322,6 +348,11 @@ function renderResult(){
     const b = by[k], r = b.c / b.n, c = CH[k];
     return '<div><span>' + esc(c ? c.t : k) + '<small>' + (c ? (c.cl === 'pu1' ? 'I' : 'II') + ' PUC · Chapter ' + c.c : '') + '</small></span><span class="t"><i class="' + (r < .4 ? 'lo' : r < .7 ? 'md' : '') + '" style="width:' + Math.max(4, r * 100) + '%"></i></span><b>' + b.c + '/' + b.n + '</b></div>';
   }).join('') + '</div>';
+  const bt = {}; R.qs.forEach((x, i) => { const b = bt[x.t] = bt[x.t] || {n: 0, c: 0}; b.n++; if(a.a[i] === x.q[3]) b.c++; });
+  h += '<h3 class="sh">Question types</h3><p class="sd">How you did in each format. Practise the formats where you lose marks.</p><div class="cw">' + Object.keys(FMT).filter(t => bt[t]).map(t => {
+    const b = bt[t], r = b.c / b.n;
+    return '<div><span>' + FMT[t] + '</span><span class="t"><i class="' + (r < .4 ? 'lo' : r < .7 ? 'md' : '') + '" style="width:' + Math.max(4, r * 100) + '%"></i></span><b>' + b.c + '/' + b.n + '</b></div>';
+  }).join('') + '</div>';
   h += '<div class="ra"><button type="button" class="go" data-start="' + R.id + '">Take again</button><button type="button" data-print="' + R.id + '">Print / PDF</button><button type="button" id="home2">All papers</button></div>';
   h += '<h3 class="sh">Review answers</h3><div class="chips" role="group" aria-label="Show">' + [['', 'All'], ['w', 'Wrong'], ['u', 'Not answered'], ['c', 'Right']].map(f => '<button type="button" data-rf="' + f[0] + '" aria-pressed="' + (rf === f[0]) + '">' + f[1] + '</button>').join('') + '</div><div id="rv">' + reviewList() + '</div>';
   $('#result').innerHTML = h;
@@ -331,7 +362,7 @@ function reviewList(){
   const out = R.qs.map((x, i) => {
     const v = a[i], st = v < 0 ? 'u' : v === x.q[3] ? 'c' : 'w';
     if(rf && rf !== st) return '';
-    return '<div class="q"><div class="tg"><span>Q' + x.no + '</span><span class="ch">' + esc(chName(x.k)) + ' · §' + esc(x.q[0]) + '</span></div><div class="qt">' + x.q[1] + '</div><div class="os">'
+    return '<div class="q"><div class="tg"><span>Q' + x.no + '</span>' + fmtTag(x) + '<span class="ch">' + esc(chName(x.k)) + ' · §' + esc(x.q[0]) + '</span></div><div class="qt">' + x.q[1] + '</div><div class="os">'
       + x.o.map((oi, p) => '<button type="button" disabled class="' + (oi === x.q[3] ? 'ok' : oi === v ? 'no' : '') + '"><i>' + 'ABCD'[p] + '</i><span>' + esc(x.q[2][oi]) + '</span></button>').join('')
       + '</div><div class="yr ' + (st === 'c' ? 'ok">Right' : st === 'w' ? 'no">Wrong: you chose ' + 'ABCD'[x.o.indexOf(v)] : 'sk">Not answered') + '</div><div class="ex"><b>Answer: ' + 'ABCD'[x.o.indexOf(x.q[3])] + '.</b> ' + esc(x.q[4]) + ' <a href="pyq-analysis.html#' + x.k + '/' + encodeURIComponent(x.q[0]) + '" style="color:var(--teal);font-weight:700;text-decoration:none">Past questions ›</a></div></div>';
   }).join('');
@@ -350,7 +381,7 @@ function printPaper(id){
   let sec = '';
   qs.forEach(x => {
     if(E.secs.length > 1 && x.sec !== sec){ sec = x.sec; h += '<h2>Section: ' + sec + '</h2>'; }
-    h += '<div class="pq"><b>' + x.no + '.</b> ' + x.q[1] + '<ol>' + x.o.map(oi => '<li>' + esc(x.q[2][oi]) + '</li>').join('') + '</ol></div>';
+    h += '<div class="pq"><b>' + x.no + '.</b> ' + x.q[1] + '<ol' + (x.q[2].every(o => o.length < 34) ? ' class="two"' : '') + '>' + x.o.map(oi => '<li>' + esc(x.q[2][oi]) + '</li>').join('') + '</ol></div>';
   });
   h += '<h2 style="break-before:page">Answer key</h2><div class="key">' + qs.map(x => '<div>' + x.no + '. ' + 'ABCD'[x.o.indexOf(x.q[3])] + '</div>').join('') + '</div>';
   h += '<h2>Explanations</h2>' + qs.map(x => '<p class="sol"><b>' + x.no + '. ' + 'ABCD'[x.o.indexOf(x.q[3])] + '</b> ' + esc(x.q[4]) + '</p>').join('');
