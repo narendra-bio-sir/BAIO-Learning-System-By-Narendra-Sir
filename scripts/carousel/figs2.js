@@ -1,6 +1,6 @@
 /* Drawn diagrams for II PUC chapters 2-13 (card inner width 944px). */
 (function(){
-  var F = window.FIGS, V = '#5B2EE0', VD = '#3B1E8F', T = '#0F8A76', P = '#C2185B', O = '#D2691E', M = '#5E567E', B = '#2C6BD6';
+  var P_ = '#C2185B', F = window.FIGS, V = '#5B2EE0', VD = '#3B1E8F', T = '#0F8A76', P = '#C2185B', O = '#D2691E', M = '#5E567E', B = '#2C6BD6';
   function svg(h, body){ return '<svg viewBox="0 0 944 ' + h + '" font-family="Poppins,sans-serif">' + body + '</svg>'; }
   function tx(x, y, t, o){ o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + (o.s || 22) + '" font-weight="' + (o.w || 700) + '" fill="' + (o.c || '#1E1442') + '"' + (o.a ? ' text-anchor="' + o.a + '"' : '') + '>' + t + '</text>'; }
   function lab(px, py, lx, ly, t, sub){ return '<line x1="' + px + '" y1="' + py + '" x2="' + lx + '" y2="' + (ly - 7) + '" stroke="#2A2150" stroke-width="2"/><circle cx="' + px + '" cy="' + py + '" r="5" fill="#2A2150"/>' + tx(lx + (lx > px ? 8 : -8), ly, t, { a: lx > px ? 'start' : 'end' }) + (sub ? tx(lx + (lx > px ? 8 : -8), ly + 23, sub, { s: 17, w: 500, c: M, a: lx > px ? 'start' : 'end' }) : ''); }
@@ -59,18 +59,29 @@
     F.lac = svg(380, s);
   })();
 
-  /* pBR322 */
+  /* pBR322 (NCERT Fig 9.4): genes inside the ring, restriction sites just outside it, a colour key on the right.
+     Angles are clockwise from the top, from the bp positions on the 4361 bp map. */
   (function(){
-    var cx = 230, cy = 200, r = 150, s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#2A2150" stroke-width="6"/>';
-    function arc(a1, a2, c){ var p = function(a){ a = (a - 90) * Math.PI / 180; return (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1); }; return '<path d="M' + p(a1) + ' A' + r + ',' + r + ' 0 ' + (a2 - a1 > 180 ? 1 : 0) + ',1 ' + p(a2) + '" stroke="' + c + '" stroke-width="22" fill="none"/>'; }
-    s += arc(20, 120, '#FFC861') + arc(170, 250, '#F7A9C4') + arc(290, 330, '#9C7BEA');
-    s += tx(cx, cy - 6, 'pBR322', { s: 34, w: 900, c: VD, a: 'middle' }) + tx(cx, cy + 26, '4.36 kb', { s: 20, w: 600, c: M, a: 'middle' });
-    function pin(a, t, side){ var q = (a - 90) * Math.PI / 180, x = cx + (r + 14) * Math.cos(q), y = cy + (r + 14) * Math.sin(q), lx = side ? 420 : 40; return ''; }
-    s += lab(357, 120, 440, 64, 'tetR', 'tetracycline resistance · BamH I, Sal I sites');
-    s += lab(330, 330, 440, 200, 'ampR', 'ampicillin resistance · Pst I, Pvu I sites');
-    s += lab(118, 102, 440, 286, 'ori', 'origin of replication · controls copy number');
-    s += lab(230, 50, 440, 372, 'rop', 'codes proteins for replication');
-    F.pbr = svg(400, s);
+    var cx = 262, cy = 222, r = 160, s = '';
+    var P = function(a, rr){ a = a * Math.PI / 180; return [cx + rr * Math.sin(a), cy - rr * Math.cos(a)]; };
+    function arc(a1, a2, c){ var p1 = P(a1, r), p2 = P(a2, r); return '<path d="M' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' A' + r + ',' + r + ' 0 ' + (a2 - a1 > 180 ? 1 : 0) + ',1 ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1) + '" stroke="' + c + '" stroke-width="24" fill="none"/>'; }
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#2A2150" stroke-width="6"/>';
+    var G = [[7, 105, '#FFC861', 'tetR', 56], [158, 175, '#7FD1B0', 'rop', 166], [203, 218, '#FF9F45', 'ori', 210], [272, 343, '#F7A9C4', 'ampR', 307]];
+    G.forEach(function(g){ s += arc(g[0], g[1], g[2]); var q = P(g[4], r - 52); s += tx(q[0], q[1] + 8, g[3], { s: 25, w: 900, c: '#1E1442', a: 'middle' }); });
+    s += tx(cx, cy - 2, 'pBR322', { s: 32, w: 900, c: VD, a: 'middle' }) + tx(cx, cy + 26, '4361 bp', { s: 19, w: 600, c: M, a: 'middle' });
+    /* restriction sites: a tick across the ring and the name outside */
+    var R = [[0, 'EcoR I', -1], [3, 'Hind III, Cla I', 1], [31, 'BamH I', 1], [54, 'Sal I', 1], [170, 'Pvu II', 1], [298, 'Pst I', -1], [310, 'Pvu I', -1]];
+    R.forEach(function(x){ var a = P(x[0], r - 16), b = P(x[0], r + 18), t = P(x[0], r + 30), left = x[2] < 0;
+      s += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="' + P_ + '" stroke-width="4" stroke-linecap="round"/>';
+      var dy = x[0] < 20 ? -4 : x[0] > 140 && x[0] < 220 ? 18 : 7;
+      s += tx(t[0] + (x[0] < 20 ? (left ? -2 : 6) : 0), t[1] + dy, x[1], { s: 19, w: 700, c: P_, a: left ? 'end' : 'start' }); });
+    /* key */
+    var K = [['#FF9F45', 'ori', 'origin of replication;', 'controls copy number'], ['#F7A9C4', 'ampR', 'ampicillin resistance', 'Pst I, Pvu I sites'],
+             ['#FFC861', 'tetR', 'tetracycline resistance', 'BamH I, Sal I sites'], ['#7FD1B0', 'rop', 'codes proteins for', 'plasmid replication']];
+    K.forEach(function(k, i){ var y = 40 + i * 92; s += '<rect x="560" y="' + (y - 22) + '" width="26" height="26" rx="7" fill="' + k[0] + '"/>' + tx(600, y, k[1], { s: 24, w: 900 })
+      + tx(560, y + 30, k[2], { s: 18, w: 500, c: M }) + tx(560, y + 53, k[3], { s: 18, w: 500, c: M }); });
+    s += '<line x1="572" y1="398" x2="600" y2="398" stroke="' + P_ + '" stroke-width="4" stroke-linecap="round"/>' + tx(610, 405, 'restriction site', { s: 18, w: 700, c: P_ });
+    F.pbr = svg(430, s);
   })();
 
   /* EcoRI sticky ends (HTML) */

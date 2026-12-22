@@ -76,16 +76,20 @@
     var s = '<ellipse cx="160" cy="215" rx="104" ry="192" fill="#F3EEFF" stroke="' + V + '" stroke-width="4"/>';
     [[124,74],[196,74],[160,52]].forEach(function(c){ s += '<ellipse cx="' + c[0] + '" cy="' + c[1] + '" rx="30" ry="24" fill="#CFE9DF" stroke="' + T + '" stroke-width="3"/><circle cx="' + c[0] + '" cy="' + c[1] + '" r="7" fill="' + T + '"/>'; });
     s += '<circle cx="140" cy="200" r="16" fill="#F6B26B" stroke="#C77700" stroke-width="2"/><circle cx="182" cy="214" r="16" fill="#F6B26B" stroke="#C77700" stroke-width="2"/>';
-    s += '<ellipse cx="118" cy="345" rx="28" ry="46" fill="#FFD6E3" stroke="' + P + '" stroke-width="3"/><ellipse cx="202" cy="345" rx="28" ry="46" fill="#FFD6E3" stroke="' + P + '" stroke-width="3"/>';
-    for(var k = 0; k < 4; k++){ s += '<line x1="' + (110 + k * 6) + '" y1="380" x2="' + (110 + k * 6) + '" y2="396" stroke="' + P + '" stroke-width="2"/><line x1="' + (194 + k * 6) + '" y1="380" x2="' + (194 + k * 6) + '" y2="396" stroke="' + P + '" stroke-width="2"/>'; }
-    s += '<ellipse cx="160" cy="318" rx="34" ry="48" fill="#F7A9C4" stroke="' + P + '" stroke-width="3"/><circle cx="160" cy="336" r="11" fill="' + P + '"/>';
+    /* egg apparatus at the micropylar end (NCERT Fig 2.8c): the egg hangs just above and between the two synergids,
+       whose narrow tips carry the filiform apparatus */
+    s += '<ellipse cx="160" cy="300" rx="32" ry="44" fill="#F7A9C4" stroke="' + P + '" stroke-width="3"/><circle cx="160" cy="284" r="11" fill="' + P + '"/>';
+    [[-1, 132], [1, 188]].forEach(function(g){ var x = g[1];
+      s += '<path transform="rotate(' + (g[0] * 9) + ' ' + x + ' 360)" d="M' + x + ',318 C' + (x + 30) + ',318 ' + (x + 28) + ',372 ' + x + ',398 C' + (x - 28) + ',372 ' + (x - 30) + ',318 ' + x + ',318 Z" fill="#FFD6E3" stroke="' + P + '" stroke-width="3"/>'
+        + '<circle cx="' + (x - g[0] * 3) + '" cy="352" r="7" fill="' + P + '"/>';
+      for(var k = -1; k <= 1; k++) s += '<line x1="' + (x + k * 5 + g[0] * 5) + '" y1="384" x2="' + (x + k * 5 + g[0] * 5) + '" y2="400" stroke="' + P + '" stroke-width="2.5" transform="rotate(' + (g[0] * 9) + ' ' + x + ' 360)"/>'; });
     s += '<text x="160" y="425" text-anchor="middle" font-size="17" font-weight="700" fill="' + M + '">micropylar end</text>';
     s += lab(222, 70, 296, 52, 'Antipodals (3)');
     s += lab(226, 150, 296, 128, 'Central cell');
     s += lab(198, 214, 296, 204, 'Polar nuclei (2)');
-    s += lab(192, 316, 296, 280, 'Egg cell');
-    s += lab(228, 350, 296, 344, 'Synergids (2)');
-    s += lab(212, 390, 296, 404, 'Filiform app.');
+    s += lab(186, 290, 296, 282, 'Egg cell');
+    s += lab(206, 350, 296, 344, 'Synergids (2)');
+    s += lab(196, 396, 296, 404, 'Filiform apparatus');
     var st = ['MMC (2n) in nucellus','Meiosis → 4 megaspores (n)','3 die · 1 functional','3 free-nuclear mitoses → 8','7 cells · 8 nuclei'];
     st.forEach(function(t, i){ var y = 14 + i * 84; s += '<rect x="560" y="' + y + '" width="384" height="62" rx="16" fill="' + (i === 4 ? '#3B1E8F' : '#EFE9FF') + '" stroke="' + (i === 4 ? '#3B1E8F' : '#CDBDF7') + '" stroke-width="2"/>' +
       '<text x="752" y="' + (y + 39) + '" text-anchor="middle" font-size="21" font-weight="800" fill="' + (i === 4 ? '#FFD23F' : '#1E1442') + '">' + t + '</text>' +
