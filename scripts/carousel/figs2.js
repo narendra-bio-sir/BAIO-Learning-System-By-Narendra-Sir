@@ -3,6 +3,10 @@
   var P_ = '#C2185B', F = window.FIGS, V = '#5B2EE0', VD = '#3B1E8F', T = '#0F8A76', P = '#C2185B', O = '#D2691E', M = '#5E567E', B = '#2C6BD6';
   function svg(h, body){ return '<svg viewBox="0 0 944 ' + h + '" font-family="Poppins,sans-serif">' + body + '</svg>'; }
   function tx(x, y, t, o){ o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + (o.s || 22) + '" font-weight="' + (o.w || 700) + '" fill="' + (o.c || '#1E1442') + '"' + (o.a ? ' text-anchor="' + o.a + '"' : '') + '>' + t + '</text>'; }
+  /* horizontal label: the leader line runs straight across from (px,py) to the text at x = lx */
+  function hl(px, py, lx, t, sub){ return '<line x1="' + px + '" y1="' + py + '" x2="' + (lx - 10) + '" y2="' + py + '" stroke="#2A2150" stroke-width="2"/><circle cx="' + px + '" cy="' + py + '" r="5" fill="#2A2150"/>' + tx(lx, py + 8, t) + (sub ? tx(lx, py + 31, sub, { s: 17, w: 500, c: M }) : ''); }
+  /* vertical label for long horizontal figures: straight line up or down from (px,py) to text starting at x = px - 14 */
+  function vl(px, py, ty, t, sub, a){ var up = ty < py, x = a === 'end' ? px + 14 : px - 14; return '<line x1="' + px + '" y1="' + py + '" x2="' + px + '" y2="' + (up ? ty + (sub ? 30 : 10) : ty - 24) + '" stroke="#2A2150" stroke-width="2"/><circle cx="' + px + '" cy="' + py + '" r="5" fill="#2A2150"/>' + tx(x, ty, t, { a: a }) + (sub ? tx(x, ty + 23, sub, { s: 17, w: 500, c: M, a: a }) : ''); }
   function lab(px, py, lx, ly, t, sub){ return '<line x1="' + px + '" y1="' + py + '" x2="' + lx + '" y2="' + (ly - 7) + '" stroke="#2A2150" stroke-width="2"/><circle cx="' + px + '" cy="' + py + '" r="5" fill="#2A2150"/>' + tx(lx + (lx > px ? 8 : -8), ly, t, { a: lx > px ? 'start' : 'end' }) + (sub ? tx(lx + (lx > px ? 8 : -8), ly + 23, sub, { s: 17, w: 500, c: M, a: lx > px ? 'start' : 'end' }) : ''); }
 
   /* Human sperm */
@@ -17,11 +21,11 @@
     var t = 'M570,170', ty = function(x){ return 170 + 34 * Math.sin((x - 570) / 360 * 5 * Math.PI) * (1 - (x - 570) / 900); };
     for(var x2 = 570; x2 <= 930; x2 += 6) t += ' L' + x2 + ',' + ty(x2).toFixed(1);
     s += '<path d="' + t + '" stroke="' + V + '" stroke-width="7" fill="none" stroke-linecap="round"/>';
-    s += lab(118, 128, 150, 40, 'Acrosome', 'cap of enzymes to enter the ovum');
-    s += lab(334, 156, 520, 66, 'Neck');
-    s += lab(846, ty(846), 820, 54, 'Tail', 'beats to swim');
-    s += lab(238, 186, 262, 286, 'Nucleus (n)', 'haploid · 23 chromosomes');
-    s += lab(468, 190, 600, 286, 'Middle piece', 'spiral of mitochondria = energy');
+    s += vl(112, 128, 36, 'Acrosome', 'enzyme cap to enter the ovum');
+    s += vl(334, 156, 104, 'Neck');
+    s += vl(846, Math.round(ty(846)), 44, 'Tail', 'beats to swim', 'end');
+    s += vl(238, 186, 284, 'Nucleus (n)', 'haploid · 23 chromosomes');
+    s += vl(506, 190, 284, 'Middle piece', 'spiral of mitochondria = energy');
     [['Head', 80, 318, VD], ['Neck', 318, 350, T], ['Middle piece', 350, 570, P], ['Tail', 570, 930, V]].forEach(function(r){
       s += '<rect x="' + (r[1] + 3) + '" y="336" width="' + (r[2] - r[1] - 6) + '" height="10" rx="5" fill="' + r[3] + '"/>' + tx((r[1] + r[2]) / 2, 376, r[0], { s: 20, w: 800, c: r[3], a: 'middle' });
     });
@@ -38,10 +42,10 @@
     s += '<circle cx="168" cy="54" r="28" fill="#FFE07A" stroke="#D99A00" stroke-width="3"/><circle cx="462" cy="54" r="28" fill="#FFE07A" stroke="#D99A00" stroke-width="3"/>';
     for(var k = 0; k < 2; k++) s += arm(306 + k * 18, 260 + k * 0, 324 - k * 18, 260, '#2A2150', 3);
     s += arm(262, 190, 290, 200, '#2A2150', 3) + arm(368, 190, 340, 200, '#2A2150', 3);
-    s += lab(462, 54, 600, 46, 'Antigen-binding site', 'tip of each arm');
-    s += lab(445, 160, 600, 126, 'Light chain (L)', '2 per antibody');
-    s += lab(330, 300, 600, 206, 'Heavy chain (H)', '2 per antibody');
-    s += lab(315, 260, 600, 286, 'Disulphide bonds', 'hold the chains together');
+    s += hl(490, 54, 600, 'Antigen-binding site', 'tip of each arm');
+    s += hl(438, 126, 600, 'Light chain (L)', '2 per antibody');
+    s += hl(315, 260, 600, 'Disulphide bonds', 'hold the chains together');
+    s += hl(338, 326, 600, 'Heavy chain (H)', '2 per antibody');
     s += tx(110, 380, 'H₂L₂', { s: 40, w: 900, c: VD });
     F.antibody = svg(400, s);
   })();
@@ -50,7 +54,7 @@
   (function(){
     var s = '<line x1="10" y1="120" x2="934" y2="120" stroke="#2A2150" stroke-width="5"/>';
     var G = [['i', 10, 110, '#9C7BEA', 'regulator'], ['p', 150, 70, '#CFE9DF', 'promoter'], ['o', 226, 70, '#FFD6E3', 'operator'], ['z', 310, 200, '#FFE07A', 'β-galactosidase'], ['y', 518, 200, '#FFC861', 'permease'], ['a', 726, 200, '#F7A9C4', 'transacetylase']];
-    G.forEach(function(g){ s += '<rect x="' + g[1] + '" y="92" width="' + g[2] + '" height="56" rx="10" fill="' + g[3] + '" stroke="#2A2150" stroke-width="2"/>' + tx(g[1] + g[2] / 2, 130, g[0], { s: 30, w: 900, a: 'middle' }) + tx(g[1] + g[2] / 2, 176, g[4], { s: 17, w: 600, c: M, a: 'middle' }); });
+    G.forEach(function(g){ s += '<rect x="' + g[1] + '" y="92" width="' + g[2] + '" height="56" rx="10" fill="' + g[3] + '" stroke="#2A2150" stroke-width="2"/>' + tx(g[1] + g[2] / 2, 130, g[0], { s: 30, w: 900, a: 'middle' }) + tx(g[1] + g[2] / 2, g[0] === 'o' ? 198 : 176, g[4], { s: 17, w: 600, c: M, a: 'middle' }) + (g[0] === 'o' ? '<line x1="261" y1="150" x2="261" y2="182" stroke="#2A2150" stroke-width="1.5"/>' : ''); });
     s += '<path d="M310,60 L926,60" stroke="' + O + '" stroke-width="3" stroke-dasharray="8 6"/>' + tx(618, 48, 'structural genes · one mRNA (polycistronic)', { s: 19, c: O, a: 'middle' });
     s += '<rect x="20" y="215" width="430" height="150" rx="18" fill="#FFECEF"/>' + tx(40, 252, 'No lactose → OFF', { s: 25, w: 800, c: '#D8344F' }) +
       tx(40, 290, 'Repressor (from i) sits on', { s: 20, w: 500 }) + tx(40, 318, 'the operator → RNA polymerase', { s: 20, w: 500 }) + tx(40, 346, 'is blocked', { s: 20, w: 500 });
