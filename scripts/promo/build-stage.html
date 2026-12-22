@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- BAIO "build it" reel: one diagram that grows step by step (camera zooms and pans), labels with leader lines,
+     a question title on top, word-by-word captions and a summary card at the end. Everything is drawn from frame(t),
+     so any frame can be shown in any order. build-stage.html?c=<script id>. The script sets stage:'build' and gives
+     draw(T) (the diagram, as SVG). render.js then films this stage. See README.md. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=block">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:Poppins,sans-serif;color:#1B1035;background:linear-gradient(175deg,#EFE9FF 0%,#F8F5FF 48%,#FFF6E6 100%)}
+#bg{position:absolute;inset:0;overflow:hidden}
+#bg i{position:absolute;border-radius:50%;filter:blur(2px)}
+#hdr{position:absolute;left:0;top:0;width:1080px;height:130px;display:flex;align-items:center;gap:16px;padding:34px 50px 0;z-index:6}
+#hdr .lg{width:54px;height:54px;border-radius:14px;background:#108A76;color:#fff;display:flex;align-items:center;justify-content:center;font:800 32px Poppins}
+#hdr .nm{font:700 28px Poppins;flex:1}
+#hdr .tg{font:800 20px Poppins;letter-spacing:.12em;color:#5B2EE0;background:#E4DBFF;border-radius:999px;padding:8px 20px}
+#ttl{position:absolute;left:50px;right:50px;text-align:center;z-index:5}
+#ttl .eb{display:inline-block;font:800 24px Poppins;letter-spacing:.14em;color:#0F8A63;text-transform:uppercase}
+#ttl h1{font:900 78px/1.05 Poppins;margin-top:10px;color:#1B1035}
+#ttl h1 em{font-style:normal;color:#5B2EE0}
+#stg{position:absolute;left:0;top:330px;width:1080px;height:1190px}
+#stg svg{position:absolute;left:0;top:0;width:1080px;height:1190px;overflow:visible}
+#lbl{position:absolute;left:0;top:330px;width:1080px;height:1190px;z-index:4}
+#lbl svg{position:absolute;left:0;top:0;width:1080px;height:1190px;overflow:visible}
+.lb{position:absolute;background:#fff;border-radius:18px;padding:10px 20px 12px;box-shadow:0 10px 26px rgba(40,20,110,.16);border:2px solid #E4DBFF;white-space:nowrap;text-align:center}
+.lb b{display:block;font:800 32px/1.15 Poppins;color:#1B1035}
+.lb small{display:block;font:600 22px/1.25 Poppins;color:#6A5F8F;margin-top:2px}
+.lb.big b{font-size:40px}
+#cap{position:absolute;left:60px;right:60px;top:1590px;display:flex;justify-content:center;z-index:10}
+#cap div{background:#fff;border-radius:26px;padding:16px 30px;box-shadow:0 14px 34px rgba(40,20,110,.18);font:900 52px/1.25 Poppins;color:#1B1035;text-align:center;max-width:960px}
+#cap i{font-style:normal;display:inline-block;padding:0 .12em;border-radius:.2em}
+#cap i.em{color:#5B2EE0}
+#cap i.on{background:#FFD23F;color:#1B1035}
+#ft{position:absolute;left:0;right:0;top:1840px;text-align:center;font:700 24px Poppins;color:#8A7FB0;z-index:6}
+#sum{position:absolute;left:50px;right:50px;top:330px;z-index:8;background:#FFFBF0;border-radius:44px;padding:46px 50px 44px;
+ box-shadow:0 30px 70px rgba(40,20,110,.28);border:3px solid #F3E2B5;text-align:center;opacity:0}
+#sum .k{font:900 64px/1.1 Poppins}
+#sum .r{font:800 46px/1.35 Poppins;margin-top:14px}
+#sum .s{font:600 30px/1.4 Poppins;color:#6A5F8F;margin-top:12px}
+#sum .rw{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:34px}
+#sum .ph{width:130px;height:130px;border-radius:50%;object-fit:cover;border:6px solid #FFD23F;flex:none}
+#sum .pl{flex:1;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+#sum .pl span{display:inline-block;font:900 36px Poppins;border-radius:999px;padding:14px 30px;white-space:nowrap}
+#sum .pl .a{background:linear-gradient(135deg,#5B2EE0,#8E5CF7);color:#fff}
+#sum .pl .b{background:#108A76;color:#fff;font-size:28px}
+</style></head><body>
+<div id="bg"></div>
+<div id="hdr"><div class="lg">B</div><div class="nm">BAIO Learning System</div><div class="tg" id="tg"></div></div>
+<div id="ttl"><span class="eb" id="eb"></span><h1 id="h1"></h1></div>
+<div id="stg"><svg id="world" viewBox="0 0 1080 1190" preserveAspectRatio="none"><defs id="defs"></defs><g id="wg"></g></svg>
+  <svg id="scr" viewBox="0 0 1080 1190"><g id="sg"></g></svg></div>
+<div id="lbl"><svg id="ln" viewBox="0 0 1080 1190"></svg><div id="lbs"></div></div>
+<div id="cap"></div>
+<div id="ft">Narendra Sir · BAIO Learning System</div>
+<div id="sum"></div>
+<script>
+const Q = new URLSearchParams(location.search), ID = Q.get('c') || 'nucleosome';
+document.write('<script src="' + ID + '.js"><\/script>');
+</script>
+<script>
+const P = window.PROMO, GAP = 0.45, SW = 1080, SH = 1190;
+document.getElementById('tg').textContent = P.tag || '';
+document.getElementById('eb').textContent = P.eb || '';
+document.getElementById('h1').innerHTML = P.title;
+document.getElementById('defs').innerHTML = P.defs || '';
+if (P.foot) document.getElementById('ft').textContent = P.foot;
+const BEATS = []; let DUR = 0;
+(function(){ let t = 0.25;
+  P.beats.forEach((b, i) => { const d = window.TIMELINE ? window.TIMELINE[i] : Math.max(2.4, b.say.length / 13.5 + GAP); BEATS.push({ ...b, t, d, voice: d - GAP }); t += d; });
+  DUR = t + 0.6; })();
+const SECTION_STARTS = BEATS.filter((b, i) => i === 0 || b.sec).map(b => b.t);
+var READY = true;
+if (P.preload) { READY = false; let n = P.preload.length; P.preload.forEach(src => { const im = new Image(); im.onload = im.onerror = () => { if (--n === 0) READY = true; }; im.src = '../../' + src; }); }
+
+const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const pop = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2);
+const cl = u => Math.max(0, Math.min(1, u));
+/* time (s) of a point inside beat i: {f} = fraction of its voice line, {d} = seconds */
+const tAt = (i, a) => BEATS[i].t + (a && a.f != null ? a.f * BEATS[i].voice : (a && a.d) || 0);
+/* progress 0..1 of something that starts at point a of beat i and lasts dur seconds */
+const prog = (t, i, a, dur) => cl((t - tAt(i, a)) / (dur || .6));
+
+/* soft background bubbles */
+(function(){ const bg = document.getElementById('bg'); let h = '';
+  for (let i = 0; i < 12; i++) { const s = 60 + (i * 53) % 140, c = ['#B9A6FF', '#FFC6DC', '#A8E8D6', '#FFE08A'][i % 4];
+    h += `<i data-i="${i}" style="width:${s}px;height:${s}px;background:${c};opacity:.35"></i>`; }
+  bg.innerHTML = h; })();
+function bgFrame(t){ document.querySelectorAll('#bg i').forEach(e => { const i = +e.dataset.i;
+  e.style.left = ((i * 263) % 1080 + Math.sin(t * .25 + i) * 40) + 'px'; e.style.top = ((i * 419) % 1920 + Math.cos(t * .2 + i * 1.7) * 50) + 'px'; }); }
+
+/* camera: each beat may set cam {x, y, s} (world centre + zoom); it eases from the previous one over 1 s */
+function camAt(t){ let c = { x: SW / 2, y: SH / 2, s: 1 }, prev = c;
+  for (let i = 0; i < BEATS.length; i++) { const b = BEATS[i]; if (!b.cam) continue; const s0 = tAt(i, b.camAt);
+    if (t < s0) break; prev = c; c = b.cam; const u = ease(cl((t - s0) / (b.camDur || 1)));
+    if (u < 1) c = { x: prev.x + (b.cam.x - prev.x) * u, y: prev.y + (b.cam.y - prev.y) * u, s: Math.exp(Math.log(prev.s) + (Math.log(b.cam.s) - Math.log(prev.s)) * u) }; }
+  return c; }
+
+/* title: big during the first beat, then small at the top */
+function ttlFrame(t){ const u = ease(cl((t - BEATS[1].t + .2) / .7)), e = document.getElementById('ttl'), h = document.getElementById('h1');
+  const a = cl((t - .1) / .4); e.style.opacity = a; e.style.top = (170 - 30 * u) + 'px';
+  h.style.fontSize = (78 - 24 * u) + 'px'; document.getElementById('eb').style.fontSize = (24 - 4 * u) + 'px'; }
+
+/* labels: beat.labels = [{t, s, at:[x,y] world point, to:[x,y] where the label sits (world), f|d, keep: beats, big}] */
+function lblFrame(t, cam){ const vw = SW / cam.s, vh = SH / cam.s, vx = cam.x - vw / 2, vy = cam.y - vh / 2;
+  const scr = p => p.scr ? p : [(p[0] - vx) / vw * SW, (p[1] - vy) / vh * SH];
+  let lines = '', html = '';
+  BEATS.forEach((b, i) => (b.labels || []).forEach(l => {
+    const s = tAt(i, l), last = BEATS[Math.min(BEATS.length - 1, i + (l.keep || 0))], e = last.t + last.d - .15;
+    if (t < s || t > e + .3) return; const u = cl((t - s) / .35), o = Math.min(u, cl((e + .3 - t) / .3));
+    const A = l.atS || scr(l.at), B = l.toS || scr(l.to);
+    const draw = cl((t - s) / .5);
+    lines += `<line x1="${B[0]}" y1="${B[1]}" x2="${B[0] + (A[0] - B[0]) * draw}" y2="${B[1] + (A[1] - B[1]) * draw}" stroke="#1B1035" stroke-width="3" opacity="${o}"/>`
+      + `<circle cx="${A[0]}" cy="${A[1]}" r="${8 * pop(cl((t - s - .35) / .3))}" fill="#1B1035" stroke="#fff" stroke-width="3" opacity="${o}"/>`;
+    html += `<div class="lb${l.big ? ' big' : ''}" style="left:${B[0]}px;top:${B[1]}px;opacity:${o};transform:translate(-50%,-50%) scale(${.85 + .15 * pop(u)})"><b>${l.t}</b>${l.s ? `<small>${l.s}</small>` : ''}</div>`;
+  }));
+  document.getElementById('ln').innerHTML = lines; document.getElementById('lbs').innerHTML = html; }
+
+/* captions: words spread over the voice clip by length; up to 4 words (or a · phrase) per line */
+const CAP = BEATS.map(b => { const words = []; let em = false;
+  b.cap.split(/\s+/).forEach(w => { const s = w.startsWith('*'), e = w.endsWith('*'); const x = w.replace(/\*/g, ''); if (s) em = true; if (x) words.push({ w: x, em }); if (e) em = false; });
+  const groups = []; let g = []; words.forEach(w => { if (w.w === '·') { if (g.length) groups.push(g); g = []; return; } g.push(w); if (g.length >= 4) { groups.push(g); g = []; } });
+  if (g.length) groups.push(g);
+  const flat = groups.flat(), tot = flat.reduce((s, w) => s + w.w.length + 2, 0); let acc = 0;
+  flat.forEach(w => { w.t = b.t + .1 + (acc / tot) * (b.voice - .1); acc += w.w.length + 2; }); return groups; });
+function capFrame(t){ const c = document.getElementById('cap'); let html = '';
+  BEATS.forEach((b, i) => { if (t < b.t || t >= b.t + b.d || b.nocap) return;
+    const gs = CAP[i]; let gi = 0; gs.forEach((g, k) => { if (g[0].t <= t) gi = k; });
+    const g = gs[gi], cur = g.filter(w => w.t <= t).length - 1;
+    html = '<div>' + g.map((w, k) => `<i class="${w.em ? 'em' : ''} ${k === cur ? 'on' : ''}">${w.w}</i>`).join(' ') + '</div>'; });
+  c.innerHTML = html; }
+
+/* summary card: beat.sum = {f|d, html} */
+function sumFrame(t){ const i = BEATS.findIndex(b => b.sum), e = document.getElementById('sum');
+  if (i < 0 || t < tAt(i, BEATS[i].sum)) { e.style.opacity = 0; return 0; }
+  if (!e.dataset.ok) { e.innerHTML = BEATS[i].sum.html; e.dataset.ok = 1; }
+  const u = cl((t - tAt(i, BEATS[i].sum)) / .45); e.style.opacity = u; e.style.transform = `translateY(${(1 - ease(u)) * 60}px) scale(${.9 + .1 * pop(u)})`;
+  e.querySelectorAll('[data-d]').forEach(x => { const v = cl((t - tAt(i, BEATS[i].sum) - +x.dataset.d) / .35); x.style.opacity = v; x.style.transform = `scale(${v ? .8 + .2 * pop(v) : .8})`; });
+  return u; }
+
+/* draw the frame at time t (seconds) */
+function frame(t){
+  let i = BEATS.findIndex(b => t >= b.t && t < b.t + b.d); if (i < 0) i = t < BEATS[0].t ? 0 : BEATS.length - 1;
+  const cam = camAt(t), vw = SW / cam.s, vh = SH / cam.s;
+  document.getElementById('world').setAttribute('viewBox', `${cam.x - vw / 2} ${cam.y - vh / 2} ${vw} ${vh}`);
+  const T = { t, i, b: BEATS[i], lt: t - BEATS[i].t, cam, p: (j, a, dur) => prog(t, j, a, dur), at: (j, a) => tAt(j, a), ease, pop, cl };
+  const out = P.draw(T) || {}; document.getElementById('wg').innerHTML = out.world || ''; document.getElementById('sg').innerHTML = out.screen || '';
+  const su = sumFrame(t); document.getElementById('stg').style.opacity = 1 - .55 * su;
+  bgFrame(t); ttlFrame(t); lblFrame(t, cam); capFrame(t);
+}
+window.addEventListener('load', () => setTimeout(() => frame(Q.has('t') ? +Q.get('t') : 0), 300));
+</script>
+</body></html>
