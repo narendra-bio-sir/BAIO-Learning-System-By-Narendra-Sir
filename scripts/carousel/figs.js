@@ -8,6 +8,12 @@
       '<text x="' + lx + '" y="' + ly + '" font-size="23" font-weight="700" fill="#1E1442">' + t + '</text>' +
       (sub ? '<text x="' + lx + '" y="' + (ly + 25) + '" font-size="18" font-weight="500" fill="' + M + '">' + sub + '</text>' : '');
   }
+  /* horizontal label: leader line runs straight across from the point (px,py) to the text at x = lx */
+  function hl(px, py, lx, t, sub){
+    return '<line x1="' + px + '" y1="' + py + '" x2="' + (lx - 10) + '" y2="' + py + '" stroke="#2A2150" stroke-width="2"/><circle cx="' + px + '" cy="' + py + '" r="5" fill="#2A2150"/>' +
+      '<text x="' + lx + '" y="' + (py + 8) + '" font-size="23" font-weight="700" fill="#1E1442">' + t + '</text>' +
+      (sub ? '<text x="' + lx + '" y="' + (py + 33) + '" font-size="18" font-weight="500" fill="' + M + '">' + sub + '</text>' : '');
+  }
   function pol(cx, cy, r, a){ a = a * Math.PI / 180; return [Math.round(cx + r * Math.cos(a)), Math.round(cy + r * Math.sin(a))]; }
   var F = {};
 
@@ -25,8 +31,10 @@
     s += '<circle cx="' + cx + '" cy="' + cy + '" r="112" fill="#FFC861"/>';
     s += '<circle cx="' + cx + '" cy="' + cy + '" r="92" fill="#FFF5DC"/>';
     for(var y = -72; y <= 72; y += 24) for(var x = -72; x <= 72; x += 24){ if(x * x + y * y < 76 * 76) s += '<circle cx="' + (cx + x + (y / 24 % 2 ? 12 : 0)) + '" cy="' + (cy + y) + '" r="10" fill="#FFE08A" stroke="#D99A00" stroke-width="1.5"/>'; }
-    var L = [[pol(cx,cy,166,-62),'Epidermis','outermost'],[pol(cx,cy,145,-30),'Endothecium','fibrous layer'],[pol(cx,cy,123,2),'Middle layers','between the two'],[pol(cx,cy,102,32),'Tapetum','nourishes pollen'],[pol(cx,cy,40,58),'Sporogenous','tissue → PMCs']];
-    L.forEach(function(l, i){ s += lab(l[0][0], l[0][1], 790, 40 + i * 78, l[1], l[2]); });
+    /* each point sits on its layer at the height of its label, so every leader line is horizontal */
+    [[166,40,'Epidermis','outermost'],[145,96,'Endothecium','fibrous layer'],[123,152,'Middle layers','between the two'],[102,208,'Tapetum','nourishes pollen']].forEach(function(l){
+      s += hl(Math.round(cx + Math.sqrt(l[0] * l[0] - (l[1] - cy) * (l[1] - cy))), l[1], 782, l[2], l[3]); });
+    s += hl(626, 267, 782, 'Sporogenous', 'tissue → PMCs');
     F.anther = svg(400, s);
   })();
 
@@ -40,12 +48,12 @@
     [[130,260],[300,140],[150,90],[320,290],[240,330],[100,190]].forEach(function(d){ s += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="5" fill="#E8C66A"/>'; });
     s += '<g transform="rotate(-28 175 150)"><ellipse cx="175" cy="150" rx="78" ry="30" fill="#F7A9C4" stroke="' + P + '" stroke-width="3"/><ellipse cx="175" cy="150" rx="30" ry="14" fill="' + P + '"/></g>';
     s += '<path d="M248,232 C276,210 318,222 318,250 C330,276 300,300 274,290 C246,300 230,262 248,232 Z" fill="#9C7BEA" stroke="' + VD + '" stroke-width="3"/>';
-    var p0 = pol(cx, cy, 178, -60), pp = pol(cx, cy, 168, 330);
-    s += lab(p0[0], p0[1], 480, 36, 'Exine', 'sporopollenin · hardest organic matter');
-    s += lab(pp[0], pp[1], 480, 112, 'Germ pore', 'no sporopollenin · tube comes out');
-    s += lab(370, 200, 480, 188, 'Intine', 'cellulose + pectin');
-    s += lab(232, 120, 480, 264, 'Generative cell', 'small · divides → 2 male gametes');
-    s += lab(300, 262, 480, 340, 'Vegetative cell', 'big · food reserve · tube cell');
+    var pp = pol(cx, cy, 168, 330);
+    s += hl(275, 34, 480, 'Exine', 'sporopollenin · hardest organic matter');
+    s += hl(pp[0], pp[1], 480, 'Germ pore', 'no sporopollenin · tube comes out');
+    s += hl(190, 176, 480, 'Generative cell', 'small · divides → 2 male gametes');
+    s += hl(290, 244, 480, 'Vegetative cell', 'big · food reserve · tube cell');
+    s += hl(329, 310, 480, 'Intine', 'cellulose + pectin');
     F.pollen = svg(400, s);
   })();
 
@@ -58,16 +66,17 @@
     s += '<ellipse cx="230" cy="252" rx="44" ry="72" fill="#fff" stroke="' + V + '" stroke-width="3"/>';
     [[214,198],[230,192],[246,198]].forEach(function(c){ s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="8" fill="#7CC9A8" stroke="' + T + '"/>'; });
     s += '<circle cx="222" cy="250" r="8" fill="#F6B26B"/><circle cx="239" cy="254" r="8" fill="#F6B26B"/>';
-    s += '<circle cx="216" cy="306" r="9" fill="#FFD6E3" stroke="' + P + '"/><circle cx="244" cy="306" r="9" fill="#FFD6E3" stroke="' + P + '"/><circle cx="230" cy="292" r="11" fill="#F7A9C4" stroke="' + P + '" stroke-width="2"/>';
+    s += '<ellipse cx="230" cy="300" rx="10" ry="15" fill="#F7A9C4" stroke="' + P + '" stroke-width="2"/><ellipse cx="218" cy="308" rx="8" ry="11" fill="#FFD6E3" stroke="' + P + '"/><ellipse cx="242" cy="308" rx="8" ry="11" fill="#FFD6E3" stroke="' + P + '"/>';
     s += '<path d="M230,22 l0,-0" /><circle cx="230" cy="30" r="0"/>';
-    s += lab(230, 40, 500, 34, 'Chalaza', 'base of the ovule');
-    s += lab(300, 128, 500, 90, 'Nucellus', 'stores food');
-    s += lab(404, 200, 500, 146, 'Outer integument');
-    s += lab(330, 236, 500, 196, 'Inner integument');
-    s += lab(270, 228, 500, 246, 'Embryo sac', 'female gametophyte');
-    s += lab(230, 356, 500, 304, 'Micropyle', 'pollen tube enters here');
-    s += lab(204, 382, 500, 360, 'Hilum', 'ovule meets funicle');
-    s += lab(140, 404, 500, 410, 'Funicle');
+    s += hl(230, 40, 500, 'Chalaza', 'base of the ovule');
+    s += hl(285, 96, 500, 'Inner integument');
+    s += hl(290, 146, 500, 'Nucellus', 'stores food');
+    s += hl(350, 200, 500, 'Outer integument');
+    s += hl(273, 248, 500, 'Embryo sac', 'female gametophyte');
+    /* the micropyle and hilum sit too close together for two horizontal rows: these two lines slope */
+    s += lab(232, 360, 500, 320, 'Micropyle', 'pollen tube enters here');
+    s += lab(206, 384, 500, 374, 'Hilum', 'ovule meets funicle');
+    s += hl(122, 414, 500, 'Funicle');
     F.ovule = svg(430, s);
   })();
 
@@ -76,16 +85,20 @@
     var s = '<ellipse cx="160" cy="215" rx="104" ry="192" fill="#F3EEFF" stroke="' + V + '" stroke-width="4"/>';
     [[124,74],[196,74],[160,52]].forEach(function(c){ s += '<ellipse cx="' + c[0] + '" cy="' + c[1] + '" rx="30" ry="24" fill="#CFE9DF" stroke="' + T + '" stroke-width="3"/><circle cx="' + c[0] + '" cy="' + c[1] + '" r="7" fill="' + T + '"/>'; });
     s += '<circle cx="140" cy="200" r="16" fill="#F6B26B" stroke="#C77700" stroke-width="2"/><circle cx="182" cy="214" r="16" fill="#F6B26B" stroke="#C77700" stroke-width="2"/>';
-    s += '<ellipse cx="118" cy="345" rx="28" ry="46" fill="#FFD6E3" stroke="' + P + '" stroke-width="3"/><ellipse cx="202" cy="345" rx="28" ry="46" fill="#FFD6E3" stroke="' + P + '" stroke-width="3"/>';
-    for(var k = 0; k < 4; k++){ s += '<line x1="' + (110 + k * 6) + '" y1="380" x2="' + (110 + k * 6) + '" y2="396" stroke="' + P + '" stroke-width="2"/><line x1="' + (194 + k * 6) + '" y1="380" x2="' + (194 + k * 6) + '" y2="396" stroke="' + P + '" stroke-width="2"/>'; }
-    s += '<ellipse cx="160" cy="318" rx="34" ry="48" fill="#F7A9C4" stroke="' + P + '" stroke-width="3"/><circle cx="160" cy="336" r="11" fill="' + P + '"/>';
+    /* egg apparatus at the micropylar end (NCERT Fig 2.8c): the long egg sits behind and between the two synergids, reaching down to their level,
+       whose narrow tips carry the filiform apparatus */
+    s += '<ellipse cx="160" cy="342" rx="30" ry="58" fill="#F7A9C4" stroke="' + P + '" stroke-width="3"/><circle cx="160" cy="306" r="10" fill="' + P + '"/>';
+    [[-1, 132], [1, 188]].forEach(function(g){ var x = g[1];
+      s += '<path transform="rotate(' + (g[0] * 9) + ' ' + x + ' 360)" d="M' + x + ',318 C' + (x + 30) + ',318 ' + (x + 28) + ',372 ' + x + ',398 C' + (x - 28) + ',372 ' + (x - 30) + ',318 ' + x + ',318 Z" fill="#FFD6E3" stroke="' + P + '" stroke-width="3"/>'
+        + '<circle cx="' + (x - g[0] * 3) + '" cy="352" r="7" fill="' + P + '"/>';
+      for(var k = -1; k <= 1; k++) s += '<line x1="' + (x + k * 5 + g[0] * 5) + '" y1="384" x2="' + (x + k * 5 + g[0] * 5) + '" y2="400" stroke="' + P + '" stroke-width="2.5" transform="rotate(' + (g[0] * 9) + ' ' + x + ' 360)"/>'; });
     s += '<text x="160" y="425" text-anchor="middle" font-size="17" font-weight="700" fill="' + M + '">micropylar end</text>';
-    s += lab(222, 70, 296, 52, 'Antipodals (3)');
-    s += lab(226, 150, 296, 128, 'Central cell');
-    s += lab(198, 214, 296, 204, 'Polar nuclei (2)');
-    s += lab(192, 316, 296, 280, 'Egg cell');
-    s += lab(228, 350, 296, 344, 'Synergids (2)');
-    s += lab(212, 390, 296, 404, 'Filiform app.');
+    s += hl(212, 74, 296, 'Antipodals (3)');
+    s += hl(222, 140, 296, 'Central cell');
+    s += hl(196, 214, 296, 'Polar nuclei (2)');
+    s += hl(164, 296, 296, 'Egg cell');
+    s += hl(203, 350, 296, 'Synergids (2)');
+    s += hl(186, 396, 296, 'Filiform apparatus');
     var st = ['MMC (2n) in nucellus','Meiosis → 4 megaspores (n)','3 die · 1 functional','3 free-nuclear mitoses → 8','7 cells · 8 nuclei'];
     st.forEach(function(t, i){ var y = 14 + i * 84; s += '<rect x="560" y="' + y + '" width="384" height="62" rx="16" fill="' + (i === 4 ? '#3B1E8F' : '#EFE9FF') + '" stroke="' + (i === 4 ? '#3B1E8F' : '#CDBDF7') + '" stroke-width="2"/>' +
       '<text x="752" y="' + (y + 39) + '" text-anchor="middle" font-size="21" font-weight="800" fill="' + (i === 4 ? '#FFD23F' : '#1E1442') + '">' + t + '</text>' +
@@ -122,8 +135,8 @@
     var s = '<ellipse cx="150" cy="190" rx="92" ry="172" fill="#F3EEFF" stroke="' + V + '" stroke-width="4"/>';
     [[118,60],[182,60],[150,40]].forEach(function(c){ s += '<ellipse cx="' + c[0] + '" cy="' + c[1] + '" rx="24" ry="19" fill="#CFE9DF" stroke="' + T + '" stroke-width="2"/>'; });
     s += '<circle cx="134" cy="180" r="14" fill="#F6B26B" stroke="#C77700" stroke-width="2"/><circle cx="168" cy="190" r="14" fill="#F6B26B" stroke="#C77700" stroke-width="2"/>';
-    s += '<ellipse cx="112" cy="300" rx="24" ry="38" fill="#FFD6E3" stroke="' + P + '" stroke-width="2"/><ellipse cx="188" cy="300" rx="24" ry="38" fill="#FFD6E3" stroke="' + P + '" stroke-width="2" opacity=".5"/>';
-    s += '<ellipse cx="150" cy="282" rx="28" ry="38" fill="#F7A9C4" stroke="' + P + '" stroke-width="3"/>';
+    s += '<ellipse cx="150" cy="298" rx="28" ry="50" fill="#F7A9C4" stroke="' + P + '" stroke-width="3"/>';
+    s += '<ellipse cx="120" cy="312" rx="24" ry="38" fill="#FFD6E3" stroke="' + P + '" stroke-width="2"/><ellipse cx="180" cy="312" rx="24" ry="38" fill="#FFD6E3" stroke="' + P + '" stroke-width="2" opacity=".55"/>';
     s += '<path d="M188,420 C188,392 188,360 188,330" stroke="#8E5CF7" stroke-width="16" stroke-linecap="round" fill="none"/>';
     s += '<defs><marker id="dm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E1442"/></marker></defs>';
     s += '<circle cx="180" cy="318" r="7" fill="#1E1442"/><circle cx="196" cy="306" r="7" fill="#1E1442"/>';
