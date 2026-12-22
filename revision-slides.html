@@ -6,10 +6,10 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0B1B14">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Revision Slides · II PUC Biology | BAIO Learning System</title>
-<meta name="description" content="Swipe-through revision slides for all 13 II PUC Biology chapters: diagrams, tables, board and NEET traps and quick revision one-liners by Narendra Sir.">
-<meta property="og:title" content="Revision Slides · II PUC Biology — Narendra Sir">
-<meta property="og:description" content="Swipe-through revision slides for every II PUC Biology chapter. Free in the BAIO app.">
+<title>Revision Slides · I & II PUC Biology | BAIO Learning System</title>
+<meta name="description" content="Swipe-through revision slides for all 19 I PUC and 13 II PUC Biology chapters: diagrams, tables, board and NEET traps and quick revision one-liners by Narendra Sir.">
+<meta property="og:title" content="Revision Slides · I & II PUC Biology — Narendra Sir">
+<meta property="og:description" content="Swipe-through revision slides for every I PUC and II PUC Biology chapter. Free in the BAIO app.">
 <meta property="og:url" content="https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/revision-slides.html">
 <meta property="og:image" content="https://narendra-bio-sir.github.io/BAIO-Media/carousels/pu2-ch1/01.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,6 +19,9 @@
 <script>(function(){var t='light';try{t=localStorage.getItem('baio_theme')||'light';}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');})();</script>
 <style>
 body{font-family:Inter,system-ui,sans-serif}
+.cls{display:flex;gap:6px;margin-top:14px;padding:4px;background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;max-width:320px}
+.cls button{flex:1;border:0;border-radius:10px;padding:9px 10px;background:transparent;color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
+.cls button.on{background:var(--navy);color:#fff}
 .chs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:12px;scrollbar-width:none}
 .chs::-webkit-scrollbar{display:none}
 .chs button{flex:none;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:8px 12px;font:600 13px Inter,sans-serif;cursor:pointer;text-align:left;max-width:200px}
@@ -65,10 +68,11 @@ body{font-family:Inter,system-ui,sans-serif}
 </div></header>
 <main class="wrap">
   <section class="hero">
-    <div class="eyebrow" style="color:var(--teal)">II PUC Biology · Free</div>
+    <div class="eyebrow" style="color:var(--teal)">I PUC &amp; II PUC Biology · Free</div>
     <h1><span class="ic">🖼️</span><span>Revision Slides</span></h1>
     <p>Every chapter in 10 to 14 swipeable slides: diagrams, tables, board and NEET traps, and quick revision one-liners by Narendra Sir.</p>
   </section>
+  <div class="cls" id="cls" role="tablist" aria-label="Class"><button type="button" data-p="1" role="tab">I PUC</button><button type="button" data-p="2" role="tab">II PUC</button></div>
   <nav class="chs" id="chs" aria-label="Chapters"></nav>
   <div class="ttl"><h2 id="ct"></h2><span id="cn"></span></div>
   <div class="vw">
@@ -100,24 +104,48 @@ body{font-family:Inter,system-ui,sans-serif}
   tb.onclick = function(){ var n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; theme(n); try{ localStorage.setItem('baio_theme', n); }catch(e){} };
 
   var MEDIA = 'https://narendra-bio-sir.github.io/BAIO-Media/carousels/';
-  /* [title, slide count]; counts are refreshed from carousels/index.json when it loads */
-  var CH = [['Sexual Reproduction in Flowering Plants',14],['Human Reproduction',13],['Reproductive Health',11],['Principles of Inheritance and Variation',12],
-    ['Molecular Basis of Inheritance',13],['Evolution',12],['Human Health and Disease',12],['Microbes in Human Welfare',10],['Biotechnology: Principles and Processes',13],
-    ['Biotechnology and its Applications',11],['Organisms and Populations',14],['Ecosystem',10],['Biodiversity and Conservation',13]];
-  var q = new URLSearchParams(location.search), cur = Math.min(13, Math.max(1, parseInt(q.get('ch'), 10) || 0));
-  if(!q.get('ch')){ try{ cur = parseInt(localStorage.getItem('baio_rs_ch'), 10) || 1; }catch(e){ cur = 1; } }
+  /* [title, slide count] per class; counts are refreshed from carousels/index.json when it loads */
+  var ALL = {
+    2: [['Sexual Reproduction in Flowering Plants',14],['Human Reproduction',13],['Reproductive Health',11],['Principles of Inheritance and Variation',12],
+      ['Molecular Basis of Inheritance',13],['Evolution',12],['Human Health and Disease',12],['Microbes in Human Welfare',10],['Biotechnology: Principles and Processes',13],
+      ['Biotechnology and its Applications',11],['Organisms and Populations',14],['Ecosystem',10],['Biodiversity and Conservation',13]],
+    1: [['The Living World',11],['Biological Classification',12],['Plant Kingdom',12],['Animal Kingdom',13],['Morphology of Flowering Plants',12],
+      ['Anatomy of Flowering Plants',11],['Structural Organisation in Animals',11],['Cell: The Unit of Life',11],['Biomolecules',13],['Cell Cycle and Cell Division',11],
+      ['Photosynthesis in Higher Plants',12],['Respiration in Plants',11],['Plant Growth and Development',11],['Breathing and Exchange of Gases',11],['Body Fluids and Circulation',12],
+      ['Excretory Products and their Elimination',13],['Locomotion and Movement',12],['Neural Control and Coordination',11],['Chemical Coordination and Integration',12]]
+  };
+  function store(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){} return null; }
+  var q = new URLSearchParams(location.search);
+  /* class: ?pu=1 or 2, else the last one used, else the student's class from their profile (II PUC by default) */
+  /* old links (?ch=N with no pu) are II PUC */
+  var pu = q.get('pu') === '1' ? 1 : (q.get('pu') === '2' || q.get('ch')) ? 2 : +store('baio_rs_cls') || 0;
+  if(!pu){ pu = 2; try{ var sp = JSON.parse(localStorage.getItem('baio_student') || 'null'), y = sp && String(sp.year || '').toUpperCase().replace(/\s+/g, '');
+    if(y && !/II|PU-?2|PUC-?2|2ND|12/.test(y) && /I|PU-?1|PUC-?1|1ST|11/.test(y)) pu = 1; }catch(e){} }
+  var CH = ALL[pu];
+  function chKey(p){ return p === 1 ? 'baio_rs_ch1' : 'baio_rs_ch'; }
+  var cur = Math.min(CH.length, Math.max(1, parseInt(q.get('ch'), 10) || +store(chKey(pu)) || 1));
+  function qs(c){ return '?' + (pu === 1 ? 'pu=1&' : '') + 'ch=' + c; }
   var tr = $('tr'), idx = 0;
 
-  $('chs').innerHTML = CH.map(function(c, i){ return '<button type="button" data-c="' + (i + 1) + '"><b>CHAPTER ' + (i + 1) + '</b>' + c[0] + '</button>'; }).join('');
+  function chips(){
+    $('chs').innerHTML = CH.map(function(c, i){ return '<button type="button" data-c="' + (i + 1) + '"><b>CHAPTER ' + (i + 1) + '</b>' + c[0] + '</button>'; }).join('');
+    [].forEach.call($('cls').children, function(b){ var on = +b.getAttribute('data-p') === pu; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  }
+  chips();
+  $('cls').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b || +b.getAttribute('data-p') === pu) return;
+    pu = +b.getAttribute('data-p'); CH = ALL[pu]; store('baio_rs_cls', pu); chips();
+    show(Math.min(CH.length, +store(chKey(pu)) || 1), true);
+  });
   $('chs').addEventListener('click', function(e){ var b = e.target.closest('button'); if(b) show(+b.getAttribute('data-c'), true); });
 
-  function src(c, n){ return MEDIA + 'pu2-ch' + c + '/' + (n < 10 ? '0' : '') + n + '.jpg'; }
+  function src(c, n){ return MEDIA + 'pu' + pu + '-ch' + c + '/' + (n < 10 ? '0' : '') + n + '.jpg'; }
   function show(c, push){
     cur = c; idx = 0; var n = CH[c - 1][1];
-    try{ localStorage.setItem('baio_rs_ch', c); }catch(e){}
-    if(push) history.replaceState(history.state, '', '?ch=' + c);
+    store(chKey(pu), c); store('baio_rs_cls', pu);
+    if(push) history.replaceState(history.state, '', qs(c));
     [].forEach.call($('chs').children, function(b, i){ b.classList.toggle('on', i === c - 1); if(i === c - 1 && push !== 0) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
-    $('ct').textContent = 'Chapter ' + c + ': ' + CH[c - 1][0];
+    $('ct').textContent = (pu === 1 ? 'I PUC' : 'II PUC') + ' · Chapter ' + c + ': ' + CH[c - 1][0];
     var h = ''; for(var k = 1; k <= n; k++) h += '<img src="' + src(c, k) + '" alt="Chapter ' + c + ' slide ' + k + ' of ' + n + '"' + (k > 2 ? ' loading="lazy"' : '') + ' width="1080" height="1350">';
     tr.innerHTML = h; tr.scrollLeft = 0;
     tr.querySelector('img').onerror = function(){ tr.innerHTML = '<div class="err">These slides need the internet. Connect and try again.</div>'; };
@@ -143,7 +171,7 @@ body{font-family:Inter,system-ui,sans-serif}
     ftr.innerHTML = h;
   }
   function fsUpd(){
-    var n = CH[cur - 1][1], last = fi === n - 1 && cur < 13;
+    var n = CH[cur - 1][1], last = fi === n - 1 && cur < CH.length;
     $('fc').textContent = 'Chapter ' + cur + ' · ' + (fi + 1) + ' / ' + n;
     $('fp').disabled = fi === 0; $('fn').disabled = fi === n - 1;
     fs.classList.toggle('end', last);
@@ -173,7 +201,7 @@ body{font-family:Inter,system-ui,sans-serif}
   window.addEventListener('popstate', function(){
     if(fsOn) fsClose('pop');
     /* a chapter changed inside full screen: keep the address on that chapter */
-    if(!(history.state && history.state.rsFs) && q.get('ch') !== null && new URLSearchParams(location.search).get('ch') !== String(cur)) history.replaceState(null, '', '?ch=' + cur);
+    if(!(history.state && history.state.rsFs) && q.get('ch') !== null && location.search !== qs(cur)) history.replaceState(null, '', qs(cur));
   });
   document.addEventListener('fullscreenchange', function(){ if(!document.fullscreenElement && fsOn) fsClose('fsexit'); });
   document.addEventListener('keydown', function(e){
@@ -189,7 +217,7 @@ body{font-family:Inter,system-ui,sans-serif}
   tr.addEventListener('click', function(e){ if(e.target.tagName === 'IMG') fsOpen(idx); });
 
   $('share').onclick = function(){
-    var url = location.origin + location.pathname + '?ch=' + cur, t = 'Chapter ' + cur + ' revision slides · ' + CH[cur - 1][0];
+    var url = location.origin + location.pathname + qs(cur), t = (pu === 1 ? 'I PUC' : 'II PUC') + ' Chapter ' + cur + ' revision slides · ' + CH[cur - 1][0];
     if(navigator.share) navigator.share({ title: t, text: t + ' by Narendra Sir (BAIO)', url: url }).catch(function(){});
     else location.href = 'https://wa.me/?text=' + encodeURIComponent(t + ' by Narendra Sir (BAIO): ' + url);
   };
@@ -197,7 +225,7 @@ body{font-family:Inter,system-ui,sans-serif}
   /* slide counts written by scripts/carousel/render.js */
   fetch(MEDIA + 'index.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if(!j) return; var ch = false;
-    CH.forEach(function(c, i){ var n = j['pu2-ch' + (i + 1)]; if(n && n !== c[1]){ c[1] = n; ch = true; } });
+    [1, 2].forEach(function(p){ ALL[p].forEach(function(c, i){ var n = j['pu' + p + '-ch' + (i + 1)]; if(n && n !== c[1]){ c[1] = n; if(p === pu) ch = true; } }); });
     if(ch){ var keep = idx; show(cur, 0); if(keep) go(keep); if(fsOn){ fsBuild(); fsJump(Math.min(fi, CH[cur - 1][1] - 1)); } }
   }).catch(function(){});
 })();
