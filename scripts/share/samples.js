@@ -1,23 +1,17 @@
 // Sample screens for the Home "press and hold" share banners (share/samples/<key>.jpg, 360x720).
 // <key> is the chip's id, or its page name (see keyOf in index.html). The banner shows it in a phone frame.
+// Also the sample sheets fanned out on the Diagram Worksheets slide and banner (share/dws/<n>.jpg, 4:5).
 // Usage (from the repo root): node scripts/share/samples.js [key ...]   (needs Playwright)
 const path = require('path'), http = require('http'), fs = require('fs');
 const ROOT = path.resolve(__dirname, '..', '..');
 // key: [page, optional setup run in the page before the screenshot]
 const SHOTS = {
-  // first diagram of II PUC sheet 1, with four boxes filled in and checked (green ticks)
-  bhDwsChip: ['diagram-worksheets.html#pu2-s1', () => {
-    const f = window.DWS.filter(s => s.id === 'pu2-s1')[0].figs[0], a = {};
-    f.labels.slice(0, 4).forEach((l, i) => { a['0.' + i] = l.t; });
-    localStorage.setItem('baio_dws_pu2-s1', JSON.stringify(a)); location.reload();
-  }, () => {
-    document.getElementById('check').click(); document.querySelectorAll('.toast').forEach(t => t.remove());
-    const bar = document.querySelector('.tools'), pn = document.querySelector('.pn');
-    window.scrollTo(0, pn.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0) - 8);
-  }],
+  // a tool listed in FAN in index.html (Revision Slides, Diagram Worksheets) shows its slide pictures instead
   'expected-questions': ['expected-questions.html'],
   'guess-papers': ['guess-papers.html'],
 };
+// share/dws/<n>.jpg: the top of a worksheet, as printed paper, 4:5 (answers shown on the third)
+const SHEETS = { 'dws/1': ['pu2-s1', false], 'dws/2': ['pu1-s1', false], 'dws/3': ['pu1-s2', true] };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 (async () => {
   const { chromium } = require('playwright');
@@ -28,8 +22,26 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   }).listen(0);
   const url = 'http://localhost:' + srv.address().port + '/';
   const b = await chromium.launch();
-  const keys = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SHOTS);
+  const keys = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SHOTS).concat(Object.keys(SHEETS));
   for (const k of keys) {
+    if (SHEETS[k]) {
+      const [id, ans] = SHEETS[k];
+      const ctx = await b.newContext({ viewport: { width: 420, height: 900 }, deviceScaleFactor: 1.2 });
+      await ctx.addInitScript(() => { try { localStorage.setItem('baio_theme', 'light'); } catch (e) {} });
+      const p = await ctx.newPage();
+      await p.goto(url + 'diagram-worksheets.html#' + id); await p.waitForTimeout(1500);
+      if (ans) { await p.click('#showAns'); await p.waitForTimeout(300); }
+      const box = await p.evaluate(() => {
+        document.querySelectorAll('.tools,.toast,header,nav,.topnav').forEach(e => { e.style.display = 'none'; });
+        const r = document.querySelector('.paper').getBoundingClientRect();
+        window.scrollTo(0, r.top + scrollY - 10); const q = document.querySelector('.paper').getBoundingClientRect();
+        return { x: q.left, y: q.top, width: q.width, height: Math.round(q.width * 1.25) };
+      });
+      await p.waitForTimeout(300);
+      fs.mkdirSync(path.join(ROOT, 'share/dws'), { recursive: true });
+      await p.screenshot({ path: path.join(ROOT, 'share', k + '.jpg'), type: 'jpeg', quality: 72, clip: box });
+      await ctx.close(); console.log('share/' + k + '.jpg'); continue;
+    }
     const [page, setup, after] = SHOTS[k];
     const ctx = await b.newContext({ viewport: { width: 360, height: 720 } });
     await ctx.addInitScript(() => { try { localStorage.setItem('baio_theme', 'light'); localStorage.setItem('baio_user_name', 'Student'); sessionStorage.setItem('baio_greeted', '1'); } catch (e) {} });
