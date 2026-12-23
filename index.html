@@ -5110,7 +5110,7 @@ window.indexHardRefresh = indexHardRefresh;
   var owner=false; try{ owner=localStorage.getItem('baio_analytics_unlock')==='true'; }catch(e){}
   /* NEW tag: n:1 always; n:'YYYY-MM-DD' until that exam/test day, then it goes away by itself */
   function isNew(n){ if(!n) return false; if(n===1) return true; var d=new Date(), t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); return t<=n; }
-  var CATS=[['annual','🎓','Annual exam'],['prep','📝','Preparatory exam'],['monthly','🗓️','Monthly test'],['slip','⏱️','Slip test']];
+  var CATS=[['annual','🎓','Annual exam'],['prep','📝','Preparatory exam'],['monthly','🗓️','Monthly test'],['slip','⏱️','Slip test'],['session','🧾','Session test'],['revision','🎤','Revision session']];
   var TRACKS=[['board','📘 Board exam'],['cet','🎯 NEET / KCET']];
   /* k: category · tr: track · e: icon · s: small line · b: title · h: link */
   var MOCK={
@@ -5129,7 +5129,12 @@ window.indexHardRefresh = indexHardRefresh;
       {k:'monthly',tr:'board',e:'🧪',s:'Mock test · 30 marks',b:'Biomolecules + Breathing and Exchange of Gases',h:'biomolecules-breathing-mock-practice.html',n:'2026-11-30'},
       {k:'monthly',tr:'cet',e:'⏱️',s:'KCET mock · 60 Q in 60 min',b:'KCET mock test (12 Nov)',h:'kcet-mock-12nov.html'},
       {k:'slip',tr:'board',e:'🔬',s:'Slip test · Cell + Cell Cycle',b:'Mock test, 40 marks (slip test practice)',h:'cell-mock-practice.html'},
-      {k:'slip',tr:'board',e:'📚',s:'Unit tests · LBA 2026-27',b:'Unit test prep: practice papers and notes',h:'biology-unittest1-prep.html'}
+      {k:'slip',tr:'board',e:'📚',s:'Unit tests · LBA 2026-27',b:'Unit test prep: practice papers and notes',h:'biology-unittest1-prep.html'},
+      {k:'session',tr:'board',e:'📐',s:'Session test · 20 marks · 30 min · Section SHARP',b:'Cell: The Unit of Life · blueprint',h:M+'biology-i-puc-session-test-cell-sharp-20m-blueprint.pdf',n:'2026-12-31'},
+      {k:'session',tr:'board',e:'📝',s:'Session test · SRN Mehta College · 24 Dec',b:'Cell: The Unit of Life · question paper',h:M+'biology-i-puc-session-test-cell-sharp-20m.pdf',from:'2026-12-24T16:00:00+05:30',n:'2026-12-31'},
+      {k:'session',tr:'board',e:'🔑',s:'Session test · model answers and marks',b:'Cell: The Unit of Life · answer key',h:M+'biology-i-puc-session-test-cell-sharp-20m-answer-key.pdf',from:'2026-12-24T16:00:00+05:30',n:'2026-12-31'},
+      {k:'revision',tr:'board',e:'⏱',s:'Revision class · 1 hour · 58 large-text slides',b:'Cell: The Unit of Life · revision session',h:'pu1-ch8-revision-class.html',n:'2027-01-10'},
+      {k:'revision',tr:'board',e:'⬇️',s:'PowerPoint · teacher notes with timings',b:'Revision class PowerPoint (.pptx)',h:'https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch8-assets/revision/pu1-ch8-revision-class.pptx',n:'2027-01-10'}
     ]},
     '2':{t:'II PUC Biology', items:[
       {k:'annual',tr:'board',e:'🎯',s:'Planner · weekly mock tests',b:'II PUC Board Exam Planner (blueprint-wise)',h:'pu2-board-planner.html',n:'2027-03-15'},
@@ -5168,7 +5173,7 @@ window.indexHardRefresh = indexHardRefresh;
     var out=!it.from || Date.now()>=Date.parse(it.from), locked=!out && !owner;
     var a=document.createElement('a'); a.className='bh-ch'+(locked?' locked':'');
     if(!locked){ a.href=it.h; if(/\.pdf(\?|$)/.test(it.h)){ a.target='_blank'; a.rel='noopener'; } } else a.setAttribute('aria-disabled','true');
-    var st=locked?'🔒':(!out?'🔒 Only you':(/\.pdf(\?|$)/.test(it.h)?'PDF ›':'Open ›'));
+    var st=locked?'🔒':(!out?'🔒 Only you':(/\.pdf(\?|$)/.test(it.h)?'PDF ›':/\.pptx(\?|$)/.test(it.h)?'PPTX ›':'Open ›'));
     var sub=locked?('Opens '+relLabel(it.from)):it.s;
     a.innerHTML='<span class="e">'+esc(it.e)+'</span><span class="t"><small>'+esc(sub)+'</small><b>'+esc(it.b)+(isNew(it.n)&&!locked?'<span class="nw">NEW</span>':'')+'</b></span><span class="st">'+esc(st)+'</span>';
     return a;
