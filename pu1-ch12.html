@@ -1319,7 +1319,7 @@ function renderGreet(){
   try{ profile = JSON.parse(localStorage.getItem(STUDENT_KEY) || 'null'); }catch(e){}
   if(!profile || !profile.name){ bar.style.display = 'none'; return; }
   bar.style.display = 'flex';
-  bar.innerHTML = `<span>Hi, <b>${profile.name}</b> (Roll ${profile.roll || '-'}, ${profile.section || ''}, ${profile.year || ''})</span><button class="sm-edit-btn" id="studentEditBtn">Edit</button>`;
+  bar.innerHTML = `<span><b class="gn">Hi, ${String(profile.name).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</b><small class="gd">${String(['Roll ' + (profile.roll || '-'), profile.section, profile.year].filter(Boolean).join(' · ')).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</small></span><button class="sm-edit-btn" id="studentEditBtn">Edit</button>`;
   const editBtn = document.getElementById('studentEditBtn');
   if(editBtn) editBtn.addEventListener('click', function(){ openStudentModal(profile); });
 }
