@@ -10,7 +10,7 @@ const SHOTS = {
   'expected-questions': ['expected-questions.html'],
   'guess-papers': ['guess-papers.html'],
 };
-// share/dws/<n>.jpg: the top of a worksheet, as printed paper, 4:5 (answers shown on the third)
+// share/dws/<n>.jpg: the top of a worksheet with its whole first diagram, 4:5 (answers shown on the third)
 const SHEETS = { 'dws/1': ['pu2-s1', false], 'dws/2': ['pu1-s1', false], 'dws/3': ['pu1-s2', true] };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 (async () => {
@@ -33,8 +33,15 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
       if (ans) { await p.click('#showAns'); await p.waitForTimeout(300); }
       const box = await p.evaluate(() => {
         document.querySelectorAll('.tools,.toast,header,nav,.topnav').forEach(e => { e.style.display = 'none'; });
-        const r = document.querySelector('.paper').getBoundingClientRect();
+        // the whole first diagram must fit the 4:5 picture: no instructions, word bank or later diagrams; diagram at most 250px tall
+        const st = document.createElement('style');
+        st.textContent = '.paper .ins,.paper .pn .wb,.paper .pn ~ .pn,.paper .foot{display:none!important}.paper .pn .fig{width:min(100%,calc(250px * var(--ar)))!important;margin:0 auto!important}';
+        document.head.appendChild(st);
+        const pp = document.querySelector('.paper'); pp.style.minHeight = Math.round(pp.offsetWidth * 1.25 + 30) + 'px';  // paper fills the picture
+        const r = pp.getBoundingClientRect();
         window.scrollTo(0, r.top + scrollY - 10); const q = document.querySelector('.paper').getBoundingClientRect();
+        const pn = document.querySelector('.paper .pn').getBoundingClientRect();
+        if (pn.bottom > q.top + q.width * 1.25) throw new Error('first diagram does not fit the 4:5 picture');
         return { x: q.left, y: q.top, width: q.width, height: Math.round(q.width * 1.25) };
       });
       await p.waitForTimeout(300);
