@@ -246,7 +246,7 @@ I3 = [
  ('1-4-4_16', 'Chordate Characters', '1-4-4_16', {}),
  ('1-4-4_2', 'Germ Layers', '1-4-4_2', {}),
  ('1-4-4_15', 'Balanoglossus', '1-4-4_15', {}),
- ('1-7-7_4', 'Frog: Female Reproductive System', '1-7-7_4', {}),
+ ('1-7-7_4', 'Frog: Female Reproductive System', '1-7-7_4', {'post': [('white', 4, 172, 18, 186), ('white', 4, 285, 18, 299), ('white', 4, 436, 18, 450)]}),
  ('1-17-17_7', 'Vertebral Column', '1-17-17_7', {}),
  ('1-19-19_4', 'Adrenal Gland', '1-19-19_4', {}),
  ('1-9-9_4', 'Activation Energy (Graph)', '1-9-9_4', {'crop': [.045, 0, 0, 0], 'white': [[0, 0, .028, 1], [0, .955, 1, 1]]}),
@@ -295,7 +295,8 @@ II2 = [
  ('2-5-5_12', 'tRNA: the Adapter Molecule', ('ocr', 'lebo105.pdf', 19, (80, 294, 430, 444), [
    [[2], 'tRNA'], [[4], 'Anticodon'], [[5], 'Codon'], [[6], 'mRNA'], [[3], 'tRNA']]), {}),
  ('2-7-7_4', 'Antibody Molecule', ('ocr', 'lebo107.pdf', 8, (214, 290, 516, 527), [
-   [[0], 'Antigen binding site'], [[4, 5], 'Light chain'], [[6], 'Heavy chain'], [[1], 'Antigen binding site']]), {}),
+   [[0], 'Antigen binding site'], [[4, 5], 'Light chain'], [[6], 'Heavy chain'], [[1], 'Antigen binding site']]),
+  {'post': [('heal', 643, 451, 651, 594, 10)]}),
  ('2-9-9_4', 'Cloning Vector pBR322', ('ocr', 'lebo109.pdf', 8, (310, 330, 500, 500), [
    [[2], 'EcoR I'], [[0], 'Cla I'], [[1], 'Hind III'], [[3], 'Pvu I'], [[4], 'BamH I'], [[5], 'Pst I'], [[6], 'ampR'],
    ['add', 'tetR', (412, 386, 436, 400)], [[8], 'Sal I'], [[9], 'ori'], [[10], 'rop'], ['add', 'Pvu II', (406, 484, 440, 499)]]), {}),
@@ -354,6 +355,10 @@ for sid, puc, stitle, figs in SHEETS:
         if W0 > 1000:
             k = 1000 / W0; im = im.resize((1000, round(H0 * k)), Image.LANCZOS); px = [[v * k for v in q] for q in px]
         im, px = writing_boxes(im, px)
+        for op in fx.get('post', []):  # final clean-up in output pixels: stray leader lines NCERT left without a label
+            kind, x0, y0, x1, y1 = op[:5]
+            if kind == 'white': ImageDraw.Draw(im).rectangle([x0, y0, x1, y1], fill='white')
+            else: dx = op[5]; im.paste(im.crop((x0 - dx, y0, x1 - dx, y1)), (x0, y0))  # 'heal': copy the background beside it
         im.save(f'{OUT}/img/{fid}.jpg', quality=84, optimize=True, progressive=True)
         W1, H1 = im.size
         items.append({'id': fid, 'title': title, 'w': W1, 'h': H1,
