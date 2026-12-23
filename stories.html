@@ -99,6 +99,31 @@ html[lang=kn] .story,html[lang=hi] .story{line-height:1.75}
 <script src="baio-theme.js?v=8"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="baio-newui.css?v=1">
+<style>
+/* storybook covers, new UI: soft pastel tint of each book's colour, coloured spine, icon in a white tile,
+   badges in their own corner so they never sit on the icon */
+.cover{--c:#7C4DFF;color:#1E1B4B !important;padding:12px 12px 16px 16px !important;border-radius:8px 20px 20px 8px !important;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--c) 14%,#fff),color-mix(in srgb,var(--c) 30%,#fff)) !important;
+  box-shadow:inset 6px 0 0 var(--c),0 6px 16px rgba(30,27,75,.10) !important}
+.cover .top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.cover .ce{flex:0 0 auto;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:34px;line-height:1;background:rgba(255,255,255,.8);filter:none;box-shadow:0 3px 8px rgba(30,27,75,.08)}
+.cover .tags{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:0}
+.cover .alt, .cover .done{position:static !important;white-space:nowrap;font:700 10px Poppins,Inter,sans-serif !important;padding:3px 8px !important;border-radius:999px;box-shadow:none !important}
+.cover .alt{background:var(--c) !important;color:#fff !important}
+.cover .done{background:rgba(255,255,255,.85) !important;color:#1E1B4B !important}
+.cover b{font:700 15px/1.25 Poppins,'Noto Sans Kannada','Noto Sans Devanagari',sans-serif !important;color:#1E1B4B;text-shadow:none !important}
+.cover small{color:color-mix(in srgb,var(--c) 55%,#1E1B4B) !important;opacity:1 !important;font:600 11px/1.35 Poppins,Inter,sans-serif !important}
+.cover .prog{background:rgba(30,27,75,.08) !important;height:4px !important}
+.cover .prog i{background:var(--c) !important}
+html:not([data-theme="light"]) .cover{color:#F1EEFF !important;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--c) 30%,#1E1742),color-mix(in srgb,var(--c) 12%,#1E1742)) !important;
+  box-shadow:inset 6px 0 0 var(--c),0 6px 16px rgba(0,0,0,.3) !important}
+html:not([data-theme="light"]) .cover b{color:#F1EEFF}
+html:not([data-theme="light"]) .cover small{color:color-mix(in srgb,var(--c) 45%,#fff) !important}
+html:not([data-theme="light"]) .cover .ce{background:rgba(255,255,255,.12);box-shadow:none}
+html:not([data-theme="light"]) .cover .done{background:rgba(0,0,0,.3) !important;color:#fff !important}
+html:not([data-theme="light"]) .cover .prog{background:rgba(255,255,255,.12) !important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -166,7 +191,7 @@ function scene(p){
   const [a,b]=BG[p.bg]||BG.lab; let dots=''; for(let i=0;i<6;i++){ const s=6+((i*37)%18); dots+=`<i class="dot" style="width:${s}px;height:${s}px;left:${(i*53)%92+3}%;top:${(i*29)%60+6}%"></i>`; }
   return `<div class="scene" style="background:linear-gradient(160deg,${a},${b})">${dots}${seg(p.e).slice(0,5).map(x=>`<span>${x}</span>`).join('')}</div>`;
 }
-function coverHtml(B){ return `<div class="coverpage" style="background:linear-gradient(160deg,${B.color},#0b1b14)"><div class="ce">${B.cover}</div><h2>${GZ.esc(B.title)}</h2><p>${B.ch}</p><div class="star">${starOf(B)}</div><p style="margin-top:18px;opacity:.8">${T('by')}</p></div>`; }
+function coverHtml(B){ return `<div class="coverpage" style="background:linear-gradient(160deg,${B.color},color-mix(in srgb,${B.color} 55%,#1E1B4B))"><div class="ce">${B.cover}</div><h2>${GZ.esc(B.title)}</h2><p>${B.ch}</p><div class="star">${starOf(B)}</div><p style="margin-top:18px;opacity:.8">${T('by')}</p></div>`; }
 function pageHtml(B,i){ const p=B.pages[i]; return scene(p)+`<div class="pbody"><div class="pno">${T('pageOf',{a:i+1,b:B.pages.length})}</div><h2>${GZ.esc(p.t)}</h2><div class="story">${fmt(p.x)}</div><div class="remember"><b>${T('remember')}</b>${GZ.esc(p.r)}</div></div>`; }
 function termsHtml(B,print){ return scene({bg:'night',e:'📖🔑✨'})+`<div class="pbody"><div class="pno">${T('keyTerms')}</div><h2>${T('wordsMet')}</h2><p class="story" style="font-size:14.5px">${T('tapWord')}</p><div class="terms">${termsOf(B).map(([t,n])=>`<button data-go="${n}">${GZ.esc(t)}<small>p.${n}</small></button>`).join('')}</div></div>`; }
 function quizHtml(B,print){ return scene({bg:'sky',e:'🦉❓👧'})+`<div class="pbody"><div class="pno">${T('quickQuiz')}</div><h2>${T('doYou')}</h2><div class="qz">${B.quiz.map((q,i)=>`<div><div class="q">${i+1}. ${GZ.esc(q[0])}</div><div class="o">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}">${GZ.esc(o)}</button>`).join('')}</div></div>`).join('')}</div>${print?`<p class="story" style="font-size:11px;margin-top:4mm">${T('answers')}: ${B.quiz.map((q,i)=>`${i+1}-${q[1][q[2]]}`).join(' · ')}</p>`:'<div class="qscore" id="qscore"></div>'}</div>`; }
@@ -175,7 +200,7 @@ function quizHtml(B,print){ return scene({bg:'sky',e:'🦉❓👧'})+`<div class
 function drawLibrary(){
   const pr=getProg(); let best={}; try{ best=JSON.parse(localStorage.getItem('baio_game_best')||'{}'); }catch(e){}
   const card=id=>{ const B=loc(id), read=pr[id]||0, tot=B.pages.length;
-    return `<button class="cover" data-id="${id}" style="background:linear-gradient(160deg,${B.color},#0b1b14)">${B.alt?`<span class="alt">${T('story2')}</span>`:''}${best['story-'+id]!=null?`<span class="done">✅ ${best['story-'+id]}/5</span>`:''}<span class="ce">${B.cover}</span><span><b>${GZ.esc(B.title)}</b><small>${B.bonus?B.ch.split(' · ').slice(1).join(' · '):B.ch.replace(/^I+ PUC · /,'')}</small></span><span class="prog"><i style="width:${Math.min(100,read/tot*100)}%"></i></span></button>`; };
+    return `<button class="cover" data-id="${id}" style="--c:${B.color}"><span class="top"><span class="ce">${B.cover}</span><span class="tags">${B.alt?`<span class="alt">${T('story2')}</span>`:''}${best['story-'+id]!=null?`<span class="done">✅ ${best['story-'+id]}/5</span>`:''}</span></span><span><b>${GZ.esc(B.title)}</b><small>${B.bonus?B.ch.split(' · ').slice(1).join(' · '):B.ch.replace(/^I+ PUC · /,'')}</small></span><span class="prog"><i style="width:${Math.min(100,read/tot*100)}%"></i></span></button>`; };
   $('#library').innerHTML=[[1,'I PUC'],[2,'II PUC']].map(([n,lbl])=>`<div class="shelf"><h3>${lbl}</h3><div class="books">${ids.filter(id=>id.startsWith('pu'+n)).map(card).join('')}</div></div>`).join('')
     +`<div class="shelf"><h3>${T('bonus')}</h3><p class="muted" style="font-size:12.5px;margin:2px 0 0">${T('bonusNote')}</p><div class="books">${Object.keys(BOOKS).filter(id=>id.startsWith('bonus')).map(card).join('')}</div></div>`;
   $('#library').querySelectorAll('.cover').forEach(c=>c.onclick=()=>openBook(c.dataset.id,0));
