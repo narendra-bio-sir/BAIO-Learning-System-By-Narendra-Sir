@@ -19,12 +19,13 @@ F = {
     [((136, 333, 174, 346.5), 'X'), ((221, 333, 267, 346.5), 'Y')]),
  'sperm': ('lebo102', 6, (45, 85, 292, 350),                                   # Fig 2.6
     [((149, 113, 200, 128), 'A'), ((149, 128, 260, 157), 'B'), ((148, 198, 210, 211), 'C'),
-     ((148, 211, 290, 238), ''), ((118, 212, 148, 226), ''), ((149, 252, 172, 267), 'D')]),
+     ((148, 211, 290, 238), ''), ((118, 212, 148, 226), ''), ((149, 252, 172, 267), 'D'),
+     ('line', (106.5, 213, 119, 216.6), 1.1), ('line', (110.5, 224.6, 119, 224.6), 1.1)]),   # mitochondria pointers
  'calvin': ('kebo111', 13, (118, 92, 470, 512),                                # Fig 11.8
     [((344, 191, 413, 202), 'X'), ((347, 377, 403, 388), 'Y'), ((131, 277, 197, 289), 'Z')]),
  'o2-curve': ('kebo114', 8, (276, 338, 512, 574), []),                         # Fig 14.5
  'ecg': ('kebo115', 8, (276, 100, 512, 206),                                   # Fig 15.3
-    [((295, 165, 305, 175.5), 'A'), ((346, 170, 357.5, 179.5), ''), ((359, 110, 370, 122), 'B'),
+    [((295, 165, 305, 175.5), 'A'), ((346, 170, 355.3, 179.5), ''), ((359, 110, 370, 122), 'B'),
      ((372, 170, 382, 179.5), ''), ((435, 161, 446, 170.5), 'C')]),
  # more diagram questions
  'embryo-sac': ('lebo101', 9, (352, 247, 530, 470),                            # Fig 1.8 (c)
@@ -49,9 +50,10 @@ F = {
  'pedigree': ('lebo104', 22, (33, 410, 262, 556), [((115, 541, 134, 556), '')]),   # Fig 4.14 (a)
  'lac-operon': ('lebo105', 22, (62, 82, 465, 352),                             # Fig 5.14
     [((147, 94, 156, 105), 'X'), ((147, 215, 156, 226), ''), ((77, 313, 114, 325), 'Y', 'r')]),
- 'antibody': ('lebo107', 8, (215, 290, 520, 528), [((244, 403, 272, 426), 'X', 'r'), ((257, 466, 317, 479), 'Y', 'r')]),   # Fig 7.4
+ 'antibody': ('lebo107', 8, (215, 290, 520, 528), [((244, 403, 272, 426), 'X', 'r'), ((257, 466, 317, 479), 'Y', 'r'),
+    ('line', (408.2, 422.5, 408.2, 468), 1.2)]),   # unlabelled pointer to the other light chain   # Fig 7.4
  'biogas': ('lebo108', 7, (52, 77, 368, 345),                                  # Fig 8.8
-    [((341, 87, 362, 98), ''), ((164, 179, 239, 190), ''), ((256, 153, 310, 164), 'X')]),
+    [((341, 87, 362, 98), ''), ((164, 179, 239, 190), '', 'v'), ((256, 153, 310, 164), 'X')]),
  'pbr322': ('lebo109', 8, (300, 330, 518, 498), []),                           # Fig 9.4
  'proinsulin': ('lebo110', 5, (50, 78, 240, 232), [((105, 213, 176, 228), 'X')]),   # Fig 10.3
  'species-area': ('lebo113', 4, (52, 225, 328, 456), []),                      # Fig 13.2
@@ -99,8 +101,10 @@ for name, (f, p, clip, marks) in F.items():
             continue
         (a, b, c, d), letter = m[0], m[1]
         box = [int((a - clip[0]) * S), int((b - clip[1]) * S), int((c - clip[0]) * S), int((d - clip[1]) * S)]
-        col = bg(im, box)
-        if col is None:   # shaded or striped background: carry each row's colour from just left of the box
+        col = None if len(m) > 2 and m[2] == 'v' else bg(im, box)
+        if len(m) > 2 and m[2] == 'v':   # shaded across (a cylinder): carry each column's colour from just above the box
+            for x in range(box[0], box[2] + 1): dr.line([(x, box[1]), (x, box[3])], fill=im.getpixel((x, max(box[1] - 3, 0))))
+        elif col is None:   # shaded or striped background: carry each row's colour from just left of the box
             for y in range(box[1], box[3] + 1): dr.line([(box[0], y), (box[2], y)], fill=im.getpixel((max(box[0] - 3, 0), y)))
         else: dr.rectangle(box, fill=col)
         if letter and len(m) > 2 and m[2] == 'r': dr.text((box[2] - 4, (box[1] + box[3]) / 2), letter, font=FONT, fill=(200, 0, 0), anchor='rm')
