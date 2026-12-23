@@ -92,6 +92,12 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
 .chips .lb{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-dim);margin-right:2px}
 .chips button{font:700 12px Inter,sans-serif;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1B1300}
+.flt{margin-top:10px;padding:2px 12px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.flt .chips .lb{width:62px}
+.cg{margin:16px 2px 2px;font:800 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
+.wr .sb{font:800 10px Inter,sans-serif;padding:1px 6px;border-radius:99px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.wr .sb.b{background:rgba(64,192,87,.16);color:#2f9e44}.wr .sb.z{background:rgba(250,82,82,.14);color:#e03131}
+.none{padding:18px;text-align:center;color:var(--ink-dim);border:1px dashed var(--line);border-radius:14px;margin-top:10px}
 .nav2{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
 .nav2 a{flex:1;font-size:12.5px;font-weight:700;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
 .nav2 a:last-child{text-align:right}
@@ -210,9 +216,9 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
       <button type="button" role="tab" data-ex="N" aria-selected="true">NEET<small>NTA · 90 Biology Qs</small></button>
       <button type="button" role="tab" data-ex="K" aria-selected="false">KCET<small>KEA · 60 Biology Qs</small></button>
     </div>
-    <div class="cls" role="tablist" aria-label="Choose your class">
-      <button type="button" role="tab" data-cls="pu1" aria-selected="false">I PUC<small>19 chapters · NCERT XI</small></button>
-      <button type="button" role="tab" data-cls="pu2" aria-selected="true">II PUC<small>13 chapters · NCERT XII</small></button>
+    <div class="flt">
+      <div class="chips" role="group" aria-label="Class"><span class="lb">Class</span><button type="button" data-cls="all">All</button><button type="button" data-cls="pu1">I PUC</button><button type="button" data-cls="pu2">II PUC</button></div>
+      <div class="chips" role="group" aria-label="Subject"><span class="lb">Subject</span><button type="button" data-sub="">All</button><button type="button" data-sub="B">🌿 Botany</button><button type="button" data-sub="Z">🐾 Zoology</button></div>
     </div>
     <div class="tiles" id="tiles"></div>
     <h3 class="sh">Chapters</h3>
@@ -244,11 +250,15 @@ const CH = {}; ['pu1', 'pu2'].forEach(k => SETS[k].ch.forEach((c, i) => { c.i = 
 const stars = n => '<span class="st" aria-label="' + n + ' of 4 stars">' + '★'.repeat(n) + '<s>' + '★'.repeat(4 - n) + '</s></span>';
 const yrs = () => { const a = []; for(let y = Y0[ex]; y <= 26; y++) a.push(y); return a; };
 const ydots = ys => '<span class="yd" aria-label="Asked in ' + EXN[ex] + ' in ' + (ys.map(y => 2000 + y).join(', ') || 'no year') + '">' + yrs().map(y => '<i class="' + (ys.indexOf(y) > -1 ? 'on' : '') + '">' + y + '</i>').join('') + '</span>';
-let cls = 'pu2', ex = 'N', cur = null;
+let cls = 'all', ex = 'N', sub = '', cur = null;
+/* Botany / Zoology chapters, as NEET splits them */
+const BOT = new Set(['pu1-ch1','pu1-ch2','pu1-ch3','pu1-ch5','pu1-ch6','pu1-ch8','pu1-ch10','pu1-ch11','pu1-ch12','pu1-ch13','pu2-ch1','pu2-ch4','pu2-ch5','pu2-ch8','pu2-ch11','pu2-ch12','pu2-ch13']);
+const subj = c => BOT.has(c.k) ? 'B' : 'Z', SUBN = {B: 'Botany', Z: 'Zoology'};
 const EXN = {N: 'NEET', K: 'KCET'}, Y0 = {N: 13, K: 15};
-try{ const qc = new URLSearchParams(location.search).get('class'); if(qc === 'pu1' || qc === 'pu2') cls = qc; else if(localStorage.getItem('baio_exp_cls') === 'pu1') cls = 'pu1'; }catch(e){}
+try{ const u = new URLSearchParams(location.search), qc = u.get('class'), qs = (u.get('sub') || u.get('subject') || '').toLowerCase(), lc = localStorage.getItem('baio_exp_cls2'), ls = localStorage.getItem('baio_exp_sub');
+  if(qc === 'pu1' || qc === 'pu2' || qc === 'all') cls = qc; else if(lc === 'pu1' || lc === 'pu2') cls = lc;
+  if(qs === 'botany') sub = 'B'; else if(qs === 'zoology') sub = 'Z'; else if(ls === 'B' || ls === 'Z') sub = ls; }catch(e){}
 try{ const qe = (new URLSearchParams(location.search).get('exam') || '').toLowerCase(); if(qe === 'kcet') ex = 'K'; else if(qe === 'neet') ex = 'N'; else if(localStorage.getItem('baio_exp_ex') === 'K') ex = 'K'; }catch(e){}
-if(/^#pu1-ch/.test(location.hash)) cls = 'pu1'; else if(/^#pu2-ch/.test(location.hash)) cls = 'pu2';
 /* answers the student has tried: {"pu2-ch1|3": 1 (right) or 0 (wrong)} */
 let DONE = {}; try{ DONE = JSON.parse(localStorage.getItem('baio_exp_done') || '{}') || {}; }catch(e){}
 const save = () => { try{ localStorage.setItem('baio_exp_done', JSON.stringify(DONE)); }catch(e){} };
@@ -278,10 +288,18 @@ function order(q, key){
   return idx;
 }
 function setCls(c){
-  cls = c; try{ localStorage.setItem('baio_exp_cls', c); }catch(e){}
-  document.querySelectorAll('.cls:not(.exs) button').forEach(b => b.setAttribute('aria-selected', b.dataset.cls === c));
-  $('#heroK').textContent = 'BAIO Learning System · ' + (c === 'pu1' ? 'I' : 'II') + ' PUC Biology';
+  cls = c; try{ localStorage.setItem('baio_exp_cls2', c); }catch(e){}
+  document.querySelectorAll('[data-cls]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cls === c));
+  eyebrow();
 }
+function setSub(v){
+  sub = v; try{ localStorage.setItem('baio_exp_sub', v); }catch(e){}
+  document.querySelectorAll('[data-sub]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sub === v));
+  eyebrow();
+}
+function eyebrow(){ $('#heroK').textContent = 'BAIO Learning System · ' + (cls === 'pu1' ? 'I PUC' : cls === 'pu2' ? 'II PUC' : 'I & II PUC') + ' ' + (sub ? SUBN[sub] : 'Biology'); }
+/* the chapters the filters show, I PUC first */
+const visible = () => (cls === 'all' ? ['pu1', 'pu2'] : [cls]).reduce((a, k) => a.concat(SETS[k].ch), []).filter(c => (!sub || subj(c) === sub) && eq(c).length);
 function setEx(e){
   ex = e; try{ localStorage.setItem('baio_exp_ex', e); }catch(x){}
   document.querySelectorAll('.exs button').forEach(b => b.setAttribute('aria-selected', b.dataset.ex === e));
@@ -297,14 +315,15 @@ function chStats(c){
   return {n: qs.length, done: done, ok: ok, topics: new Set(qs.map(x => x[0][0])).size};
 }
 function renderHome(){
-  const A = SETS[cls];
-  let all = 0, tp = 0, dn = 0, ok = 0, nc = 0; A.ch.forEach(c => { const s = chStats(c); all += s.n; tp += s.topics; dn += s.done; ok += s.ok; if(s.n) nc++; });
+  const V = visible();
+  let all = 0, tp = 0, dn = 0, ok = 0, nc = V.length; V.forEach(c => { const s = chStats(c); all += s.n; tp += s.topics; dn += s.done; ok += s.ok; });
   $('#tiles').innerHTML = [[all, EXN[ex] + ' expected questions'], [tp, EXN[ex] + ' hot topics'], [nc, 'chapters'], [dn ? ok + '/' + dn : '0', 'your score']]
     .map(x => '<div class="tile"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('');
-  $('#wt').innerHTML = A.ch.map(c => {
-    const s = chStats(c); if(!s.n) return '';
+  let lastCl = '';
+  $('#wt').innerHTML = (V.length ? '' : '<div class="none">No chapters for these filters.</div>') + V.map(c => {
+    const s = chStats(c), head = cls === 'all' && c.cl !== lastCl ? '<div class="cg">' + (c.cl === 'pu1' ? 'I PUC · NCERT XI' : 'II PUC · NCERT XII') + '</div>' : ''; lastCl = c.cl;
     const qs = eq(c), top = c.s.slice().filter(t => qs.some(x => x[0][0] === t[0])).sort((a, b) => score(b) - score(a)).slice(0, 3).map(t => esc(t[1])).join(' · ');
-    return '<a class="wr" href="#' + c.k + '"><span class="no">' + c.c + '</span><b>' + esc(c.t) + '</b><span class="n">' + s.n + '<small>' + (s.done ? s.ok + '/' + s.done + ' right' : 'questions') + '</small></span>'
+    return head + '<a class="wr" href="#' + c.k + '"><span class="no">' + c.c + '</span><b>' + esc(c.t) + (sub ? '' : '<span class="sb ' + subj(c).toLowerCase() + '">' + SUBN[subj(c)] + '</span>') + '</b><span class="n">' + s.n + '<small>' + (s.done ? s.ok + '/' + s.done + ' right' : 'questions') + '</small></span>'
       + '<span class="ec">' + EXN[ex] + ' ~<em>' + (ex === 'K' ? c.ka : c.na) + '</em> Qs a paper · Hot: ' + top + '</span></a>';
   }).join('');
 }
@@ -318,7 +337,7 @@ function qCard(q, i, k, no){
 function renderView(){
   const c = CH[cur], qs = eq(c);
   const s = chStats(c);
-  let h = '<div class="band"><div class="k">' + (c.cl === 'pu1' ? 'I' : 'II') + ' PUC · Unit · ' + esc(c.u) + '</div><h2><span>' + c.c + '</span>' + esc(c.t) + '</h2><div class="pills">'
+  let h = '<div class="band"><div class="k">' + (c.cl === 'pu1' ? 'I' : 'II') + ' PUC · ' + SUBN[subj(c)] + ' · ' + esc(c.u) + '</div><h2><span>' + c.c + '</span>' + esc(c.t) + '</h2><div class="pills">'
     + '<span><b>' + s.n + '</b> ' + EXN[ex] + ' questions</span><span><b>' + s.topics + '</b> hot topics</span><span>' + EXN[ex] + ' ~<b>' + (ex === 'K' ? c.ka : c.na) + '</b> Qs a paper</span></div></div>';
   h += '<div class="chips" role="group" aria-label="Exam"><span class="lb">Exam</span>' + ['N', 'K'].map(e => '<button type="button" data-e="' + e + '" aria-pressed="' + (ex === e) + '">' + EXN[e] + '</button>').join('') + '</div>';
   h += '<div class="sc" id="sc"></div>';
@@ -331,11 +350,11 @@ function renderView(){
       + '<span class="mt">' + ydots(eYears(t)) + stars(t[4]) + '</span><span class="why">' + why(t) + ' <a href="pyq-analysis.html#' + c.k + '/' + encodeURIComponent(t[0]) + '" style="color:var(--teal);font-weight:700;text-decoration:none">Past questions ›</a></span></summary>'
       + '<div class="qs">' + list.map(x => qCard(x[0], x[1], c.k, ++no)).join('') + '</div></details>';
   }).join('') + '</div>';
-  const A = SETS[c.cl], p = A.ch[c.i - 1], nx = A.ch[c.i + 1];
+  const V = visible(), vi = V.indexOf(c), p = vi > 0 ? V[vi - 1] : null, nx = vi > -1 ? V[vi + 1] : null;
   h += '<div class="nav2">' + (p ? '<a href="#' + p.k + '">← ' + p.c + '. ' + esc(p.t) + '</a>' : '<span></span>') + (nx ? '<a href="#' + nx.k + '">' + nx.c + '. ' + esc(nx.t) + ' →</a>' : '') + '</div>';
   h += '<p class="disc">BAIO\'s own practice questions on the most asked topics of this chapter. They are predictions to guide revision, not leaked or copied exam questions.</p>';
   $('#vbody').innerHTML = h;
-  $('#vcount').textContent = (c.cl === 'pu1' ? 'I' : 'II') + ' PUC · Chapter ' + c.c + ' of ' + A.ch.length;
+  $('#vcount').textContent = (c.cl === 'pu1' ? 'I' : 'II') + ' PUC · Chapter ' + c.c + ' of ' + SETS[c.cl].ch.length;
   score2();
 }
 function score2(){
@@ -344,7 +363,8 @@ function score2(){
 }
 document.addEventListener('click', e => {
   const xb = e.target.closest('.exs button'); if(xb){ setEx(xb.dataset.ex); renderHome(); return; }
-  const cb = e.target.closest('.cls:not(.exs) button'); if(cb){ setCls(cb.dataset.cls); renderHome(); return; }
+  const cb = e.target.closest('#home [data-cls]'); if(cb){ setCls(cb.dataset.cls); renderHome(); return; }
+  const sb = e.target.closest('#home [data-sub]'); if(sb){ setSub(sb.dataset.sub); renderHome(); return; }
   const ch = e.target.closest('#vbody .chips button'); if(ch){ setEx(ch.dataset.e); renderView(); return; }
   if(e.target.id === 'reset'){ eq(CH[cur]).forEach(x => { delete DONE[cur + '|' + x[1]]; }); save(); renderView(); return; }
   const b = e.target.closest('.q .os button'); if(!b || b.disabled) return;
@@ -356,13 +376,14 @@ document.addEventListener('click', e => {
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   if(CH[h]){
-    if(CH[h].cl !== cls) setCls(CH[h].cl);
+    if(cls !== 'all' && CH[h].cl !== cls) setCls(CH[h].cl);
+    if(sub && subj(CH[h]) !== sub) setSub('');
     cur = h; $('#home').hidden = true; $('#hero').hidden = true; $('#view').hidden = false; renderView(); window.scrollTo(0, 0);
   } else { cur = null; $('#home').hidden = false; $('#hero').hidden = false; $('#view').hidden = true; renderHome(); }
 }
 $('#back').addEventListener('click', () => { location.hash = ''; });
 window.addEventListener('hashchange', route);
-setEx(ex); setCls(cls); route();
+setEx(ex); setCls(cls); setSub(sub); route();
 })();
 </script>
 </body>
