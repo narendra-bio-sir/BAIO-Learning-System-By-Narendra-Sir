@@ -93,10 +93,9 @@ body{font-family:Inter,sans-serif}
 .owner .btn{align-self:flex-start}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
 @media(max-width:400px){.q .os{grid-template-columns:1fr}}
-/* chapter tile: soft purple, the chapter's own emoji, its number in a corner badge */
-.ic.soft{position:relative;overflow:visible;background:rgba(124,77,255,.16);border:1px solid rgba(164,123,255,.32)}
+/* chapter tile: soft purple with the chapter's own emoji */
+.ic.soft{background:rgba(124,77,255,.16);border:1px solid rgba(164,123,255,.32)}
 html[data-theme="light"] .ic.soft{background:#F1ECFF;border-color:#DCD0FF}
-.ic.soft[data-ch]::after{content:attr(data-ch);position:absolute;right:-5px;bottom:-5px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:linear-gradient(135deg,#5B2EE0,#A47BFF);color:#fff;font:800 11px/20px Poppins,Inter,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--panel,#1E1742)}
 </style>
 <script src="baio-theme.js?v=8"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -211,7 +210,7 @@ function bundleBanner(b){
 }
 function drawLibrary(){
   $('#library').innerHTML = ownerBar() + [[1,'I PUC'],[2,'II PUC']].map(([n, lbl]) => `<div class="shelf"><h3>${lbl}</h3>${bundleBanner('pu' + n + '-all')}<div class="chs">${ids.filter(id => id.startsWith('pu' + n + '-')).map(id => { const A = NT[id], ok = unlocked(id);
-    return `<button class="chc" data-id="${id}"><span class="ic soft" data-ch="${String(id).split('-ch')[1]}">${A.icon}</span><span><b>${esc(A.title)}</b><small>${esc(A.ch.replace(/^I+ PUC · /,''))} · ${A.tricks.length} tricks · ${A.quiz.length} questions</small></span><span class="st ${ok ? 'ok' : ''}">${ok ? '✅ Open' : (hasPreview(id) ? '👀 Try · ₹' : '🔒 ₹') + PRICE}</span></button>`; }).join('')}</div></div>`).join('');
+    return `<button class="chc" data-id="${id}"><span class="ic soft">${A.icon}</span><span><b>${esc(A.title)}</b><small>${esc(A.ch.replace(/^I+ PUC · /,''))} · ${A.tricks.length} tricks · ${A.quiz.length} questions</small></span><span class="st ${ok ? 'ok' : ''}">${ok ? '✅ Open' : (hasPreview(id) ? '👀 Try · ₹' : '🔒 ₹') + PRICE}</span></button>`; }).join('')}</div></div>`).join('');
   $('#library').querySelectorAll('.chc').forEach(c => c.onclick = () => { location.hash = c.dataset.id; });
   const ol = $('#ownerLock'); if(ol) ol.onclick = () => {
     try{ const s = store(); delete s['*']; localStorage.setItem(STORE, JSON.stringify(s)); localStorage.setItem(OWNER_LOCK, '1'); }catch(e){}
@@ -242,7 +241,7 @@ function openCh(id){
   const A = NT[id]; if(!A){ showLibrary(); return; }
   $('#hero').hidden = true; $('#library').hidden = true; $('#chapter').hidden = false;
   $('#cch').textContent = A.ch;
-  const head = `<div class="nt-head"><span class="ic soft" data-ch="${String(id).split('-ch')[1]}">${A.icon}</span><div><div class="k">🎯 NEET Tricks &amp; Tips · ${esc(A.ch)}</div><h2>${esc(A.title)}</h2><p>${A.intro}</p></div></div>`;
+  const head = `<div class="nt-head"><span class="ic soft">${A.icon}</span><div><div class="k">🎯 NEET Tricks &amp; Tips · ${esc(A.ch)}</div><h2>${esc(A.title)}</h2><p>${A.intro}</p></div></div>`;
   $('#body').innerHTML = head + (unlocked(id) ? full(id) : locked(id));
   if(unlocked(id)) wireQuiz(id); else { if(hasPreview(id)) wireQuiz(id, FREE_QS); wireBuy(id); }
   window.scrollTo(0, 0);

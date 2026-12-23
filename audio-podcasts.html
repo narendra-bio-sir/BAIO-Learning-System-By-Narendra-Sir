@@ -71,10 +71,9 @@ body{font-family:Inter,sans-serif}
 .owner{display:flex;flex-direction:column;gap:8px;margin-top:14px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--teal);background:var(--panel);font-size:12.5px;line-height:1.5;color:var(--ink)}
 .owner .btn{align-self:flex-start}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
-/* chapter tile: soft purple, the chapter's own emoji, its number in a corner badge */
-.ic.soft{position:relative;overflow:visible;background:rgba(124,77,255,.16);border:1px solid rgba(164,123,255,.32)}
+/* chapter tile: soft purple with the chapter's own emoji */
+.ic.soft{background:rgba(124,77,255,.16);border:1px solid rgba(164,123,255,.32)}
 html[data-theme="light"] .ic.soft{background:#F1ECFF;border-color:#DCD0FF}
-.ic.soft[data-ch]::after{content:attr(data-ch);position:absolute;right:-5px;bottom:-5px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:linear-gradient(135deg,#5B2EE0,#A47BFF);color:#fff;font:800 11px/20px Poppins,Inter,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--panel,#1E1742)}
 </style>
 <script src="baio-theme.js?v=8"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -210,7 +209,7 @@ function bundleBanner(b){
 }
 function drawLibrary(){
   $('#library').innerHTML = ownerBar() + [[1,'I PUC'],[2,'II PUC']].map(([n, lbl]) => `<div class="shelf"><h3>${lbl}</h3>${bundleBanner('pu' + n + '-all')}<div class="chs">${ids.filter(id => id.startsWith('pu' + n + '-')).map(id => { const A = POD[id], ok = unlocked(id);
-    return `<button class="chc" data-id="${id}"><span class="ic soft" data-ch="${String(id).split('-ch')[1]}">${A.ic}</span><span><b>${esc(A.t)}</b><small>${esc(A.ch.replace(/^I+ PUC · /,''))} · 🎧 ${A.langs.length} languages</small></span><span class="st ${ok ? 'ok' : ''}">${ok ? '✅ Open' : '🎧 Try · ₹' + PRICE}</span></button>`; }).join('')}</div></div>`).join('');
+    return `<button class="chc" data-id="${id}"><span class="ic soft">${A.ic}</span><span><b>${esc(A.t)}</b><small>${esc(A.ch.replace(/^I+ PUC · /,''))} · 🎧 ${A.langs.length} languages</small></span><span class="st ${ok ? 'ok' : ''}">${ok ? '✅ Open' : '🎧 Try · ₹' + PRICE}</span></button>`; }).join('')}</div></div>`).join('');
   $('#library').querySelectorAll('.chc').forEach(c => c.onclick = () => { location.hash = c.dataset.id; });
   $('#library').querySelectorAll('.bnd').forEach(x => x.onclick = () => { location.hash = x.dataset.b; });
   const ol = $('#ownerLock'); if(ol) ol.onclick = () => {
@@ -227,7 +226,7 @@ function openCh(id){
   $('#hero').hidden = true; $('#library').hidden = true; $('#chapter').hidden = false;
   $('#cch').textContent = A.ch;
   const ok = unlocked(id);
-  const head = `<div class="hd"><span class="ic soft" data-ch="${String(id).split('-ch')[1]}">${A.ic}</span><div><div class="k">🎧 Audio Podcast · ${esc(A.ch)}</div><h2>${esc(A.t)}</h2><p>A full audio walkthrough of the chapter by Narendra Sir — revise on the bus, at home or before the exam.</p></div></div>`;
+  const head = `<div class="hd"><span class="ic soft">${A.ic}</span><div><div class="k">🎧 Audio Podcast · ${esc(A.ch)}</div><h2>${esc(A.t)}</h2><p>A full audio walkthrough of the chapter by Narendra Sir — revise on the bus, at home or before the exam.</p></div></div>`;
   const player = `<div class="pl"><div class="langs" id="langs">${A.langs.map((l, i) => `<button type="button" data-l="${l}" class="${i ? '' : 'on'}">${LANG[l] || l}</button>`).join('')}</div>`
     + `<audio id="au" controls preload="metadata" controlsList="nodownload" oncontextmenu="return false"></audio><div class="tr" id="tr"></div></div>`;
   $('#body').innerHTML = head + (ok ? `<div class="okbar">✅ Unlocked on this phone · every language</div>${RL}` : `<div class="pv">🎧 <b>Free preview</b> — the first 2 minutes in any language. Unlock the full podcast for ₹${PRICE}.</div>`)
