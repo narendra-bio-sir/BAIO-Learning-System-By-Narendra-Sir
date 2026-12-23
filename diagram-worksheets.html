@@ -23,7 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Poppins','Inter
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2px}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px calc(16px + env(safe-area-inset-bottom))}
 .wrap.wide{max-width:1180px}
 .top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 4px}
 .top .t{flex:1;margin-left:12px;min-width:0}
@@ -115,6 +115,13 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
   .pn{padding:1.8mm 2.2mm;border-width:.3mm}
   .pn h3{font-size:7.6pt;margin-bottom:1mm}
   .fig{--maxh:54mm}
+  /* compact sheet: exactly one A4 page; the 3 rows share the height and each diagram grows to fill its panel */
+  .paper:not(.big){height:280mm;display:flex;flex-direction:column;overflow:hidden}
+  .paper:not(.big) .grid{flex:1;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr))}
+  .paper:not(.big) .pn{min-height:0;overflow:hidden}
+  .paper:not(.big) .fw{flex:1 1 0;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
+  .paper:not(.big) .fig{margin:0 auto;width:min(100%, calc(54mm * var(--ar)));width:min(100cqw, calc(100cqh * var(--ar)))}
+  .paper:not(.big) .wb{margin-top:0}
   .bx{border-width:.25mm;font-size:5pt;border-radius:.6mm}
   .bx .no{display:none}
   .bx.sel{outline:0}
@@ -248,8 +255,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
       + '<div class="ins"><b>Instructions:</b> Write the correct label in each box. Use the Word Bank under each diagram. Each word is used once, unless the same part is labelled twice.</div>'
       + '<div class="grid">' + cur.figs.map(function(f, fi){
         return '<section class="pn" data-f="' + fi + '"><h3>' + (fi + 1) + '. ' + esc(f.title) + '</h3>'
-          + '<div class="fig" style="--ar:' + (f.w / f.h).toFixed(4) + '"><img src="diagram-worksheets/img/' + f.id + '.jpg" width="' + f.w + '" height="' + f.h + '" alt="' + esc(f.title) + ' (NCERT diagram, labels removed)">'
-          + f.labels.map(function(l, li){ return boxHtml(fi, li, l); }).join('') + '</div>'
+          + '<div class="fw"><div class="fig" style="--ar:' + (f.w / f.h).toFixed(4) + '"><img src="diagram-worksheets/img/' + f.id + '.jpg" width="' + f.w + '" height="' + f.h + '" alt="' + esc(f.title) + ' (NCERT diagram, labels removed)">'
+          + f.labels.map(function(l, li){ return boxHtml(fi, li, l); }).join('') + '</div></div>'
           + '<div class="wb"><span class="txt"><b>Word Bank:</b> ' + esc(bank(f).join(', ')) + '</span>'
           + '<b class="noprint">Word Bank</b><span class="chips">' + bank(f).map(function(t){ return '<button type="button" data-t="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '<button type="button" class="clr" data-t="">Clear box</button></span></div></section>';
       }).join('') + '</div>'
