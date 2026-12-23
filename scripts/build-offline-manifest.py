@@ -38,6 +38,12 @@ PACKS = [
                 'practical-plasmolysis.html', 'practical-ts-stem.html', 'activities.html', 'lecturers.html', 'mind-maps.html', 'board-important.html', 'board-important/bi-data.js', 'mind-maps/mm-data.js', 'handwritten-notes.html', 'handwritten-notes/hw-data.js']),
 ]
 
+# Diagram labelling worksheets: the page loads its figures from sheets.js, so list them here.
+import glob as _glob
+for _name, _files in PACKS:
+    if _name == 'extras':
+        _files += ['diagram-worksheets.html', 'diagram-worksheets/sheets.js'] + sorted(_glob.glob('diagram-worksheets/img/*.jpg'))
+
 REF_RE = re.compile(r'''(?:src|href|data-src|poster)\s*=\s*["']([^"'#]+)["']''', re.I)
 CSS_URL_RE = re.compile(r'''url\(\s*["']?([^"')]+)["']?\s*\)''', re.I)
 JS_STR_RE = re.compile(r'''["']((?:[\w.-]+/)*[\w.-]+\.(?:js|css|json|webp|jpe?g|png|svg|gif|html))(\?[^"'\s]*)?["']''', re.I)
