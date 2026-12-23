@@ -170,7 +170,7 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
   <section class="hero" id="hero">
     <div class="eyebrow">BAIO Learning System · Biology</div>
     <h1>📝 Guess Papers <span class="accent">by Narendra Sir</span></h1>
-    <p>Three full NEET and three full KCET Biology papers, built on BAIO's analysis of every NEET 2013–2026 and KCET 2015–2026 question. Each chapter gets as many questions as it usually carries, on its most asked topics.</p>
+    <p>Three full NEET and three full KCET Biology papers, built on BAIO's analysis of every NEET 2013–2026 and KCET 2015–2026 question. Each chapter gets as many questions as it usually carries, on its most asked topics, with labelled NCERT diagram questions in every paper.</p>
   </section>
   <section id="home">
     <div class="cls" role="tablist" aria-label="Choose your exam">
@@ -202,9 +202,9 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
 <script src="games/common.js?v=4"></script>
 <script src="pyq/pyq-analysis.js?v=1"></script>
 <script src="pyq/pyq-analysis-pu1.js?v=1"></script>
-<script src="guess/neet-bot.js?v=7"></script>
-<script src="guess/neet-zoo.js?v=7"></script>
-<script src="guess/kcet.js?v=7"></script>
+<script src="guess/neet-bot.js?v=8"></script>
+<script src="guess/neet-zoo.js?v=8"></script>
+<script src="guess/kcet.js?v=8"></script>
 <script>
 GZ.nav();
 (function(){
@@ -280,6 +280,8 @@ function renderHome(){
   $('#rules').innerHTML = ex === 'neet'
     ? '<b>NEET pattern:</b> 90 Biology questions (Botany 45 + Zoology 45) in 90 minutes. <b>+4</b> for a right answer, <b>−1</b> for a wrong one, 0 if you leave it. Maximum <b>360</b>. Guess only when you can rule out two options.'
     : '<b>KCET pattern:</b> 60 Biology questions in 80 minutes. <b>+1</b> for a right answer and <b>no negative marking</b>, so answer every question. Maximum <b>60</b>.';
+  const dg = build(ex, 0).filter(x => x.t === 'dg').length;
+  $('#rules').innerHTML += '<br><b>🔬 NCERT diagram questions:</b> ' + dg + ' in every paper' + (ex === 'neet' ? ' (' + dg / 2 + ' Botany + ' + dg / 2 + ' Zoology)' : '') + ', on labelled NCERT figures: identify a part from its function, or pick the right pair of labels.';
   $('#rules').innerHTML += '<br><b>All question types:</b> single correct, Assertion–Reason, Statement I &amp; II, Match the following, multiple statements, how many are correct, correct sequence and diagram or graph questions, mixed through every paper like the real exam.';
   $('#papers').innerHTML = [1, 2, 3].map(p => {
     const id = ex + '-' + p, b = best(id), h = HIST[id] || [], live = LIVE && LIVE.id === id;
