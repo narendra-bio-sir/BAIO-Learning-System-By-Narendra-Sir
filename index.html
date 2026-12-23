@@ -5398,6 +5398,13 @@ window.indexHardRefresh = indexHardRefresh;
 #bhHoldShare .hs-sch button{width:30px;height:30px;border-radius:50%;border:2px solid var(--bh-line,rgba(124,77,255,.22));padding:0;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 #bhHoldShare .hs-sch button.on{border-color:var(--bh-p1,#7C4DFF);outline:2px solid var(--bh-p1,#7C4DFF);outline-offset:2px}
 #bhHoldShare .hs-b .bn{background:#E2A72E;color:#1E1442}
+/* tap the banner thumbnail to see it full size */
+#bhHoldShare .hs-th{position:relative;flex:none;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px}
+#bhHoldShare .hs-th em{position:absolute;right:4px;bottom:4px;font:700 10px/1 inherit;font-family:inherit;font-style:normal;padding:4px 7px;border-radius:99px;background:rgba(10,6,30,.72);color:#fff;pointer-events:none}
+#bhHoldShare .hs-pv{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;background:rgba(6,3,20,.92)}
+#bhHoldShare .hs-pv[hidden]{display:none}
+#bhHoldShare .hs-pv img{max-width:100%;max-height:calc(100% - 70px);object-fit:contain;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#bhHoldShare .hs-pv button{min-height:40px;padding:0 22px;border-radius:999px;border:0;background:linear-gradient(135deg,#5B2EE0,#A47BFF);color:#fff;font:600 14px inherit;font-family:inherit;cursor:pointer}
 </style>
 <div id="bhHoldShare" hidden role="dialog" aria-modal="true" aria-labelledby="bhHsTitle">
   <div class="hs">
@@ -5409,7 +5416,7 @@ window.indexHardRefresh = indexHardRefresh;
     </div>
     <div class="hs-b" style="grid-template-columns:1fr;margin-top:8px"><button type="button" class="fv" id="bhHsFav">☆ Add to My Favourites</button></div>
     <div class="hs-bn">
-      <img id="bhHsBnImg" alt="Social media banner preview">
+      <button type="button" class="hs-th" id="bhHsBnView" aria-label="See the banner full size"><img id="bhHsBnImg" alt="Social media banner preview"><em>View</em></button>
       <div style="flex:1;min-width:0"><b>🖼️ Social media banner</b><small>For Instagram, WhatsApp Status and Facebook</small>
         <div class="hs-fmt"><button type="button" data-f="post" class="on">Post 1:1</button><button type="button" data-f="story">Status 9:16</button></div>
         <div class="hs-sch" id="bhHsSch" role="radiogroup" aria-label="Banner colours"></div></div>
@@ -5420,6 +5427,7 @@ window.indexHardRefresh = indexHardRefresh;
     </div>
     <div class="hs-b" style="grid-template-columns:1fr;margin-top:8px"><button type="button" class="cl" id="bhHsClose">Close</button></div>
   </div>
+  <div class="hs-pv" id="bhHsPv" hidden role="dialog" aria-modal="true" aria-label="Banner full size"><img id="bhHsPvImg" alt="Social media banner, full size"><button type="button" id="bhHsPvClose">Close preview</button></div>
 </div>
 <script>
 /* Press and hold any Home tool chip (More tools, Free Tools) or the Free Notes pill to get its link to share,
@@ -5471,7 +5479,10 @@ window.indexHardRefresh = indexHardRefresh;
     favBtn();
     makeBanner();
   }
-  function close(){ box.hidden = true; cur = null; bnBlob = null; }
+  function close(){ pvClose(); box.hidden = true; cur = null; bnBlob = null; }
+  /* full-size preview of the banner: tap the thumbnail; tap anywhere or Close preview to go back */
+  var bnFull = '';
+  function pvClose(){ var v = $id('bhHsPv'); if(v){ v.hidden = true; $id('bhHsPvImg').removeAttribute('src'); } }
   function copy(text){
     if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return false; });
     try{ var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); return Promise.resolve(ok); }catch(e){ return Promise.resolve(false); }
@@ -5695,12 +5706,14 @@ window.indexHardRefresh = indexHardRefresh;
   }
   function makeBanner(){
     var job = ++bnJob, c = cur; if(!c) return; bnBlob = null;
-    $id('bhHsBnImg').removeAttribute('src');
+    $id('bhHsBnImg').removeAttribute('src'); bnFull = '';
     var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('800 80px Poppins'), document.fonts.load('500 30px Poppins'), document.fonts.load('700 26px Poppins')]).catch(function(){}) : Promise.resolve();
     Promise.all([img('zone/baio-logo.png'), img('qr-code.png?v=2'), fontsReady, c.key && !FAN[c.key] ? img('share/samples/' + c.key + '.jpg') : null, Promise.all((FAN[c.key] || []).map(img))]).then(function(r){
       if(job !== bnJob || !cur) return;
       var cv = draw(c, fmt, r[0], r[1], r[3], sch, r[4]);
       $id('bhHsBnImg').src = cv.toDataURL('image/jpeg', .7);
+      bnFull = cv.toDataURL('image/jpeg', .92);
+      if(!$id('bhHsPv').hidden) $id('bhHsPvImg').src = bnFull;
       cv.toBlob(function(b){ if(job === bnJob) bnBlob = b; }, 'image/png');
     });
   }
@@ -5734,7 +5747,9 @@ window.indexHardRefresh = indexHardRefresh;
 
   $id('bhHsClose').onclick = close;
   box.addEventListener('click', function(e){ if(e.target === box) close(); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !box.hidden) close(); });
+  $id('bhHsBnView').onclick = function(){ if(!bnFull) return; $id('bhHsPvImg').src = bnFull; $id('bhHsPv').hidden = false; $id('bhHsPvClose').focus(); };
+  $id('bhHsPv').onclick = pvClose;
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !box.hidden){ if(!$id('bhHsPv').hidden) pvClose(); else close(); } });
   $id('bhHsShare').onclick = function(){ if(cur && navigator.share) navigator.share({ title: cur.name, text: msg(cur), url: cur.url }).catch(function(){}); };
   $id('bhHsCopy').onclick = function(){
     if(!cur) return; var b = this;
