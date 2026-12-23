@@ -1,0 +1,211 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Ch8 revision-class slide template (1920x1080). render.js calls window.renderSlide(slide) and screenshots the page.
+     Same look as the Ch19 projector deck: cream background, teal and gold, icon cards, NCERT figure panels. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+:root{--f:44px;--teal:#0f7a62;--gold:#a87d14;--ink:#16213a}
+body{font-family:Inter,'Noto Color Emoji',sans-serif;color:var(--ink);background:radial-gradient(1200px 700px at 0% 0%,#e7f3ec 0,rgba(231,243,236,0) 60%),radial-gradient(1100px 700px at 100% 100%,#f6ead2 0,rgba(246,234,210,0) 60%),#f8f4ea}
+#s{position:absolute;inset:0}
+.kick{position:absolute;left:80px;top:46px;font-weight:800;letter-spacing:.22em;color:#b0841a;font-size:21px}
+.clock{position:absolute;right:80px;top:36px;display:flex;gap:12px;align-items:center;font-size:22px;font-weight:700;color:#5b6472}
+.clock span{background:#fff;border:1.5px solid #e2d6b8;border-radius:999px;padding:6px 18px}
+.clock .pt{background:#0f8a6c;border-color:#0f8a6c;color:#fff}
+.ttl{position:absolute;left:80px;right:80px;top:84px;font-weight:800;font-size:64px;line-height:1.08;letter-spacing:-.01em}
+.ttl em{font-style:normal;color:#0f8a6c}
+.uline{position:absolute;left:80px;top:170px;width:84px;height:6px;border-radius:3px;background:#d4a52a}
+.body{position:absolute;left:80px;right:80px;top:206px;bottom:92px;display:flex;gap:32px;font-size:var(--f)}
+.foot{position:absolute;left:80px;right:80px;bottom:34px;display:flex;justify-content:space-between;font-size:19px;color:#7b7f88}
+.foot b{color:#a87d14}
+.col{flex:1;display:flex;flex-direction:column;gap:18px;min-width:0}
+.lead,.ic,.note{border-radius:22px;padding:16px 24px;line-height:1.3;display:flex;gap:18px;align-items:center;border:2px solid}
+.lead{background:linear-gradient(135deg,#dff1e8,#eaf6ef);border-color:#bfe0cf;font-weight:600;color:#14324a}
+.lead b{color:#0f7a62}
+.e{flex:0 0 auto;width:1.75em;height:1.75em;border-radius:.5em;display:flex;align-items:center;justify-content:center;font-size:.95em;background:rgba(255,255,255,.8)}
+.ic{font-weight:500}
+.ic b{font-weight:750}
+.t0{background:#fff;border-color:#e9dfc8}.t0 b{color:#0f7a62}
+.t1{background:#f7eed6;border-color:#ead7a6}.t1 b{color:#8a5f00}
+.t2{background:#e4f2ea;border-color:#c3e1d0}.t2 b{color:#0f7a62}
+.t3{background:#fbe8de;border-color:#f1cab6}.t3 b{color:#b2431c}
+.t4{background:#ece7fb;border-color:#d4c9f3}.t4 b{color:#5b3fc4}
+.note{background:#fbf1d4;border-color:#ecd28c;font-weight:600;color:#3d2c05}
+.note b{color:#a0520f}
+.tg{flex:0 0 auto;background:#e3b13b;color:#3b2700;font-weight:800;font-size:.6em;letter-spacing:.12em;padding:.35em .75em;border-radius:.4em}
+.panel{flex:0 0 40%;background:#fff;border:2px solid #e6dcc4;border-radius:26px;padding:18px 18px 14px;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(80,60,20,.06)}
+.panel .cap{font-size:18px;letter-spacing:.16em;font-weight:800;color:#0f7a62;margin-bottom:8px}
+.panel .art{flex:1;position:relative;min-height:0}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.panel.big{flex:0 0 62%}
+.panel.fitted{align-self:center}
+.chips{flex:1;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.chips .ic{padding:18px 24px}
+/* tables */
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:2px solid #e2d6b8;border-radius:22px;overflow:hidden;box-shadow:0 6px 18px rgba(80,60,20,.05)}
+th{background:#f3e7c6;color:#6b4e00;font-size:.62em;letter-spacing:.12em;text-transform:uppercase;font-weight:800;text-align:left;padding:16px 26px}
+td{padding:16px 26px;border-top:1.5px solid #efe7d4;line-height:1.25;font-size:.92em}
+td:first-child{font-weight:750;color:#0f7a62}
+tr:nth-child(even) td{background:#f4faf6}
+.tip{margin-top:20px;background:#fdf4d8;border:2px solid #e8c766;border-radius:20px;padding:16px 24px;font-size:.78em;font-weight:600;line-height:1.3;display:flex;gap:16px;align-items:center}
+.tip b{color:#a0520f}
+/* vs */
+.vs{display:flex;gap:24px;width:100%;align-items:stretch}
+.side{flex:1;border-radius:26px;border:2px solid;padding:22px;display:flex;flex-direction:column;gap:14px}
+.side.a{background:#e4f2ea;border-color:#bfe0cf}.side.b{background:#f7eed6;border-color:#ead7a6}
+.side h4{font-size:1.1em;font-weight:800}
+.side.a h4{color:#0f7a62}.side.b h4{color:#8a5f00}
+.row2{background:rgba(255,255,255,.75);border-radius:16px;padding:12px 20px;font-size:.86em;line-height:1.25}
+.row2 small{display:block;font-size:.6em;letter-spacing:.12em;font-weight:800;color:#7b8a80;text-transform:uppercase;margin-bottom:.15em}
+.vsb{flex:0 0 auto;align-self:center;width:86px;height:86px;border-radius:50%;background:#fff;border:2px solid #e2d6b8;display:flex;align-items:center;justify-content:center;font-weight:800;color:#8a5f00;font-size:30px}
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;width:100%;align-self:center;align-items:start}
+.tl::before{content:'';position:absolute;left:4%;right:4%;top:56px;height:8px;border-radius:4px;background:linear-gradient(90deg,#0f8a6c,#d4a52a)}
+.tl .n{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.tl .yr{width:120px;height:120px;border-radius:50%;background:#fff;border:7px solid #0f8a6c;display:flex;align-items:center;justify-content:center;font-weight:850;font-size:34px;color:#0f7a62}
+.tl .n:nth-child(even) .yr{border-color:#d4a52a;color:#8a5f00}
+.tl .who{font-size:.8em;font-weight:600;line-height:1.2}.tl .who b{color:#0f7a62}
+.tl .what{font-size:.66em;line-height:1.3;background:#fff;border:2px solid #e9dfc8;border-radius:18px;padding:14px 16px;width:100%}
+.tl .what b{color:#8a5f00}
+/* layers */
+.lay{display:flex;flex-direction:column;gap:20px;width:100%}
+.ly{display:flex;align-items:center;gap:26px;border-radius:24px;padding:22px 28px;border:2px solid;line-height:1.3}
+.ly .lb{flex:0 0 7.6em;font-weight:800;font-size:.9em}
+.ly:nth-child(1){background:#e4f2ea;border-color:#c3e1d0}.ly:nth-child(1) .lb{color:#0f7a62}
+.ly:nth-child(2){background:#f7eed6;border-color:#ead7a6;margin-left:50px}.ly:nth-child(2) .lb{color:#8a5f00}
+.ly:nth-child(3){background:#fbe8de;border-color:#f1cab6;margin-left:100px}.ly:nth-child(3) .lb{color:#b2431c}
+.ly b{font-weight:750}
+/* recall / rapid / pyq */
+.badge{display:inline-block;background:#0f8a6c;color:#fff;font-weight:800;border-radius:14px;padding:4px 18px;font-size:.62em;vertical-align:.18em;margin-right:14px;letter-spacing:.04em}
+.badge.gold{background:#d4a52a;color:#3b2700}.badge.red{background:#c24f28}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;grid-auto-rows:1fr;height:100%}
+.qc{background:#fff;border:2px solid #e9dfc8;border-radius:26px;padding:26px 30px;display:flex;flex-direction:column;gap:14px;line-height:1.25}
+.qc .q{display:flex;gap:18px;font-weight:650}
+.qc .no{flex:0 0 auto;width:1.5em;height:1.5em;border-radius:50%;background:#0f8a6c;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.8em}
+.qc .a{background:#e4f2ea;border-radius:16px;padding:12px 20px;color:#14324a;font-size:.92em}
+.qc .a b{color:#0f7a62}
+.qc .think{margin-top:auto;color:#9aa1ab;font-size:.6em;font-weight:700;letter-spacing:.14em}
+.pyq{display:flex;flex-direction:column;gap:26px;width:100%}
+.pyq .q{background:#fff;border:2px solid #e9dfc8;border-radius:26px;padding:26px 32px;font-weight:650;line-height:1.3}
+.pyq .q b{color:#b2431c}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.op{display:flex;gap:18px;align-items:center;background:#fff;border:2px solid #e2d6b8;border-radius:22px;padding:18px 24px;line-height:1.25;font-size:.9em}
+.op .L{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:#f3e7c6;color:#6b4e00;font-weight:850;display:flex;align-items:center;justify-content:center;font-size:.85em}
+.op.ok{background:#dff3e7;border-color:#2e9a6c;border-width:4px}.op.ok .L{background:#0f8a6c;color:#fff}
+.op.no{opacity:.45}
+.why{background:#fdf4d8;border:2px solid #e8c766;border-radius:20px;padding:16px 26px;font-size:.8em;font-weight:600;line-height:1.3}
+.why b{color:#a0520f}
+.rp{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);grid-auto-flow:column;gap:16px 26px;width:100%;height:100%}
+.rq{background:#fff;border:2px solid #e9dfc8;border-radius:20px;padding:10px 22px;display:flex;align-items:center;gap:16px;line-height:1.2;font-size:.86em;font-weight:600}
+.rq .no{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;background:#d4a52a;color:#3b2700;font-weight:850;display:flex;align-items:center;justify-content:center;font-size:.85em}
+.rq .ans{margin-left:auto;padding-left:16px;color:#0f7a62;font-weight:800;text-align:right;white-space:nowrap}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:20px;width:100%;height:100%}
+.nt{border-radius:24px;border:2px solid;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.nt .v{font-size:1.25em;font-weight:850;letter-spacing:-.01em;white-space:nowrap}
+.nt .k{font-size:.68em;font-weight:600;line-height:1.2;color:#3c4656}
+.nt:nth-child(4n+1){background:#e4f2ea;border-color:#c3e1d0}.nt:nth-child(4n+1) .v{color:#0f7a62}
+.nt:nth-child(4n+2){background:#f7eed6;border-color:#ead7a6}.nt:nth-child(4n+2) .v{color:#8a5f00}
+.nt:nth-child(4n+3){background:#ece7fb;border-color:#d4c9f3}.nt:nth-child(4n+3) .v{color:#5b3fc4}
+.nt:nth-child(4n+4){background:#fbe8de;border-color:#f1cab6}.nt:nth-child(4n+4) .v{color:#b2431c}
+/* board */
+.bd{display:grid;grid-auto-rows:1fr;gap:14px;width:100%;height:100%}
+.br{display:flex;gap:20px;align-items:center;background:#fff;border:2px solid #e9dfc8;border-radius:20px;padding:10px 22px;font-size:.84em;line-height:1.25;font-weight:550}
+.mk{flex:0 0 auto;width:2.6em;text-align:center;border-radius:12px;padding:.3em 0;font-weight:850;color:#fff;font-size:.9em}
+.m1{background:#0f8a6c}.m2{background:#d4a52a;color:#3b2700}.m3{background:#6c48d6}.m5{background:#c24f28}
+/* summary, plan */
+.sum{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,1fr);gap:18px 24px;width:100%;height:100%}
+.sm{display:flex;gap:18px;align-items:center;border-radius:22px;padding:14px 22px;border:2px solid;font-size:.8em;line-height:1.28;font-weight:550}
+.sm .no{flex:0 0 auto;width:1.7em;height:1.7em;border-radius:50%;background:#0f8a6c;color:#fff;font-weight:850;display:flex;align-items:center;justify-content:center}
+.plan{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,1fr);gap:18px 26px;width:100%;height:100%}
+.pl{display:flex;align-items:center;gap:18px;border-radius:22px;padding:14px 22px;border:2px solid;font-size:.8em;font-weight:650;line-height:1.2}
+.pl .no{flex:0 0 auto;width:1.7em;height:1.7em;border-radius:50%;background:#0f8a6c;color:#fff;font-weight:850;display:flex;align-items:center;justify-content:center;font-size:.85em}
+.pl .tm{margin-left:auto;flex:0 0 auto;text-align:right;font-size:.66em;font-weight:800;color:#6b4e00;background:rgba(255,255,255,.8);border-radius:12px;padding:6px 12px;line-height:1.25}
+.pl .tm small{display:block;font-weight:600;color:#7b7f88;font-size:.85em}
+/* part divider */
+.dv{position:absolute;inset:0;display:flex}
+.dv .l{flex:0 0 42%;background:linear-gradient(160deg,#0f8a6c,#0a5c49);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 80px;gap:18px}
+.dv .l .k{font-size:24px;font-weight:800;letter-spacing:.24em;color:#ffd76a}
+.dv .l .pn{font-size:220px;font-weight:900;line-height:.9;letter-spacing:-.03em}
+.dv .l .time{display:inline-flex;align-self:flex-start;background:#ffd400;color:#2c2000;font-weight:850;font-size:38px;border-radius:16px;padding:10px 24px}
+.dv .l .time small{font-weight:700;font-size:.7em;margin-left:14px;color:#5a4500}
+.dv .r{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 90px;gap:26px}
+.dv .r h2{font-size:72px;line-height:1.08;font-weight:850;letter-spacing:-.01em}
+.dv .r h2 em{font-style:normal;color:#0f8a6c}
+.dv .r .in{font-size:22px;letter-spacing:.2em;font-weight:800;color:#b0841a;margin-top:10px}
+.dv .r .li{display:flex;align-items:center;gap:20px;font-size:40px;font-weight:600;background:#fff;border:2px solid #e9dfc8;border-radius:20px;padding:14px 24px}
+.dv .r .li i{font-style:normal;flex:0 0 auto;width:1.4em;height:1.4em;border-radius:50%;background:#e4f2ea;color:#0f7a62;font-weight:850;display:flex;align-items:center;justify-content:center;font-size:.8em}
+.dv .ic0{font-size:90px}
+.figs{display:flex;gap:28px;width:100%}
+.figs .panel{flex:1}
+</style></head><body><div id="s"></div>
+<script>
+const KICK = 'PU-I BIOLOGY · CHAPTER 8 · REVISION CLASS';
+const FOOT = '<div class="foot"><span>Ref: NCERT Biology Class XI, Chapter 8</span><span><b>BAIO Learning System</b> · Narendra Sir</span></div>';
+const L = 'ABCD';
+function head(s){
+  const p = s.pinfo, clk = p ? `<span class="pt">Part ${p.n} · ${p.from}–${p.to}</span>` : '';
+  return `<div class="kick">${KICK}</div><div class="clock">${clk}<span>⏱ ${s.at}</span><span>${s.n} / ${s.total}</span></div>`;
+}
+function ttl(a, b){ return `<div class="ttl">${a}${b ? ' <em>' + b + '</em>' : ''}</div><div class="uline"></div>`; }
+function panel(f, cap, cls){ return `<div class="panel ${cls || ''}"><div class="cap">${cap || ''}</div><div class="art"><img src="figs/${f}.jpg"></div></div>`; }
+function rows(pts){
+  let k = 0;
+  return pts.map((p, i) => p[0] === 'NOTE' ? `<div class="note"><span class="tg">NOTE</span><span>${p[1]}</span></div>`
+    : i === 0 ? `<div class="lead"><span class="e">${p[0]}</span><span>${p[1]}</span></div>`
+    : `<div class="ic t${[0,1,2,3,4][(k++) % 5]}"><span class="e">${p[0]}</span><span>${p[1]}</span></div>`).join('');
+}
+function body(s){
+  switch (s.type){
+    case 'plan': return ttl(s.title, s.hl) + `<div class="body"><div class="plan">${s.parts.map((p, i) => `<div class="pl t${[2,1,0,4][i % 4]}"><span class="no">${p.n}</span><span class="e">${p.ic}</span><span>${p.title}</span><span class="tm">${p.from}–${p.to}<small>${p.mins} min</small></span></div>`).join('')}</div></div>`;
+    case 'part': { const p = s.pinfo, w = p.title.split(' '), k = w.length > 3 ? 2 : 1;
+      return `<div class="dv"><div class="l"><div class="k">${KICK.replace(' · REVISION CLASS', '')}</div><div class="ic0">${p.ic}</div><div class="pn">Part ${p.n}</div><div class="time">⏱ ${p.from} – ${p.to}<small>${p.mins} min</small></div></div>
+        <div class="r"><h2>${w.slice(0, w.length - k).join(' ')} <em>${w.slice(w.length - k).join(' ')}</em></h2><div class="in">IN THIS PART</div>${s.items.map((x, i) => `<div class="li"><i>${i + 1}</i>${x}</div>`).join('')}</div></div>`; }
+    case 'timeline': return ttl(s.title, s.hl) + `<div class="body"><div class="tl">${s.items.map(x => `<div class="n"><div class="yr">${x[0]}</div><div class="who">${x[1]}</div><div class="what">${x[2]}</div></div>`).join('')}</div></div>`;
+    case 'pts': return ttl(s.title, s.hl) + `<div class="body"><div class="col">${rows(s.pts)}</div>${s.fig ? panel(s.fig, s.cap || ('NCERT · FIG. ' + s.fig.slice(4).replace('-', '.'))) : ''}</div>`;
+    case 'fig': return ttl(s.title, s.hl) + `<div class="body">${panel(s.fig, s.cap, 'big')}<div class="chips">${s.pts.map((p, i) => `<div class="ic t${[2,1,0,4,3][i % 5]}"><span class="e">${p[0]}</span><span>${p[1]}</span></div>`).join('')}</div></div>`;
+    case 'figs': return ttl(s.title, s.hl) + `<div class="body"><div class="figs">${s.figs.map(f => panel(f[0], f[1])).join('')}</div></div>`;
+    case 'layers': return ttl(s.title, s.hl) + `<div class="body"><div class="col"><div class="lay">${s.items.map(x => `<div class="ly"><span class="lb">${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>${s.tip ? `<div class="tip"><span class="tg">TIP</span><span>${s.tip}</span></div>` : ''}</div></div>`;
+    case 'table': return ttl(s.title, s.hl) + `<div class="body"><div class="col"><table><tr>${s.head.map(h => `<th>${h}</th>`).join('')}</tr>${s.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>${s.tip ? `<div class="tip"><span class="tg">TIP</span><span>${s.tip}</span></div>` : ''}</div>${s.fig ? panel(s.fig, s.cap) : ''}</div>`;
+    case 'vs': { const side = (k, c, h) => `<div class="side ${c}"><h4>${h}</h4>${s.rows.map(r => `<div class="row2"><small>${r[0]}</small>${r[k]}</div>`).join('')}</div>`;
+      return ttl(s.title, s.hl) + `<div class="body"><div class="vs">${side(1, 'a', s.a)}<div class="vsb">VS</div>${side(2, 'b', s.b)}</div></div>`; }
+    case 'recall': return ttl(`<span class="badge${s.ans ? '' : ' gold'}">${s.ans ? 'ANSWERS' : 'RECALL'}</span>Recall Round ${s.round}`, s.ans ? 'Check Yourself' : 'Write in 40 sec') + `<div class="body"><div class="qgrid">${s.qs.map((q, i) => `<div class="qc"><div class="q"><span class="no">${i + 1}</span><span>${q}</span></div>${s.ans ? `<div class="a">${s.as[i]}</div>` : '<div class="think">THINK AND WRITE ✍️</div>'}</div>`).join('')}</div></div>`;
+    case 'pyq': return ttl(`<span class="badge red">${s.ex}</span>${s.ans ? 'PYQ' : 'PYQ'}`, s.ans ? 'Answer' : 'Your Turn: 30 sec') + `<div class="body"><div class="pyq"><div class="q">${s.q}</div><div class="opts">${s.o.map((o, i) => `<div class="op${s.ans ? (i === s.a ? ' ok' : ' no') : ''}"><span class="L">${s.ans && i === s.a ? '✓' : L[i]}</span><span>${o}</span></div>`).join('')}</div>${s.ans ? `<div class="why"><b>Answer ${L[s.a]}.</b> ${s.x}</div>` : ''}</div></div>`;
+    case 'nums': return ttl(s.title, s.hl) + `<div class="body"><div class="nums">${s.items.map(x => `<div class="nt"><div class="v">${x[0]}</div><div class="k">${x[1]}</div></div>`).join('')}</div></div>`;
+    case 'rapid': return ttl(`<span class="badge${s.ans ? '' : ' gold'}">${s.ans ? 'ANSWERS' : '⚡ 10 IN 90 SEC'}</span>Rapid Fire`, s.ans ? 'Answers' : 'Round') + `<div class="body"><div class="rp">${s.qs.map((q, i) => `<div class="rq"><span class="no">${i + 1}</span><span>${q}</span>${s.ans ? `<span class="ans">${s.as[i]}</span>` : ''}</div>`).join('')}</div></div>`;
+    case 'board': return ttl(s.title, s.hl) + `<div class="body"><div class="bd">${s.items.map(x => `<div class="br"><span class="mk m${x[0]}">${x[0]}M</span><span>${x[1]}</span></div>`).join('')}</div></div>`;
+    case 'summary': return ttl(s.title, s.hl) + `<div class="body"><div class="sum">${s.items.map((x, i) => `<div class="sm t${[2,1,0,4][i % 4]}"><span class="no">${i + 1}</span><span>${x}</span></div>`).join('')}</div></div>`;
+  }
+  return '';
+}
+const CELLS = '.rq,.op,.qc,.nt,.sm,.pl,.br,.ic,.lead,.note,.ly,.row2,.what,.li';
+function over(){ const b = document.querySelector('.body'); if (!b) return false;
+  return b.scrollHeight > b.clientHeight + 2 || [...b.querySelectorAll('.col,.chips,.qgrid,.pyq,.rp,.bd,.sum,.plan,.nums,.vs,.tl,.lay,.figs')].some(c => c.scrollHeight > c.clientHeight + 2 && c.clientHeight > 0)
+    || [...b.querySelectorAll(CELLS)].some(c => c.scrollHeight > c.clientHeight + 2 || c.scrollWidth > c.clientWidth + 2); }
+/* a wide NCERT figure gets a wider panel, shrink-wrapped to the picture and centred, so it is not lost in white space */
+function sizePanels(){
+  const b = document.querySelector('.body'); if (!b) return;
+  b.querySelectorAll('.panel:not(.big)').forEach(pn => {
+    if (pn.closest('.figs')) return;
+    const im = pn.querySelector('img'); if (!im || !im.naturalWidth) return;
+    const ar = im.naturalWidth / im.naturalHeight, padW = 36, capH = 44, H = b.clientHeight;
+    const ideal = (H - capH - 24) * ar + padW, w = Math.max(b.clientWidth * 0.34, Math.min(b.clientWidth * 0.46, ideal));
+    pn.style.flex = '0 0 ' + Math.round(w) + 'px';
+    const h = Math.min(H, (w - padW) / ar + capH + 24);
+    if (h < H - 4){ pn.classList.add('fitted'); pn.style.height = Math.round(h) + 'px'; }
+  });
+}
+window.renderSlide = async function(s){
+  const base = s.f || 44;
+  document.documentElement.style.setProperty('--f', base + 'px');
+  const el = document.getElementById('s');
+  el.innerHTML = s.type === 'part' ? head(s).replace('class="kick"', 'class="kick" style="display:none"') + body(s) : head(s) + body(s) + FOOT;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  sizePanels();
+  let f = base, shrunk = 0;
+  for (let i = 0; i < 30 && over(); i++){ f *= .96; shrunk++; document.documentElement.style.setProperty('--f', f + 'px'); }
+  if (!shrunk){ /* room to spare: grow the text up to 1.3x, for the back benches */
+    for (let i = 0; i < 12; i++){ const nf = f * 1.03; if (nf > base * (s.grow || 1.3)) break; document.documentElement.style.setProperty('--f', nf + 'px'); if (over()){ document.documentElement.style.setProperty('--f', f + 'px'); break; } f = nf; }
+  }
+  return { f: Math.round(f), shrunk };
+};
+</script></body></html>
