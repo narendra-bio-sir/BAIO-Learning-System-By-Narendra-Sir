@@ -650,6 +650,19 @@ html:not([data-theme="light"]) .clg-deck-switch button{background:#17251f;border
 html .clg-deck-switch button.active{background:#0f7b6c;border-color:#0f7b6c;color:#fff}
 .clg-deck-switch button span{display:block;font-weight:500;font-size:12px;opacity:.75;margin-top:2px}
 .clg-deck-switch button.active{background:#0f7b6c;border-color:#0f7b6c;color:#fff}
+.rv-box{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.rv-parts{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.rv-parts button{flex:0 0 auto;font:600 13px Inter,sans-serif;border-radius:12px;padding:8px 12px;border:1px solid #d9d2c3;background:#fff;color:#13202e;cursor:pointer;text-align:left;line-height:1.25}
+.rv-parts button b{display:inline-block;background:#0f7b6c;color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;font-size:12px;margin-right:4px}
+.rv-parts button span{display:block;font-size:11px;opacity:.7;font-weight:500}
+.rv-parts button.on{border-color:#0f7b6c;box-shadow:0 0 0 2px #0f7b6c inset}
+html:not([data-theme="light"]) .rv-parts button{background:#17251f;border-color:#3a4f45;color:#eef4f1}
+.rv-notes{border:1px solid #d9d2c3;border-radius:12px;padding:10px 14px;background:#fffaf0;color:#2b2a26;font:14px/1.5 Inter,sans-serif}
+.rv-notes summary{font-weight:700;cursor:pointer}
+.rv-notes div{margin-top:8px}
+html:not([data-theme="light"]) .rv-notes{background:#17251f;border-color:#3a4f45;color:#eef4f1}
+.rv-dl{display:block;text-align:center;font:700 14px Inter,sans-serif;border-radius:12px;padding:11px 12px;background:#0f7b6c;color:#fff;text-decoration:none}
+.rv-dl span{display:block;font-weight:500;font-size:12px;opacity:.85}
 </style>
 <script src="class-large.js?v=2"></script>
 <script src="quick-card.js?v=2"></script>
@@ -2578,12 +2591,10 @@ function renderMindmap(){
 }
 
 /* ---- Class Presentation: PowerPoint-style slide viewer ----
-   No slides uploaded yet for this chapter -- CLASS_SLIDES stays empty and
-   renderClassPpt() shows a "Coming Soon" placeholder instead. Once Narendra
-   Sir's slide deck is exported to JPGs and added to pu1-ch8-assets/, just
-   populate this array (e.g. ["pu1-ch8-assets/slide-01.jpg", ...]) and the
-   full slide viewer below activates automatically -- no other changes needed. */
-const CLASS_SLIDES = [];
+   CLASS_SLIDES holds the slide pictures the viewer below shows (the 1-hour revision class deck).
+   With an empty array, renderClassPpt() shows only the Large Text projector deck. */
+/* the 1-hour revision class deck (scripts/pu1-ch8-revision: render.js makes the pictures and deck.json) */
+const CLASS_SLIDES = Array.from({length:58}, (_, i) => 'pu1-ch8-assets/revision/slide-' + String(i + 1).padStart(2, '0') + '.jpg');
 
 /* Custom fullscreen system: some in-app browsers/WebViews implement the
    native Fullscreen API unreliably (silently failing, or leaving the page
@@ -3879,8 +3890,36 @@ function renderOneShotStudy(){
 let clgDeck = (function(){ try{ return localStorage.getItem('pu1ch8_ppt_deck') || ''; }catch(e){ return ''; } })();
 function clgSetDeck(d){ clgDeck = d; try{ localStorage.setItem('pu1ch8_ppt_deck', d); }catch(e){} renderClassPpt(); }
 function clgSwitchHtml(active){
-  return `<div class="clg-deck-switch"><button type="button" class="${active==='std'?'active':''}" onclick="clgSetDeck('std')">🖼️ Standard <span>${CLASS_SLIDES.length} slides</span></button><button type="button" class="${active==='large'?'active':''}" onclick="clgSetDeck('large')">🔠 Large Text · Projector <span>light &amp; dark · EN / ಕ / हि</span></button></div>`;
+  return `<div class="clg-deck-switch"><button type="button" class="${active==='std'?'active':''}" onclick="clgSetDeck('std')">⏱ Revision Class · 1 hour <span>${CLASS_SLIDES.length} slides · NCERT diagrams · PYQs</span></button><button type="button" class="${active==='large'?'active':''}" onclick="clgSetDeck('large')">🔠 Large Text · Projector <span>light &amp; dark · EN / ಕ / हि</span></button></div>`;
 }
+/* revision deck extras: jump to a part, teacher notes for the slide on screen, PowerPoint download */
+const RV_PPTX = 'https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch8-assets/revision/pu1-ch8-revision-class.pptx';
+let rvDeck = null;
+function rvLoad(){
+  if(rvDeck){ rvFill(); return; }
+  fetch('pu1-ch8-assets/revision/deck.json').then(r => r.json()).then(d => { rvDeck = d; rvFill(); }).catch(() => {});
+}
+function rvExtrasHtml(){
+  return `<div class="rv-box"><div class="rv-parts" id="rvParts"></div>
+    <details class="rv-notes" id="rvNotesBox"><summary>🎤 Teacher notes for this slide</summary><div id="rvNotes"></div></details>
+    <a class="rv-dl" href="${RV_PPTX}" target="_blank" rel="noopener" download>⬇️ Download PowerPoint (.pptx) <span>with speaker notes and timings</span></a></div>`;
+}
+function rvFill(){
+  const el = document.getElementById('rvParts');
+  if(el && rvDeck) el.innerHTML = `<button type="button" onclick="pptGoTo(1)">🗓️ Plan</button>` + rvDeck.parts.map(p => `<button type="button" onclick="pptGoTo(${p.slide})"><b>${p.n}</b> ${p.title}<span>${p.from}–${p.to}</span></button>`).join('');
+  rvNote();
+}
+function rvNote(){
+  const el = document.getElementById('rvNotes');
+  if(!el || !rvDeck || !rvDeck.slides[pptIdx]) return;
+  el.textContent = rvDeck.slides[pptIdx].notes;
+  const pi = rvDeck.parts.filter(p => p.slide <= pptIdx).length;
+  document.querySelectorAll('#rvParts button').forEach((b, i) => b.classList.toggle('on', i === pi && pptIdx > 1));
+  const on = document.querySelector('#rvParts button.on'), row = document.getElementById('rvParts');
+  if(on && row) row.scrollLeft = on.offsetLeft - row.offsetLeft - 8;
+}
+const _rvPptRender = pptRender;
+pptRender = function(){ _rvPptRender(); rvNote(); };
 const _clgStdRenderClassPpt = renderClassPpt;
 renderClassPpt = function(){
   if(window.ClassLarge) ClassLarge.unmount();
@@ -3889,6 +3928,9 @@ renderClassPpt = function(){
     _clgStdRenderClassPpt();
     const h = document.querySelector('#content .setup-card h3');
     if(h) h.insertAdjacentHTML('afterend', clgSwitchHtml('std'));
+    const nav = document.querySelector('#content .ppt-nav');
+    if(nav) nav.insertAdjacentHTML('afterend', rvExtrasHtml());
+    rvLoad();
     return;
   }
   document.getElementById('content').innerHTML = `<div class="setup-card"><h3 style="color:var(--gold);margin-bottom:8px;">Class Presentation</h3>${CLASS_SLIDES.length ? clgSwitchHtml('large') : ''}<div id="clgHost"></div></div>`;
