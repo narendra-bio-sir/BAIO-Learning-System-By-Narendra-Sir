@@ -269,6 +269,37 @@ header{padding:34px 0 22px; text-align:center;}
   background:none; border:none; color:var(--ink-dim); font-size:12.5px; font-weight:600;
   cursor:pointer; text-decoration:underline;
 }
+/* announcement pop-up (new UI) */
+.am-ov{background:rgba(14,8,40,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.announce-modal.am-new{padding:0;border:0;border-radius:26px;overflow:hidden;max-width:380px;text-align:center;background:#1C1838;color:#fff;
+  box-shadow:0 24px 70px rgba(20,8,60,.55),0 0 0 1px rgba(164,123,255,.25);font-family:'Poppins','Inter',sans-serif;animation:amPop .42s cubic-bezier(.2,1.3,.4,1) both}
+html[data-theme="light"] .announce-modal.am-new{background:#fff;color:#1E1B4B;box-shadow:0 24px 70px rgba(40,20,110,.35)}
+@keyframes amPop{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+.am-hero{position:relative;padding:26px 20px 18px;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.28),transparent 45%),linear-gradient(135deg,#5B2EE0 0%,#8B5CF6 55%,#C084FC 100%);overflow:hidden}
+.am-dot{position:absolute;border-radius:50%;background:rgba(255,255,255,.16)}
+.am-dot.d1{width:90px;height:90px;left:-28px;top:-30px}.am-dot.d2{width:46px;height:46px;right:30px;bottom:-16px}.am-dot.d3{width:14px;height:14px;left:42px;bottom:22px;background:#FFC94D;opacity:.85}
+.am-x{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.am-ic{position:relative;width:78px;height:78px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:40px;line-height:1;
+  background:rgba(255,255,255,.95);box-shadow:0 0 0 8px rgba(255,255,255,.18),0 12px 26px rgba(30,10,90,.35);animation:amRing 2.4s ease-in-out .5s infinite}
+@keyframes amRing{0%,100%{transform:rotate(0)}6%{transform:rotate(-12deg)}12%{transform:rotate(10deg)}18%{transform:rotate(-6deg)}24%{transform:rotate(0)}}
+.am-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.22);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.am-pill i{width:7px;height:7px;border-radius:50%;background:#FFC94D;box-shadow:0 0 0 3px rgba(255,201,77,.35);animation:amBlink 1.4s ease-in-out infinite}
+@keyframes amBlink{50%{opacity:.35}}
+.am-body{padding:18px 20px 18px}
+.am-date{display:inline-block;font-size:11px;font-weight:700;color:#B39BFF;background:rgba(164,123,255,.14);padding:3px 10px;border-radius:99px;margin-bottom:10px}
+html[data-theme="light"] .am-date{color:#5B2EE0;background:#F1ECFF}
+.am-title{margin:0 0 8px;font-family:'Poppins','Inter',sans-serif;color:inherit;font-size:17.5px;line-height:1.35;font-weight:800;letter-spacing:-.005em}
+.am-text{font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.78);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+html[data-theme="light"] .am-text{color:#4A4670}
+.am-from{display:flex;align-items:center;justify-content:center;gap:9px;margin:14px 0 16px;text-align:left}
+.am-from img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px #A47BFF}
+.am-from b{display:block;font-size:12.5px;line-height:1.2}.am-from small{display:block;font-size:11px;opacity:.65}
+.am-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:16px;text-decoration:none;color:#fff;font-weight:700;font-size:14.5px;
+  background:linear-gradient(135deg,#5B2EE0,#A47BFF);box-shadow:0 10px 22px rgba(91,46,224,.4);-webkit-tap-highlight-color:transparent}
+.am-btn span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22);font-size:14px}
+.am-btn:active,.am-later:active,.am-x:active{transform:scale(.97)}
+.am-later{margin-top:10px;width:100%;padding:11px;border-radius:14px;border:1px solid rgba(164,123,255,.35);background:transparent;color:inherit;font:600 13px 'Poppins','Inter',sans-serif;cursor:pointer;opacity:.9;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){.announce-modal.am-new,.am-ic,.am-pill i{animation:none}}
 .announce-banner{
   display:flex; align-items:center; gap:10px;
   background:rgba(46,230,197,0.10); border:1px solid var(--line); border-left:4px solid var(--teal);
@@ -2241,13 +2272,22 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
    </div>
   </div>
 
-  <div id="announcementModalOverlay" class="announce-modal-overlay" style="display:none;">
-    <div class="announce-modal">
-      <div class="announce-modal-icon">🔔</div>
-      <div class="announce-modal-date" id="announceModalDate"></div>
-      <div class="announce-modal-text" id="announceModalText"></div>
-      <a href="announcements.html" class="announce-modal-btn" id="announceModalReadBtn">📖 Read Full Announcement</a>
-      <button type="button" class="announce-modal-later-btn" id="announceModalCloseBtn">Remind me later</button>
+  <div id="announcementModalOverlay" class="announce-modal-overlay am-ov" style="display:none;">
+    <div class="announce-modal am-new" role="dialog" aria-modal="true" aria-labelledby="announceModalTitle">
+      <div class="am-hero">
+        <span class="am-dot d1"></span><span class="am-dot d2"></span><span class="am-dot d3"></span>
+        <button type="button" class="am-x" id="announceModalX" aria-label="Close">&#10005;</button>
+        <div class="am-ic"><span id="announceModalEmoji">🔔</span></div>
+        <div class="am-pill"><i></i>New announcement</div>
+      </div>
+      <div class="am-body">
+        <div class="am-date" id="announceModalDate"></div>
+        <h3 class="am-title" id="announceModalTitle"></h3>
+        <div class="am-text" id="announceModalText"></div>
+        <div class="am-from"><img src="notif-sir.png" alt="" width="34" height="34"><span><b>Narendra Sir</b><small>BAIO Learning System</small></span></div>
+        <a href="announcements.html" class="am-btn" id="announceModalReadBtn">Read full announcement <span aria-hidden="true">&rarr;</span></a>
+        <button type="button" class="am-later" id="announceModalCloseBtn">&#9200; Remind me later</button>
+      </div>
     </div>
   </div>
 
@@ -2502,14 +2542,19 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
   function showAnnouncementNotification(title, body){
     try{
       if(!('Notification' in window)) return;
-      const opts = { body: (body || '').slice(0, 140), icon: 'icon-192.png', badge: 'icon-192.png', tag: 'baio-announcement' };
+      // rich phone notification: Sir's banner, status-bar badge, action buttons and a short buzz
+      let txt = (body || '').replace(/^Narendra Sir here!\s*/i, '');
+      if(txt.length > 170) txt = txt.slice(0, 168).replace(/\s+\S*$/, '') + '…';
+      const basic = { body: '👨‍🏫 Narendra Sir: ' + txt, icon: 'notif-sir.png', badge: 'notif-badge.png', tag: 'baio-announcement', data: { url: 'announcements.html' } };
+      const opts = Object.assign({}, basic, { image: 'notif-banner.jpg', renotify: true, vibrate: [120, 60, 120], timestamp: Date.now(),
+        actions: [{ action: 'open', title: '📖 Read now' }, { action: 'later', title: '⏰ Later' }] });
       function fire(){
         if('serviceWorker' in navigator){
           navigator.serviceWorker.getRegistration()
             .then(reg => { if(reg && reg.showNotification) return reg.showNotification(title, opts); throw 0; })
-            .catch(() => { try{ new Notification(title, opts); }catch(e){} });
+            .catch(() => { try{ new Notification(title, basic); }catch(e){} });
         } else {
-          try{ new Notification(title, opts); }catch(e){}
+          try{ new Notification(title, basic); }catch(e){}
         }
       }
       if(Notification.permission === 'granted') fire();
@@ -2563,9 +2608,12 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
         banner.style.display = 'flex';
       }
 
-      document.getElementById('announceModalDate').textContent = latest.dateText;
-      document.getElementById('announceModalText').innerHTML =
-        '<b style="display:block; margin-bottom:6px; font-size:15px;">' + latest.titleText + '</b>' + latest.ledeText;
+      // the title's leading emoji goes in the big circle; "Narendra Sir here!" is shown as the From line instead
+      const emo = (latest.titleText || '').match(/^\s*((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D\p{Extended_Pictographic})*)\s*/u);
+      document.getElementById('announceModalEmoji').textContent = emo ? emo[1] : '🔔';
+      document.getElementById('announceModalTitle').textContent = emo ? latest.titleText.slice(emo[0].length) : latest.titleText;
+      document.getElementById('announceModalDate').textContent = (latest.dateText || '').replace(/^Posted:\s*/i, '');
+      document.getElementById('announceModalText').textContent = (latest.ledeText || '').replace(/^Narendra Sir here!\s*/i, '');
       document.getElementById('announcementModalOverlay').style.display = 'flex';
 
       function markAnnouncementSeen(){
@@ -2580,9 +2628,12 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
       // Closing the summary popup or dismissing the banner just hides them —
       // the bell keeps ringing as a reminder until the student actually
       // opens the full announcement.
-      document.getElementById('announceModalCloseBtn').addEventListener('click', () => {
-        document.getElementById('announcementModalOverlay').style.display = 'none';
-      });
+      const annOv = document.getElementById('announcementModalOverlay');
+      const hideAnn = () => { annOv.style.display = 'none'; };
+      document.getElementById('announceModalCloseBtn').addEventListener('click', hideAnn);
+      document.getElementById('announceModalX').addEventListener('click', hideAnn);
+      annOv.addEventListener('click', e => { if(e.target === annOv) hideAnn(); });
+      document.addEventListener('keydown', e => { if(e.key === 'Escape' && annOv.style.display !== 'none') hideAnn(); });
       document.getElementById('announceBannerDismiss')?.addEventListener('click', () => {
         if(banner) banner.style.display = 'none';
       });
@@ -3849,15 +3900,17 @@ document.getElementById('statSessions').textContent = totalSessions > 0 ? totalS
       const nudgeKey = 'baio_last_chapter_nudge';
       const todayStr = new Date().toDateString();
       if(localStorage.getItem(nudgeKey) === todayStr) return;
-      const opts = { body: body.slice(0, 140), icon: 'icon-192.png', badge: 'icon-192.png', tag: 'baio-chapter-nudge', data: { url: chapter.href } };
-      const title = chapter.num + ': ' + chapter.title;
+      const basic = { body: body.slice(0, 160), icon: 'icon-192.png', badge: 'notif-badge.png', tag: 'baio-chapter-nudge', data: { url: chapter.href } };
+      const opts = Object.assign({}, basic, { vibrate: [80, 40, 80], timestamp: Date.now(),
+        actions: [{ action: 'open', title: '🚀 Start now' }, { action: 'later', title: '⏰ Later' }] });
+      const title = '📚 ' + chapter.num + ': ' + chapter.title;
       function fire(){
         if('serviceWorker' in navigator){
           navigator.serviceWorker.getRegistration()
             .then(function(reg){ if(reg && reg.showNotification) return reg.showNotification(title, opts); throw 0; })
-            .catch(function(){ try{ new Notification(title, opts); }catch(e){} });
+            .catch(function(){ try{ new Notification(title, basic); }catch(e){} });
         } else {
-          try{ new Notification(title, opts); }catch(e){}
+          try{ new Notification(title, basic); }catch(e){}
         }
       }
       fire();

@@ -785,14 +785,19 @@ footer{text-align:center; color:var(--ink-dim); font-size:11px; margin-top:40px;
   function showAnnouncementNotification(title, body){
     try{
       if(!('Notification' in window)) return;
-      const opts = { body: (body || '').slice(0, 140), icon: 'icon-192.png', badge: 'icon-192.png', tag: 'baio-announcement' };
+      // rich phone notification: Sir's banner, status-bar badge, action buttons and a short buzz
+      let txt = (body || '').replace(/^Narendra Sir here!\s*/i, '');
+      if(txt.length > 170) txt = txt.slice(0, 168).replace(/\s+\S*$/, '') + '…';
+      const basic = { body: '👨‍🏫 Narendra Sir: ' + txt, icon: 'notif-sir.png', badge: 'notif-badge.png', tag: 'baio-announcement', data: { url: 'announcements.html' } };
+      const opts = Object.assign({}, basic, { image: 'notif-banner.jpg', renotify: true, vibrate: [120, 60, 120], timestamp: Date.now(),
+        actions: [{ action: 'open', title: '📖 Read now' }, { action: 'later', title: '⏰ Later' }] });
       function fire(){
         if('serviceWorker' in navigator){
           navigator.serviceWorker.getRegistration()
             .then(reg => { if(reg && reg.showNotification) return reg.showNotification(title, opts); throw 0; })
-            .catch(() => { try{ new Notification(title, opts); }catch(e){} });
+            .catch(() => { try{ new Notification(title, basic); }catch(e){} });
         } else {
-          try{ new Notification(title, opts); }catch(e){}
+          try{ new Notification(title, basic); }catch(e){}
         }
       }
       if(Notification.permission === 'granted') fire();
@@ -2449,15 +2454,17 @@ if(stripRows){
       const nudgeKey = 'baio_last_chapter_nudge';
       const todayStr = new Date().toDateString();
       if(localStorage.getItem(nudgeKey) === todayStr) return;
-      const opts = { body: body.slice(0, 140), icon: 'icon-192.png', badge: 'icon-192.png', tag: 'baio-chapter-nudge', data: { url: chapter.href } };
-      const title = chapter.num + ': ' + chapter.title;
+      const basic = { body: body.slice(0, 160), icon: 'icon-192.png', badge: 'notif-badge.png', tag: 'baio-chapter-nudge', data: { url: chapter.href } };
+      const opts = Object.assign({}, basic, { vibrate: [80, 40, 80], timestamp: Date.now(),
+        actions: [{ action: 'open', title: '🚀 Start now' }, { action: 'later', title: '⏰ Later' }] });
+      const title = '📚 ' + chapter.num + ': ' + chapter.title;
       function fire(){
         if('serviceWorker' in navigator){
           navigator.serviceWorker.getRegistration()
             .then(function(reg){ if(reg && reg.showNotification) return reg.showNotification(title, opts); throw 0; })
-            .catch(function(){ try{ new Notification(title, opts); }catch(e){} });
+            .catch(function(){ try{ new Notification(title, basic); }catch(e){} });
         } else {
-          try{ new Notification(title, opts); }catch(e){}
+          try{ new Notification(title, basic); }catch(e){}
         }
       }
       fire();

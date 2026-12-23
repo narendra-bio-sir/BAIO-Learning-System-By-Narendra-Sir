@@ -39,9 +39,14 @@ self.addEventListener('push', event => {
   const title = notif.title || data.title || 'BAIO Learning System';
   const options = {
     body: notif.body || data.body || '',
-    icon: 'icon-192.png',
-    badge: 'icon-192.png',
+    icon: notif.icon || data.icon || 'notif-sir.png',
+    badge: 'notif-badge.png',
+    image: data.image || notif.image || 'notif-banner.jpg',
     tag: data.tag || 'baio-nudge',
+    renotify: true,
+    vibrate: [120, 60, 120],
+    timestamp: Date.now(),
+    actions: [{ action: 'open', title: '📖 Open' }, { action: 'later', title: '⏰ Later' }],
     data: { url: data.url || 'index.html' }
   };
   event.waitUntil(self.registration.showNotification(title, options));
@@ -49,6 +54,7 @@ self.addEventListener('push', event => {
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();
+  if (event.action === 'later') return;  // "Later" just dismisses it
   const targetUrl = new URL((event.notification.data && event.notification.data.url) || 'index.html', self.registration.scope).href;
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(windowClients => {
