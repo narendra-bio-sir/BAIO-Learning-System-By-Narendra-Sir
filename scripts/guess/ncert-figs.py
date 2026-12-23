@@ -26,6 +26,33 @@ F = {
  'ecg': ('kebo115', 8, (276, 100, 512, 206),                                   # Fig 15.3
     [((295, 165, 305, 175.5), 'A'), ((346, 170, 357.5, 179.5), ''), ((359, 110, 370, 122), 'B'),
      ((372, 170, 382, 179.5), ''), ((435, 161, 446, 170.5), 'C')]),
+ # more diagram questions
+ 'embryo-sac': ('lebo101', 9, (352, 247, 530, 470),                            # Fig 1.8 (c)
+    [((467, 264, 520, 276), 'A'), ((467, 355, 526, 366), ''), ((469, 367, 525, 379), 'B'), ((469, 379, 489, 393), 'C'),
+     ((469, 411, 518, 424), 'D'), ((465, 438, 516, 462), '')]),
+ 'placentation': ('kebo105', 10, (400, 312, 496, 409), []),                    # Fig 5.12 (c)
+ 'monocot-stem': ('kebo106', 4, (50, 514, 214, 690), [((181, 537, 214, 549), '')]),   # Fig 6.4 (b)
+ 'mitochondrion': ('kebo108', 12, (50, 100, 392, 290),                         # Fig 8.7
+    [((157, 103, 213, 124), 'A'), ((219, 118, 273, 139), 'B'), ((264, 111, 347, 133), ''), ((240, 150, 273, 163), 'C'), ((301, 149, 333, 161), 'D')]),
+ 'metaphase': ('kebo110', 3, (368, 524, 480, 636), []),                        # Fig 10.2 (b)
+ 'nephron': ('kebo116', 2, (50, 398, 455, 663),                                # Fig 16.3
+    [((161, 438, 218, 451), ''), ((148, 457, 198, 481), 'A', 'r'), ((357, 470, 411, 504), 'B'), ((59, 573, 118, 585), 'C', 'r'),
+     ((133, 544, 214, 568), ''), ((133, 593, 207, 617), ''), ((349, 519, 402, 553), 'D')]),
+ 'sarcomere': ('kebo117', 3, (165, 503, 455, 660),                             # Fig 17.2 (b)
+    [((199, 505, 226, 517), 'P'), ((290, 514, 325, 526), 'Q'), ((392, 514, 423, 526), 'R'), ((294, 631, 328, 643), 'S')]),
+ 'neuron': ('kebo118', 2, (45, 103, 250, 455),                                 # Fig 18.1
+    [((59, 146, 135, 159), ''), ((89, 179, 135, 191), 'A', 'r'), ((108, 301, 134, 313), 'B', 'r'), ((96, 362, 135, 385), 'C', 'r'), ((90, 430, 134, 453), 'D', 'r')]),
+ 'seminiferous': ('lebo102', 2, (155, 85, 520, 345),                           # Fig 2.2
+    [((183, 161, 234, 184), 'A', 'r'), ((162, 220, 235, 233), 'B', 'r'), ((172, 256, 235, 269), 'C', 'r'), ((343, 327, 399, 340), 'D')]),
+ 'pedigree': ('lebo104', 22, (33, 410, 262, 556), [((115, 541, 134, 556), '')]),   # Fig 4.14 (a)
+ 'lac-operon': ('lebo105', 22, (62, 82, 465, 352),                             # Fig 5.14
+    [((147, 94, 156, 105), 'X'), ((147, 215, 156, 226), ''), ((77, 313, 114, 325), 'Y', 'r')]),
+ 'antibody': ('lebo107', 8, (215, 290, 520, 528), [((244, 403, 272, 426), 'X', 'r'), ((257, 466, 317, 479), 'Y', 'r')]),   # Fig 7.4
+ 'biogas': ('lebo108', 7, (52, 77, 368, 345),                                  # Fig 8.8
+    [((341, 87, 362, 98), ''), ((164, 179, 239, 190), ''), ((256, 153, 310, 164), 'X')]),
+ 'pbr322': ('lebo109', 8, (300, 330, 518, 498), []),                           # Fig 9.4
+ 'proinsulin': ('lebo110', 5, (50, 78, 240, 232), [((105, 213, 176, 228), 'X')]),   # Fig 10.3
+ 'species-area': ('lebo113', 4, (52, 225, 328, 456), []),                      # Fig 13.2
 }
 def doc(f):
     d = fitz.open(os.path.join(NC, f + '.pdf'))
@@ -37,17 +64,25 @@ def doc(f):
         if t == 'xref' and int(v.split()[0]) in oc: d.update_stream(x, b'')
     return d
 def bg(im, b):
-    # most common colour on the edge of the box = the background behind the label
+    # the background behind the label: the most common colour on the box edge, or their average on a shaded background
     x0, y0, x1, y1 = b; px = [im.getpixel((x, y)) for x in range(x0, x1, 2) for y in (y0, y1 - 1)] + [im.getpixel((x, y)) for y in range(y0, y1, 2) for x in (x0, x1 - 1)]
-    return max(set(px), key=px.count)
+    top = max(set(px), key=px.count)
+    return top if px.count(top) >= len(px) * 0.6 else None
 os.makedirs(OUT, exist_ok=True)
+ONLY = sys.argv[2:]
 for name, (f, p, clip, marks) in F.items():
+    if ONLY and name not in ONLY: continue
     pg = doc(f)[p]
     im = Image.open(io.BytesIO(pg.get_pixmap(dpi=DPI, clip=fitz.Rect(clip)).tobytes('png'))).convert('RGB')
     dr = ImageDraw.Draw(im)
-    for (a, b, c, d), letter in marks:
+    for m in marks:
+        (a, b, c, d), letter = m[0], m[1]
         box = [int((a - clip[0]) * S), int((b - clip[1]) * S), int((c - clip[0]) * S), int((d - clip[1]) * S)]
-        dr.rectangle(box, fill=bg(im, box))
-        if letter: dr.text((box[0] + 4, (box[1] + box[3]) / 2), letter, font=FONT, fill=(200, 0, 0), anchor='lm')
+        col = bg(im, box)
+        if col is None:   # shaded or striped background: carry each row's colour from just left of the box
+            for y in range(box[1], box[3] + 1): dr.line([(box[0], y), (box[2], y)], fill=im.getpixel((max(box[0] - 3, 0), y)))
+        else: dr.rectangle(box, fill=col)
+        if letter and len(m) > 2 and m[2] == 'r': dr.text((box[2] - 4, (box[1] + box[3]) / 2), letter, font=FONT, fill=(200, 0, 0), anchor='rm')
+        elif letter: dr.text((box[0] + 4, (box[1] + box[3]) / 2), letter, font=FONT, fill=(200, 0, 0), anchor='lm')
     im.save(os.path.join(OUT, name + '.webp'), quality=86)
     print(name, im.size)
