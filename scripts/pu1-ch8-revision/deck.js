@@ -24,29 +24,28 @@ const S = [
     'Part 1, five minutes. Quick history, cell theory and the cell overview.'),
   { type: 'timeline', title: 'Cell Discovery', hl: 'Timeline', part: 1, min: 1.5,
     items: [
-      ['1674', 'Anton von <b>Leeuwenhoek</b>', 'first saw and described a <b>live cell</b>'],
-      ['1831', 'Robert <b>Brown</b>', 'discovered the <b>nucleus</b>'],
-      ['1838', 'Matthias <b>Schleiden</b>', 'all plants are made of cells'],
-      ['1839', 'Theodore <b>Schwann</b>', 'animal cells: thin outer layer (plasma membrane); plant cells: <b>cell wall</b>'],
-      ['1855', 'Rudolf <b>Virchow</b>', '<b>Omnis cellula-e cellula</b>: cells arise from pre-existing cells']
+      ['1674', '<b>Leeuwenhoek</b>', 'first <b>live cell</b>'],
+      ['1831', 'Robert <b>Brown</b>', '<b>nucleus</b>'],
+      ['1838', '<b>Schleiden</b>', 'plants: made of cells'],
+      ['1839', '<b>Schwann</b>', 'animals: made of cells'],
+      ['1855', '<b>Virchow</b>', '<b>Omnis cellula-e cellula</b>']
     ],
-    note: 'Walk the timeline left to right. Stress 1838 and 1839 together (Schleiden botanist, Schwann zoologist). Virchow 1855 completed the theory. Leeuwenhoek: first to see a live cell.' },
+    note: 'Walk the timeline left to right. Stress 1838 and 1839 together (Schleiden botanist, Schwann zoologist). Schwann also noted the thin outer layer of animal cells (plasma membrane) and the cell wall of plant cells. Virchow 1855 completed the theory: cells arise from pre-existing cells. Leeuwenhoek: first to see a live cell.' },
   { type: 'pts', title: 'Cell Theory &', hl: 'Cell Overview', part: 1, min: 1.5,
     pts: [
-      ['📜', '<b>Cell theory:</b> (i) all living organisms are made of cells and products of cells; (ii) all cells arise from pre-existing cells'],
-      ['🧫', 'Every cell has a <b>plasma membrane</b> and <b>cytoplasm</b> (the main arena of cellular activities)'],
-      ['🧬', '<b>Eukaryotic</b> = membrane-bound nucleus; <b>prokaryotic</b> = no nuclear membrane'],
-      ['🧩', 'Non-membrane organelles in all cells: <b>ribosomes</b>; centrosome only in animal cells'],
-      ['NOTE', 'Schleiden and Schwann did <b>not</b> explain how new cells form. Virchow did.']
+      ['1️⃣', 'All living things = <b>cells</b> + cell products'],
+      ['2️⃣', 'All cells come from <b>pre-existing cells</b>'],
+      ['🧬', '<b>Eukaryotic</b>: nuclear membrane · <b>prokaryotic</b>: none'],
+      ['NOTE', 'Schleiden & Schwann could not explain <b>new cell formation</b>; Virchow did']
     ],
-    note: 'Two postulates of cell theory are a sure 2-mark board question. Ribosomes are the only non-membrane organelles found in all cells.' },
+    note: 'Two postulates of cell theory are a sure 2-mark board question. Every cell has a plasma membrane and cytoplasm, the main arena of cellular activities. Ribosomes are the only non-membrane organelles found in all cells; the centrosome is found only in animal cells.' },
   { type: 'fig', title: 'Cells Differ in', hl: 'Size & Shape', part: 1, min: 1.5, fig: 'fig-8-1', cap: 'NCERT · FIG. 8.1',
     pts: [
-      ['🔍', 'Smallest: <b>Mycoplasma</b>, 0.3 µm'],
+      ['🔍', 'Smallest: <b>Mycoplasma</b> 0.3 µm'],
       ['🦠', 'Bacteria: <b>3–5 µm</b>'],
-      ['🥚', 'Largest single cell: <b>ostrich egg</b>'],
-      ['🩸', 'Human RBC: about <b>7.0 µm</b>'],
-      ['🧠', 'Longest: <b>nerve cells</b>']
+      ['🩸', 'Human RBC: <b>7 µm</b>'],
+      ['🥚', 'Largest: <b>ostrich egg</b>'],
+      ['🧠', 'Longest: <b>nerve cell</b>']
     ],
     note: 'Shape follows function: RBC round and biconcave, WBC amoeboid, columnar epithelium long and narrow, nerve cell branched and long, tracheid elongated, mesophyll round and oval. Numbers on the left are favourite MCQ facts.' },
 
@@ -55,39 +54,36 @@ const S = [
     'Part 2, nine minutes. The highest-scoring topic for NEET in this chapter.'),
   { type: 'pts', title: 'Prokaryotic Cells', hl: 'at a Glance', part: 2, min: 1.25, fig: 'fig-8-2', cap: 'NCERT · FIG. 8.2',
     pts: [
-      ['🦠', 'Bacteria, <b>blue-green algae</b>, mycoplasma, <b>PPLO</b>'],
-      ['🔤', '<b>Bacillus</b> rod · <b>coccus</b> sphere · <b>vibrio</b> comma · <b>spirillum</b> spiral'],
-      ['🧬', 'No nuclear membrane: naked circular DNA + <b>plasmids</b>'],
-      ['💊', 'Plasmids give traits like <b>antibiotic resistance</b>'],
-      ['NOTE', 'No membrane-bound organelles; <b>mycoplasma</b> has no wall']
+      ['🦠', 'Bacteria, <b>BGA</b>, mycoplasma, <b>PPLO</b>'],
+      ['🔤', '<b>Bacillus</b> · <b>coccus</b> · <b>vibrio</b> · <b>spirillum</b>'],
+      ['🧬', 'Naked circular DNA + <b>plasmids</b>'],
+      ['NOTE', 'No membrane-bound organelles']
     ],
-    note: 'Ask: which prokaryote has no cell wall? Mycoplasma. Plasmids are used later in biotechnology (Class XII) to monitor bacterial transformation.' },
+    note: 'Shapes: bacillus rod, coccus sphere, vibrio comma, spirillum spiral. Ask: which prokaryote has no cell wall? Mycoplasma. Plasmids give traits like antibiotic resistance and are used in biotechnology (Class XII) to monitor bacterial transformation.' },
   { type: 'layers', title: 'Cell Envelope:', hl: '3 Layers', part: 2, min: 1.25,
     items: [
-      ['Glycocalyx', 'Outermost. Loose sheath = <b>slime layer</b>; thick and tough = <b>capsule</b>'],
-      ['Cell wall', 'Gives <b>shape</b> and strong support; prevents bursting or collapsing'],
-      ['Plasma membrane', '<b>Selectively permeable</b>; similar in structure to eukaryotes']
+      ['Glycocalyx', 'Loose = <b>slime layer</b> · tough = <b>capsule</b>'],
+      ['Cell wall', 'Gives <b>shape</b>, stops bursting'],
+      ['Plasma membrane', '<b>Selectively permeable</b>']
     ],
-    tip: '<b>Gram positive</b> take up the Gram stain; <b>Gram negative</b> do not. The three layers act together as <b>one protective unit</b>.',
-    note: 'Draw three rings on the board: glycocalyx outside, wall, membrane inside. KCET asked: thick tough glycocalyx is called? Capsule.' },
+    tip: '<b>Gram +ve</b> take up the stain; <b>Gram −ve</b> do not.',
+    note: 'Draw three rings on the board: glycocalyx outside, wall, membrane inside. The three layers act together as one protective unit. KCET asked: thick tough glycocalyx is called? Capsule.' },
   { type: 'pts', title: 'Mesosome &', hl: 'Surface Structures', part: 2, min: 1.25,
     pts: [
-      ['🌀', '<b>Mesosome</b>: infoldings of the plasma membrane as vesicles, tubules and lamellae'],
-      ['⚙️', 'Mesosome helps in cell wall formation, <b>DNA replication</b> and distribution, <b>respiration</b>, secretion, increasing surface area and enzyme content'],
-      ['🌿', '<b>Chromatophores</b>: membranous extensions with pigments in cyanobacteria'],
-      ['〰️', '<b>Flagellum</b> = filament + hook + basal body (for motility)'],
-      ['NOTE', '<b>Pili</b> and <b>fimbriae</b> do not help in movement: they attach bacteria to rocks or host tissues']
+      ['🌀', '<b>Mesosome</b>: infolded plasma membrane'],
+      ['⚙️', 'Wall formation, <b>DNA replication</b>, <b>respiration</b>'],
+      ['〰️', '<b>Flagellum</b>: filament + hook + basal body'],
+      ['NOTE', '<b>Pili, fimbriae</b>: attachment, <b>not</b> motility']
     ],
-    note: 'Mesosome does the job of mitochondria in bacteria (AIPMT 2014). Bacterial flagellum parts: filament, hook, basal body (KCET 2021). Pili and fimbriae are not for motility: that was a NEET wrong-statement question.' },
+    note: 'Mesosome forms vesicles, tubules and lamellae; it also helps secretion and increases surface area and enzyme content. Chromatophores: pigment-containing membranes in cyanobacteria. Mesosome does the job of mitochondria in bacteria (AIPMT 2014). Bacterial flagellum parts: filament, hook, basal body (KCET 2021). Pili and fimbriae are not for motility: that was a NEET wrong-statement question.' },
   { type: 'pts', title: 'Ribosomes &', hl: 'Inclusion Bodies', part: 2, min: 1.25,
     pts: [
-      ['🔘', 'Ribosomes attached to the plasma membrane; <b>70S</b> = 50S + 30S subunits'],
-      ['📏', 'About 15 nm by 20 nm; site of <b>protein synthesis</b>'],
-      ['📿', 'Many ribosomes on one mRNA = <b>polysome</b> (polyribosome)'],
-      ['🫙', '<b>Inclusion bodies</b>: reserve food, not membrane-bound: phosphate, cyanophycean and glycogen granules'],
-      ['🎈', '<b>Gas vacuoles</b> in blue-green, purple and green photosynthetic bacteria']
+      ['🔘', '<b>70S</b> = 50S + 30S; protein synthesis'],
+      ['📿', 'Ribosomes on one mRNA = <b>polysome</b>'],
+      ['🫙', '<b>Inclusion bodies</b>: phosphate, cyanophycean, glycogen granules'],
+      ['🎈', '<b>Gas vacuoles</b>: blue-green, purple, green bacteria']
     ],
-    note: 'Polysome is NOT an inclusion body: AIPMT 2015 asked exactly this. Inclusion bodies lie free in the cytoplasm.' },
+    note: 'Prokaryotic ribosomes are attached to the plasma membrane, about 15 nm by 20 nm. Inclusion bodies store reserve food, are not membrane-bound and lie free in the cytoplasm. Polysome is NOT an inclusion body: AIPMT 2015 asked exactly this.' },
   { type: 'recall', round: 1, part: 2, min: 1,
     qs: ['Name the smallest cell and give its size.', 'What is a thick, tough glycocalyx called?', 'Name the three parts of a bacterial flagellum.', 'Several ribosomes on one mRNA form a ...?'],
     note: 'Give 40 seconds. Students write answers in their notebook. Then go to the next slide.' },
@@ -102,7 +98,7 @@ const S = [
   { type: 'pyq', part: 2, min: 0.75, ans: true, ex: 'NEET-II 2016',
     q: 'Select the <b>wrong</b> statement.',
     o: ['Cyanobacteria lack flagellated cells', 'Mycoplasma is a wall-less micro-organism', 'Bacterial cell wall is made up of peptidoglycan', 'Pili and fimbriae are mainly involved in motility of bacterial cells'], a: 3,
-    x: 'Pili and fimbriae help bacteria <b>attach</b> to surfaces. Motility is by <b>flagella</b>.',
+    x: 'Pili, fimbriae: <b>attachment</b>. Motility: <b>flagella</b>.',
     note: 'Answer D. Link back to the surface-structures slide.' },
 
   /* ---------------- Part 3 ---------------- */
@@ -122,31 +118,28 @@ const S = [
     note: 'Two-mark question in boards. NEET-II 2016 asked: large central vacuoles in animal cells is a mismatch.' },
   { type: 'pts', title: 'Cell Membrane:', hl: 'What It Is Made Of', part: 3, min: 1.25, fig: 'fig-8-4', cap: 'NCERT · FIG. 8.4',
     pts: [
-      ['🧈', '<b>Lipids</b> + <b>proteins</b>; phospholipid <b>bilayer</b>'],
-      ['🔄', '<b>Polar heads</b> out, <b>non-polar tails</b> in'],
-      ['🧪', 'Also <b>cholesterol</b> and carbohydrates'],
-      ['🩸', 'RBC membrane: <b>52% protein</b>, <b>40% lipid</b>'],
-      ['🧷', '<b>Integral</b> proteins buried; <b>peripheral</b> on surface']
+      ['🧈', 'Phospholipid <b>bilayer</b> + <b>proteins</b>'],
+      ['🔄', '<b>Polar heads</b> out, tails in'],
+      ['🩸', 'RBC: <b>52%</b> protein, <b>40%</b> lipid'],
+      ['🧷', '<b>Integral</b> buried · <b>peripheral</b> surface']
     ],
-    note: 'Point to the figure: sugar chains, peripheral protein, integral protein, cholesterol, phospholipid bilayer. This is the most asked 5-mark diagram of the chapter.' },
+    note: 'Point to the figure: sugar chains, peripheral protein, integral protein, cholesterol, phospholipid bilayer. The membrane also has cholesterol and carbohydrates. This is the most asked 5-mark diagram of the chapter.' },
   { type: 'pts', title: 'Fluid Mosaic Model', hl: '& Transport', part: 3, min: 1.25, fig: 'fig-8-4', cap: 'NCERT · FIG. 8.4',
     pts: [
-      ['👥', '<b>Singer and Nicolson (1972)</b>'],
-      ['🌊', 'Proteins move <b>sideways</b> = <b>fluidity</b>'],
-      ['🧩', 'Needed for growth, secretion, <b>endocytosis</b>, division'],
-      ['⬇️', '<b>Passive</b>: along gradient, no energy; <b>osmosis</b>'],
-      ['⬆️', '<b>Active</b>: against gradient, <b>ATP</b>; <b>Na⁺/K⁺ pump</b>']
+      ['👥', '<b>Singer & Nicolson</b> (1972)'],
+      ['🌊', 'Proteins move sideways = <b>fluidity</b>'],
+      ['⬇️', '<b>Passive</b>: no energy (osmosis)'],
+      ['⬆️', '<b>Active</b>: ATP (<b>Na⁺/K⁺ pump</b>)']
     ],
-    note: 'Polar molecules cannot cross the non-polar bilayer by themselves and need carrier proteins. Na+/K+ pump is the NCERT example of active transport.' },
+    note: 'Fluidity is needed for cell growth, intercellular junctions, secretion, endocytosis and cell division. Passive transport goes along the gradient, active against it. Polar molecules cannot cross the non-polar bilayer by themselves and need carrier proteins. Na+/K+ pump is the NCERT example of active transport.' },
   { type: 'pts', title: 'Cell Wall &', hl: 'Middle Lamella', part: 3, min: 0.75,
     pts: [
-      ['🧱', 'Non-living rigid outer covering in <b>fungi and plants</b>: shape, protection, cell-to-cell interaction'],
-      ['🌊', 'Algae: <b>cellulose, galactans, mannans</b> and minerals like <b>calcium carbonate</b>'],
-      ['🌳', 'Plants: <b>cellulose, hemicellulose, pectins</b> and proteins'],
-      ['🌱', '<b>Primary wall</b> grows; <b>secondary wall</b> forms on the inner side as the cell matures'],
-      ['🔗', '<b>Middle lamella</b> = mainly <b>calcium pectate</b>, glues cells; <b>plasmodesmata</b> connect cytoplasm']
+      ['🌊', 'Algae: <b>cellulose, galactans, mannans</b>, CaCO₃'],
+      ['🌳', 'Plants: <b>cellulose, hemicellulose, pectins</b>'],
+      ['🌱', '<b>Primary</b> wall grows · <b>secondary</b> inside'],
+      ['🔗', '<b>Middle lamella</b> = <b>calcium pectate</b>']
     ],
-    note: 'Middle lamella is calcium pectate: one-mark board question. Plasmodesmata cross the wall and middle lamella.' },
+    note: 'Cell wall: non-living rigid covering in fungi and plants; gives shape, protects, helps cell-to-cell interaction. Middle lamella is calcium pectate and glues neighbouring cells: one-mark board question. Plasmodesmata cross the wall and middle lamella and connect the cytoplasm.' },
   { type: 'pyq', part: 3, min: 0.75, ex: 'KCET 2015',
     q: 'Which of the following sentences is <b>correct</b>?',
     o: ['Cells of all living organisms have a nucleus', 'Both animal and plant cells have a well-defined cell wall', 'In prokaryotes there are no membrane-bound cell organelles', 'Cells are formed de novo from abiotic materials'], a: 2,
@@ -154,7 +147,7 @@ const S = [
   { type: 'pyq', part: 3, min: 0.75, ans: true, ex: 'KCET 2015',
     q: 'Which of the following sentences is <b>correct</b>?',
     o: ['Cells of all living organisms have a nucleus', 'Both animal and plant cells have a well-defined cell wall', 'In prokaryotes there are no membrane-bound cell organelles', 'Cells are formed de novo from abiotic materials'], a: 2,
-    x: 'Prokaryotes lack a nuclear membrane and membrane-bound organelles. Animal cells have no wall; cells come from pre-existing cells.',
+    x: 'Prokaryotes: <b>no membrane-bound organelles</b>.',
     note: 'Answer C. Go through why each other option is wrong.' },
 
   /* ---------------- Part 4 ---------------- */
@@ -162,38 +155,35 @@ const S = [
     'Part 4, nine minutes.'),
   { type: 'layers', title: 'The Endomembrane', hl: 'System', part: 4, min: 1,
     items: [
-      ['Included', '<b>ER</b>, <b>Golgi complex</b>, <b>lysosomes</b> and <b>vacuoles</b>: their functions are coordinated'],
-      ['Not included', '<b>Mitochondria</b>, <b>chloroplasts</b> and <b>peroxisomes</b>: their functions are not coordinated with the above']
+      ['Included', '<b>ER, Golgi, lysosomes, vacuoles</b>'],
+      ['Not included', '<b>Mitochondria, chloroplasts, peroxisomes</b>']
     ],
-    tip: 'Memory tip: <b>E-G-L-V</b> (ER, Golgi, Lysosome, Vacuole) are in; the <b>energy organelles</b> are out.',
+    tip: 'Remember <b>E-G-L-V</b>: functions coordinated.',
     note: 'KCET 2017 asked which is not part of the endomembrane system: mitochondria.' },
   { type: 'pts', title: 'Endoplasmic', hl: 'Reticulum (ER)', part: 4, min: 1.25, fig: 'fig-8-5', cap: 'NCERT · FIG. 8.5',
     pts: [
-      ['🕸️', 'Tubules: <b>luminal</b> (inside) and <b>extraluminal</b> spaces'],
-      ['🔘', '<b>RER</b>: ribosomes; <b>protein synthesis</b>, secretion'],
-      ['🔗', 'RER continues into the <b>outer nuclear membrane</b>'],
-      ['🧈', '<b>SER</b>: main site of <b>lipid synthesis</b>'],
-      ['💊', 'Animal SER makes <b>steroidal hormones</b>']
+      ['🔘', '<b>RER</b>: ribosomes → <b>proteins</b>'],
+      ['🔗', 'RER joins <b>outer nuclear membrane</b>'],
+      ['🧈', '<b>SER</b>: <b>lipids</b>'],
+      ['💊', 'Animal SER: <b>steroid hormones</b>']
     ],
-    note: 'RER is common in cells that secrete proteins. SER: lipids (KCET 2018, AIPMT 2015).' },
+    note: 'ER divides the cytoplasm into luminal (inside ER) and extraluminal compartments. RER is common in cells that secrete proteins. SER: lipids (KCET 2018, AIPMT 2015).' },
   { type: 'pts', title: 'Golgi', hl: 'Apparatus', part: 4, min: 1.25, fig: 'fig-8-6', cap: 'NCERT · FIG. 8.6',
     pts: [
-      ['👨‍🔬', 'First seen by <b>Camillo Golgi (1898)</b>'],
-      ['🥞', 'Stacked flat <b>cisternae</b>, 0.5–1.0 µm'],
-      ['↔️', '<b>Cis</b>: forming, convex · <b>trans</b>: maturing, concave'],
-      ['📦', 'Main job: <b>packaging</b> materials'],
-      ['🍬', 'Makes <b>glycoproteins</b> and <b>glycolipids</b>']
+      ['👨‍🔬', '<b>Camillo Golgi</b> (1898)'],
+      ['↔️', '<b>Cis</b> forming · <b>trans</b> maturing'],
+      ['📦', 'Main job: <b>packaging</b>'],
+      ['🍬', 'Makes <b>glycoproteins, glycolipids</b>']
     ],
-    note: 'Material from the ER fuses with the cis face and leaves from the trans face. That is why Golgi is close to the ER.' },
+    note: 'Stacked flat cisternae, 0.5 to 1.0 µm across. Cis face is convex, trans face concave. Material from the ER fuses with the cis face and leaves from the trans face. That is why Golgi is close to the ER.' },
   { type: 'pts', title: 'Lysosomes &', hl: 'Vacuoles', part: 4, min: 1.25,
     pts: [
-      ['🧪', '<b>Lysosomes</b>: membrane-bound vesicles formed by packaging in the <b>Golgi</b>'],
-      ['✂️', 'Rich in hydrolytic enzymes (lipases, proteases, carbohydrases), active at <b>acidic pH</b>'],
-      ['💧', '<b>Vacuole</b>: bound by a single membrane, the <b>tonoplast</b>; up to <b>90%</b> of a plant cell'],
-      ['⬆️', 'Tonoplast moves ions <b>against</b> the concentration gradient into the vacuole'],
-      ['🦠', '<b>Contractile vacuole</b> in Amoeba: osmoregulation and excretion; <b>food vacuoles</b> in protists']
+      ['🧪', '<b>Lysosomes</b>: from Golgi; hydrolytic enzymes'],
+      ['✂️', 'Enzymes work at <b>acidic pH</b>'],
+      ['💧', '<b>Vacuole</b>: <b>tonoplast</b>; up to <b>90%</b> of plant cell'],
+      ['🦠', '<b>Contractile vacuole</b> (Amoeba): osmoregulation']
     ],
-    note: 'Lysosomes digest carbohydrates, proteins, lipids and nucleic acids. Vacuole contains water, sap, excretory products. Anthocyanin pigments are water-soluble and sit in the vacuole (NEET 2016).' },
+    note: 'Lysosomal enzymes: lipases, proteases, carbohydrases. Tonoplast moves ions into the vacuole against the gradient. Protists form food vacuoles. Lysosomes digest carbohydrates, proteins, lipids and nucleic acids. Vacuole contains water, sap, excretory products. Anthocyanin pigments are water-soluble and sit in the vacuole (NEET 2016).' },
   { type: 'recall', round: 2, part: 4, min: 1,
     qs: ['Which Golgi face receives material from the ER?', 'Which ER makes steroidal hormones?', 'Name the membrane around the vacuole.', 'At what pH do lysosomal enzymes work?'],
     note: '40 seconds to write.' },
@@ -208,7 +198,7 @@ const S = [
   { type: 'pyq', part: 4, min: 0.75, ans: true, ex: 'KCET 2017',
     q: 'Which one of the following is <b>not</b> included under the endomembrane system?',
     o: ['Endoplasmic reticulum', 'Mitochondria', 'Lysosome', 'Vacuole'], a: 1,
-    x: 'ER, Golgi, lysosomes and vacuoles work together. Mitochondria work on their own.',
+    x: 'Mitochondria are <b>not</b> coordinated with E-G-L-V.',
     note: 'Answer B.' },
 
   /* ---------------- Part 5 ---------------- */
@@ -216,51 +206,48 @@ const S = [
     'Part 5, nine minutes. Two of the biggest board diagrams are here.'),
   { type: 'pts', title: 'Mitochondria:', hl: 'Power Houses', part: 5, min: 1.75, fig: 'fig-8-7', cap: 'NCERT · FIG. 8.7',
     pts: [
-      ['🔭', 'Seen only when <b>stained</b>; sausage-shaped'],
-      ['📏', '<b>0.2–1.0 µm</b> wide, <b>1.0–4.1 µm</b> long'],
-      ['🧱', 'Inner membrane folds = <b>cristae</b> (more area)'],
-      ['⚡', '<b>Aerobic respiration</b>; energy as <b>ATP</b>'],
-      ['🧬', 'Matrix: <b>circular DNA</b>, <b>70S ribosomes</b>; <b>fission</b>']
+      ['📏', 'Sausage-shaped; <b>0.2–1.0 µm</b> wide'],
+      ['🧱', 'Inner folds = <b>cristae</b>'],
+      ['⚡', '<b>Aerobic respiration</b> → <b>ATP</b>'],
+      ['🧬', 'Matrix: <b>circular DNA</b>, <b>70S</b>; fission']
     ],
-    note: 'Label the diagram aloud: outer membrane, inner membrane, inter-membrane space, matrix, crista. Board 5-mark question. Outer and inner compartments.' },
+    note: 'Seen only when stained; length 1.0 to 4.1 µm. Cristae increase the surface area. Label the diagram aloud: outer membrane, inner membrane, inter-membrane space, matrix, crista. Board 5-mark question. Outer and inner compartments.' },
   { type: 'table', title: 'Types of', hl: 'Plastids', part: 5, min: 1.25,
     head: ['Plastid', 'Pigment or store', 'Example or role'],
     rows: [
-      ['Chloroplast', 'Chlorophyll + carotenoids', 'Trap light for photosynthesis'],
-      ['Chromoplast', 'Carotene, xanthophylls (fat-soluble)', 'Yellow, orange or red colour'],
-      ['Amyloplast', 'Starch (carbohydrate)', 'Potato'],
-      ['Elaioplast', 'Oils and fats', 'Stored oils'],
-      ['Aleuroplast', 'Proteins', 'Stored proteins']
+      ['Chloroplast', 'Chlorophyll', 'Photosynthesis'],
+      ['Chromoplast', 'Carotene, xanthophyll', 'Colour'],
+      ['Amyloplast', 'Starch', 'Potato'],
+      ['Elaioplast', 'Oils, fats', 'Storage'],
+      ['Aleuroplast', 'Proteins', 'Storage']
     ],
-    tip: 'Amyloplast, elaioplast and aleuroplast are <b>leucoplasts</b>: colourless plastids that store food.',
+    tip: 'Amylo-, elaio-, aleuroplast = <b>leucoplasts</b> (colourless).',
     note: 'Plastids are found in all plant cells and in euglenoides. Chromoplasts do not store food (NEET 2013).' },
   { type: 'pts', title: 'Chloroplast', hl: 'Structure', part: 5, min: 1.75, fig: 'fig-8-8', cap: 'NCERT · FIG. 8.8',
     pts: [
-      ['🍃', 'Lens-shaped; <b>5–10 µm</b> long, 2–4 µm wide'],
-      ['🔢', '<b>1</b> in <i>Chlamydomonas</i>; <b>20–40</b> in mesophyll'],
-      ['🥞', 'Stacked <b>thylakoids</b> = <b>grana</b>; <b>stroma lamellae</b> link them'],
-      ['🟢', 'Chlorophyll in thylakoids; inside = <b>lumen</b>'],
-      ['🧬', 'Stroma: enzymes, DNA, <b>70S ribosomes</b>']
+      ['🍃', 'Lens-shaped; <b>5–10 µm</b> long'],
+      ['🔢', '<b>20–40</b> per mesophyll cell'],
+      ['🥞', 'Thylakoid stacks = <b>grana</b>'],
+      ['🧬', 'Stroma: DNA, <b>70S</b> ribosomes']
     ],
-    note: 'Label: outer membrane, inner membrane, granum, thylakoid, stroma lamella, stroma. Grana formed by stacked thylakoids (AIPMT 2015).' },
+    note: 'One chloroplast in Chlamydomonas. Stroma lamellae connect grana; chlorophyll is in the thylakoids, whose inside is the lumen. Label: outer membrane, inner membrane, granum, thylakoid, stroma lamella, stroma. Grana formed by stacked thylakoids (AIPMT 2015).' },
   { type: 'vs', title: 'Mitochondria vs', hl: 'Chloroplast', part: 5, min: 1,
     a: 'Mitochondria', b: 'Chloroplast',
     rows: [
-      ['Inner membrane', 'Folds into <b>cristae</b>', 'Not folded; <b>thylakoids</b> inside'],
-      ['Inner fluid', '<b>Matrix</b>', '<b>Stroma</b>'],
-      ['Function', 'Aerobic respiration, ATP', 'Photosynthesis'],
-      ['Both have', 'Double membrane, circular DNA, 70S ribosomes', 'Double membrane, circular DNA, 70S ribosomes']
+      ['Inner membrane', '<b>Cristae</b>', '<b>Thylakoids</b> inside'],
+      ['Fluid', '<b>Matrix</b>', '<b>Stroma</b>'],
+      ['Job', 'Respiration', 'Photosynthesis'],
+      ['Both', 'DNA + 70S', 'DNA + 70S']
     ],
     note: 'Both are semi-autonomous: own DNA and ribosomes, and they divide. NEET 2016 trap: they do contain protein.' },
   { type: 'pts', title: 'Ribosomes:', hl: 'Protein Factories', part: 5, min: 1.25, fig: 'fig-8-9', cap: 'NCERT · FIG. 8.9',
     pts: [
-      ['👨‍🔬', '<b>George Palade (1953)</b>'],
-      ['🧪', 'Made of <b>RNA</b> and proteins; <b>no membrane</b>'],
-      ['🔵', 'Eukaryotes: <b>80S</b> = 60S + 40S'],
-      ['🟣', 'Prokaryotes: <b>70S</b> = 50S + 30S'],
-      ['NOTE', '<b>S</b> = Svedberg unit (sedimentation coefficient)']
+      ['👨‍🔬', '<b>George Palade</b> (1953)'],
+      ['🧪', '<b>RNA</b> + protein; <b>no membrane</b>'],
+      ['🔵', 'Eukaryotes <b>80S</b> = 60S + 40S'],
+      ['🟣', 'Prokaryotes <b>70S</b> = 50S + 30S']
     ],
-    note: 'Ask: 60S plus 40S makes 80S, why not 100S? Because S measures sedimentation rate, not mass, so it does not add up.' },
+    note: 'S = Svedberg unit, the sedimentation coefficient. Ask: 60S plus 40S makes 80S, why not 100S? Because S measures sedimentation rate, not mass, so it does not add up.' },
   { type: 'pyq', part: 5, min: 0.75, ex: 'NEET-I 2016',
     q: 'Mitochondria and chloroplasts are: (a) semi-autonomous organelles; (b) formed by division of pre-existing organelles and they contain DNA but <b>lack protein</b> synthesizing machinery. Which is correct?',
     o: ['Both (a) and (b) are false', 'Both (a) and (b) are correct', '(b) is true but (a) is false', '(a) is true but (b) is false'], a: 3,
@@ -268,7 +255,7 @@ const S = [
   { type: 'pyq', part: 5, min: 0.75, ans: true, ex: 'NEET-I 2016',
     q: 'Mitochondria and chloroplasts are: (a) semi-autonomous organelles; (b) formed by division of pre-existing organelles and they contain DNA but <b>lack protein</b> synthesizing machinery. Which is correct?',
     o: ['Both (a) and (b) are false', 'Both (a) and (b) are correct', '(b) is true but (a) is false', '(a) is true but (b) is false'], a: 3,
-    x: 'Both have their own <b>70S ribosomes</b>, so they can make proteins. Statement (b) is false.',
+    x: 'Own <b>70S ribosomes</b> → they make proteins. (b) is false.',
     note: 'Answer D.' },
 
   /* ---------------- Part 6 ---------------- */
@@ -276,22 +263,20 @@ const S = [
     'Part 6, five minutes.'),
   { type: 'pts', title: 'Cytoskeleton &', hl: 'Cilia, Flagella', part: 6, min: 1.75, fig: 'fig-8-10', cap: 'NCERT · FIG. 8.10',
     pts: [
-      ['🧵', '<b>Cytoskeleton</b>: microtubules, microfilaments, intermediate filaments'],
-      ['🚣', '<b>Cilia</b> short, like oars; <b>flagella</b> longer'],
-      ['⭕', '<b>Axoneme</b>: 9 doublets + 2 central = <b>9+2</b>'],
-      ['🔗', '<b>Radial spokes</b> join doublets to the <b>central sheath</b>'],
-      ['🌱', 'Arise from <b>basal bodies</b>']
+      ['🧵', 'Microtubules, microfilaments, intermediate filaments'],
+      ['🚣', '<b>Cilia</b> short · <b>flagella</b> long'],
+      ['⭕', 'Axoneme <b>9 + 2</b>'],
+      ['🔗', '<b>Radial spokes</b> → central sheath']
     ],
-    note: 'KCET 2020 diagram question: the part joining peripheral doublets to the central sheath is the radial spoke. Peripheral doublets are joined by linkers. Prokaryotic flagella are structurally different.' },
+    note: 'Cilia work like oars; both arise from basal bodies. KCET 2020 diagram question: the part joining peripheral doublets to the central sheath is the radial spoke. Peripheral doublets are joined by linkers. Prokaryotic flagella are structurally different.' },
   { type: 'pts', title: 'Centrosome &', hl: 'Centrioles', part: 6, min: 1.25,
     pts: [
-      ['🎯', '<b>Centrosome</b>: usually two cylindrical <b>centrioles</b> in amorphous pericentriolar material'],
-      ['➕', 'The two centrioles lie <b>perpendicular</b> to each other'],
-      ['🎡', '<b>Cartwheel</b> pattern: <b>9 peripheral triplets</b> of tubulin'],
-      ['🛞', 'Central <b>hub</b> joined to the triplets by radial <b>spokes</b>'],
-      ['🧲', 'Form <b>basal bodies</b> of cilia/flagella and <b>spindle fibres</b> in animal cell division']
+      ['🎯', '<b>2 centrioles</b>, perpendicular'],
+      ['🎡', '<b>Cartwheel</b>: <b>9 triplets</b>'],
+      ['🛞', 'Central <b>hub</b> + radial spokes'],
+      ['🧲', 'Basal bodies; <b>spindle fibres</b>']
     ],
-    note: 'Contrast: axoneme 9 doublets + 2; centriole 9 triplets + 0. Microtubules make spindle fibres, centrioles and cilia (NEET 2016).' },
+    note: 'Centrioles lie in amorphous pericentriolar material; the triplets are tubulin. They form basal bodies of cilia and flagella and the spindle in animal cells. Contrast: axoneme 9 doublets + 2; centriole 9 triplets + 0. Microtubules make spindle fibres, centrioles and cilia (NEET 2016).' },
   { type: 'pyq', part: 6, min: 0.5, ex: 'NEET-I 2016',
     q: 'Microtubules are the constituents of',
     o: ['Centrosome, nucleosome and centrioles', 'Cilia, flagella and peroxisomes', 'Spindle fibres, centrioles and cilia', 'Centrioles, spindle fibres and chromatin'], a: 2,
@@ -299,7 +284,7 @@ const S = [
   { type: 'pyq', part: 6, min: 0.5, ans: true, ex: 'NEET-I 2016',
     q: 'Microtubules are the constituents of',
     o: ['Centrosome, nucleosome and centrioles', 'Cilia, flagella and peroxisomes', 'Spindle fibres, centrioles and cilia', 'Centrioles, spindle fibres and chromatin'], a: 2,
-    x: 'Nucleosome and chromatin are DNA + histones; peroxisome is a membrane vesicle. Only option C is all microtubules.',
+    x: 'Spindle, centrioles, cilia: all <b>microtubules</b>.',
     note: 'Answer C.' },
 
   /* ---------------- Part 7 ---------------- */
@@ -307,22 +292,20 @@ const S = [
     'Part 7, six minutes.'),
   { type: 'pts', title: 'The', hl: 'Nucleus', part: 7, min: 1.5, fig: 'fig-8-11', cap: 'NCERT · FIG. 8.11',
     pts: [
-      ['👨‍🔬', '<b>Robert Brown (1831)</b>; chromatin: <b>Flemming</b>'],
-      ['🧱', 'Two membranes; <b>perinuclear space</b> 10–50 nm'],
-      ['🔗', 'Outer membrane joins the <b>ER</b>, has ribosomes'],
-      ['🚪', '<b>Pores</b>: RNA and protein move both ways'],
-      ['⚫', '<b>Nucleolus</b>: no membrane; <b>rRNA synthesis</b>']
+      ['👨‍🔬', '<b>Robert Brown</b> (1831)'],
+      ['🧱', 'Double envelope; <b>perinuclear space</b>'],
+      ['🚪', '<b>Nuclear pores</b>: RNA, protein'],
+      ['⚫', '<b>Nucleolus</b>: rRNA synthesis']
     ],
-    note: 'Cells without a nucleus: erythrocytes of many mammals and sieve tube cells of plants. Ask: are they living? Nucleoplasm holds nucleolus and chromatin.' },
+    note: 'Chromatin was named by Flemming. Perinuclear space is 10 to 50 nm; the outer membrane continues with the ER and bears ribosomes. Nucleolus has no membrane. Cells without a nucleus: erythrocytes of many mammals and sieve tube cells of plants. Ask: are they living? Nucleoplasm holds nucleolus and chromatin.' },
   { type: 'pts', title: 'Chromatin &', hl: 'Chromosomes', part: 7, min: 1.25, fig: 'fig-8-12', cap: 'NCERT · FIG. 8.12',
     pts: [
-      ['🧬', 'Chromatin = DNA + <b>histones</b> + non-histones + RNA'],
-      ['📏', 'Human cell: <b>2 m</b> DNA in <b>46</b> chromosomes'],
-      ['📍', '<b>Centromere</b>: primary constriction'],
-      ['🟢', '<b>Kinetochores</b>: discs beside centromere'],
-      ['🔴', '<b>Secondary constriction</b> → <b>satellite</b>']
+      ['🧬', 'Chromatin = DNA + <b>histones</b>'],
+      ['📏', 'Human: <b>2 m</b> DNA, <b>46</b> chromosomes'],
+      ['📍', '<b>Centromere</b> + <b>kinetochores</b>'],
+      ['🔴', 'Secondary constriction → <b>satellite</b>']
     ],
-    note: 'KCET 2019 diagram: the small end piece is the satellite. Chromosomes are visible only in dividing cells.' },
+    note: 'Chromatin also has non-histone proteins and RNA. Centromere = primary constriction; kinetochores are discs on its sides. KCET 2019 diagram: the small end piece is the satellite. Chromosomes are visible only in dividing cells.' },
   { type: 'table', title: 'Types of Chromosomes', hl: 'by Centromere', part: 7, min: 1.25, fig: 'fig-8-13', cap: 'NCERT · FIG. 8.13',
     head: ['Type', 'Centromere', 'Arms'],
     rows: [
@@ -345,10 +328,10 @@ const S = [
     'Part 8, the final seven minutes.'),
   { type: 'nums', title: 'Numbers to', hl: 'Remember', part: 8, min: 1.25,
     items: [
-      ['0.3 µm', 'Mycoplasma, smallest cell'], ['3–5 µm', 'Bacteria'], ['7.0 µm', 'Human RBC'],
-      ['52% · 40%', 'RBC membrane protein · lipid'], ['90%', 'Plant cell volume taken by vacuole'], ['0.5–1.0 µm', 'Golgi cisternae'],
-      ['1.0–4.1 µm', 'Length of mitochondria'], ['20–40', 'Chloroplasts per mesophyll cell'], ['10–50 nm', 'Perinuclear space'],
-      ['80S · 70S', 'Eukaryotic · prokaryotic ribosomes'], ['9 + 2', 'Axoneme of cilia and flagella'], ['2 m · 46', 'DNA length · human chromosomes']
+      ['0.3 µm', 'Mycoplasma'], ['3–5 µm', 'Bacteria'], ['7 µm', 'Human RBC'],
+      ['52 · 40%', 'RBC protein · lipid'], ['90%', 'Vacuole volume'], ['0.5–1 µm', 'Golgi cisternae'],
+      ['1–4.1 µm', 'Mitochondria length'], ['20–40', 'Chloroplasts / cell'], ['10–50 nm', 'Perinuclear space'],
+      ['80S · 70S', 'Ribosomes'], ['9 + 2', 'Axoneme'], ['46 · 2 m', 'Chromosomes · DNA']
     ],
     note: 'Read the twelve numbers once. Students should copy this slide; these come directly as one-mark MCQs.' },
   { type: 'rapid', part: 8, min: 1.5,
@@ -362,26 +345,26 @@ const S = [
     note: 'Score out of ten. Anyone with ten gets a clap.' },
   { type: 'board', title: 'Board Exam', hl: 'Favourites', part: 8, min: 1.5,
     items: [
-      [1, 'State the contribution of Rudolf Virchow to cell theory.'],
-      [1, 'What are mesosomes? Give one function.'],
-      [2, 'State the two postulates of cell theory.'],
-      [2, 'Name the three types of leucoplasts and what they store.'],
-      [3, 'What is the endomembrane system? Why are mitochondria not part of it?'],
-      [3, 'Classify chromosomes by the position of the centromere (with diagrams).'],
-      [5, 'Explain the fluid mosaic model of the plasma membrane with a labelled diagram.'],
-      [5, 'Describe the structure of a mitochondrion with a labelled diagram.']
+      [1, 'Virchow\'s contribution to cell theory.'],
+      [1, 'What is a mesosome?'],
+      [2, 'State the cell theory.'],
+      [2, 'Name the three leucoplasts.'],
+      [2, 'RER vs SER.'],
+      [5, 'Fluid mosaic model with diagram.'],
+      [5, 'Mitochondrion with diagram.'],
+      [5, 'Types of chromosomes with diagram.']
     ],
-    note: 'Chapter 8 usually carries 7 to 10 marks in the PU board exam. Diagrams to practise: fluid mosaic model, mitochondrion, chloroplast, 9+2 axoneme, types of chromosomes.' },
+    note: 'In the I PUC Blue Print 2026-27, Chapter 8 carries 21 marks: two 1-mark, two 2-mark and three 5-mark questions, and no 3-mark questions. Diagrams to practise: fluid mosaic model, mitochondrion, chloroplast, 9+2 axoneme, types of chromosomes.' },
   { type: 'summary', title: 'Chapter 8 in', hl: '8 Lines', part: 8, min: 1,
     items: [
-      'All living things are made of cells; every cell comes from a pre-existing cell.',
-      'Prokaryotes: no nuclear membrane, no membrane-bound organelles, 70S ribosomes, mesosomes.',
-      'Plasma membrane = fluid mosaic of a lipid bilayer and proteins; selectively permeable.',
-      'Endomembrane system = ER, Golgi, lysosomes, vacuoles.',
-      'Mitochondria (respiration) and chloroplasts (photosynthesis): double membrane, own DNA and 70S ribosomes.',
-      'Ribosomes: 80S in eukaryotes, 70S in prokaryotes; no membrane.',
-      'Cilia and flagella: 9+2 axoneme; centrioles: 9 triplets, cartwheel.',
-      'Nucleus: double envelope with pores, nucleolus, chromatin; chromosomes typed by centromere position.'
+      'Cells from <b>pre-existing cells</b>',
+      'Prokaryotes: no nuclear membrane, <b>70S</b>, mesosome',
+      'Membrane: <b>fluid mosaic</b>, selectively permeable',
+      'Endomembrane: <b>ER, Golgi, lysosome, vacuole</b>',
+      'Mitochondria, chloroplast: <b>own DNA + 70S</b>',
+      'Ribosomes: <b>80S / 70S</b>, no membrane',
+      'Cilia <b>9 + 2</b> · centriole <b>9 triplets</b>',
+      'Chromosomes typed by <b>centromere</b>'
     ],
     note: 'Read the eight lines together with the class. Homework: draw and label Fig 8.4, 8.7 and 8.13 from memory.' },
   { type: 'close', at: '0:59', min: 1, note: 'Thank the class. Remind them the full notes, MCQs and PYQs for Chapter 8 are in the BAIO app. Next class: Chapter 9, Biomolecules.' }

@@ -5,7 +5,7 @@
 const path = require('path'), fs = require('fs'), pptxgen = require('pptxgenjs');
 const DIR = path.join(__dirname, '..', '..', 'pu1-ch8-assets', 'revision');
 const D = JSON.parse(fs.readFileSync(path.join(DIR, 'deck.json'), 'utf8'));
-const out = process.argv[2] || 'pu1-ch8-revision-class.pptx';
+const out = process.argv[2] || path.join(__dirname, '..', '..', '..', 'BAIO-Media', 'pu1-ch8-assets', 'revision', 'pu1-ch8-revision-class.pptx');
 const pres = new pptxgen();
 pres.layout = 'LAYOUT_16x9';
 pres.title = 'PU-I Biology Chapter 8: Cell, The Unit of Life (1-hour revision class)';
