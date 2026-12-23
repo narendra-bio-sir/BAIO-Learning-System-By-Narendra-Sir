@@ -19,7 +19,9 @@ body{font-family:Inter,'Noto Sans Kannada','Noto Sans Devanagari',sans-serif}
 .shelf h3{font-size:15px;color:var(--gold);margin-top:18px}
 .chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
 .chc{display:flex;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit}
-.chc .ic{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;font:800 13px Inter;color:#fff;text-align:center;line-height:1.1}
+.chc .ic{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;align-content:center;gap:1px;font:800 14px Inter;color:#C9B5FF;text-align:center;line-height:1.1;background:rgba(124,77,255,.16);border:1px solid rgba(164,123,255,.32)}  /* one soft purple tile for every chapter */
+.chc .ic i{font-style:normal;font-size:17px;line-height:1}
+html[data-theme="light"] .chc .ic{color:#5B2EE0;background:#F1ECFF;border-color:#DCD0FF}
 .chc b{display:block;font:700 15px/1.25 'Space Grotesk','Noto Sans Kannada','Noto Sans Devanagari',sans-serif}
 .chc small{display:block;color:var(--ink-dim);font-size:11.5px;margin-top:2px}
 .rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -188,7 +190,7 @@ async function fontsReady(){ if(fontsOk) return; try{ await Promise.all(['500 20
 /* ---------- library ---------- */
 function drawLibrary(){
   $('#library').innerHTML=[[1,'I PUC'],[2,'II PUC']].map(([n,lbl])=>`<div class="shelf"><h3>${lbl}</h3><div class="chs">${ids.filter(id=>id.startsWith('pu'+n)).map(id=>{ const A=loc(id);
-    return `<button class="chc" data-id="${id}"><span class="ic" style="background:linear-gradient(150deg,${A.color},#0b1b14)">🧠<br>${A.cards.length}</span><span><b>${esc(A.title)}</b><small>${esc(A.ch.replace(/^I+ PUC · /,''))} · ${A.cards.length} ${T('cards')}</small></span></button>`; }).join('')}</div></div>`).join('');
+    return `<button class="chc" data-id="${id}"><span class="ic"><i>🧠</i>${A.cards.length}</span><span><b>${esc(A.title)}</b><small>${esc(A.ch.replace(/^I+ PUC · /,''))} · ${A.cards.length} ${T('cards')}</small></span></button>`; }).join('')}</div></div>`).join('');
   $('#library').querySelectorAll('.chc').forEach(c=>c.onclick=()=>openCh(c.dataset.id));
 }
 
