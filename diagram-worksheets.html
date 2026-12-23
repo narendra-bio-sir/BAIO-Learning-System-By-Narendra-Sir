@@ -79,14 +79,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
 @media(max-width:620px){.grid{grid-template-columns:1fr}.paper{padding:16px 12px 12px}.paper h1{font-size:18px}}
 .pn{border:1.5px solid #2A2550;border-radius:10px;padding:8px 10px 8px;display:flex;flex-direction:column;break-inside:avoid;background:#fff}
 .pn h3{margin:0 0 6px;font:800 13px/1.25 'Poppins',Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#1E1B4B}
-.fig{position:relative;margin:4px auto 0;width:min(100%, calc(var(--maxh) * var(--ar)));--maxh:420px;--minh:20px;--minw:48px}
+.fig{position:relative;margin:4px auto 0;width:min(100%, calc(var(--maxh) * var(--ar)));--maxh:420px}
 .fig img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
-.bx{position:absolute;border:1.6px solid #2A2550;background:#fff;border-radius:3px;padding:0;cursor:pointer;
- --hh:min(max(var(--h), var(--minh)), var(--g));--ww:min(max(var(--w), var(--minw)), var(--mx));
- top:calc(var(--cy) - var(--hh) / 2);min-height:var(--hh);min-width:var(--ww);max-width:max(var(--ww), var(--mx));
- display:flex;align-items:center;justify-content:center;text-align:center;font:600 11px/1.1 'Poppins',Arial,sans-serif;color:#5B2EE0}
-.bx.r{left:min(var(--x), calc(100% - var(--ww)))}
-.bx.l{right:min(calc(100% - var(--x) - var(--w)), calc(100% - var(--ww)))}
+.bx{position:absolute;left:var(--x);top:var(--y);width:var(--w);min-height:var(--h);border:1.6px solid #2A2550;background:#fff;border-radius:3px;padding:0;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;text-align:center;font:600 10px/1.1 'Poppins',Arial,sans-serif;color:#5B2EE0;overflow-wrap:anywhere}
 .bx span{padding:1px 3px;pointer-events:none}
 .bx .no{position:absolute;left:-1px;top:-1px;font-size:8px;line-height:1;background:#2A2550;color:#fff;border-radius:2px 0 3px 0;padding:1px 2px;font-weight:700}
 .bx.sel{outline:3px solid #FFB020;outline-offset:1px;z-index:3}
@@ -118,8 +114,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
   .grid{grid-template-columns:repeat(3,1fr) !important;gap:2.6mm;margin-top:2.6mm}
   .pn{padding:1.8mm 2.2mm;border-width:.3mm}
   .pn h3{font-size:7.6pt;margin-bottom:1mm}
-  .fig{--maxh:54mm;--minh:4.2mm;--minw:13mm}
-  .bx{border-width:.25mm;font-size:5.6pt;border-radius:.6mm}
+  .fig{--maxh:54mm}
+  .bx{border-width:.25mm;font-size:5pt;border-radius:.6mm}
   .bx .no{display:none}
   .bx.sel{outline:0}
   .bx span{display:none}
@@ -130,8 +126,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
   .foot{font-size:7.5pt;margin-top:2mm}
   .paper.big .grid{grid-template-columns:repeat(2,1fr) !important;gap:4mm}
   .paper.big .pn:nth-child(4n){break-after:page}
-  .paper.big .pn h3{font-size:10pt}.paper.big .wb{font-size:9pt}.paper.big .bx{font-size:7.5pt}
-  .paper.big .fig{--maxh:100mm;--minh:6mm;--minw:18mm}
+  .paper.big .pn h3{font-size:10pt}.paper.big .wb{font-size:9pt}.paper.big .bx{font-size:7pt}
+  .paper.big .fig{--maxh:100mm}
   #score{visibility:hidden}
   .toast{display:none !important}
   .wm{display:block !important;position:fixed;inset:0;z-index:5;pointer-events:none;background-size:contain;background-position:center;background-repeat:no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -234,34 +230,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
   $('list').addEventListener('click', function(e){ var b = e.target.closest('.sh'); if(b) location.hash = b.dataset.id; });
 
   /* ---------- sheet ---------- */
-  /* room above/below each box: half the distance to the nearest box in the same column, so tall boxes never overlap */
-  function gap(f, li){
-    var b = f.labels[li].b, cy = b[1] + b[3] / 2, g = 1;
-    f.labels.forEach(function(o, j){
-      if(j === li) return; var c = o.b, ox = Math.min(b[0] + b[2], c[0] + c[2]) - Math.max(b[0], c[0]);
-      if(ox > -0.06){ var d = Math.abs((c[1] + c[3] / 2) - cy); if(d > 0) g = Math.min(g, d); }
-    });
-    return Math.max(g * 0.96, b[3]);
-  }
-  /* room sideways: up to the next box on the side the box grows towards */
-  function room(f, li, side){
-    var b = f.labels[li].b, m = side === 'r' ? 1 - b[0] : b[0] + b[2];
-    f.labels.forEach(function(o, j){
-      if(j === li) return; var c = o.b, oy = Math.min(b[1] + b[3], c[1] + c[3]) - Math.max(b[1], c[1]);
-      if(oy <= -0.01) return;
-      if(side === 'r' && c[0] > b[0] + b[2] * 0.5) m = Math.min(m, c[0] - b[0] - 0.008);
-      if(side === 'l' && c[0] + c[2] < b[0] + b[2] * 0.5) m = Math.min(m, b[0] + b[2] - c[0] - c[2] - 0.008);
-    });
-    return Math.max(m, b[2]);
-  }
+  /* each box is where the NCERT label was, grown into the free white space around it by the build script */
   function boxHtml(fi, li, l){
-    var b = l.b, x = b[0] * 100, w = b[2] * 100, cy = (b[1] + b[3] / 2) * 100, h = b[3] * 100, g = gap(cur.figs[fi], li) * 100;
-    var side = (b[0] + b[2] / 2) < 0.5 ? 'l' : 'r';   // grow away from the drawing
-    var mx = room(cur.figs[fi], li, side), other = room(cur.figs[fi], li, side === 'l' ? 'r' : 'l');
-    if(mx < 0.16 && other > mx){ side = side === 'l' ? 'r' : 'l'; mx = other; }   // no space that way: grow the other way
-    mx *= 100;
-    var k = fi + '.' + li, v = ans[k] || '';
-    return '<button type="button" class="bx ' + side + '" data-k="' + k + '" style="--x:' + x.toFixed(2) + '%;--w:' + w.toFixed(2) + '%;--cy:' + cy.toFixed(2) + '%;--h:' + h.toFixed(2) + '%;--g:' + g.toFixed(2) + '%;--mx:' + mx.toFixed(2) + '%" aria-label="Label ' + (li + 1) + (v ? ': ' + esc(v) : ', empty') + '">'
+    var b = l.b, k = fi + '.' + li, v = ans[k] || '';
+    return '<button type="button" class="bx" data-k="' + k + '" style="--x:' + (b[0] * 100).toFixed(2) + '%;--y:' + (b[1] * 100).toFixed(2) + '%;--w:' + (b[2] * 100).toFixed(2) + '%;--h:' + (b[3] * 100).toFixed(2) + '%" aria-label="Label ' + (li + 1) + (v ? ': ' + esc(v) : ', empty') + '">'
       + '<i class="no">' + (li + 1) + '</i><span>' + esc(v) + '</span></button>';
   }
   function bank(f){ var u = []; f.labels.forEach(function(l){ if(u.indexOf(l.t) < 0) u.push(l.t); }); return u.sort(function(a, b){ return a.localeCompare(b); }); }

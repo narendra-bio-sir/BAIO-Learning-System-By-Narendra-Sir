@@ -138,6 +138,59 @@ def auto_fig(fid, auto):
                                         rect.x0 + (l['x'] + l['w']) * rect.width, rect.y0 + (l['y'] + l['h']) * rect.height)} for l in r['labels']]
     return im, rect, labels
 
+def writing_boxes(im, px):
+    """Grow each blank label box into empty white space only, so a box never covers the drawing or another box.
+
+    Target size is about 15 x 4.6 mm when the sheet is printed (figure width ~57 mm, or less for tall figures).
+    The image gets a white margin first, so labels at the edge can grow outwards; it is trimmed again at the end.
+    """
+    W, H = im.size
+    mx, my = round(W * .07), round(H * .03)
+    big = Image.new('RGB', (W + 2 * mx, H + 2 * my), 'white'); big.paste(im, (mx, my)); im = big
+    px = [[q[0] + mx, q[1] + my, q[2] + mx, q[3] + my] for q in px]
+    W, H = im.size
+    a = np.asarray(im).astype(int)
+    ink = (a.min(2) < 222) | (a.max(2) - a.min(2) > 40)
+    for q in px:  # the erased label area itself is free
+        ink[max(0, int(q[1])):int(q[3]) + 1, max(0, int(q[0])):int(q[2]) + 1] = False
+    ink = ndimage.binary_dilation(ink, iterations=2)
+    S = np.zeros((H + 1, W + 1), int); S[1:, 1:] = ink.cumsum(0).cumsum(1)
+    def free(x0, y0, x1, y1):
+        x0, y0, x1, y1 = max(0, int(x0)), max(0, int(y0)), min(W, int(np.ceil(x1))), min(H, int(np.ceil(y1)))
+        if x1 <= x0 or y1 <= y0: return False
+        return S[y1, x1] - S[y0, x1] - S[y1, x0] + S[y0, x0] == 0
+    figw = min(57.0, 54.0 * (W / H))           # printed figure width in mm (compact sheet)
+    tw, th = 15 * W / figw, min(4.6 * W / figw, .14 * H)
+    B = [list(q) for q in px]; G = 3; st = 2
+    def clear(i, r):
+        if r[0] < 0 or r[1] < 0 or r[2] > W or r[3] > H: return False
+        for j, o in enumerate(B):
+            if j != i and r[0] < o[2] + G and r[2] > o[0] - G and r[1] < o[3] + G and r[3] > o[1] - G: return False
+        return True
+    moved = True
+    while moved:
+        moved = False
+        for i, r in enumerate(B):
+            w, h = r[2] - r[0], r[3] - r[1]
+            if h < th:
+                for d in ((0, -st, 0, 0), (0, 0, 0, st)):
+                    n = [r[0] + d[0], r[1] + d[1], r[2] + d[2], r[3] + d[3]]
+                    strip = (n[0], n[1], n[2], r[1]) if d[1] else (n[0], r[3], n[2], n[3])
+                    if clear(i, n) and free(*strip): r[:] = n; moved = True
+            w = r[2] - r[0]
+            if w < tw:
+                for d in ((-st, 0, 0, 0), (0, 0, st, 0)):
+                    n = [r[0] + d[0], r[1] + d[1], r[2] + d[2], r[3] + d[3]]
+                    strip = (n[0], n[1], r[0], n[3]) if d[0] else (r[2], n[1], n[2], n[3])
+                    if clear(i, n) and free(*strip): r[:] = n; moved = True
+    # trim the margin back to the drawing plus the boxes
+    ys, xs = np.where(ink.any(1))[0], np.where(ink.any(0))[0]
+    x0 = min([xs[0]] + [r[0] for r in B]); x1 = max([xs[-1]] + [r[2] for r in B])
+    y0 = min([ys[0]] + [r[1] for r in B]); y1 = max([ys[-1]] + [r[3] for r in B])
+    pad = round(.01 * W); x0, y0 = max(0, int(x0) - pad), max(0, int(y0) - pad); x1, y1 = min(W, int(x1) + pad), min(H, int(y1) + pad)
+    im = im.crop((x0, y0, x1, y1))
+    return im, [[r[0] - x0, r[1] - y0, r[2] - x0, r[3] - y0] for r in B]
+
 def fix(labels, merge=(), drop=(), rename=None, setbox=None):
     rename = rename or {}
     out = []
@@ -294,12 +347,18 @@ for sid, puc, stitle, figs in SHEETS:
         bx0, by0, bx1, by1 = max(0, int(bx0) - pad), max(0, int(by0) - pad), min(W0, int(bx1) + pad), min(H0, int(by1) + pad)
         im = im.crop((bx0, by0, bx1, by1))
         rect = fitz.Rect(rect.x0 + bx0 / W0 * rect.width, rect.y0 + by0 / H0 * rect.height, rect.x0 + bx1 / W0 * rect.width, rect.y0 + by1 / H0 * rect.height)
-        # image: max 1000 px wide
-        if im.width > 1000: im = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS)
+        # image: max 1000 px wide; label boxes in pixels from here on
+        W0, H0 = im.size
+        px = [[(l['r'].x0 - rect.x0) / rect.width * W0, (l['r'].y0 - rect.y0) / rect.height * H0,
+               (l['r'].x1 - rect.x0) / rect.width * W0, (l['r'].y1 - rect.y0) / rect.height * H0] for l in labels]
+        if W0 > 1000:
+            k = 1000 / W0; im = im.resize((1000, round(H0 * k)), Image.LANCZOS); px = [[v * k for v in q] for q in px]
+        im, px = writing_boxes(im, px)
         im.save(f'{OUT}/img/{fid}.jpg', quality=84, optimize=True, progressive=True)
-        items.append({'id': fid, 'title': title, 'w': im.width, 'h': im.height,
-                      'labels': [{'t': l['t'], 'b': [round((l['r'].x0 - rect.x0) / rect.width, 4), round((l['r'].y0 - rect.y0) / rect.height, 4),
-                                                     round(l['r'].width / rect.width, 4), round(l['r'].height / rect.height, 4)]} for l in labels]})
+        W1, H1 = im.size
+        items.append({'id': fid, 'title': title, 'w': W1, 'h': H1,
+                      'labels': [{'t': l['t'], 'b': [round(q[0] / W1, 4), round(q[1] / H1, 4), round((q[2] - q[0]) / W1, 4), round((q[3] - q[1]) / H1, 4)]}
+                                 for l, q in zip(labels, px)]})
         print(sid, fid, len(labels), ' ; '.join(l['t'] for l in labels))
     data.append({'id': sid, 'puc': puc, 'title': stitle, 'figs': items})
 with open(f'{OUT}/sheets.js', 'w') as f:
