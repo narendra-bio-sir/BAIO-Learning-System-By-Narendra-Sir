@@ -5,6 +5,15 @@
    lightness but take the theme's hue, so text contrast stays the same in dark and light mode on every page.
    A few soft seasonal sparkles float at the top of the page (still when reduced motion is on).
    Test: any page with ?season=winter (or summer, monsoon, festive, auto, original). */
+/* Every page: no square tap flash. Android Chrome paints a grey/blue rectangle over a tapped button or link that
+   ignores its rounded corners; turn it off and give pressed buttons a soft dim instead. */
+(function () {
+  var st = document.createElement('style'); st.id = 'baio-tap';
+  st.textContent = 'html{-webkit-tap-highlight-color:transparent}'
+    + 'button,a,[role="button"],label,summary,.btn,.chip{-webkit-tap-highlight-color:transparent}'
+    + 'button:not(:disabled):active,.btn:active,[role="button"]:active{opacity:.82}';
+  (document.head || document.documentElement).appendChild(st);
+})();
 (function () {
   var KEY = 'baio_home_theme', CHOICES = ['original', 'auto', 'winter', 'summer', 'monsoon', 'festive'];
   /* hue for backgrounds, for the "gold" accents and for the "teal" accents; min saturation for backgrounds */
