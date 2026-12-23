@@ -167,6 +167,9 @@ html[lang=kn] .ws h3,html[lang=hi] .ws h3{letter-spacing:0;text-transform:none}
 .sha .btn{min-height:46px;font-size:14px}
 .sha .btn.full{grid-column:1/-1}
 .shn{font-size:11.5px;color:var(--ink-dim);text-align:center;margin-top:10px;line-height:1.5}
+/* chapter tile: soft purple with the chapter's own emoji */
+.ic.soft{background:rgba(124,77,255,.16);border:1px solid rgba(164,123,255,.32)}
+html[data-theme="light"] .ic.soft{background:#F1ECFF;border-color:#DCD0FF}
 </style>
 <script src="baio-theme.js?v=8"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -244,7 +247,7 @@ const DONE=()=>getJ(DK); const setDone=(id,part,v)=>{ const d=DONE(); d[id]=d[id
 function drawLibrary(){
   const dn=DONE(), P=T('pips').split(' ');
   $('#library').innerHTML=[[1,'I PUC'],[2,'II PUC']].map(([n,lbl])=>`<div class="shelf"><h3>${lbl}</h3><div class="chs">${ids.filter(id=>id.startsWith('pu'+n)).map(id=>{ const A=loc(id), d=dn[id]||{};
-    return `<button class="chc" data-id="${id}"><span class="ic" style="background:linear-gradient(150deg,${A.color},#0b1b14)">${A.cover}</span><span><b>${esc(A.title)}</b><small>${esc(A.ch.replace(/^I+ PUC · /,''))}</small><span class="pips"><i class="${d.h0?'on':''}">${P[0]}</i><i class="${d.h1?'on':''}">${P[1]}</i><i class="${d.d?'on':''}">${P[2]}</i></span></span></button>`; }).join('')}</div></div>`).join('');
+    return `<button class="chc" data-id="${id}"><span class="ic soft">${A.cover}</span><span><b>${esc(A.title)}</b><small>${esc(A.ch.replace(/^I+ PUC · /,''))}</small><span class="pips"><i class="${d.h0?'on':''}">${P[0]}</i><i class="${d.h1?'on':''}">${P[1]}</i><i class="${d.d?'on':''}">${P[2]}</i></span></span></button>`; }).join('')}</div></div>`).join('');
   $('#library').querySelectorAll('.chc').forEach(c=>c.onclick=()=>openCh(c.dataset.id,0));
 }
 
