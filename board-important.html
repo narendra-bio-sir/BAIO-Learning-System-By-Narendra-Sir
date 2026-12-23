@@ -120,9 +120,10 @@
 .wt-d{margin-top:10px;font-size:12.5px;color:var(--ink-dim)}.wt-d summary{cursor:pointer;font-weight:700;color:var(--ink)}.wt-d ul{margin:8px 0 0;padding-left:18px;line-height:1.6}.wt-d a{color:var(--gold);font-weight:700}
 .wt p{font-size:12.5px;color:var(--ink-dim);margin-top:10px;line-height:1.5}
 .openbi{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:52px;border-radius:14px;text-decoration:none;font:800 16px Inter,sans-serif;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1406}
-/* one soft purple tile for every chapter, not a dark gradient per chapter */
-.ic.soft{background:rgba(124,77,255,.16);border:1px solid rgba(164,123,255,.32)}
+/* chapter tile: soft purple, the chapter's own emoji, its number in a corner badge */
+.ic.soft{position:relative;overflow:visible;background:rgba(124,77,255,.16);border:1px solid rgba(164,123,255,.32)}
 html[data-theme="light"] .ic.soft{background:#F1ECFF;border-color:#DCD0FF}
+.ic.soft[data-ch]::after{content:attr(data-ch);position:absolute;right:-5px;bottom:-5px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:linear-gradient(135deg,#5B2EE0,#A47BFF);color:#fff;font:800 11px/20px Poppins,Inter,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--panel,#1E1742)}
 </style>
 <script src="baio-theme.js?v=8"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -260,7 +261,7 @@ function drawHome(){
   $('#libN').textContent = list.length + ' chapters';
   $('#lib').innerHTML = [['pu1', 'I PUC'], ['pu2', 'II PUC']].filter(([k]) => !only || k === only).map(([k, n]) => `<h3 style="font:700 14px Inter,sans-serif;color:var(--gold);margin:14px 0 8px">${n}</h3><div class="grid">` +
     list.filter(id => id.startsWith(k)).map(id => { const ok = unlocked(id);
-      return `<button type="button" class="bc" data-go="${id}"><span class="ic soft">${icon(id)}</span><span class="bd"><small>${cls(id)} · CH ${chNo(id)}${WEIGHT[id] ? ' · ' + WEIGHT[id][0] + ' MARKS' : ''}</small><b>${esc(name(id))}</b>${WEIGHT[id] ? '<span class="wl">📊 ' + esc(patternOf(id).join(' + ')) + '</span>' : ''}</span>${ok ? '<span class="ok">✓ Open</span>' : `<span class="p">₹${PRICE}</span>`}</button>`; }).join('') + '</div>').join('');
+      return `<button type="button" class="bc" data-go="${id}"><span class="ic soft" data-ch="${chNo(id)}">${icon(id)}</span><span class="bd"><small>${cls(id)} · CH ${chNo(id)}${WEIGHT[id] ? ' · ' + WEIGHT[id][0] + ' MARKS' : ''}</small><b>${esc(name(id))}</b>${WEIGHT[id] ? '<span class="wl">📊 ' + esc(patternOf(id).join(' + ')) + '</span>' : ''}</span>${ok ? '<span class="ok">✓ Open</span>' : `<span class="p">₹${PRICE}</span>`}</button>`; }).join('') + '</div>').join('');
 }
 $('#cls').onclick = e => { const b = e.target.closest('[data-k]'); if(!b) return; only = b.dataset.k; drawHome(); };
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(g){ location.hash = g.dataset.go; } });
@@ -298,7 +299,7 @@ function wireBuy(target, price, note){
 }
 
 /* ---------- chapter view ---------- */
-function head(id){ return `<button type="button" class="btn back" id="bk">← All chapters</button><div class="vh"><span class="ic soft">${icon(id)}</span><div><small>${cls(id)} · Chapter ${chNo(id)} · Board Important</small><h1>${esc(name(id))}</h1></div></div>`; }
+function head(id){ return `<button type="button" class="btn back" id="bk">← All chapters</button><div class="vh"><span class="ic soft" data-ch="${chNo(id)}">${icon(id)}</span><div><small>${cls(id)} · Chapter ${chNo(id)} · Board Important</small><h1>${esc(name(id))}</h1></div></div>`; }
 const GETS = ['📌 <span><b>High-yield board questions</b> of this chapter, the ones that come again and again</span>', '✍️ <span><b>Model answers</b> written the way the board examiner wants them</span>', '🖼️ <span><b>Labelled diagrams</b> linked to the NCERT textbook page</span>', '🃏 <span><b>Chapter Quick Card</b>: the whole chapter on one revision card</span>', '♾️ <span>One-time payment · read it here in the protected reader, or inside the chapter page</span>'];
 function reader(id, all){
   const P = pagesOf(id); if(!P.length || !window.baioPreview) return;
