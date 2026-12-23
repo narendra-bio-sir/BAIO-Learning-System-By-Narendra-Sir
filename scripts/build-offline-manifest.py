@@ -20,7 +20,7 @@ MAX_FILE = 1_600_000          # a single image/page bigger than this is skipped 
 SKIP_DIRS = ('.git/', 'functions/', 'scripts/', 'reports/')
 
 PACKS = [
-    ('core', ['index.html', 'offline.html', 'manifest.json', 'icon-192.png', 'icon-512.png',
+    ('core', ['index.html', 'offline.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'notif-badge.png', 'notif-banner.jpg', 'notif-sir.png',
               'apple-touch-icon.png', 'announcements-index.json', 'exam-corner.html', 'exam-scorer.html',
               'study-tips.html', 'timetable.html', 'important-cards.html', 'guide.html', 'about.html',
               'neet-3-steps.html', 'midterm-practice.html', 'cell-mock-practice.html', 'exam-corner/cell-mock-data.js', 'biomolecules-breathing-mock-practice.html', 'exam-corner/bio-breathing-mock-data.js', 'rapid-revision.html', 'rapid-revision/data.js', 'kcet-mock-12nov.html', 'exam-corner/kcet-12nov-data.js',
