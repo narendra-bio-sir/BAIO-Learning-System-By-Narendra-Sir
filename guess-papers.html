@@ -143,6 +143,9 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
   #print .key{columns:6;font-size:10pt}
   #print .sol{font-size:9.5pt;margin:0 0 5px;break-inside:avoid}
   #print .ft{margin-top:14px;font-size:9pt;text-align:center;color:#444}
+  /* watermark: a repeating SVG tile laid over the whole printout (a rotated fixed layer prints twice in Chrome) */
+  #print{position:relative}
+  #print .wm{position:absolute;inset:0;z-index:5;pointer-events:none;background-size:165mm 70mm;background-repeat:repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 <script src="baio-theme.js?v=8"></script>
@@ -375,6 +378,11 @@ function lastResult(id){
   renderResult(); show('result');
 }
 /* ---------- print ---------- */
+/* Narendra Sir's watermark for the printed paper: brand + credentials, rotated, very light */
+const WM_SVG = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380">'
+  + '<g transform="rotate(-20 450 190)" fill="#000" fill-opacity=".085" text-anchor="middle" font-family="Arial,Helvetica,sans-serif">'
+  + '<text x="450" y="184" font-size="36" font-weight="800">BAIO Learning System · Narendra Sir</text>'
+  + '<text x="450" y="214" font-size="17" font-weight="600">M.Sc Biochemistry, B.Ed, KSET · Biology Educator · Founder/CEO</text></g></svg>');
 function printPaper(id){
   const e = id.split('-')[0], p = +id.split('-')[1], E = EX[e], qs = build(e, p - 1);
   let h = '<div class="ph"><h1>' + E.name + ' Biology Guess Paper ' + p + '</h1><p>by Narendra Sir · BAIO Learning System</p><p>' + qs.length + ' questions · ' + E.min + ' minutes · Maximum ' + qs.length * E.pos + ' marks · ' + (E.neg ? '+' + E.pos + ' for right, −' + E.neg + ' for wrong' : '+1 for right, no negative marking') + '</p></div>';
@@ -386,6 +394,7 @@ function printPaper(id){
   h += '<h2 style="break-before:page">Answer key</h2><div class="key">' + qs.map(x => '<div>' + x.no + '. ' + 'ABCD'[x.o.indexOf(x.q[3])] + '</div>').join('') + '</div>';
   h += '<h2>Explanations</h2>' + qs.map(x => '<p class="sol"><b>' + x.no + '. ' + 'ABCD'[x.o.indexOf(x.q[3])] + '</b> ' + esc(x.q[4]) + '</p>').join('');
   h += '<p class="ft">BAIO Learning System · narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir · Practice questions by Narendra Sir, not copied exam questions.</p>';
+  h = '<div class="wm" aria-hidden="true" style="background-image:url(&quot;' + WM_SVG + '&quot;)"></div>' + h;
   $('#print').innerHTML = h;
   const t = document.title; document.title = E.name + ' Biology Guess Paper ' + p + ' - Narendra Sir';
   setTimeout(() => { window.print(); document.title = t; }, 60);
