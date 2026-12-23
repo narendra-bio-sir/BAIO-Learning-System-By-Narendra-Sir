@@ -110,6 +110,15 @@ body{font-family:Inter,'Noto Sans Kannada','Noto Sans Devanagari',sans-serif}
 .bubble .av{background:radial-gradient(circle at 35% 30%,#fff,#E6DCFF 60%,#B39BFF)}
 .bubble .tx{border:0;border-radius:6px 18px 18px 18px;box-shadow:0 6px 16px var(--nu-sh)}
 .bubble.me .tx{background:linear-gradient(135deg,#5B2EE0,#A47BFF);color:#fff}
+/* "couldn't find that" suggestions: lavender pills, WhatsApp as a green pill */
+.miss{margin-top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.tbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:0;border-radius:999px;background:#F1EDFF;color:#4B2BC7;font:600 14px Poppins,Inter,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px rgba(91,46,224,.12);transition:transform .12s,background .12s;-webkit-tap-highlight-color:transparent}
+.tbtn:hover{background:#E6DCFF}
+.tbtn:active{transform:scale(.97)}
+.tbtn:not(.wa)::after{content:"›";margin-left:2px;font-size:18px;line-height:1;opacity:.6}
+.tbtn.wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 4px 12px rgba(18,140,126,.3);margin-top:2px}
+html:not([data-theme="light"]) .tbtn:not(.wa){background:rgba(164,123,255,.16);color:#E6DCFF;box-shadow:none}
+html:not([data-theme="light"]) .tbtn:not(.wa):hover{background:rgba(164,123,255,.26)}
 .chip{border:0;border-radius:18px;box-shadow:0 6px 16px var(--nu-sh);font-weight:600}
 .chip.on{background:linear-gradient(135deg,#5B2EE0,#A47BFF);color:#fff;border-color:transparent}
 /* guide slide */
@@ -275,7 +284,7 @@ function ask(q){ q=(q||'').trim(); if(!q) return; const c=$('#chat'); c.innerHTM
   const r=TP.map(t=>[t,score(q,t)]).sort((a,b)=>b[1]-a[1]);
   const bot=document.createElement('div'); bot.className='bubble'; c.appendChild(bot);
   if(r[0][1]>=2){ const t=r[0][0]; bot.innerHTML=`<div class="av">🦉</div><div class="tx">${esc(T('found',{t:L(t).h}))}</div>`; load([t.id],0); $('#player').scrollIntoView({behavior:'smooth',block:'start'}); }
-  else { bot.innerHTML=`<div class="av">🦉</div><div class="tx">${esc(T('miss'))}<div class="miss">${r.slice(0,3).map(([t])=>`<button class="tbtn" data-id="${t.id}">${t.ic} ${esc(L(t).h)}</button>`).join('')}<a class="tbtn" href="https://wa.me/919008968389?text=${encodeURIComponent('BAIO: '+q)}" target="_blank" rel="noopener">${T('wa')}</a></div></div>`;
+  else { bot.innerHTML=`<div class="av">🦉</div><div class="tx">${esc(T('miss'))}<div class="miss">${r.slice(0,3).map(([t])=>`<button class="tbtn" data-id="${t.id}">${t.ic} ${esc(L(t).h)}</button>`).join('')}<a class="tbtn wa" href="https://wa.me/919008968389?text=${encodeURIComponent('BAIO: '+q)}" target="_blank" rel="noopener">${T('wa')}</a></div></div>`;
     bot.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>pick(b.dataset.id)); } }
 function pick(id){ const t=byId[id]; $('#chat').innerHTML=''; const b=document.createElement('div'); b.className='bubble'; b.innerHTML=`<div class="av">🦉</div><div class="tx">${esc(T('found',{t:L(t).h}))}</div>`; $('#chat').appendChild(b); load([id],0); $('#player').scrollIntoView({behavior:'smooth',block:'start'}); }
 function startAll(){ const b=document.createElement('div'); b.className='bubble'; b.innerHTML=`<div class="av">🦉</div><div class="tx">${esc(T('foundAll'))}</div>`; $('#chat').appendChild(b); load(TP.map(t=>t.id),0); $('#player').scrollIntoView({behavior:'smooth',block:'start'}); }
