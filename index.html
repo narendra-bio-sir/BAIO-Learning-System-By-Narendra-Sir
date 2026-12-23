@@ -5369,8 +5369,10 @@ window.indexHardRefresh = indexHardRefresh;
 #bhHoldShare .hs-url{font-size:12px;word-break:break-all;padding:10px 12px;border-radius:12px;background:rgba(124,77,255,.10);border:1px solid var(--bh-line,rgba(124,77,255,.22));margin-bottom:12px}
 #bhHoldShare .hs-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #bhHoldShare .hs-b button,#bhHoldShare .hs-b a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:14px;border:0;font:700 14px inherit;font-family:inherit;text-decoration:none;cursor:pointer;color:#fff;background:var(--bh-p1,#7C4DFF)}
-#bhHoldShare .hs-b .wa{background:#1FA855}
-#bhHoldShare .hs-b .tg{background:#2AA3DF}
+#bhHoldShare .hs-b [hidden]{display:none}
+#bhHoldShare #bhHsShare{background:#1FA855}  /* green, as the WhatsApp button was */
+#bhHoldShare #bhHsCopy{background:#2AA3DF}  /* blue, as the Telegram button was */
+#bhHoldShare #bhHsShare[hidden]+#bhHsCopy{grid-column:1/-1}  /* no share menu (desktop): Copy link takes the full row */
 #bhHoldShare .hs-b .fv{background:#F59E0B;color:#fff}
 #bhHoldShare .hs-b .fv.on{background:transparent;color:var(--bh-ink,#F1EEFF);border:1.5px solid #F59E0B}
 #bhHoldShare .hs-b .cl{background:transparent;color:var(--bh-ink,#F1EEFF);border:1px solid var(--bh-line,rgba(124,77,255,.22))}
@@ -5393,8 +5395,6 @@ window.indexHardRefresh = indexHardRefresh;
     <div class="hs-b">
       <button type="button" id="bhHsShare">📤 Share link</button>
       <button type="button" id="bhHsCopy">🔗 Copy link</button>
-      <a class="wa" id="bhHsWa" target="_blank" rel="noopener">💬 WhatsApp</a>
-      <a class="tg" id="bhHsTg" target="_blank" rel="noopener">✈️ Telegram</a>
     </div>
     <div class="hs-b" style="grid-template-columns:1fr;margin-top:8px"><button type="button" class="fv" id="bhHsFav">☆ Add to My Favourites</button></div>
     <div class="hs-bn">
@@ -5455,9 +5455,6 @@ window.indexHardRefresh = indexHardRefresh;
     $id('bhHsTitle').textContent = cur.name;
     $id('bhHsIc').textContent = cur.icon;
     $id('bhHsUrl').textContent = cur.url;
-    var t = encodeURIComponent(msg(cur) + '\n' + cur.url);
-    $id('bhHsWa').href = 'https://wa.me/?text=' + t;
-    $id('bhHsTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(cur.url) + '&text=' + encodeURIComponent(msg(cur));
     $id('bhHsShare').hidden = !navigator.share;
     box.hidden = false;
     favBtn();
