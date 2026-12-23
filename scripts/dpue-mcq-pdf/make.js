@@ -86,7 +86,7 @@ function keyTable(qs) {
   return `<table class="ak">${rows.join('')}</table>`;
 }
 const total = (c) => D[c].s.reduce((a, s) => a + s.q.length, 0);
-const brand = (tag) => `<div class="brand"><img src="${LOGO}"><div class="bt"><b>BAIO Learning System</b><small>Biology by Narendra Sir · DPUE CET MCQs · free in the BAIO app</small></div><span class="tg">${tag}</span></div>`;
+const brand = (tag) => `<div class="brand"><img src="${LOGO}"><div class="bt"><b>BAIO Learning System</b><small>by Narendra Sir · DPUE CET MCQs · free in the BAIO app</small></div><span class="tg">${tag}</span></div>`;
 const head = (c) => `<div class="hd"><div class="t0">DPUE Karnataka · 2026-27 Biology CET material · ${CLASS}</div><div class="t1">Chapter ${c}: ${esc(D[c].t)}</div><div class="t2">Chapter-wise MCQs · ${total(c)} questions</div></div>`;
 const promo = `<div class="promo"><img src="${APPQR}"><div><b>Practise these MCQs in the BAIO app</b><p>Tap an answer and see right away if it is correct, track your score for every chapter and retry the ones you got wrong. Free, with notes, NEET and KCET PYQs and mock tests by Narendra Sir.<br>${LINK}</p></div></div>`;
 const src = `<p class="src">Typed from the DPUE Karnataka 2026-27 ${CLASS} Biology CET material (chapter-wise MCQs) for practice. Answers follow the DPUE answer key${PU1 ? " (a few clear key errors are corrected)" : ""}. Questions the material marks as rationalised (no longer in the syllabus) are left out; numbers follow the material.</p>`;
