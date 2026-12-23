@@ -143,9 +143,22 @@ p.sd{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim)}
   #print .key{columns:6;font-size:10pt}
   #print .sol{font-size:9.5pt;margin:0 0 5px;break-inside:avoid}
   #print .ft{margin-top:14px;font-size:9pt;text-align:center;color:#444}
-  /* watermark: a repeating SVG tile laid over the whole printout (a rotated fixed layer prints twice in Chrome) */
-  #print{position:relative}
-  #print .wm{position:absolute;inset:0;z-index:5;pointer-events:none;background-size:165mm 70mm;background-repeat:repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print .promo{break-before:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print .promo h2{font-size:16pt;text-align:center;border:0;margin:0 0 4px;color:#0B5D4E}
+  #print .pr-by{text-align:center;font-size:10pt;margin:0 0 12px;color:#333}
+  #print .pr-top{display:flex;gap:16px;align-items:center;border:2px solid #0B7A66;border-radius:10px;padding:10px 14px;margin-bottom:12px;background:#EEF9F5}
+  #print .pr-top img{width:34mm;height:34mm;flex:none}
+  #print .pr-top b{font-size:13pt}#print .pr-top p{margin:4px 0 0;font-size:10pt}
+  #print .pr-cols{display:flex;gap:12px}
+  #print .pr-box{flex:1;border:1px solid #9BC9BC;border-radius:10px;padding:8px 12px;background:#F7FCFA;break-inside:avoid}
+  #print .pr-store{border-color:#E9B949;background:#FFF9E8}
+  #print .pr-box h3{font:700 12pt 'Space Grotesk',Arial,sans-serif;margin:2px 0 6px}
+  #print .pr-box ul{margin:0;padding-left:18px;font-size:10pt}#print .pr-box li{margin:0 0 4px}
+  #print .pr-box p{font-size:9.5pt;margin:6px 0 0;font-style:italic}
+  #print .pr-ft{text-align:center;font-size:10pt;margin:12px 0 0}
+  /* watermark: a fixed layer, so it prints once in the middle of every page (the slant is drawn inside the SVG;
+     a CSS-rotated fixed layer prints twice in Chrome) */
+  #print .wm{position:fixed;inset:0;z-index:5;pointer-events:none;background-size:contain;background-position:center;background-repeat:no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 <script src="baio-theme.js?v=8"></script>
@@ -378,11 +391,28 @@ function lastResult(id){
   renderResult(); show('result');
 }
 /* ---------- print ---------- */
-/* Narendra Sir's watermark for the printed paper: brand + credentials, rotated, very light */
-const WM_SVG = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380">'
-  + '<g transform="rotate(-20 450 190)" fill="#000" fill-opacity=".085" text-anchor="middle" font-family="Arial,Helvetica,sans-serif">'
-  + '<text x="450" y="184" font-size="36" font-weight="800">BAIO Learning System · Narendra Sir</text>'
-  + '<text x="450" y="214" font-size="17" font-weight="600">M.Sc Biochemistry, B.Ed, KSET · Biology Educator · Founder/CEO</text></g></svg>');
+/* Narendra Sir's watermark for the printed paper: one large slanted mark in the middle of every page. */
+const WM_BG = 'url(&quot;data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="744" height="1076" viewBox="0 0 744 1076">'
+  + '<g transform="rotate(-38 372 538)" fill="#000" fill-opacity=".07" text-anchor="middle" font-family="Arial,Helvetica,sans-serif">'
+  + '<text x="372" y="530" font-size="104" font-weight="800" letter-spacing="2">Narendra Sir</text>'
+  + '<text x="372" y="600" font-size="52" font-weight="700">BAIO Learning System</text></g></svg>') + '&quot;)';
+/* last printed page: what else the app and BAIO Store offer */
+const PROMO = '<section class="promo"><h2>Study smarter with Narendra Sir · BAIO Learning System</h2>'
+  + '<p class="pr-by">Narendra Sir · M.Sc Biochemistry, B.Ed, KSET · Biology Educator · Founder/CEO, BAIO Learning System</p>'
+  + '<div class="pr-top"><img src="qr-code.png?v=2" width="684" height="684" alt="QR code to open BAIO Learning System"><div><b>Scan to open the BAIO app</b>'
+  + '<p>narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir</p><p>Works on any phone. Open the link and tap <b>Add to Home screen</b> to install it, and much of it works offline too.</p></div></div>'
+  + '<div class="pr-cols"><div class="pr-box"><h3>Free in the app</h3><ul>'
+  + '<li>Chapter-wise NCERT notes and class presentations for I and II PUC</li><li>NEET, KCET and Board PYQ analysis: most asked topics, year by year</li>'
+  + '<li>Most expected questions and Narendra Sir\'s guess papers (NEET and KCET)</li><li>Diagram MCQs with NCERT figures, DPUE and CET MCQs</li>'
+  + '<li>Revision reels, revision slides and rapid-fire quizzes</li><li>Exam Scorer, model paper solutions, board exam planners and timetables</li>'
+  + '<li>My Progress tracker, career guidance and the NCERT library</li></ul></div>'
+  + '<div class="pr-box pr-store"><h3>BAIO Store: premium materials</h3><ul>'
+  + '<li>Premium chapter notes and Premium chapter tabs</li><li>Board Important questions with model answers</li>'
+  + '<li>E-books: Board Exam Scorer revision books, Model Papers Worked Solutions, PYQ Analysis books</li>'
+  + '<li>Colour notes and handwritten notes (PDF)</li><li>HD mind maps, flash cards and NEET tricks</li><li>Audio podcasts: every chapter explained by Narendra Sir</li></ul>'
+  + '<p>Free preview first, then buy in the app and unlock it on your phone.</p></div></div>'
+  + '<p class="pr-ft">More papers, notes and tests are added regularly. Open the app for the latest, and use Call / WhatsApp help in the app for any doubt.</p></section>';
+(new Image()).src = 'qr-code.png?v=2';   // ready before the print dialog opens
 function printPaper(id){
   const e = id.split('-')[0], p = +id.split('-')[1], E = EX[e], qs = build(e, p - 1);
   let h = '<div class="ph"><h1>' + E.name + ' Biology Guess Paper ' + p + '</h1><p>by Narendra Sir · BAIO Learning System</p><p>' + qs.length + ' questions · ' + E.min + ' minutes · Maximum ' + qs.length * E.pos + ' marks · ' + (E.neg ? '+' + E.pos + ' for right, −' + E.neg + ' for wrong' : '+1 for right, no negative marking') + '</p></div>';
@@ -393,8 +423,9 @@ function printPaper(id){
   });
   h += '<h2 style="break-before:page">Answer key</h2><div class="key">' + qs.map(x => '<div>' + x.no + '. ' + 'ABCD'[x.o.indexOf(x.q[3])] + '</div>').join('') + '</div>';
   h += '<h2>Explanations</h2>' + qs.map(x => '<p class="sol"><b>' + x.no + '. ' + 'ABCD'[x.o.indexOf(x.q[3])] + '</b> ' + esc(x.q[4]) + '</p>').join('');
+  h += PROMO;
   h += '<p class="ft">BAIO Learning System · narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir · Practice questions by Narendra Sir, not copied exam questions.</p>';
-  h = '<div class="wm" aria-hidden="true" style="background-image:url(&quot;' + WM_SVG + '&quot;)"></div>' + h;
+  h = '<div class="wm" aria-hidden="true" style="background-image:' + WM_BG + '"></div>' + h;
   $('#print').innerHTML = h;
   const t = document.title; document.title = E.name + ' Biology Guess Paper ' + p + ' - Narendra Sir';
   setTimeout(() => { window.print(); document.title = t; }, 60);
