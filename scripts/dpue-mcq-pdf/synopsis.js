@@ -51,7 +51,7 @@ body{font-family:'Noto Serif','DejaVu Serif',Georgia,serif;font-size:10.4pt;line
 .promo b{font-size:12pt;color:#0B6F5E;display:block}
 .promo p{margin:2px 0 0;font-size:8.6pt;line-height:1.38}
 `;
-const brand = (tag) => `<div class="brand"><img src="${LOGO}"><div class="bt"><b>BAIO Learning System</b><small>Biology by Narendra Sir · DPUE CET synopsis · free in the BAIO app</small></div><span class="tg">${tag}</span></div>`;
+const brand = (tag) => `<div class="brand"><img src="${LOGO}"><div class="bt"><b>BAIO Learning System</b><small>by Narendra Sir · DPUE CET synopsis · free in the BAIO app</small></div><span class="tg">${tag}</span></div>`;
 const head = (c) => `<div class="hd"><div class="t0">DPUE Karnataka · 2026-27 Biology CET material · ${CLASS}</div><div class="t1">Chapter ${c}: ${esc(D[c].t)}</div><div class="t2">Synopsis · quick revision notes</div></div>`;
 const promo = `<div class="promo"><img src="${APPQR}"><div><b>Then practise the DPUE CET MCQs in the BAIO app</b><p>Every MCQ of this chapter with an instant answer check, your score and a retry of the ones you got wrong. The MCQs are also a free PDF, with figures and the answer key. Free in the BAIO app: Free Tools → DPUE CET MCQs.</p></div></div>`;
 const src = `<p class="src">Typed from the synopsis pages of the DPUE Karnataka 2026-27 ${CLASS} Biology CET material, for revision. Formulas and tables are typed as printed.</p>`;

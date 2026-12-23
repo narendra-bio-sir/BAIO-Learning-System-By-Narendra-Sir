@@ -181,7 +181,7 @@ function build(y) {
   if (wm) q16.t = q16.t.replace(wm[0], '');
   const [gA1, gA2, gB, gC, gV, gVI] = groups.map(inG);
   const n5 = y === 2024 ? 8 : 7;
-  const brand = (tag) => `<div class="brand"><img src="${LOGO}"><div class="bt"><b>BAIO Learning System</b><small>Biology by Narendra Sir · Board PYQs Analysis · free in the BAIO app</small></div><span class="tg">${tag}</span></div>`;
+  const brand = (tag) => `<div class="brand"><img src="${LOGO}"><div class="bt"><b>BAIO Learning System</b><small>by Narendra Sir · Board PYQs Analysis · free in the BAIO app</small></div><span class="tg">${tag}</span></div>`;
   const head = (sub) => `${brand('BOARD PYQ · ' + y)}<div class="hd"><div class="t0">Karnataka School Examination and Assessment Board · II PUC ${esc(Y.s)} · ${esc(Y.t)}</div><div class="t1">BIOLOGY (36)</div><div class="t2">${sub}</div></div>`;
   const partE = PART_E[y] ? `${'<div class="part">PART – E<small>(For Visually Challenged Students only)</small></div>'}${PART_E[y].map(e => `<div class="q"><span class="n">${e[0]}.</span><div class="b">${esc(e[1])} <span class="sm">${e[3]}</span>${e[2] ? `<div class="op w">${e[2].map((o, i) => `<span>${'abcd'[i]}) ${esc(o)}</span>`).join('')}</div>` : ''}</div></div>`).join('')}` : '';
   const D1 = y === 2024 ? '<div class="part" style="font-size:10pt">Section – I</div>' : '';
