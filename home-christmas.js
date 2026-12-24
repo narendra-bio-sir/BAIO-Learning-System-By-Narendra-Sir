@@ -1,8 +1,8 @@
 /* BAIO home: Christmas look for 24 and 25 December (the student's own date), whatever BAIO Theme they picked.
    Hero: red and green sky, a Christmas tree with a glowing star and blinking baubles, a string of lights, falling
    snow, a snow drift and a sleigh that flies across now and then. The greeting reads "Merry Christmas 🎄".
-   Light snow falls over the whole home screen while it is open (tapping the tree adds a heavy fall), a small sleigh
-   crosses the top bar now and then, and the four Study tiles get a Santa hat, a bauble, a little tree and a gift.
+   Light snow falls over the whole home screen while it is open (tapping the tree adds a heavy fall),
+   and the four Study tiles get a Santa hat, a bauble, a little tree and a gift.
    The hero words and the "Continue learning" button stay as they are. Still pictures only with reduced motion.
    Runs right after home-season.js, before first paint.
    Test: index.html?xmas=1 (show on any day) · index.html?xmas=0 (hide) */
@@ -38,10 +38,6 @@
     '.xm-page.off{opacity:0}',
     '.xm-page:not(.xm-burst) i{width:4px;height:4px}',
     '.xm-page:not(.xm-burst) i:nth-child(4n){font-size:10px;width:auto;height:auto}',
-    '#bhHome .bh-top{position:relative}',
-    '.xm-topsky{position:absolute;left:-12px;right:-12px;top:2px;height:44px;pointer-events:none;overflow:hidden;z-index:3}',
-    '.xm-sleigh.xm-top{transform:none;top:6px;left:-80px;width:72px;height:28px;opacity:1}',
-    '.xm-topsky svg{display:block;width:100%;height:100%}',
     '.xm-deco{position:absolute;pointer-events:none;z-index:2;line-height:0}',
     '.xm-deco svg{display:block;width:100%;height:100%}',
     '#bhHome .bh-tile .ic{position:relative}',
@@ -59,8 +55,6 @@
     '  #bhHome .bh-hero > .xm-sky .xm-sleigh svg{animation:xmBob 1.1s ease-in-out infinite}',
     '  .xm-sleigh .lg{transform-box:fill-box;transform-origin:50% 0;animation:xmRun .34s ease-in-out infinite alternate}',
     '  .xm-sleigh .lb{animation-direction:alternate-reverse}',
-    '  .xm-sleigh.xm-top{animation:xmTop 12s linear 1s infinite}',
-    '  .xm-topsky .xm-top svg{animation:xmBob 1.1s ease-in-out infinite}',
     '  .xm-bauble{animation:xmSwing 2.6s ease-in-out infinite}',
     '  .xm-mini svg path:nth-of-type(2){animation:xmBlink 1.4s ease-in-out infinite}',
     '  .xm-sleigh .d2{animation-name:xmRun2}',
@@ -76,7 +70,6 @@
     '@keyframes xmStar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(8deg)}}',
     '@keyframes xmRun{from{transform:rotate(-38deg)}to{transform:rotate(30deg)}}',
     '@keyframes xmRun2{from{transform:rotate(-26deg)}to{transform:rotate(40deg)}}',
-    '@keyframes xmTop{0%{left:-80px;top:12px}25%{top:3px}50%{left:100%;top:8px}51%,100%{left:100%;top:8px}}',
     '@keyframes xmSwing{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}',
     '@keyframes xmBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(2deg)}}',
     '@keyframes xmSleigh{0%{left:40%;top:74%;opacity:0}4%{opacity:1}22%{left:78%;top:34%}40%{left:104%;top:-14%;opacity:1}41%,100%{left:104%;top:-14%;opacity:0}}',
@@ -178,13 +171,6 @@
     setTimeout(function () { p.remove(); }, 8300);
   }
 
-  /* a small sleigh across the top bar (greeting and icons) */
-  function topSleigh() {
-    var bar = document.querySelector('#bhHome .bh-top'); if (!bar || bar.querySelector('.xm-topsky')) return;
-    var t = document.createElement('div'); t.className = 'xm-topsky'; t.setAttribute('aria-hidden', 'true');
-    t.innerHTML = '<div class="xm-sleigh xm-top">' + SLEIGH + '</div>'; bar.appendChild(t);
-  }
-
   /* small Christmas touches on the four Study tiles: Santa hat, hanging bauble, little tree, gift */
   var DECO = [
     ['.ic', 'xm-hat', '<svg viewBox="0 0 40 30"><path d="M4 24C8 10 18 3 30 6c4 1 6 5 5 9-3-3-7-4-10-2L12 24z" fill="#E23B4A"/><rect x="1" y="21" width="24" height="7" rx="3.5" fill="#fff"/><circle cx="35" cy="16" r="4" fill="#fff"/></svg>'],
@@ -208,6 +194,6 @@
     var set0 = window.BAIO_SEASON.set;
     window.BAIO_SEASON.set = function (c) { set0(c); try { apply(); } catch (e) {} };
   }
-  function start() { greet(); snowPage(); topSleigh(); decorate(); }
+  function start() { greet(); snowPage(); decorate(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
