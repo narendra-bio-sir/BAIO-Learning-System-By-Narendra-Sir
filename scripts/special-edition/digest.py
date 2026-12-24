@@ -1,5 +1,5 @@
 # Per-page digest of an NCERT chapter PDF: printed page number, headings, bold terms, captions, numbers, paragraph starts.
-# Needs the NCERT chapter PDF locally (it is never committed). Usage: python3 digest.py <lebo1NN.pdf>
+# Needs the NCERT chapter PDF locally (it is never committed). Usage: python3 digest.py <lebo1NN.pdf | kebo1NN.pdf>
 import fitz, re, sys, json
 def digest(path):
     d = fitz.open(path); out = []
@@ -13,6 +13,8 @@ def digest(path):
                 if not sp: continue
                 lt = ''.join(s['text'] for s in l['spans']).strip()
                 if sp[0]['font'].startswith('AvantGarde-Demi') and sp[0]['size'] > 12 and lt.isdigit(): pno = int(lt); continue
+                # Class XI books (kebo1NN): the page number is 11 pt Bookman-Demi in the top margin
+                if 'Demi' in sp[0]['font'] and 10.5 < sp[0]['size'] < 11.5 and sp[0]['bbox'][1] < 85 and lt.isdigit(): pno = int(lt); continue
                 if any('Demi' in s['font'] and s['size'] > 11.5 for s in sp) and not lt.isdigit(): heads.append(lt); continue
                 if re.match(r'^\d+\.\d+\.\d+\s', lt): subs.append(lt[:70])
                 if re.match(r'^(Figure|Table)\s+\d', lt): caps.append(lt[:80])

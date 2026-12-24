@@ -1,13 +1,13 @@
 # Automatic parts of a Special Edition chapter, from the NCERT chapter PDF (kept locally, never committed):
 # section titles, "Mark in your book" cues (short phrases only) and, for every PYQ of the chapter, its best-matching pages.
-# Usage: python3 auto.py <path/to/lebo1NN.pdf> pu2-chN   → writes auto/pu2-chN.json
+# Usage: python3 auto.py <path/to/lebo1NN.pdf or kebo1NN.pdf> pu2-chN | pu1-chN   → writes auto/<id>.json
 import fitz, re, sys, json, math, subprocess, collections
 from digest import digest
 import os
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 PYQ = json.loads(subprocess.check_output(['node', '-e', """
 global.window={}; for (const f of ['pyq-neet.js','pyq-kcet.js']) require('%s/pyq/'+f);
-console.log(JSON.stringify(window.PYQ.filter(x=>/^pu2-/.test(x.ch)).map(x=>({id:x.id,ch:x.ch,ex:x.ex,y:x.y,pl:x.pl,q:x.q,o:x.o,a:x.a}))))""" % ROOT]))
+console.log(JSON.stringify(window.PYQ.filter(x=>/^pu[12]-ch/.test(x.ch)).map(x=>({id:x.id,ch:x.ch,ex:x.ex,y:x.y,pl:x.pl,q:x.q,o:x.o,a:x.a}))))""" % ROOT]))
 STOP = set('which following these those their there with from that this have been were what does into also than more most only each other they then when where about between called known statement statements correct incorrect select option options choose given below match column true false both none above shown figure respectively given'.split())
 CAPS = ['Mendel', 'Darwin', 'Lamarck', 'Morgan', 'Watson', 'Crick', 'Griffith', 'Avery', 'MacLeod', 'McCarty', 'Hershey', 'Chase', 'Meselson', 'Stahl', 'Jacob', 'Monod', 'Hardy', 'Weinberg', 'Miller', 'Oparin', 'Haldane', 'Wallace', 'Malthus', 'Pasteur', 'Fleming', 'Chain', 'Florey', 'Cohen', 'Boyer', 'Alec', 'Jeffreys', 'Sutton', 'Boveri', 'Bateson', 'Punnett', 'Correns', 'de Vries', 'Tschermak', 'Sturtevant', 'Henking', 'Humboldt', 'Darwinian', 'Mendelian', 'Indian', 'India', 'Ti', 'E. coli', 'Bt', 'PCR', 'ELISA', 'DNA', 'RNA', 'mRNA', 'tRNA', 'rRNA', 'HIV', 'AIDS', 'ABO', 'HGP', 'VNTR', 'BOD', 'LAB', 'Rh', 'X', 'Y', 'XO', 'XY', 'ZW', 'ZZ', 'ART', 'IUCN', 'RNAi', 'GM', 'GEAC', 'ADA', 'STI', 'II', 'I']
 def sentence(h):
