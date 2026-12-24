@@ -5134,8 +5134,7 @@ window.indexHardRefresh = indexHardRefresh;
       {k:'session',tr:'board',e:'📐',s:'Session test · 20 marks · 30 min · Section SHARP',b:'Cell: The Unit of Life · blueprint',h:M+'biology-i-puc-session-test-cell-sharp-20m-blueprint.pdf',n:'2026-12-31'},
       {k:'session',tr:'board',e:'📝',s:'Session test · SRN Mehta College · 24 Dec',b:'Cell: The Unit of Life · question paper',h:M+'biology-i-puc-session-test-cell-sharp-20m.pdf',from:'2026-12-24T16:00:00+05:30',n:'2026-12-31'},
       {k:'session',tr:'board',e:'🔑',s:'Session test · model answers and marks',b:'Cell: The Unit of Life · answer key',h:M+'biology-i-puc-session-test-cell-sharp-20m-answer-key.pdf',from:'2026-12-24T16:00:00+05:30',n:'2026-12-31'},
-      {k:'revision',tr:'board',e:'⏱',s:'Revision class · 1 hour · 58 large-text slides',b:'Cell: The Unit of Life · revision session',h:'pu1-ch8-revision-class.html',n:'2027-01-10'},
-      {k:'revision',tr:'board',e:'⬇️',s:'PowerPoint · teacher notes with timings',b:'Revision class PowerPoint (.pptx)',h:'https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch8-assets/revision/pu1-ch8-revision-class.pptx?v=2',n:'2027-01-10'}
+      {k:'revision',tr:'board',e:'⏱',s:'Revision class · 1 hour · 58 large-text slides · PowerPoint',b:'Cell: The Unit of Life · revision session',h:'https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch8-assets/revision/pu1-ch8-revision-class.pptx?v=2',dl:1,n:'2027-01-10'}
     ]},
     '2':{t:'II PUC Biology', items:[
       {k:'annual',tr:'board',e:'🎯',s:'Planner · weekly mock tests',b:'II PUC Board Exam Planner (blueprint-wise)',h:'pu2-board-planner.html',n:'2027-03-15'},
@@ -5173,8 +5172,9 @@ window.indexHardRefresh = indexHardRefresh;
   function row(it){
     var out=!it.from || Date.now()>=Date.parse(it.from), locked=!out && !owner;
     var a=document.createElement('a'); a.className='bh-ch'+(locked?' locked':'');
-    if(!locked){ a.href=it.h; if(/\.pdf(\?|$)/.test(it.h)){ a.target='_blank'; a.rel='noopener'; } } else a.setAttribute('aria-disabled','true');
-    var st=locked?'🔒':(!out?'🔒 Only you':(/\.pdf(\?|$)/.test(it.h)?'PDF ›':/\.pptx(\?|$)/.test(it.h)?'PPTX ›':'Open ›'));
+    if(!locked){ a.href=it.h; if(it.dl) a.setAttribute('download',''); else if(/\.pdf(\?|$)/.test(it.h)){ a.target='_blank'; a.rel='noopener'; } } else a.setAttribute('aria-disabled','true');
+    /* dl:1 = tapping the row downloads the file */
+    var st=locked?'🔒':(!out?'🔒 Only you':(it.dl?'Download ⬇':/\.pdf(\?|$)/.test(it.h)?'PDF ›':/\.pptx(\?|$)/.test(it.h)?'PPTX ›':'Open ›'));
     var sub=locked?('Opens '+relLabel(it.from)):it.s;
     a.innerHTML='<span class="e">'+esc(it.e)+'</span><span class="t"><small>'+esc(sub)+'</small><b>'+esc(it.b)+(isNew(it.n)&&!locked?'<span class="nw">NEW</span>':'')+'</b></span><span class="st">'+esc(st)+'</span>';
     return a;
