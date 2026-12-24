@@ -90,7 +90,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
 .nt b{color:#B3123E}
 .nt table{border-collapse:collapse;margin:.15em 0 .15em .15em;width:calc(100% - .15em);font-size:.93em;background:#fff}
 .nt td{border:1.5px solid color-mix(in srgb,var(--c) 45%,#fff);padding:.05em .4em;vertical-align:top}
+.nt table{table-layout:auto}
 .nt td:first-child{color:var(--c);font-weight:700;white-space:nowrap}
+.nt td.w{white-space:normal;width:38%}
+.nt td{overflow-wrap:anywhere}
 .tip{margin:.25em 0 0 .15em;padding:.15em .5em;background:#FFF3B0;border-radius:6px;transform:rotate(-.5deg)}
 .warn{margin:.25em 0 0 .15em;padding:.15em .5em;background:#FFE3E3;border:1.5px dashed #E53935;border-radius:6px}
 .foot{margin-top:22px;text-align:center;font:400 14px 'Kalam',cursive;color:var(--muted)}
@@ -127,7 +130,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
     </div>
     <div class="sec"><h2>Chapters</h2><span id="chCount"></span></div>
     <div class="chs" id="chs"></div>
-    <div class="soon">More chapters are being written. They will appear here as soon as they are ready.</div>
+    <div class="soon" id="soon">More chapters are being written. They will appear here as soon as they are ready.</div>
     <div class="how"><b>How to use</b>
       <ol>
         <li>Keep your NCERT textbook open at the same page number.</li>
@@ -159,21 +162,22 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
   <div class="foot">Narendra Sir · BAIO Learning System</div>
 </div>
 
+<script src="special-edition/chapters.js"></script>
 <script>
-/* Chapters in the Special Edition. Each one's notes live in special-edition/<id>.js (built by scripts/special-edition/build-data.py). */
-var SE_CHAPTERS = [
-  { id: 'pu2-ch3', cls: 'II PUC', n: 3, title: 'Reproductive Health', pages: '41–50' }
-];
+/* Chapters in the Special Edition (special-edition/chapters.js); each one's notes live in special-edition/<id>.js.
+   Both are built by scripts/special-edition/build-data.py. */
+var SE_CHAPTERS = window.SE_CHAPTERS || [];
 var COL = { t: '#0E7C66', p: '#C2185B', o: '#C86A0A', b: '#2457A6' };
 var MK = { y: 'y', p: 'pk', g: 'g' };
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function $(id){ return document.getElementById(id); }
 
 function listView(){
+  $('soon').hidden = SE_CHAPTERS.length >= 13;
   $('chCount').textContent = SE_CHAPTERS.length + (SE_CHAPTERS.length === 1 ? ' chapter' : ' chapters');
   $('chs').innerHTML = SE_CHAPTERS.map(function(c){
     return '<a class="ch" href="?ch=' + c.id + '"><div class="nb">' + c.n + '</div><div class="bd"><div class="k">' + c.cls + ' · Chapter ' + c.n +
-      '</div><b>' + esc(c.title) + '</b><small>NCERT pages ' + c.pages + ' · marks, PYQ lines, notes</small></div><span class="go">Open ›</span></a>';
+      '</div><b>' + esc(c.title) + '</b><small>NCERT pages ' + c.pages + ' · ' + c.pyq + ' PYQ lines · notes</small></div><span class="go">Open ›</span></a>';
   }).join('');
 }
 
@@ -181,7 +185,7 @@ function block(n){
   var c = COL[n.c] || COL.t, h = '';
   if (n.h) h += '<div class="h" style="color:' + c + ';border-color:' + c + '">' + n.h + '</div>';
   (n.b || []).forEach(function(x){ h += '<div class="li"><span class="m" style="color:' + c + '">➜</span><span>' + x + '</span></div>'; });
-  if (n.tb) h += '<table style="--c:' + c + '">' + n.tb.map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>';
+  if (n.tb) h += '<table style="--c:' + c + '">' + n.tb.map(function(r){ return '<tr><td' + (r[0].replace(/<[^>]+>/g, '').length > 18 ? ' class="w"' : '') + '>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>';
   (n.ck || []).forEach(function(x){ h += '<div class="li"><span class="m" style="color:' + c + '">☑</span><span>' + x + '</span></div>'; });
   if (n.tip) h += '<div class="tip">💡 ' + n.tip + '</div>';
   if (n.warn) h += '<div class="warn">⚠️ <b>Trap:</b> ' + n.warn + '</div>';
@@ -201,7 +205,7 @@ function chapterView(d){
   $('jump').innerHTML = d.pages.map(function(p){ return '<a href="#p' + p.pg + '" data-pg="' + p.pg + '">p. ' + p.pg + '</a>'; }).join('');
   $('pages').innerHTML = d.pages.map(function(p, i){
     var h = '<article class="pg" id="p' + p.pg + '"><div class="hd"><div class="no"><small>NCERT</small>p. ' + p.pg + '</div><b>' + esc(p.sec) + '</b>' +
-      '<a class="op" href="' + d.ncert + '#page=' + (i + 1) + '" target="_blank" rel="noopener" aria-label="Open NCERT page ' + p.pg + ' on the official NCERT website">NCERT ↗</a></div>';
+      '<a class="op" href="' + d.ncert + '#page=' + (p.pi || i + 1) + '" target="_blank" rel="noopener" aria-label="Open NCERT page ' + p.pg + ' on the official NCERT website">NCERT ↗</a></div>';
     if (p.mark.length) h += '<div class="mk"><h3>Mark in your book</h3><div class="c">' + p.mark.map(function(m){ return '<span class="' + MK[m[1]] + '">' + esc(m[0]) + '</span>'; }).join('') + '</div></div>';
     if (p.pyq.length) h += '<div class="pq"><h3>★ PYQ lines on this page</h3>' + p.pyq.map(function(q){ return '<div><em>' + esc(q[0]) + '</em><span>' + esc(q[1]) + '</span></div>'; }).join('') + '</div>';
     return h + '<div class="nt">' + p.notes.map(block).join('') + '</div></article>';
