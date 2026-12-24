@@ -15,7 +15,7 @@ window.EXAM_CAL = {
   ],
   list: [
     { n:'KCET 2027', c:['eng','med'],
-      a:{ en:'Mid-Jan – Feb 2027', kn:'ಜನವರಿ ಮಧ್ಯ – ಫೆಬ್ರವರಿ 2027', hi:'मध्य जनवरी – फ़रवरी 2027' }, x:'Apr 2027',
+      a:{ en:'From 10 Jan 2027', kn:'10 ಜನವರಿ 2027 ರಿಂದ', hi:'10 जनवरी 2027 से' }, x:{ en:'16 & 17 Apr 2027', kn:'16 ಮತ್ತು 17 ಏಪ್ರಿಲ್ 2027', hi:'16 व 17 अप्रैल 2027' },
       f:{ en:'Karnataka govt seats: Engineering, Nursing, Pharmacy, Agriculture, BVSc, BNYS, Physiotherapy', kn:'ಕರ್ನಾಟಕ ಸರ್ಕಾರಿ ಸೀಟು: ಎಂಜಿನಿಯರಿಂಗ್, ನರ್ಸಿಂಗ್, ಫಾರ್ಮಸಿ, ಕೃಷಿ, BVSc, BNYS, ಫಿಸಿಯೋಥೆರಪಿ', hi:'कर्नाटक सरकारी सीटें: इंजीनियरिंग, नर्सिंग, फ़ार्मेसी, कृषि, BVSc, BNYS, फ़िज़ियोथेरेपी' } },
     { n:'COMEDK UGET 2027', c:['eng'], a:'Feb – Mar 2027', x:'May 2027',
       f:{ en:'Private engineering colleges in Karnataka', kn:'ಕರ್ನಾಟಕದ ಖಾಸಗಿ ಎಂಜಿನಿಯರಿಂಗ್ ಕಾಲೇಜುಗಳು', hi:'कर्नाटक के निजी इंजीनियरिंग कॉलेज' } },

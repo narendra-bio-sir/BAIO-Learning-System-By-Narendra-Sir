@@ -8,7 +8,7 @@
   C.details = {
     'KCET 2027': { by:'Karnataka Examinations Authority (KEA)', web:'cetonline.karnataka.gov.in/kea',
       el:'II PUC / Class 12 with Physics and Maths plus Chemistry, Biology, Computer Science or Electronics for engineering (45% in these subjects; 40% for reserved categories). Biology is needed for farm science, nursing, BNYS and allied health. Karnataka quota needs Karnataka eligibility (study in Karnataka as per KEA rules).',
-      pat:'Offline (OMR) over 2 days: Biology, Mathematics, Physics and Chemistry papers · 60 questions each · 80 minutes per paper. Write only the papers your course needs.',
+      pat:'Offline (OMR) over 2 days: Physics and Chemistry on Fri 16 Apr 2027, Maths and Biology on Sat 17 Apr 2027 · 60 questions each · 80 minutes per paper. Write only the papers your course needs. Online application opens on 10 Jan 2027.',
       mk:'+1 for each correct answer · no negative marking. Engineering rank = 50% KCET (PCM) + 50% II PUC PCM marks.',
       adm:'Government and private-college government-quota seats in Karnataka: Engineering, B.Pharm / Pharm D, BSc Agriculture & allied farm sciences, BVSc, BNYS, Nursing, allied health sciences; B.Arch with a NATA score.',
       tip:'Your II PUC PCM marks count for half of the engineering rank, so board marks matter as much as the CET.' },
