@@ -5,7 +5,7 @@ import importlib, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 CH = {
   'pu2_ch3': {'id': 'pu2-ch3', 'cls': 'II PUC', 'n': 3, 'title': 'Reproductive Health', 'first': 41,
-    'pdf': 'https://narendra-bio-sir.github.io/BAIO-Media/special-edition/pu2-ch3-reproductive-health-special-edition.pdf',
+    'pdf': 'https://narendra-bio-sir.github.io/BAIO-Media/special-edition/pu2-ch3-reproductive-health-special-edition.pdf?v=2',
     'sec': ['Introduction · 3.1 Problems and strategies', '3.1 RCH programmes · Amniocentesis', '3.1 Improved RH · 3.2 Population and birth control',
             '3.2 Natural, barrier methods · IUDs', '3.2 IUDs · Pills · Injectables · Emergency', '3.2 Sterilisation · 3.3 MTP',
             '3.4 Sexually transmitted infections', '3.5 Infertility · ART', 'Summary', 'Exercises']},

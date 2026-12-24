@@ -10,7 +10,7 @@ const id = process.argv[2] || 'pu2-ch3';
   await p.evaluate(() => document.fonts.ready); await p.emulateMedia({ media: 'print' });
   const data = await p.evaluate(i => window.SE_DATA[i], id);
   const out = path.join(__dirname, '..', '..', '..', 'BAIO-Media', 'special-edition', `${id}-${data.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-special-edition.pdf`);
-  if (path.basename(data.pdf) !== path.basename(out)) throw new Error('pdf link in the data does not match ' + path.basename(out));
+  if (path.basename(data.pdf.split('?')[0]) !== path.basename(out)) throw new Error('pdf link in the data does not match ' + path.basename(out));
   fs.mkdirSync(path.dirname(out), { recursive: true });
   await p.pdf({ path: out, format: 'A4', printBackground: true, margin: { top: '12mm', bottom: '14mm', left: '12mm', right: '12mm' },
     displayHeaderFooter: true, headerTemplate: '<span></span>',
