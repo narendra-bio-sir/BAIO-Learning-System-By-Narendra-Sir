@@ -12,6 +12,13 @@ CHAPTERS = [   # v = PDF version, bump it when the chapter's PDF is regenerated
   (4, 'Principles of Inheritance and Variation', 1), (5, 'Molecular Basis of Inheritance', 1), (6, 'Evolution', 1),
   (7, 'Human Health and Disease', 1), (8, 'Microbes in Human Welfare', 1), (9, 'Biotechnology: Principles and Processes', 1),
   (10, 'Biotechnology and its Applications', 1), (11, 'Organisms and Populations', 1), (12, 'Ecosystem', 1), (13, 'Biodiversity and Conservation', 1)]
+CHAPTERS_PU1 = [
+  (1, 'The Living World', 1), (2, 'Biological Classification', 1), (3, 'Plant Kingdom', 1), (4, 'Animal Kingdom', 1),
+  (5, 'Morphology of Flowering Plants', 1), (6, 'Anatomy of Flowering Plants', 1), (7, 'Structural Organisation in Animals', 1),
+  (8, 'Cell: The Unit of Life', 1), (9, 'Biomolecules', 1), (10, 'Cell Cycle and Cell Division', 1), (11, 'Photosynthesis in Higher Plants', 1),
+  (12, 'Respiration in Plants', 1), (13, 'Plant Growth and Development', 1), (14, 'Breathing and Exchange of Gases', 1),
+  (15, 'Body Fluids and Circulation', 1), (16, 'Excretory Products and their Elimination', 1), (17, 'Locomotion and Movement', 1),
+  (18, 'Neural Control and Coordination', 1), (19, 'Chemical Coordination and Integration', 1)]
 def slug(t): return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 def cue(s, n=8):
     s = re.sub(r'\s+', ' ', s.strip(' ‘’\',.;'))
@@ -33,11 +40,13 @@ def legacy_ch3():
 # Words the PDF text joins or splits wrongly
 FIX = {'Primaryproduction': 'Primary production', 'labiamajora': 'labia majora', 'Theplacenta': 'The placenta', 'PestResistant': 'Pest Resistant',
        'TandemRepeats': 'Tandem Repeats', 'diseasecausing': 'disease-causing', 'mucosaassociated': 'mucosa-associated', '5srRNA': '5S rRNA',
-       'post-fertilisationevents': 'post-fertilisation events', 'sickle cellanemia': 'sickle-cell anaemia', 'Lawof': 'Law of', 'amoebiasis(amoebic dysentery': 'amoebiasis (amoebic dysentery)'}
+       'post-fertilisationevents': 'post-fertilisation events', 'sickle cellanemia': 'sickle-cell anaemia', 'Lawof': 'Law of', 'amoebiasis(amoebic dysentery': 'amoebiasis (amoebic dysentery)',
+       'specificepithet': 'specific epithet', 'vascularbundles': 'vascular bundles', 'starch sheath.Pericycle': 'starch sheath', 'conjuctive': 'conjunctive'}
 def auto_mark(t, c):
     for a, b in FIX.items(): t = t.replace(a, b)
     t = t.strip(' -–,:;')
     if len(t) < 3 or t.startswith('RAM HAS'): return None
+    if c == 'y' and re.fullmatch(r'[\d. ]+|Chapter \d+|Column I Column II|Hormones Target gland|In Out', t): return None   # page, table and chapter numbers in bold
     if c == 'g' and re.match(r'10\d', t): return None        # 10⁶ / 10⁹ lose their superscripts in the PDF text
     if c == 'p':                                             # keep the defined term: "… X is called Y"
         m = re.search(r'((?:\S+\s+){0,3})(is |are )?(called|known as|termed|referred to as)\s+(.*)$', t)
@@ -46,15 +55,16 @@ def auto_mark(t, c):
             term = ' '.join(term.split()[:4]).rstrip(' .')
             t = '… ' + (m.group(1) + (m.group(2) or '') + m.group(3)).strip() + ' ' + term
     return [cue(t), c] if not t.startswith('… ') else [t, c]
-def chapter(n):
-    mod = importlib.import_module('pu2_ch%d' % n)
-    auto = json.load(open(os.path.join(HERE, 'auto', 'pu2-ch%d.json' % n)))
+def chapter(n, k=2):
+    cid = 'pu%d-ch%d' % (k, n)
+    mod = importlib.import_module('pu%d_ch%d' % (k, n))
+    auto = json.load(open(os.path.join(HERE, 'auto', cid + '.json')))
     skip, nopyq, move = set(getattr(mod, 'SKIP', [])), set(getattr(mod, 'NOPYQ', [])), getattr(mod, 'MOVE', {})
     marks = getattr(mod, 'MARK', {})
     pages = []
     for a in auto['pages']:
         if a['pg'] in skip: continue
-        if a['pg'] not in mod.NOTES: raise SystemExit('pu2-ch%d: no notes for page %d' % (n, a['pg']))
+        if a['pg'] not in mod.NOTES: raise SystemExit('%s: no notes for page %d' % (cid, a['pg']))
         pages.append({'pg': a['pg'], 'pi': a['i'] + 1, 'sec': mod.SEC.get(a['pg'], a['sec']),
                       'mark': [m for m in (auto_mark(t, c) for t, c in marks.get(a['pg'], a['mark'])) if m][:14], 'pyq': [], 'notes': mod.NOTES[a['pg']]})
     by = {p['pg']: p for p in pages}
@@ -63,21 +73,21 @@ def chapter(n):
         if pg is None: pg = next(p['pg'] for p in pages if p['pg'] not in nopyq)
         by[pg]['pyq'].append([q['lab'], q['topic']])
     extra = set(mod.NOTES) - set(by)
-    if extra: raise SystemExit('pu2-ch%d: notes for pages not in the chapter: %s' % (n, sorted(extra)))
+    if extra: raise SystemExit('%s: notes for pages not in the chapter: %s' % (cid, sorted(extra)))
     return pages
 index = []
-for n, title, v in CHAPTERS:
-    cid = 'pu2-ch%d' % n
+for k, n, title, v in [(1,) + c for c in CHAPTERS_PU1] + [(2,) + c for c in CHAPTERS]:
+    cid, cls = 'pu%d-ch%d' % (k, n), ('I PUC', 'II PUC')[k - 1]
     try:
-        pages = legacy_ch3() if n == 3 else chapter(n)
+        pages = legacy_ch3() if cid == 'pu2-ch3' else chapter(n, k)
     except ModuleNotFoundError:
         continue   # notes not written yet
-    data = {'id': cid, 'cls': 'II PUC', 'n': n, 'title': title,
+    data = {'id': cid, 'cls': cls, 'n': n, 'title': title,
             'pdf': '%s%s-%s-special-edition.pdf?v=%d' % (MEDIA, cid, slug(title), v),
-            'ncert': 'https://ncert.nic.in/textbook/pdf/lebo1%02d.pdf' % n, 'pages': pages}
+            'ncert': 'https://ncert.nic.in/textbook/pdf/%sbo1%02d.pdf' % (('ke', 'le')[k - 1], n), 'pages': pages}
     js = '/* Generated by scripts/special-edition/build-data.py: do not edit by hand. */\nwindow.SE_DATA = window.SE_DATA || {};\nwindow.SE_DATA[%s] = %s;\n' % (json.dumps(cid), json.dumps(data, ensure_ascii=False))
     open(os.path.join(ROOT, 'special-edition', cid + '.js'), 'w').write(js)
-    index.append({'id': cid, 'cls': 'II PUC', 'n': n, 'title': title, 'pages': '%d–%d' % (pages[0]['pg'], pages[-1]['pg']),
+    index.append({'id': cid, 'cls': cls, 'n': n, 'title': title, 'pages': '%d–%d' % (pages[0]['pg'], pages[-1]['pg']),
                   'pyq': sum(len(p['pyq']) for p in pages)})
     print(cid, len(pages), 'pages', index[-1]['pyq'], 'PYQs')
 open(os.path.join(ROOT, 'special-edition', 'chapters.js'), 'w').write(

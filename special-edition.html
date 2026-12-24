@@ -40,6 +40,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
 .sec h2{font-size:17px;font-weight:700;margin:0}
 .sec span{font-size:12px;color:var(--muted);font-weight:500;text-align:right}
 .chs{display:flex;flex-direction:column;gap:12px}
+.seg{display:flex;gap:6px;background:var(--card);border-radius:99px;padding:5px;margin:2px 0 14px;box-shadow:0 4px 14px var(--sh)}
+.seg button{flex:1;border:0;border-radius:99px;padding:10px 8px;font:700 13.5px inherit;font-family:inherit;color:var(--muted);background:transparent;cursor:pointer}
+.seg button.on{background:var(--btn);color:#fff}
 .ch{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:22px;padding:12px;box-shadow:0 6px 18px var(--sh)}
 .ch .nb{flex:none;width:70px;height:84px;border-radius:12px 16px 16px 12px;background:#FFFDF2 repeating-linear-gradient(#FFFDF2 0 13px,#E3EAF6 13px 14px);border-left:6px solid #0E7C66;display:grid;place-items:center;font:700 26px 'Kalam',cursive;color:#0E7C66;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .ch .bd{flex:1;min-width:0}
@@ -129,6 +132,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
       <div class="art" aria-hidden="true">✍️</div>
     </div>
     <div class="sec"><h2>Chapters</h2><span id="chCount"></span></div>
+    <div class="seg" role="tablist" aria-label="Class"><button type="button" role="tab" data-cls="I PUC">I PUC</button><button type="button" role="tab" data-cls="II PUC">II PUC</button></div>
     <div class="chs" id="chs"></div>
     <div class="soon" id="soon">More chapters are being written. They will appear here as soon as they are ready.</div>
     <div class="how"><b>How to use</b>
@@ -172,10 +176,21 @@ var MK = { y: 'y', p: 'pk', g: 'g' };
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function $(id){ return document.getElementById(id); }
 
+/* I PUC / II PUC switch: ?cls=pu1 or pu2 in the link, else the last one chosen */
+var CLS = (function(){
+  var q = new URLSearchParams(location.search).get('cls');
+  if (q === 'pu1') return 'I PUC'; if (q === 'pu2') return 'II PUC';
+  try { return localStorage.getItem('baio_se_cls') || 'I PUC'; } catch (e) { return 'I PUC'; }
+})();
 function listView(){
-  $('soon').hidden = SE_CHAPTERS.length >= 13;
-  $('chCount').textContent = SE_CHAPTERS.length + (SE_CHAPTERS.length === 1 ? ' chapter' : ' chapters');
-  $('chs').innerHTML = SE_CHAPTERS.map(function(c){
+  var list = SE_CHAPTERS.filter(function(c){ return c.cls === CLS; });
+  $('soon').hidden = list.length >= (CLS === 'I PUC' ? 19 : 13);
+  $('chCount').textContent = list.length + (list.length === 1 ? ' chapter' : ' chapters');
+  [].forEach.call(document.querySelectorAll('.seg button'), function(b){
+    var on = b.getAttribute('data-cls') === CLS; b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
+    b.onclick = function(){ CLS = b.getAttribute('data-cls'); try { localStorage.setItem('baio_se_cls', CLS); } catch (e) {} listView(); };
+  });
+  $('chs').innerHTML = list.map(function(c){
     return '<a class="ch" href="?ch=' + c.id + '"><div class="nb">' + c.n + '</div><div class="bd"><div class="k">' + c.cls + ' · Chapter ' + c.n +
       '</div><b>' + esc(c.title) + '</b><small>NCERT pages ' + c.pages + ' · ' + c.pyq + ' PYQ lines · notes</small></div><span class="go">Open ›</span></a>';
   }).join('');
@@ -201,7 +216,7 @@ function chapterView(d){
   $('pdf').href = d.pdf;
   $('ncert').href = d.ncert;
   $('ncertP').textContent = 'Official NCERT chapter (free): ' + d.ncert.replace(/^https?:\/\//, '');
-  $('back').href = 'special-edition.html';
+  $('back').href = 'special-edition.html?cls=' + (d.cls === 'I PUC' ? 'pu1' : 'pu2');
   $('jump').innerHTML = d.pages.map(function(p){ return '<a href="#p' + p.pg + '" data-pg="' + p.pg + '">p. ' + p.pg + '</a>'; }).join('');
   $('pages').innerHTML = d.pages.map(function(p, i){
     var h = '<article class="pg" id="p' + p.pg + '"><div class="hd"><div class="no"><small>NCERT</small>p. ' + p.pg + '</div><b>' + esc(p.sec) + '</b>' +
