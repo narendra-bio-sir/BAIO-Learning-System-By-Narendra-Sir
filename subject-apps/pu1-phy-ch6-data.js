@@ -1,0 +1,165 @@
+/* BAIO · I PUC Physics · Chapter 6: System of Particles and Rotational Motion — original content for the BAIO app */
+window.SUBJECT_APP = {
+  id:"pu1-phy-ch6", subject:"Physics", cls:'I PUC', ch:6, title:"System of Particles and Rotational Motion",
+  premiumKey:"pu1phych6_premium_unlock", codeKey:"PHY-CH6-PU1-PREMIUM", icon:"🌀",
+  intro:"Rigid bodies and the centre of mass, motion of the centre of mass, linear momentum of a system, the vector product, angular velocity and angular acceleration, torque and angular momentum, equilibrium of a rigid body, moment of inertia, rotation about a fixed axis and the analogy between linear and rotational motion.",
+
+  notes:[
+    {t:"Rigid body and centre of mass", b:[
+      "A <b>rigid body</b> is one in which the distance between any two particles does not change. Its motion can be pure translation, pure rotation about a fixed axis, or a combination.",
+      "In pure translation every particle has the same velocity at any instant. In rotation about a fixed axis every particle moves in a circle in a plane perpendicular to the axis, with its centre on the axis.",
+      "The <b>centre of mass</b> (CM) of a system of particles: R = Σm<sub>i</sub>r<sub>i</sub>/M, where M = Σm<sub>i</sub>. For two particles on the x-axis, X = (m<sub>1</sub>x<sub>1</sub> + m<sub>2</sub>x<sub>2</sub>)/(m<sub>1</sub> + m<sub>2</sub>).",
+      "For two equal masses the CM is at the mid-point. For a uniform rod, ring, disc, sphere or cylinder the CM is at the geometric centre.",
+      "For a continuous body: X = (1/M)∫x dm. The CM may lie outside the body (ring, L-shaped rod).",
+      "The CM of three equal particles at the corners of a triangle is at its <b>centroid</b> (meeting point of the medians)."]},
+    {t:"Motion of the centre of mass", b:[
+      "M A<sub>cm</sub> = F<sub>ext</sub>: the CM moves as if the whole mass were concentrated there and all external forces acted on it.",
+      "Internal forces cancel in pairs (Newton’s third law), so they do not change the motion of the CM.",
+      "Total linear momentum of a system P = M V<sub>cm</sub>; dP/dt = F<sub>ext</sub>.",
+      "<b>Conservation of linear momentum:</b> if F<sub>ext</sub> = 0, P is constant and the CM moves with constant velocity (or stays at rest).",
+      "Examples: when a shell explodes in flight, the fragments’ CM continues along the original parabola; in radioactive decay of a nucleus at rest, the products move in opposite directions."]},
+    {t:"Vector product", b:[
+      "a × b = ab sin θ n̂, where n̂ is perpendicular to the plane of a and b (right-hand screw rule). The result is a vector.",
+      "It is <b>not commutative</b>: a × b = −(b × a). It is distributive: a × (b + c) = a × b + a × c.",
+      "a × a = 0. î × î = ĵ × ĵ = k̂ × k̂ = 0; î × ĵ = k̂, ĵ × k̂ = î, k̂ × î = ĵ.",
+      "In components it is the determinant with rows (î ĵ k̂), (a<sub>x</sub> a<sub>y</sub> a<sub>z</sub>), (b<sub>x</sub> b<sub>y</sub> b<sub>z</sub>).",
+      "|a × b| is the area of the parallelogram formed by a and b."]},
+    {t:"Angular velocity, torque and angular momentum", b:[
+      "Angular velocity ω = dθ/dt (rad s<sup>−1</sup>); linear velocity of a particle at distance r from the axis v = ωr, or v = ω × r.",
+      "Angular acceleration α = dω/dt (rad s<sup>−2</sup>).",
+      "<b>Torque</b> (moment of force) τ = r × F, |τ| = rF sin θ. SI unit N m. It is the rotational analogue of force.",
+      "<b>Angular momentum</b> of a particle l = r × p, |l| = rp sin θ. SI unit kg m<sup>2</sup> s<sup>−1</sup> (= J s).",
+      "dl/dt = τ: the rate of change of angular momentum equals the torque. For a system, dL/dt = τ<sub>ext</sub>.",
+      "<b>Conservation of angular momentum:</b> if τ<sub>ext</sub> = 0, L is constant."]},
+    {t:"Equilibrium of a rigid body", b:[
+      "A rigid body is in <b>mechanical equilibrium</b> if (i) the net external force is zero (translational equilibrium) and (ii) the net external torque is zero (rotational equilibrium).",
+      "A <b>couple</b> is a pair of equal and opposite forces with different lines of action. It produces rotation without translation. Its moment = F × perpendicular distance.",
+      "<b>Principle of moments</b> (lever): load × load arm = effort × effort arm. Mechanical advantage = effort arm/load arm.",
+      "The <b>centre of gravity</b> is the point where the total gravitational torque is zero. In a uniform gravitational field it coincides with the CM."]},
+    {t:"Moment of inertia", b:[
+      "I = Σm<sub>i</sub>r<sub>i</sub><sup>2</sup>, where r<sub>i</sub> is the perpendicular distance from the axis. SI unit kg m<sup>2</sup>. It depends on mass, its distribution and the axis chosen.",
+      "It is the rotational analogue of mass: it measures the body’s resistance to change in its rotational motion.",
+      "Rotational kinetic energy K = ½Iω<sup>2</sup>. Angular momentum about a fixed axis L = Iω.",
+      "<b>Radius of gyration</b> k: I = Mk<sup>2</sup>, so k = √(I/M).",
+      "Thin ring (axis through centre ⊥ plane): MR<sup>2</sup>; disc: ½MR<sup>2</sup>; thin rod (centre, ⊥ length): ML<sup>2</sup>/12; solid sphere (diameter): ⅖MR<sup>2</sup>; hollow sphere: ⅔MR<sup>2</sup>.",
+      "A flywheel has a large moment of inertia, which keeps the speed of an engine steady."]},
+    {t:"Rotation about a fixed axis", b:[
+      "Kinematic equations (constant α): ω = ω<sub>0</sub> + αt; θ = ω<sub>0</sub>t + ½αt<sup>2</sup>; ω<sup>2</sup> = ω<sub>0</sub><sup>2</sup> + 2αθ.",
+      "Dynamics: τ = Iα (analogue of F = ma). Work done by a torque W = τθ; power P = τω.",
+      "L = Iω; if τ<sub>ext</sub> = 0, Iω = constant. A skater or a person on a rotating stool spins faster when the arms are pulled in (I decreases, ω increases).",
+      "Analogy: x ↔ θ, v ↔ ω, a ↔ α, m ↔ I, F ↔ τ, p ↔ L, ½mv<sup>2</sup> ↔ ½Iω<sup>2</sup>."]}
+  ],
+
+  formulas:[
+    ["Centre of mass (two particles)","X = (m<sub>1</sub>x<sub>1</sub> + m<sub>2</sub>x<sub>2</sub>)/(m<sub>1</sub> + m<sub>2</sub>)",""],
+    ["Centre of mass (system)","R = Σm<sub>i</sub>r<sub>i</sub>/M",""],
+    ["Motion of CM","M A<sub>cm</sub> = F<sub>ext</sub>;  P = M V<sub>cm</sub>",""],
+    ["Vector product","|a × b| = ab sin θ","direction by right-hand rule"],
+    ["Unit vectors","î × ĵ = k̂;  ĵ × k̂ = î;  k̂ × î = ĵ",""],
+    ["Linear and angular velocity","v = ωr",""],
+    ["Torque","τ = r × F;  τ = rF sin θ","N m"],
+    ["Angular momentum","l = r × p;  L = Iω","kg m<sup>2</sup> s<sup>−1</sup>"],
+    ["Torque and angular momentum","τ = dL/dt",""],
+    ["Moment of inertia","I = Σm<sub>i</sub>r<sub>i</sub><sup>2</sup> = Mk<sup>2</sup>","kg m<sup>2</sup>"],
+    ["Rotational KE","K = ½Iω<sup>2</sup>",""],
+    ["Newton’s second law (rotation)","τ = Iα",""],
+    ["Rotational kinematics","ω = ω<sub>0</sub> + αt;  θ = ω<sub>0</sub>t + ½αt<sup>2</sup>;  ω<sup>2</sup> = ω<sub>0</sub><sup>2</sup> + 2αθ","constant α"],
+    ["Work and power (rotation)","W = τθ;  P = τω",""],
+    ["Conservation of L","I<sub>1</sub>ω<sub>1</sub> = I<sub>2</sub>ω<sub>2</sub>","τ<sub>ext</sub> = 0"],
+    ["Standard MI","ring MR<sup>2</sup>; disc ½MR<sup>2</sup>; rod (centre) ML<sup>2</sup>/12; solid sphere ⅖MR<sup>2</sup>",""],
+    ["Principle of moments","load × load arm = effort × effort arm",""]
+  ],
+
+  numericals:[
+    {q:"Masses 2 kg and 3 kg are placed at x = 0 and x = 5 m. Find the centre of mass.",
+     s:["X = (2 × 0 + 3 × 5)/(2 + 3)","= 15/5 = 3 m"], a:"x = 3 m"},
+    {q:"Three particles of 1 kg, 2 kg and 3 kg are at (0, 0), (1, 0) and (0, 1) m. Find the CM.",
+     s:["X = (0 + 2 × 1 + 0)/6 = 1/3 m","Y = (0 + 0 + 3 × 1)/6 = 1/2 m"], a:"(1/3 m, 1/2 m)"},
+    {q:"Find a × b for a = 3î + 4ĵ and b = 5î.",
+     s:["a × b = (3î + 4ĵ) × 5î","= 15(î × î) + 20(ĵ × î) = 0 − 20k̂"], a:"−20k̂"},
+    {q:"A force F = (2î + 3ĵ) N acts at r = (î + 2ĵ) m. Find the torque about the origin.",
+     s:["τ = r × F = (î + 2ĵ) × (2î + 3ĵ)","= 3(î × ĵ) + 4(ĵ × î) = 3k̂ − 4k̂"], a:"−k̂ N m"},
+    {q:"A wheel speeds up uniformly from 1200 rpm to 3120 rpm in 16 s. Find its angular acceleration.",
+     s:["ω<sub>0</sub> = 2π × 1200/60 = 40π rad s<sup>−1</sup>; ω = 2π × 3120/60 = 104π rad s<sup>−1</sup>","α = (ω − ω<sub>0</sub>)/t = 64π/16 = 4π rad s<sup>−2</sup>"], a:"4π ≈ 12.6 rad s<sup>−2</sup>"},
+    {q:"Find the moment of inertia of a disc of mass 2 kg and radius 0.5 m about its axis.",
+     s:["I = ½MR<sup>2</sup>","= ½ × 2 × 0.25 = 0.25 kg m<sup>2</sup>"], a:"0.25 kg m<sup>2</sup>"},
+    {q:"A flywheel with I = 4 kg m<sup>2</sup> rotates at 10 rad s<sup>−1</sup>. Find its rotational KE and angular momentum.",
+     s:["K = ½Iω<sup>2</sup> = ½ × 4 × 100 = 200 J","L = Iω = 40 kg m<sup>2</sup> s<sup>−1</sup>"], a:"200 J; 40 kg m<sup>2</sup> s<sup>−1</sup>"},
+    {q:"A torque of 20 N m acts on a wheel of moment of inertia 5 kg m<sup>2</sup> starting from rest. Find its angular velocity after 4 s.",
+     s:["α = τ/I = 20/5 = 4 rad s<sup>−2</sup>","ω = αt = 16 rad s<sup>−1</sup>"], a:"16 rad s<sup>−1</sup>"},
+    {q:"A child on a turntable rotates at ω with arms stretched (I). Pulling the arms in reduces I to 2I/5. Find the new angular speed.",
+     s:["No external torque: I<sub>1</sub>ω<sub>1</sub> = I<sub>2</sub>ω<sub>2</sub>","ω<sub>2</sub> = Iω/(2I/5) = 5ω/2"], a:"2.5 times the original"},
+    {q:"A metre stick is balanced at its centre. A 20 g mass hangs at the 10 cm mark. Where should a 40 g mass hang to balance it?",
+     s:["Moment of 20 g about 50 cm: 20 × 40 = 800 g cm","40 × d = 800 ⇒ d = 20 cm on the other side"], a:"at the 70 cm mark"},
+    {q:"Find the radius of gyration of a solid sphere of radius R about a diameter.",
+     s:["I = ⅖MR<sup>2</sup> = Mk<sup>2</sup>","k = R√(2/5) ≈ 0.63R"], a:"k = √(2/5) R"},
+    {q:"A motor delivers a torque of 180 N m to a wheel rotating at 30 rad s<sup>−1</sup>. Find the power.",
+     s:["P = τω = 180 × 30","= 5400 W"], a:"5.4 kW"}
+  ],
+
+  mcq:[
+    ["The centre of mass of a uniform ring lies","at its geometric centre|on the rim|at any point on the ring|outside the plane of the ring",0,"By symmetry, at the centre (where there is no mass)."],
+    ["Internal forces in a system of particles","always change the CM velocity|always increase momentum|act only on the CM|cannot change the motion of the centre of mass",3,"They cancel in pairs."],
+    ["When a shell explodes in mid-air, its centre of mass","falls vertically|stops|continues along the original path|moves in a straight line upward",2,"The explosion forces are internal."],
+    ["a × b is equal to","b × a|−(b × a)|a · b|zero always",1,"The vector product is anti-commutative."],
+    ["î × ĵ is equal to","−k̂|k̂|0|1",1,"Right-handed axes."],
+    ["The magnitude of a × b is maximum when the angle between a and b is","90°|0°|45°|180°",0,"sin 90° = 1."],
+    ["Torque is the rotational analogue of","mass|linear momentum|work|force",3,"τ = Iα like F = ma."],
+    ["The SI unit of angular momentum is","kg m s<sup>−1</sup>|N m|kg m<sup>2</sup> s<sup>−1</sup>|kg m<sup>2</sup>",2,"L = Iω."],
+    ["The rate of change of angular momentum equals","force|power|torque|moment of inertia",2,"dL/dt = τ."],
+    ["If the external torque on a system is zero, which is conserved?","kinetic energy|angular momentum|angular velocity|moment of inertia",1,"L is constant."],
+    ["Moment of inertia depends on","mass and its distribution about the axis|only the mass|only the angular velocity|only the torque",0,"I = Σmr<sup>2</sup>."],
+    ["Moment of inertia of a thin ring about its axis is","½MR<sup>2</sup>|⅖MR<sup>2</sup>|⅔MR<sup>2</sup>|MR<sup>2</sup>",3,"All mass at distance R."],
+    ["Moment of inertia of a uniform disc about its axis is","MR<sup>2</sup>|⅖MR<sup>2</sup>|2MR<sup>2</sup>|½MR<sup>2</sup>",3,"Standard result."],
+    ["Moment of inertia of a solid sphere about a diameter is","⅔MR<sup>2</sup>|½MR<sup>2</sup>|⅖MR<sup>2</sup>|MR<sup>2</sup>",2,"Standard result."],
+    ["Rotational kinetic energy is","Iω|½Iω<sup>2</sup>|½Iω|Iω<sup>2</sup>",1,"Analogue of ½mv<sup>2</sup>."],
+    ["A couple produces","rotation without translation|translation only|both translation and rotation always|no effect",0,"Net force of a couple is zero."],
+    ["For a rigid body to be in equilibrium,","net force and net torque must both be zero|only net force must be zero|only net torque must be zero|its velocity must be zero",0,"Both conditions."],
+    ["A skater pulls her arms in while spinning. Her angular speed","decreases|stays the same|becomes zero|increases",3,"I decreases, so ω increases (L constant)."],
+    ["The radius of gyration k is given by","I/M|√(M/I)|√(I/M)|IM",2,"I = Mk<sup>2</sup>."],
+    ["The relation between linear and angular velocity is","v = ω/r|v = ωr|v = r/ω|v = ω<sup>2</sup>r",1,"For circular motion."]
+  ],
+
+  neet:[
+    ["Two particles of masses 1 kg and 3 kg are 4 m apart. The CM is at a distance of ___ from the 1 kg mass.","1 m|3 m|2 m|4/3 m",1,"x = 3 × 4/4 = 3 m."],
+    ["A disc and a ring of the same mass and radius rotate with the same ω. The ratio of their kinetic energies (disc : ring) is","1 : 2|2 : 1|1 : 1|1 : 4",0,"K ∝ I: ½MR<sup>2</sup> : MR<sup>2</sup>."],
+    ["A wheel of I = 2 kg m<sup>2</sup> rotating at 50 rad s<sup>−1</sup> is stopped in 10 s. The average torque is","5 N m|20 N m|100 N m|10 N m",3,"τ = IΔω/t = 2 × 50/10."],
+    ["If the Earth suddenly shrank to half its radius with mass unchanged, the length of a day would be","12 h|24 h|6 h|48 h",2,"I ∝ R<sup>2</sup> drops to ¼; ω becomes 4 times; T = 24/4."],
+    ["The moment of inertia of a thin rod of mass M and length L about an axis through one end perpendicular to it is","ML<sup>2</sup>/12|ML<sup>2</sup>/2|ML<sup>2</sup>/3|ML<sup>2</sup>",2,"Parallel axes: ML<sup>2</sup>/12 + M(L/2)<sup>2</sup>."],
+    ["A force F = 4î N acts at r = 3ĵ m. The torque about the origin is","12k̂ N m|−12k̂ N m|12î N m|7k̂ N m",1,"3ĵ × 4î = 12(ĵ × î) = −12k̂."],
+    ["A body rotates from rest with α = 2 rad s<sup>−2</sup>. The angle turned in 5 s is","25 rad|10 rad|50 rad|5 rad",0,"θ = ½αt<sup>2</sup>."],
+    ["The angular momentum of a body changes from 10 to 30 kg m<sup>2</sup> s<sup>−1</sup> in 4 s. The torque is","10 N m|20 N m|40 N m|5 N m",3,"ΔL/t = 20/4."],
+    ["Two equal masses at the ends of a light rod of length L rotate about its centre. The moment of inertia is","mL<sup>2</sup>|2mL<sup>2</sup>|mL<sup>2</sup>/4|mL<sup>2</sup>/2",3,"2 × m(L/2)<sup>2</sup>."],
+    ["A solid sphere and a hollow sphere of the same mass and radius: which has the larger moment of inertia about a diameter?","solid sphere|both equal|hollow sphere|depends on speed",2,"⅔MR<sup>2</sup> > ⅖MR<sup>2</sup>."],
+    ["The CM of a system of particles does not depend on","masses of the particles|forces acting on the particles|positions of the particles|the choice of particles",1,"It depends only on masses and positions."],
+    ["Angular momentum of a particle moving in a straight line with constant velocity about a point not on the line","is constant|increases|decreases|is zero",0,"r⊥ and p are constant."]
+  ],
+
+  kcet:[
+    ["The physical quantity that tends to rotate a body is","force|power|torque|impulse",2,"Moment of force."],
+    ["The SI unit of torque is","N m<sup>−1</sup>|N m|J s|kg m<sup>2</sup>",1,"τ = rF."],
+    ["Moment of inertia is the rotational analogue of","mass|force|velocity|momentum",0,"I resists changes in rotation."],
+    ["The CM of two equal masses lies","at one of the masses|outside the line|at infinity|at the mid-point of the line joining them",3,"By symmetry."],
+    ["The vector product of two parallel vectors is","maximum|unity|negative|zero",3,"sin 0° = 0."],
+    ["The law of conservation of angular momentum holds when","external force is zero|velocity is constant|external torque is zero|kinetic energy is constant",2,"dL/dt = τ = 0."],
+    ["A flywheel is used in engines because it has a large","mass only|moment of inertia|speed|torque",1,"It smooths out speed changes."],
+    ["Angular momentum L is related to moment of inertia I and angular velocity ω by","L = Iω|L = I/ω|L = ½Iω<sup>2</sup>|L = Iω<sup>2</sup>",0,"Analogue of p = mv."],
+    ["The point at which the whole weight of a body acts is the","centre of gravity|centre of curvature|pole|focus",0,"In uniform g it equals the CM."],
+    ["A body has I = 3 kg m<sup>2</sup> and ω = 2 rad s<sup>−1</sup>. Its rotational KE is","3 J|12 J|1.5 J|6 J",3,"½ × 3 × 4."],
+    ["The relation τ = Iα is the rotational form of","Newton’s first law|Newton’s third law|Newton’s second law|Hooke’s law",2,"F = ma."],
+    ["In the principle of moments, a lever balances when","forces are equal|clockwise moments equal anticlockwise moments|arms are equal|the load is zero",1,"Net torque = 0."]
+  ],
+
+  board:[
+    [1,"Define centre of mass of a system of particles.",["The point where the entire mass of the system may be taken to be concentrated; R = Σm<sub>i</sub>r<sub>i</sub>/M."]],
+    [1,"What is a couple?",["A pair of equal and opposite forces acting on a body along different lines of action; it produces rotation without translation."]],
+    [1,"Define moment of inertia.",["The sum of the products of the masses of the particles of a body and the squares of their perpendicular distances from the axis: I = Σm<sub>i</sub>r<sub>i</sub><sup>2</sup>."]],
+    [2,"State the conditions for the equilibrium of a rigid body.",["Translational equilibrium: the vector sum of all external forces is zero.","Rotational equilibrium: the vector sum of all external torques is zero."]],
+    [2,"Define torque and angular momentum. Write their SI units.",["Torque τ = r × F, the turning effect of a force; unit N m.","Angular momentum l = r × p, the moment of linear momentum; unit kg m<sup>2</sup> s<sup>−1</sup> (J s)."]],
+    [2,"Define radius of gyration. Write its expression.",["The distance from the axis at which the whole mass of the body may be concentrated to give the same moment of inertia.","I = Mk<sup>2</sup> ⇒ k = √(I/M)."]],
+    [3,"Show that the rate of change of angular momentum of a particle equals the torque acting on it.",["l = r × p. Differentiate: dl/dt = (dr/dt × p) + (r × dp/dt).","dr/dt × p = v × mv = 0 (parallel vectors).","r × dp/dt = r × F = τ. Hence dl/dt = τ."]],
+    [3,"State and explain the law of conservation of angular momentum with an example.",["If the net external torque on a system is zero, its total angular momentum remains constant: Iω = constant.","Example: a skater or a person on a rotating stool pulls the arms in; I decreases, so ω increases.","Example: a diver curls up in mid-air to spin faster."]],
+    [5,"Derive the expression for the position of the centre of mass of a two-particle system and show that the CM moves as if all external forces act on it.",["Particles m<sub>1</sub>, m<sub>2</sub> at r<sub>1</sub>, r<sub>2</sub>: R = (m<sub>1</sub>r<sub>1</sub> + m<sub>2</sub>r<sub>2</sub>)/(m<sub>1</sub> + m<sub>2</sub>).","Differentiating twice: M A = m<sub>1</sub>a<sub>1</sub> + m<sub>2</sub>a<sub>2</sub> = F<sub>1</sub> + F<sub>2</sub>.","F<sub>1</sub> and F<sub>2</sub> include internal forces F<sub>12</sub> and F<sub>21</sub> which are equal and opposite and cancel.","So M A = F<sub>ext</sub>: the CM moves like a particle of mass M acted on by the net external force.","If F<sub>ext</sub> = 0, the CM moves with constant velocity."]],
+    [5,"Write the analogy between translational and rotational motion and derive K = ½Iω<sup>2</sup>.",["Displacement x ↔ θ; velocity v ↔ ω; acceleration a ↔ α; mass m ↔ I; force F ↔ τ; momentum p ↔ L = Iω; F = ma ↔ τ = Iα; work Fs ↔ τθ; power Fv ↔ τω.","A particle m<sub>i</sub> at distance r<sub>i</sub> from the axis moves with v<sub>i</sub> = r<sub>i</sub>ω.","K = Σ½m<sub>i</sub>v<sub>i</sub><sup>2</sup> = ½(Σm<sub>i</sub>r<sub>i</sub><sup>2</sup>)ω<sup>2</sup>.","Since Σm<sub>i</sub>r<sub>i</sub><sup>2</sup> = I, K = ½Iω<sup>2</sup>."]]
+  ]
+};
