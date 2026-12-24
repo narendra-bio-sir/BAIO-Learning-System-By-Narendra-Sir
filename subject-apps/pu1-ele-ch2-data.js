@@ -1,0 +1,165 @@
+/* BAIO · I PUC Electronics · Chapter 2: Principles of Electricity, Network Theorems and AC Principles — original content for the BAIO app */
+window.SUBJECT_APP = {
+  id:"pu1-ele-ch2", subject:"Electronics", cls:'I PUC', ch:2, title:"Principles of Electricity, Network Theorems and AC Principles",
+  premiumKey:"pu1elech2_premium_unlock", codeKey:"ELE-CH2-PU1-PREMIUM", icon:"⚡",
+  eyebrow:"I PUC Electronics (40) · Karnataka DPUE syllabus",
+  tabLabels:{"formulas":{"en":"🔤 Formulas & Terms","kn":"🔤 ಸೂತ್ರಗಳು ಮತ್ತು ಪದಗಳು","hi":"🔤 सूत्र और शब्द"},"numericals":{"en":"✍️ Solved Problems","kn":"✍️ ಬಿಡಿಸಿದ ಸಮಸ್ಯೆಗಳು","hi":"✍️ हल किए प्रश्न"},"neet":{"en":"🧠 Concept Check","kn":"🧠 ಪರಿಕಲ್ಪನೆ ಪರೀಕ್ಷೆ","hi":"🧠 कॉन्सेप्ट चेक"},"kcet":{"en":"✏️ Fill-in-the-Blank Drill","kn":"✏️ ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿ","hi":"✏️ रिक्त स्थान अभ्यास"}},
+  intro:"Charge, current, potential difference, resistance and Ohm’s law, resistivity, electrical power and energy, series and parallel circuits, voltage and current division, Kirchhoff’s laws, the network theorems (superposition, Thevenin, Norton and maximum power transfer), and alternating current: sinusoidal waveforms, frequency, peak, average and RMS values, form factor, peak factor and phase.",
+
+  notes:[
+    {t:"Basic electrical quantities", b:[
+      "<b>Charge</b> Q is measured in coulomb (C). Charge of an electron e = 1.6 × 10<sup>−19</sup> C; 1 C ≈ 6.25 × 10<sup>18</sup> electrons.",
+      "<b>Current</b> I = Q/t, the rate of flow of charge; unit ampere (A). Conventional current flows from + to −, opposite to electron flow.",
+      "<b>Potential difference (voltage)</b> V = W/Q, the work done per unit charge; unit volt (V). <b>EMF</b> is the voltage produced by a source when no current is drawn.",
+      "<b>DC</b> has constant magnitude and direction (cell, battery); <b>AC</b> changes magnitude and direction periodically (mains).",
+      "Ideal voltage source: zero internal resistance; ideal current source: infinite internal resistance."]},
+    {t:"Resistance and Ohm’s law", b:[
+      "<b>Resistance</b> R opposes current; unit ohm (Ω). <b>Conductance</b> G = 1/R, unit siemens (S).",
+      "R = ρl/A, where ρ is the <b>resistivity</b> (Ω m), l the length and A the cross-sectional area. Conductivity σ = 1/ρ.",
+      "Resistance of metals increases with temperature: R<sub>t</sub> = R<sub>0</sub>(1 + αt), α = temperature coefficient. Semiconductors and carbon have negative α.",
+      "<b>Ohm’s law:</b> at constant temperature, current through a conductor is directly proportional to the voltage across it: V = IR.",
+      "Ohm’s law does not hold for non-linear devices such as diodes, transistors and vacuum tubes."]},
+    {t:"Power and energy", b:[
+      "<b>Power</b> P = VI = I<sup>2</sup>R = V<sup>2</sup>/R; unit watt (W).",
+      "<b>Energy</b> W = Pt = VIt; unit joule (J). Commercial unit: 1 kWh = 1 unit = 3.6 × 10<sup>6</sup> J.",
+      "Heating effect (Joule’s law): H = I<sup>2</sup>Rt.",
+      "Every resistor has a power rating (e.g. ¼ W, ½ W); it overheats if the power dissipated exceeds this rating."]},
+    {t:"Series and parallel circuits", b:[
+      "<b>Series:</b> same current; R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> + …; voltages add. <b>Voltage divider:</b> V<sub>1</sub> = V × R<sub>1</sub>/(R<sub>1</sub> + R<sub>2</sub>).",
+      "<b>Parallel:</b> same voltage; 1/R<sub>p</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + …; currents add. For two resistors R<sub>p</sub> = R<sub>1</sub>R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>).",
+      "<b>Current divider:</b> I<sub>1</sub> = I × R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>).",
+      "R<sub>p</sub> is always less than the smallest resistance in the group; n equal resistors R in parallel give R/n.",
+      "Household appliances are connected in parallel so that each gets the full supply voltage and works independently."]},
+    {t:"Kirchhoff’s laws", b:[
+      "<b>KCL (current law):</b> the algebraic sum of currents meeting at a junction (node) is zero — ΣI = 0; based on conservation of charge.",
+      "<b>KVL (voltage law):</b> the algebraic sum of all voltages (EMFs and IR drops) around a closed loop is zero — ΣV = 0; based on conservation of energy.",
+      "Terms: <b>node</b> (junction of two or more elements), <b>branch</b> (element between two nodes), <b>loop</b> (closed path), <b>mesh</b> (loop with no inner loop).",
+      "Mesh analysis applies KVL to mesh currents; nodal analysis applies KCL to node voltages."]},
+    {t:"Network theorems", b:[
+      "<b>Superposition theorem:</b> in a linear network with several sources, the current in any branch is the algebraic sum of the currents due to each source acting alone (other voltage sources short-circuited, current sources open-circuited, internal resistances retained).",
+      "<b>Thevenin’s theorem:</b> any linear two-terminal network can be replaced by a voltage source V<sub>Th</sub> (open-circuit voltage across the terminals) in series with R<sub>Th</sub> (resistance seen from the terminals with sources replaced by their internal resistances). Load current I<sub>L</sub> = V<sub>Th</sub>/(R<sub>Th</sub> + R<sub>L</sub>).",
+      "<b>Norton’s theorem:</b> the network can be replaced by a current source I<sub>N</sub> (short-circuit current) in parallel with R<sub>N</sub> = R<sub>Th</sub>. I<sub>N</sub> = V<sub>Th</sub>/R<sub>Th</sub>.",
+      "<b>Maximum power transfer theorem:</b> a source delivers maximum power to the load when R<sub>L</sub> = R<sub>Th</sub> (source/internal resistance). P<sub>max</sub> = V<sub>Th</sub><sup>2</sup>/(4R<sub>L</sub>); efficiency is then only 50%."]},
+    {t:"AC principles", b:[
+      "A sinusoidal voltage v = V<sub>m</sub> sin ωt, with ω = 2πf the angular frequency (rad/s).",
+      "<b>Cycle:</b> one complete set of positive and negative values. <b>Time period</b> T: time for one cycle. <b>Frequency</b> f = 1/T in hertz (Hz). Indian mains: 230 V, 50 Hz (T = 20 ms).",
+      "<b>Peak value</b> V<sub>m</sub>; <b>peak-to-peak</b> V<sub>pp</sub> = 2V<sub>m</sub>.",
+      "<b>Average value</b> (over a half cycle) V<sub>av</sub> = 2V<sub>m</sub>/π = 0.637 V<sub>m</sub>; over a full cycle it is zero.",
+      "<b>RMS (effective) value</b> V<sub>rms</sub> = V<sub>m</sub>/√2 = 0.707 V<sub>m</sub>: the DC value that produces the same heat in a resistor. Meters read RMS values; 230 V mains has V<sub>m</sub> ≈ 325 V.",
+      "<b>Form factor</b> = V<sub>rms</sub>/V<sub>av</sub> = 1.11; <b>peak (crest) factor</b> = V<sub>m</sub>/V<sub>rms</sub> = 1.414 for a sine wave.",
+      "<b>Phase</b> describes the position of a wave in its cycle; two waves of the same frequency may be in phase, or one may lead or lag the other by a phase angle φ."]}
+  ],
+
+  formulas:[
+    ["Current","I = Q/t",""],
+    ["Voltage","V = W/Q",""],
+    ["Ohm’s law","V = IR",""],
+    ["Resistance","R = ρl/A",""],
+    ["Temperature effect","R<sub>t</sub> = R<sub>0</sub>(1 + αt)",""],
+    ["Power","P = VI = I<sup>2</sup>R = V<sup>2</sup>/R",""],
+    ["Energy","W = Pt;  1 kWh = 3.6 × 10<sup>6</sup> J",""],
+    ["Series resistance","R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> + …",""],
+    ["Parallel resistance","1/R<sub>p</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + …",""],
+    ["Voltage divider","V<sub>1</sub> = V R<sub>1</sub>/(R<sub>1</sub> + R<sub>2</sub>)",""],
+    ["Current divider","I<sub>1</sub> = I R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>)",""],
+    ["KCL / KVL","ΣI = 0 at a node;  ΣV = 0 round a loop",""],
+    ["Thevenin load current","I<sub>L</sub> = V<sub>Th</sub>/(R<sub>Th</sub> + R<sub>L</sub>)",""],
+    ["Max power transfer","R<sub>L</sub> = R<sub>Th</sub>;  P<sub>max</sub> = V<sub>Th</sub><sup>2</sup>/4R<sub>L</sub>",""],
+    ["Frequency","f = 1/T;  ω = 2πf",""],
+    ["RMS and average","V<sub>rms</sub> = 0.707 V<sub>m</sub>;  V<sub>av</sub> = 0.637 V<sub>m</sub>",""],
+    ["Form and peak factor","1.11 and 1.414","sine wave"]
+  ],
+
+  numericals:[
+    {q:"A charge of 120 C flows through a wire in 1 minute. Find the current.",
+     s:["I = Q/t = 120/60"], a:"2 A"},
+    {q:"A 12 V battery drives 0.5 A through a lamp. Find the lamp’s resistance and power.",
+     s:["R = V/I = 12/0.5 = 24 Ω","P = VI = 12 × 0.5 = 6 W"], a:"24 Ω; 6 W"},
+    {q:"A wire of length 2 m and area 1 mm<sup>2</sup> has resistivity 1.7 × 10<sup>−8</sup> Ω m. Find its resistance.",
+     s:["R = ρl/A = 1.7 × 10<sup>−8</sup> × 2/(1 × 10<sup>−6</sup>)"], a:"0.034 Ω"},
+    {q:"Find the equivalent resistance of 10 Ω, 20 Ω and 30 Ω in (a) series (b) parallel.",
+     s:["(a) 10 + 20 + 30 = 60 Ω","(b) 1/R = 1/10 + 1/20 + 1/30 = 11/60 ⇒ R = 60/11"], a:"60 Ω; ≈ 5.45 Ω"},
+    {q:"A 1 kW heater runs for 3 hours a day for 30 days. Find the energy used and the cost at ₹7 per unit.",
+     s:["Energy = 1 × 3 × 30 = 90 kWh","Cost = 90 × 7"], a:"90 units; ₹630"},
+    {q:"Two resistors 4 kΩ and 6 kΩ are in series across 20 V. Find the voltage across each.",
+     s:["V<sub>1</sub> = 20 × 4/10 = 8 V","V<sub>2</sub> = 20 × 6/10 = 12 V"], a:"8 V and 12 V"},
+    {q:"A current of 10 mA divides between 2 kΩ and 3 kΩ in parallel. Find the current in each.",
+     s:["I<sub>2k</sub> = 10 × 3/5 = 6 mA","I<sub>3k</sub> = 10 × 2/5 = 4 mA"], a:"6 mA and 4 mA"},
+    {q:"At a node, currents of 3 A and 5 A enter and 2 A leaves through one branch. Find the current in the remaining branch.",
+     s:["KCL: 3 + 5 = 2 + I","I = 6 A leaving"], a:"6 A (leaving)"},
+    {q:"A network has V<sub>Th</sub> = 12 V and R<sub>Th</sub> = 4 Ω. Find the load current for R<sub>L</sub> = 2 Ω and the maximum power the network can deliver.",
+     s:["I<sub>L</sub> = 12/(4 + 2) = 2 A","P<sub>max</sub> at R<sub>L</sub> = 4 Ω: 12<sup>2</sup>/(4 × 4) = 9 W"], a:"2 A; 9 W"},
+    {q:"Find the Norton equivalent of a source with V<sub>Th</sub> = 10 V and R<sub>Th</sub> = 5 Ω.",
+     s:["I<sub>N</sub> = V<sub>Th</sub>/R<sub>Th</sub> = 2 A","R<sub>N</sub> = R<sub>Th</sub> = 5 Ω"], a:"2 A in parallel with 5 Ω"},
+    {q:"An AC voltage is v = 311 sin 314t. Find V<sub>m</sub>, V<sub>rms</sub>, frequency and period.",
+     s:["V<sub>m</sub> = 311 V; V<sub>rms</sub> = 311 × 0.707 ≈ 220 V","ω = 314 ⇒ f = 314/2π = 50 Hz; T = 20 ms"], a:"311 V; 220 V; 50 Hz; 20 ms"},
+    {q:"The RMS value of a sine wave is 10 V. Find its peak, peak-to-peak and average values.",
+     s:["V<sub>m</sub> = 10 × 1.414 = 14.14 V; V<sub>pp</sub> = 28.28 V","V<sub>av</sub> = 0.637 × 14.14 ≈ 9 V"], a:"14.14 V; 28.28 V; ≈ 9 V"}
+  ],
+
+  mcq:[
+    ["The SI unit of charge is","coulomb|ampere|volt|ohm",0,"Q in C."],
+    ["1 ampere equals","1 joule per second|1 volt second|1 coulomb second|1 coulomb per second",3,"I = Q/t."],
+    ["Ohm’s law is V =","I/R|R/I|IR|I<sup>2</sup>R",2,"Standard."],
+    ["The unit of resistivity is","ohm per metre|ohm metre|ohm|siemens",1,"R = ρl/A."],
+    ["The unit of conductance is","ohm|siemens|henry|farad",1,"G = 1/R."],
+    ["Electrical power P equals","VI|V/I|IR|V<sup>2</sup>R",0,"Standard."],
+    ["1 kWh equals","3600 J|1000 J|3.6 × 10<sup>3</sup> J|3.6 × 10<sup>6</sup> J",3,"1000 W × 3600 s."],
+    ["In a series circuit, the quantity that remains the same in every element is","voltage|power|current|resistance",2,"Single path."],
+    ["In a parallel circuit, the quantity that is the same across every branch is","current|power|voltage|resistance",2,"Common terminals."],
+    ["Kirchhoff’s current law is based on conservation of","energy|charge|momentum|mass",1,"ΣI = 0."],
+    ["Kirchhoff’s voltage law is based on conservation of","energy|charge|momentum|current",0,"ΣV = 0."],
+    ["In Thevenin’s theorem the network is replaced by","a current source in parallel with a resistance|a single resistance|a voltage source only|a voltage source in series with a resistance",3,"V<sub>Th</sub> + R<sub>Th</sub>."],
+    ["In Norton’s theorem the network is replaced by","a voltage source in series with a resistance|two voltage sources|a capacitor|a current source in parallel with a resistance",3,"I<sub>N</sub> ∥ R<sub>N</sub>."],
+    ["Maximum power is transferred to the load when","R<sub>L</sub> = 0|R<sub>L</sub> is infinite|R<sub>L</sub> = R<sub>Th</sub>|R<sub>L</sub> = 2R<sub>Th</sub>",2,"Matching."],
+    ["The efficiency at maximum power transfer is","100%|50%|25%|75%",1,"Half the power is lost in R<sub>Th</sub>."],
+    ["The frequency of Indian mains supply is","50 Hz|60 Hz|100 Hz|230 Hz",0,"Standard."],
+    ["The RMS value of a sine wave is","0.707 V<sub>m</sub>|0.637 V<sub>m</sub>|1.414 V<sub>m</sub>|V<sub>m</sub>/2",0,"V<sub>m</sub>/√2."],
+    ["The form factor of a sine wave is","1.414|0.707|0.637|1.11",3,"V<sub>rms</sub>/V<sub>av</sub>."],
+    ["The peak factor of a sine wave is","1.11|0.707|1.414|2",2,"V<sub>m</sub>/V<sub>rms</sub>."],
+    ["The average value of a sine wave over one full cycle is","0.637 V<sub>m</sub>|zero|0.707 V<sub>m</sub>|V<sub>m</sub>",1,"Positive and negative halves cancel."]
+  ],
+
+  neet:[
+    ["If the length of a wire is doubled and its area halved, its resistance becomes","2 times|4 times|half|unchanged",1,"R ∝ l/A."],
+    ["n equal resistors R are connected in parallel. The equivalent resistance is","R/n|nR|R|n/R",0,"Parallel rule."],
+    ["The resistance of a metal wire with increase in temperature","decreases|remains constant|becomes zero|increases",3,"Positive α."],
+    ["Which device does NOT obey Ohm’s law?","Copper wire|Nichrome wire|Diode|Carbon resistor at constant temperature",2,"Non-linear V–I curve."],
+    ["In superposition, while considering one voltage source, the other ideal voltage sources are","open-circuited|doubled|short-circuited|left unchanged",2,"Replace by internal resistance (zero)."],
+    ["In finding R<sub>Th</sub>, an ideal current source is replaced by","a short circuit|an open circuit|a 1 Ω resistor|a voltage source",1,"Infinite internal resistance."],
+    ["Superposition theorem is applicable only to","linear networks|non-linear networks|AC circuits only|circuits with one source",0,"Linearity required."],
+    ["A 230 V AC mains has a peak voltage of about","230 V|163 V|460 V|325 V",3,"230 × 1.414."],
+    ["The time period of a 1 kHz signal is","1 s|10 ms|0.1 ms|1 ms",3,"T = 1/f."],
+    ["A 100 W, 220 V lamp has resistance","2.2 Ω|22 Ω|484 Ω|48.4 Ω",2,"V<sup>2</sup>/P."],
+    ["If two sine waves of the same frequency reach their peaks at different instants, they have a","frequency difference|phase difference|amplitude difference only|period difference",1,"Lead or lag."],
+    ["A mesh is a loop that","contains no other loop inside it|has only one node|has no source|has only resistors in parallel",0,"Definition."]
+  ],
+
+  kcet:[
+    ["The flow of charge per unit time is called ____.","voltage|resistance|current|power",2,"I = Q/t."],
+    ["The reciprocal of resistance is ____.","resistivity|conductance|reactance|inductance",1,"G = 1/R."],
+    ["The commercial unit of electrical energy is ____.","kilowatt hour|joule|watt|volt ampere",0,"1 unit = 1 kWh."],
+    ["Resistors connected end to end are said to be in ____.","parallel|delta|star|series",3,"Single path."],
+    ["Kirchhoff’s first law is also called the ____ law.","voltage|power|resistance|current",3,"KCL."],
+    ["The resistance seen from the load terminals with all sources removed is ____ resistance.","load|internal shunt|Thevenin|Norton current",2,"R<sub>Th</sub>."],
+    ["Under maximum power transfer, the load resistance equals the ____ resistance.","zero|source (internal)|infinite|load",1,"R<sub>L</sub> = R<sub>S</sub>."],
+    ["The number of cycles per second is called ____.","frequency|period|amplitude|phase",0,"f in Hz."],
+    ["The effective value of AC is called its ____ value.","RMS|average|peak|instantaneous",0,"Root mean square."],
+    ["The ratio of RMS value to average value is the ____ factor.","peak|power|crest|form",3,"1.11."],
+    ["The charge of an electron is ____ C.","9.1 × 10<sup>−31</sup>|6.25 × 10<sup>18</sup>|1.6 × 10<sup>−19</sup>|1",2,"Elementary charge."],
+    ["An ideal voltage source has ____ internal resistance.","infinite|zero|1 Ω|variable",1,"No internal drop."]
+  ],
+
+  board:[
+    [1,"State Ohm’s law.",["At constant temperature, the current through a conductor is directly proportional to the potential difference across it: V = IR."]],
+    [1,"Define RMS value of an alternating current.",["It is the steady DC value that produces the same heat in a given resistor in the same time as the AC: I<sub>rms</sub> = 0.707 I<sub>m</sub>."]],
+    [1,"What is the frequency and time period of the Indian mains supply?",["50 Hz; T = 1/50 = 20 ms."]],
+    [2,"State Kirchhoff’s current law and voltage law.",["KCL: the algebraic sum of currents at a node is zero (ΣI = 0).","KVL: the algebraic sum of EMFs and voltage drops around any closed loop is zero (ΣV = 0)."]],
+    [2,"Derive the expression for equivalent resistance of resistors in parallel.",["Same V across each: I = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub> = V/R<sub>1</sub> + V/R<sub>2</sub> + V/R<sub>3</sub>.","With I = V/R<sub>p</sub>: 1/R<sub>p</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub>."]],
+    [2,"Define form factor and peak factor, giving their values for a sine wave.",["Form factor = V<sub>rms</sub>/V<sub>av</sub> = 0.707V<sub>m</sub>/0.637V<sub>m</sub> = 1.11.","Peak factor = V<sub>m</sub>/V<sub>rms</sub> = 1.414."]],
+    [3,"State and explain the superposition theorem.",["In a linear bilateral network containing two or more sources, the current (or voltage) in any branch is the algebraic sum of the currents (or voltages) produced by each source acting alone.","Procedure: keep one source; replace other voltage sources by short circuits and current sources by open circuits (keeping internal resistances); find the branch current.","Repeat for each source and add the individual currents with proper signs."]],
+    [3,"State the maximum power transfer theorem and show that the efficiency at maximum power is 50%.",["A source delivers maximum power to a load when the load resistance equals the source (Thevenin) resistance: R<sub>L</sub> = R<sub>S</sub>.","Then I = V/(2R<sub>L</sub>), P<sub>L</sub> = I<sup>2</sup>R<sub>L</sub> = V<sup>2</sup>/(4R<sub>L</sub>).","Total power = I<sup>2</sup>(R<sub>S</sub> + R<sub>L</sub>) = 2I<sup>2</sup>R<sub>L</sub>, so efficiency = P<sub>L</sub>/P<sub>total</sub> = 50%."]],
+    [5,"State Thevenin’s theorem and list the steps to find the Thevenin equivalent circuit. A 24 V source with 2 Ω internal resistance has a 6 Ω resistor across its output terminals A–B. Find the current through a 6 Ω load connected across A–B.",["Statement: any linear two-terminal network can be replaced by a single voltage source V<sub>Th</sub> in series with a resistance R<sub>Th</sub>.","Steps: (1) remove the load; (2) find the open-circuit voltage across the terminals = V<sub>Th</sub>; (3) replace sources by internal resistances and find the resistance between the terminals = R<sub>Th</sub>; (4) I<sub>L</sub> = V<sub>Th</sub>/(R<sub>Th</sub> + R<sub>L</sub>).","Example: 24 V with 2 Ω series and 6 Ω across the terminals. V<sub>Th</sub> = 24 × 6/(2 + 6) = 18 V.","R<sub>Th</sub> = 2 ∥ 6 = 12/8 = 1.5 Ω.","For R<sub>L</sub> = 6 Ω: I<sub>L</sub> = 18/(1.5 + 6) = 2.4 A."]],
+    [5,"Explain the terms cycle, time period, frequency, peak value, average value and RMS value of a sinusoidal AC. An AC voltage has peak value 100 V and frequency 50 Hz; write its equation and find V<sub>rms</sub> and V<sub>av</sub>.",["Cycle: one complete set of positive and negative values. Time period T: time for one cycle. Frequency f: cycles per second, f = 1/T.","Peak value V<sub>m</sub>: maximum value in a cycle. Average value: mean over a half cycle = 0.637V<sub>m</sub>.","RMS value: the equivalent DC value producing the same heating effect = 0.707V<sub>m</sub>.","Equation: v = 100 sin(2π × 50 t) = 100 sin 314t.","V<sub>rms</sub> = 70.7 V; V<sub>av</sub> = 63.7 V."]]
+  ]
+};
