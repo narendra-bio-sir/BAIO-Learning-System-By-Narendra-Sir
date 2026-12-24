@@ -1600,7 +1600,17 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
       var MEDIA = 'https://narendra-bio-sir.github.io/BAIO-Media/exam-corner/pu-board-2026-27/';
       /* the steps: [icon, title, detail, link] (bp = this exam's blueprint) */
       var QB = MEDIA + 'biology-ii-puc-question-bank-2025-26.pdf';
-      var STEPS = function(e){ if(e.c === 'pu1') return [
+      var STEPS = function(e){ if(e.kcet) return (e.kcet === 'apply' ? [
+        ['📝','Apply on the KEA website','Online application opens on 10 Jan 2027 · keep your documents ready','https://cetonline.karnataka.gov.in/kea/'],
+        ['📢','Read the KCET 2027 announcement','Key dates, paper order and how to prepare','announcements.html']
+      ] : []).concat([
+        ['🎯','Solve KCET PYQs','Past KCET questions, chapter by chapter','pyq.html'],
+        ['📊','Revise the topics KCET asks most','I PUC and II PUC Biology topic analysis','pyq-analysis.html'],
+        ['🔮','Practise the most expected questions','Topic-wise NEET / KCET practice','expected-questions.html'],
+        ['📝','Write a timed KCET mock','Guess papers by Narendra Sir, with answers','guess-papers.html'],
+        ['🗓️','Check every entrance exam date','KCET, NEET, JEE, COMEDK and more','careers.html#calendar']
+      ]);
+      if(e.c === 'pu1') return [
         ['📄','Open the blueprint', e.bpNote, e.bp],
         ['🗺️','Follow the Board Exam Planner','What to prepare in each chapter and a week-by-week plan to 22 Feb','pu1-board-planner.html'],
         ['📝','Write the practice papers','Full papers with answer keys','exam-corner.html#practice-paper'],
@@ -1624,12 +1634,18 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
           bpNote:'How many questions come from each chapter', qb:1, topics:'prep1-topics.html' },
         { c:'pu2', id:'dpue1-2027-01-08', cat:'prep', d:'2027-01-08', t:'DPUE Preparatory Exam 1', w:'Fri 8 Jan · 10:30 AM – 1:30 PM',
           s:'Biology · 70 marks · KSEAB 2026-27 pattern', bp:BP2.bp, bpNote:BP2.bpNote },
+        { c:'pu2', id:'kcetapply-2027-01-10', cat:'annual', d:'2027-01-10', t:'KCET 2027 · application opens', w:'Sun 10 Jan · apply online at KEA',
+          s:'UGCET 2027 · apply early · exam on 16 & 17 Apr 2027', kcet:'apply', tag:'⏰ KCET 2027 · II PUC Science', lh:'How to get ready for KCET 2027, step by step' },
         { c:'pu2', id:'dpue2-2027-01-16', cat:'prep', d:'2027-01-16', t:'DPUE Preparatory Exam 2', w:'Sat 16 Jan · 10:30 AM – 1:30 PM',
           s:'Biology · 70 marks · KSEAB 2026-27 pattern', bp:BP2.bp, bpNote:BP2.bpNote },
         { c:'pu1', id:'pu1annual-2027-02-22', cat:'annual', d:'2027-02-22', t:'I PUC Annual Exam', w:'Mon 22 Feb · 10:00 AM – 1:00 PM',
           s:'Biology · 70 marks · 3 hours', bp: MEDIA + 'biology-i-puc-blueprint.pdf', bpNote:'Official 2026-27 blueprint: where every question comes from' },
         { c:'pu2', id:'board1-2027-03-15', cat:'annual', d:'2027-03-15', t:'II PUC Board Exam 1', w:'Mon 15 Mar · 10:00 AM – 1:00 PM',
           s:'Biology · 70 marks · KSEAB Exam 1', bp:BP2.bp, bpNote:BP2.bpNote, tt:'exam-corner.html#ii-puc-timetable' },
+        { c:'pu2', id:'kcet1-2027-04-16', cat:'annual', d:'2027-04-16', t:'KCET 2027 · Physics & Chemistry', w:'Fri 16 Apr · KEA (UGCET)',
+          s:'Physics and Chemistry papers · 60 MCQs each · 80 minutes per paper', kcet:1, tag:'⏰ KCET 2027 · II PUC Science', lh:'How to get ready for KCET 2027, step by step' },
+        { c:'pu2', id:'kcet2-2027-04-17', cat:'annual', d:'2027-04-17', t:'KCET 2027 · Maths & Biology', w:'Sat 17 Apr · KEA (UGCET)',
+          s:'Maths and Biology papers · 60 MCQs each · 80 minutes per paper', kcet:1, tag:'⏰ KCET 2027 · II PUC Science', lh:'How to get ready for KCET 2027, step by step' },
         { c:'pu2', id:'board2-2027-05-04', cat:'annual', d:'2027-05-04', t:'II PUC Board Exam 2', w:'Tue 4 May · 10:00 AM – 1:00 PM',
           s:'Biology · 70 marks · to improve your Exam 1 score', bp:BP2.bp, bpNote:BP2.bpNote, tt:'exam-corner.html#ii-puc-timetable' }
       ];
@@ -1658,14 +1674,14 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
       function fill(id){
         var all = upcoming(), u = all.filter(function(x){ return x.e.id === id; })[0]; if(!u) return false;
         var ex = u.e, days = u.n;
-        document.getElementById('bhEsTag').textContent = '⏰ Exam alert · ' + (ex.c === 'pu1' ? 'I' : 'II') + ' PUC Biology';
+        document.getElementById('bhEsTag').textContent = ex.tag || ('⏰ Exam alert · ' + (ex.c === 'pu1' ? 'I' : 'II') + ' PUC Biology');
         document.getElementById('bhEsT').textContent = ex.t;
         document.getElementById('bhEsW').textContent = ex.w;
         document.getElementById('bhEsN').textContent = days === 0 ? '🍀' : String(days);
         document.getElementById('bhEsU').textContent = days === 0 ? 'ALL THE BEST' : days === 1 ? 'DAY LEFT' : 'DAYS LEFT';
         document.getElementById('bhEsS').textContent = ex.s;
         var q = document.getElementById('bhEsQ'); q.href = QB; q.style.display = ex.qb ? 'flex' : 'none';
-        document.getElementById('bhEsLH').textContent = 'What to read for ' + ex.t + ', step by step';
+        document.getElementById('bhEsLH').textContent = ex.lh || ('What to read for ' + ex.t + ', step by step');
         document.getElementById('bhEsL').innerHTML = STEPS(ex).map(function(x){ return '<li>' + link(x) + '<span><b>' + x[0] + ' ' + x[1] + '</b><small>' + x[2] + '</small></span><em>›</em></a></li>'; }).join('');
         sh.querySelector('.es').scrollTop = 0;
         return true;
