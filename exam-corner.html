@@ -1141,25 +1141,29 @@ setLang(['en','kn','hi'].includes(startLang)?startLang:'en', false);
   /* ---- Print / PDF pack: brand, credentials, Pre-Midterm snapshot, Sir's remarks, BAIO tips ---- */
   var SUBN = {KAN:'Kannada',HIN:'Hindi',ENG:'English',PHY:'Physics',CHE:'Chemistry',MAT:'Mathematics',BIO:'Biology',ELE:'Electronics',CS:'Computer Science'};
   function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  var MARK_EXAMS = { p1:{ name:'Preparatory Exam 1', head:'Preparatory Exam 1 (16–22 Dec 2026)' }, pm:{ name:'Pre-Midterm', head:'Pre-Midterm Exam (12–17 Oct 2026)' } };
+  var FULLMAX = {KAN:80, HIN:80, ENG:80, PHY:70, CHE:70, MAT:80, BIO:70, ELE:70};
   function level(p){ return p >= 80 ? 'Excellent' : p >= 65 ? 'Very good' : p >= 50 ? 'Good' : p >= 35 ? 'Needs steady effort' : 'Needs focused support'; }
   function analyse(key){
     var R = window.PU2_REPORT && window.PU2_REPORT[key]; if(!R) return null;
-    var exp = [st.lang, 'ENG', 'PHY', 'CHE', 'MAT', st.opt], rows = [], sum = 0, n = 0, absent = [];
-    exp.forEach(function(k){ var v = R.m[k]; if(v === undefined || v === null){ absent.push(k); return; } var pc = Math.round(v / 40 * 100); rows.push([k, v, pc]); sum += v; n++; });
-    if(!n) return { rows:[], absent:absent, rank:R.r, earlier:R.e };
-    var pct = Math.round(sum / (40 * n) * 100), sorted = rows.slice().sort(function(a, b){ return b[2] - a[2]; });
+    var exp = [st.lang, 'ENG', 'PHY', 'CHE', 'MAT', st.opt], rows = [], sum = 0, tot = 0, n = 0, absent = [], pending = [];
+    var p1 = R.x === 'p1', exam = p1 ? MARK_EXAMS.p1 : MARK_EXAMS.pm;
+    function mx(k){ return p1 ? FULLMAX[k] : 40; }
+    exp.forEach(function(k){ var v = R.m[k]; if(v === undefined || v === null){ ((R.pd || []).indexOf(k) >= 0 ? pending : absent).push(k); return; } var pc = Math.round(v / mx(k) * 100); rows.push([k, v, pc, mx(k)]); sum += v; tot += mx(k); n++; });
+    if(!n) return { rows:[], absent:absent, pending:pending, rank:R.r, earlier:R.e, exam:exam };
+    var pct = Math.round(sum / tot * 100), sorted = rows.slice().sort(function(a, b){ return b[2] - a[2]; });
     var ea = R.e && R.e.length ? Math.round(R.e.reduce(function(a, b){ return a + b; }, 0) / R.e.length) : null;
-    return { rows:rows, pct:pct, best:sorted[0], weak:sorted[sorted.length - 1], absent:absent, rank:R.r, earlier:ea };
+    return { rows:rows, pct:pct, best:sorted[0], weak:sorted[sorted.length - 1], absent:absent, pending:pending, rank:R.r, earlier:ea, exam:exam };
   }
   function remarks(a, name){
-    var first = name.split(' ')[0], t = [];
-    if(!a.rows.length) return first + ', I do not have your Pre-Midterm marks yet. Write every paper in the coming tests so we can plan your board preparation together.';
+    var first = name.split(' ')[0], t = [], X = a.exam.name;
+    if(!a.rows.length) return first + ', I do not have your ' + X + ' marks yet. Write every paper in the coming tests so we can plan your board preparation together.';
     var open = {
-      'Excellent': first + ', your Pre-Midterm result (' + a.pct + '%) shows real command over the syllabus. Keep this level and aim for a distinction in every paper.',
-      'Very good': first + ', you scored ' + a.pct + '% in the Pre-Midterm — a very good base. With steady revision you can move into the distinction range.',
-      'Good': first + ', you scored ' + a.pct + '% in the Pre-Midterm — a good base. Regular practice of full papers will lift you higher.',
-      'Needs steady effort': first + ', you scored ' + a.pct + '% in the Pre-Midterm. You can clearly pass well and score more — what you need now is daily revision and writing practice.',
-      'Needs focused support': first + ', you scored ' + a.pct + '% in the Pre-Midterm. Do not lose heart — many students improve a lot in the last months. Follow the plan below every day and bring your doubts to me.'
+      'Excellent': first + ', your ' + X + ' result (' + a.pct + '%) shows real command over the syllabus. Keep this level and aim for a distinction in every paper.',
+      'Very good': first + ', you scored ' + a.pct + '% in the ' + X + ' — a very good base. With steady revision you can move into the distinction range.',
+      'Good': first + ', you scored ' + a.pct + '% in the ' + X + ' — a good base. Regular practice of full papers will lift you higher.',
+      'Needs steady effort': first + ', you scored ' + a.pct + '% in the ' + X + '. You can clearly pass well and score more — what you need now is daily revision and writing practice.',
+      'Needs focused support': first + ', you scored ' + a.pct + '% in the ' + X + '. Do not lose heart — many students improve a lot in the last months. Follow the plan below every day and bring your doubts to me.'
     };
     t.push(open[level(a.pct)]);
     if(a.earlier !== null){
@@ -1169,7 +1173,7 @@ setLang(['en','kn','hi'].includes(startLang)?startLang:'en', false);
     }
     if(a.rows.length > 1 && a.best[2] - a.weak[2] >= 8) t.push('Your strongest subject is ' + SUBN[a.best[0]] + ' (' + a.best[2] + '%). Give extra time to ' + SUBN[a.weak[0]] + ' (' + a.weak[2] + '%) — it can add the most marks.');
     else if(a.rows.length > 1) t.push('Your subjects are evenly balanced — keep all of them moving together.');
-    if(a.absent.length) t.push('You missed ' + a.absent.map(function(k){ return SUBN[k]; }).join(', ') + ' in the Pre-Midterm. Write those papers at home under exam time so nothing is left unpractised.');
+    if(a.absent.length) t.push('You missed ' + a.absent.map(function(k){ return SUBN[k]; }).join(', ') + ' in the ' + X + '. Write those papers at home under exam time so nothing is left unpractised.');
     t.push('I believe in you — work daily, not just before the exam.');
     return t.join(' ');
   }
@@ -1202,16 +1206,17 @@ setLang(['en','kn','hi'].includes(startLang)?startLang:'en', false);
       + '<span><b>Printed:</b> ' + new Date().toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}) + '</span></div>';
     var a = key ? analyse(key) : null, html = '';
     if(a && a.rows.length){
-      html += '<div class="pk-sec"><h3>📊 Pre-Midterm Exam (12–17 Oct 2026) — your marks</h3><table class="pk-tbl"><tr><th>Subject</th><th>Marks</th><th>%</th><th>Level</th></tr>'
-        + a.rows.map(function(x){ return '<tr><td>' + SUBN[x[0]] + '</td><td>' + x[1] + ' / 40</td><td>' + x[2] + '%</td><td>' + level(x[2]) + '</td></tr>'; }).join('')
+      html += '<div class="pk-sec"><h3>📊 ' + a.exam.head + ' — your marks</h3><table class="pk-tbl"><tr><th>Subject</th><th>Marks</th><th>%</th><th>Level</th></tr>'
+        + a.rows.map(function(x){ return '<tr><td>' + SUBN[x[0]] + '</td><td>' + x[1] + ' / ' + x[3] + '</td><td>' + x[2] + '%</td><td>' + level(x[2]) + '</td></tr>'; }).join('')
         + a.absent.map(function(k){ return '<tr><td>' + SUBN[k] + '</td><td colspan="3">Absent / not written</td></tr>'; }).join('')
+        + a.pending.map(function(k){ return '<tr><td>' + SUBN[k] + '</td><td colspan="3">Marks not entered yet</td></tr>'; }).join('')
         + '<tr><th>Overall</th><th colspan="3">' + a.pct + '% · ' + level(a.pct) + (a.rank ? ' · Class rank #' + a.rank : '') + '</th></tr></table></div>';
     }
     if(a) html += '<div class="pk-sec"><h3>✍️ Narendra Sir\'s remarks</h3><div class="pk-rem">' + esc(remarks(a, name)) + '</div></div>';
     html += '<div class="pk-sec"><h3>📱 How the BAIO app helps you prepare for the board</h3><ul class="pk-tips">' + tips(a).map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
     html += '<div class="pk-sign"><div><b>Narendra Sir</b>M.Sc (Biochemistry), B.Ed, KSET (Life Science)<br>Biology Educator · Founder &amp; CEO, BAIO Learning System</div>'
       + '<div style="text-align:right">BAIO app → Home page → 📝 Exam Centre<br>narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir</div></div>'
-      + '<div class="pk-foot">Every paper: 10:00 AM – 1:00 PM (3 hours). Source: KSEAB final timetable dated 29-10-2026. Marks are from the college Pre-Midterm Exam.</div>';
+      + '<div class="pk-foot">Every paper: 10:00 AM – 1:00 PM (3 hours). Source: KSEAB final timetable dated 29-10-2026. Marks are from the latest college exam (' + (a ? a.exam.name : 'Preparatory Exam 1') + ').</div>';
     tail.innerHTML = html;
   }
   window.addEventListener('beforeprint', function(){ if(document.body.classList.contains('tt-print')) buildPack(); });
