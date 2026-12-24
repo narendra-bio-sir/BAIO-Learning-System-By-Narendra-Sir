@@ -65,6 +65,9 @@ const SHOTS = {
   'about': ['about.html'],
   'bhFcChip': ['flashcards.html'],
   'pcm': ['pcm.html'],
+  // Special Edition: one NCERT page card (Ch 5, p. 101 lac operon) with marks, PYQ lines and notes
+  'bhSeChip': ['special-edition.html?ch=pu2-ch5', `(function(){ var c = [].slice.call(document.querySelectorAll('.pg')).filter(function(e){ return e.querySelector('.hd').textContent.indexOf('p. 101') > -1; })[0];
+    document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, c.getBoundingClientRect().top + scrollY - 58); })()`],
   // Home tools that open a sheet or a Home slide: tap the chip on Home
   'bhFreeNotes': ['index.html', HOME('bhFreeNotes')],
   'bhUpiChip': ['index.html', HOME('bhUpiChip')],
