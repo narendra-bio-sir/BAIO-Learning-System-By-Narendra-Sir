@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..', '..'), OUT = process.argv[2] || __dirnam
     const pg = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
     await pg.goto(srv.url + '/scripts/kcet-2027-banner/banner.html?t=' + t, { waitUntil: 'load' });
     await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(400);
-    const info = await pg.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); return { prepBottom: Math.round(r('.prep').bottom), ctaTop: Math.round(r('.cta').top), footBottom: Math.round(r('.foot').bottom), daysRight: Math.round(r('.days').right), sirLeft: Math.round(r('.sirbox').left), tag: [Math.round(r('.tag').left), Math.round(r('.tag').top), Math.round(r('.tag').bottom)] }; });
+    const info = await pg.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); return { prepBottom: Math.round(r('.prep').bottom), ctaTop: Math.round(r('.cta').top), footBottom: Math.round(r('.foot').bottom), daysRight: Math.round(r('.days').right) }; });
     console.log(t, JSON.stringify(info));
     await pg.screenshot({ path: path.join(OUT, 'baio-kcet-2027-dates' + (t === 'light' ? '-light' : '') + '.jpg'), type: 'jpeg', quality: 92 });
   }
