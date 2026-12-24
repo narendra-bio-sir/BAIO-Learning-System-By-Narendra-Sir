@@ -56,6 +56,12 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
 .acts a,.acts button{flex:1;border:0;border-radius:16px;padding:12px 10px;font-weight:700;font-size:13.5px;text-align:center;cursor:pointer}
 .acts .p{background:var(--btn);color:#fff;box-shadow:0 8px 18px rgba(14,124,102,.3)}
 .acts .s{background:var(--card);color:var(--ink);box-shadow:0 6px 16px var(--sh)}
+.nc{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--card);box-shadow:0 6px 16px var(--sh);border:1.5px solid rgba(14,124,102,.35)}
+.nc .i{flex:none;font-size:24px;line-height:1}.nc span{flex:1;min-width:0}.nc b{display:block;font-size:14px}.nc small{display:block;font-size:11.5px;color:var(--muted);line-height:1.4}
+.nc .go{flex:none;font-size:12.5px;font-weight:700;color:#fff;background:var(--btn);border-radius:99px;padding:7px 12px}
+.ncp{display:none}
+.pg .hd b{flex:1}
+.pg .hd .op{flex:none;font-size:11.5px;font-weight:700;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:99px;padding:4px 9px;white-space:nowrap}
 .lg{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px;font-size:12px;color:var(--muted)}
 .lg i{display:inline-block;width:20px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .y{background:#FFE66B}.pk{background:#FFB0D2}.g{background:#A6E8AE}
@@ -92,7 +98,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
 @media print{
  @page{size:A4;margin:12mm}
  body{background:#fff;color:#1F2A44}
- .top,.acts,.jump,.hero .art,.ib,#listView,.foot{display:none!important}
+ .top,.acts,.nc,.jump,.hero .art,.ib,#listView,.foot,.pg .hd .op{display:none!important}
+ .ncp{display:block;font-size:11px;color:#333;margin:8px 0 0}
  .wrap{max-width:none;padding:0}
  .hero{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .lg{color:#444}
@@ -142,6 +149,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
       <a class="p" id="pdf" href="#" target="_blank" rel="noopener">Download PDF</a>
       <button class="s" id="prt" type="button">Print</button>
     </div>
+    <a class="nc" id="ncert" href="#" target="_blank" rel="noopener"><span class="i" aria-hidden="true">📖</span><span><b>Open NCERT chapter (official)</b><small>Free on NCERT's own website. Open it alongside these notes.</small></span><span class="go">Open ↗</span></a>
+    <p class="ncp" id="ncertP"></p>
     <div class="lg"><span><i class="y"></i>key point</span><span><i class="pk"></i>definition</span><span><i class="g"></i>number / year</span><span><em>PYQ</em>asked in NEET / KCET</span></div>
     <nav class="jump" id="jump" aria-label="NCERT pages"></nav>
     <div id="pages"></div>
@@ -186,10 +195,13 @@ function chapterView(d){
   $('chTitle').textContent = d.title;
   $('chSub').textContent = 'NCERT pages ' + d.pages[0].pg + '–' + d.pages[d.pages.length - 1].pg + '. Keep your NCERT book open and go page by page.';
   $('pdf').href = d.pdf;
+  $('ncert').href = d.ncert;
+  $('ncertP').textContent = 'Official NCERT chapter (free): ' + d.ncert.replace(/^https?:\/\//, '');
   $('back').href = 'special-edition.html';
   $('jump').innerHTML = d.pages.map(function(p){ return '<a href="#p' + p.pg + '" data-pg="' + p.pg + '">p. ' + p.pg + '</a>'; }).join('');
-  $('pages').innerHTML = d.pages.map(function(p){
-    var h = '<article class="pg" id="p' + p.pg + '"><div class="hd"><div class="no"><small>NCERT</small>p. ' + p.pg + '</div><b>' + esc(p.sec) + '</b></div>';
+  $('pages').innerHTML = d.pages.map(function(p, i){
+    var h = '<article class="pg" id="p' + p.pg + '"><div class="hd"><div class="no"><small>NCERT</small>p. ' + p.pg + '</div><b>' + esc(p.sec) + '</b>' +
+      '<a class="op" href="' + d.ncert + '#page=' + (i + 1) + '" target="_blank" rel="noopener" aria-label="Open NCERT page ' + p.pg + ' on the official NCERT website">NCERT ↗</a></div>';
     if (p.mark.length) h += '<div class="mk"><h3>Mark in your book</h3><div class="c">' + p.mark.map(function(m){ return '<span class="' + MK[m[1]] + '">' + esc(m[0]) + '</span>'; }).join('') + '</div></div>';
     if (p.pyq.length) h += '<div class="pq"><h3>★ PYQ lines on this page</h3>' + p.pyq.map(function(q){ return '<div><em>' + esc(q[0]) + '</em><span>' + esc(q[1]) + '</span></div>'; }).join('') + '</div>';
     return h + '<div class="nt">' + p.notes.map(block).join('') + '</div></article>';
