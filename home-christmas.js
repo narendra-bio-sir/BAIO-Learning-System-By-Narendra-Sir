@@ -32,7 +32,7 @@
     '.xm-lights svg{width:100%;height:100%;display:block}',
     '.xm-drift{position:absolute;left:0;right:0;bottom:-2px;height:26px}',
     '.xm-drift svg{width:100%;height:100%;display:block}',
-    '.xm-sleigh{transform:rotate(-24deg);position:absolute;top:70%;left:40%;width:92px;height:35px;opacity:0}',
+    '.xm-sleigh{transform:rotate(-20deg);position:absolute;top:70%;left:40%;width:92px;height:35px;opacity:0}',
     '.xm-page{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden;transition:opacity 1.2s}',
     '.xm-page.off{opacity:0}',
     '@media (prefers-reduced-motion:no-preference){',
@@ -43,6 +43,9 @@
     '  .xm-lights .b:nth-of-type(3n){animation-delay:-.4s}',
     '  .xm-sleigh{animation:xmSleigh 18s linear 1.5s infinite}',
     '  #bhHome .bh-hero > .xm-sky .xm-sleigh svg{animation:xmBob 1.1s ease-in-out infinite}',
+    '  .xm-sleigh .lg{transform-box:fill-box;transform-origin:50% 0;animation:xmRun .34s ease-in-out infinite alternate}',
+    '  .xm-sleigh .lb{animation-direction:alternate-reverse}',
+    '  .xm-sleigh .d2{animation-name:xmRun2}',
     '  .xm-star{transform-origin:100px 26px;animation:xmStar 2.4s ease-in-out infinite}',
     '  .xm-bb{animation:xmBlink 2s ease-in-out infinite}',
     '  .xm-bb:nth-of-type(2n){animation-delay:-1s}',
@@ -53,6 +56,8 @@
     '@keyframes xmFallPage{from{transform:translate(0,0) scale(var(--s))}50%{transform:translate(14px,55vh) scale(var(--s))}to{transform:translate(-6px,110vh) scale(var(--s))}}',
     '@keyframes xmBlink{0%,100%{opacity:1}50%{opacity:.4}}',
     '@keyframes xmStar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(8deg)}}',
+    '@keyframes xmRun{from{transform:rotate(-38deg)}to{transform:rotate(30deg)}}',
+    '@keyframes xmRun2{from{transform:rotate(-26deg)}to{transform:rotate(40deg)}}',
     '@keyframes xmBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(2deg)}}',
     '@keyframes xmSleigh{0%{left:40%;top:74%;opacity:0}4%{opacity:1}22%{left:78%;top:34%}40%{left:104%;top:-14%;opacity:1}41%,100%{left:104%;top:-14%;opacity:0}}',
     '@keyframes xmPop{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-3deg)}100%{transform:scale(1)}}'
@@ -78,19 +83,24 @@
     '<rect x="128" y="170" width="24" height="16" rx="3" fill="#3B7BE8"/><path d="M140 170v16M128 178h24" stroke="#fff" stroke-width="3"/>' +
     '<rect x="112" y="174" width="16" height="12" rx="2" fill="#FFD54A"/><path d="M120 174v12" stroke="#E23B4A" stroke-width="2.4"/>';
 
-  /* the sleigh and two reindeer (flies left to right) */
-  var deer = function (x) {
-    return '<g transform="translate(' + x + ' 0)" fill="#3A1F14"><ellipse cx="14" cy="22" rx="11" ry="5.5"/><path d="M23 19l6-7 3 2-5 8z"/><circle cx="30" cy="12" r="3.6"/>' +
-      '<path d="M29 9l-2-6M29 7l-4-1M31 9l3-6M33 5l3 0" stroke="#3A1F14" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
-      '<path d="M6 25l-4 8M10 26l-1 8M18 26l2 8M22 25l5 7" stroke="#3A1F14" stroke-width="2" stroke-linecap="round"/></g>';
+  /* the sleigh (left) pulled by two reindeer (right), all facing the way they fly: left to right.
+     Each leg turns at its hip; front and back legs swing in turn so the reindeer gallop. */
+  var deer = function (x, ph) {
+    var leg = function (hx, hy, cls) { return '<path class="lg ' + cls + '" d="M' + hx + ' ' + hy + 'v9" style="animation-delay:' + ph + 's"/>'; };
+    return '<g transform="translate(' + x + ' 0)" fill="#3A1F14">' +
+      '<g stroke="#3A1F14" stroke-width="2" stroke-linecap="round">' + leg(6, 24, 'lb') + leg(9, 25, 'lb d2') + leg(18, 25, 'lf') + leg(21, 24, 'lf d2') + '</g>' +
+      '<ellipse cx="14" cy="21" rx="11" ry="5.5"/><path d="M2 19l-3-3 2 5z"/><path d="M22 18l5-7 4 2-5 8z"/><ellipse cx="30" cy="11" rx="4.4" ry="3.2"/>' +
+      '<circle cx="34.2" cy="11.6" r="1.3" fill="#E23B4A"/><circle cx="30.4" cy="10" r=".8" fill="#fff"/>' +
+      '<path d="M28 8l-2-6M27 5l-3-1M30 8l1-6M31 4l3-1" stroke="#7A4A26" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>';
   };
   var SLEIGH = '<svg viewBox="0 0 120 46" aria-hidden="true">' +
-    '<g transform="translate(120 0) scale(-1 1)"><path d="M38 22 66 26M62 22 70 24" stroke="#FFD54A" stroke-width="1.2"/>' + deer(0) + deer(32) +
-    '<path d="M70 18h34c4 0 6 3 5 7l-2 8H74c-4 0-6-3-5-6z" fill="#D92B3A"/><path d="M66 38h44c4 0 6-2 7-5" fill="none" stroke="#FFD54A" stroke-width="2.4" stroke-linecap="round"/>' +
-    '<path d="M76 33v5M102 33v5" stroke="#FFD54A" stroke-width="2"/>' +
-    '<circle cx="90" cy="12" r="7" fill="#E23B4A"/><circle cx="90" cy="5" r="4.2" fill="#FFD9B8"/><path d="M85 4c2-6 9-6 11 0z" fill="#E23B4A"/><circle cx="97" cy="2" r="1.8" fill="#fff"/>' +
-    '<path d="M86 7c1 3 7 3 8 0" fill="#fff"/><rect x="98" y="10" width="9" height="9" rx="2" fill="#3B7BE8"/><path d="M102.5 10v9" stroke="#FFD54A" stroke-width="1.6"/>' +
-    '</g></svg>';
+    '<path d="M32 15 84 13 112 12" fill="none" stroke="#FFD54A" stroke-width="1.1"/>' + deer(54, 0) + deer(84, -0.12) +
+    '<rect x="4" y="9" width="10" height="10" rx="2" fill="#3B7BE8"/><path d="M9 9v10" stroke="#FFD54A" stroke-width="1.6"/>' +
+    '<circle cx="24" cy="12" r="7" fill="#E23B4A"/><circle cx="25" cy="5" r="4.2" fill="#FFD9B8"/><path d="M20 4c2-6 9-6 11 0z" fill="#E23B4A"/><circle cx="18" cy="2" r="1.8" fill="#fff"/>' +
+    '<path d="M21 7c1 3 7 3 8 0" fill="#fff"/><circle cx="26.6" cy="4.6" r=".7" fill="#3A1F14"/>' +
+    '<path d="M6 18h34c4 0 6 3 5 7l-2 8H10c-4 0-6-3-5-6z" fill="#D92B3A"/><path d="M6 21h36" stroke="#FFD54A" stroke-width="1.4"/>' +
+    '<path d="M2 38h42c4 0 6-2 7-5" fill="none" stroke="#FFD54A" stroke-width="2.4" stroke-linecap="round"/><path d="M12 33v5M36 33v5" stroke="#FFD54A" stroke-width="2"/>' +
+    '</svg>';
 
   function bulbs() {
     var h = '<svg viewBox="0 0 360 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q30 26 60 8 T120 8 T180 8 T240 8 T300 8 T360 8" fill="none" stroke="#1D3B2A" stroke-width="1.6" opacity=".8"/>';
