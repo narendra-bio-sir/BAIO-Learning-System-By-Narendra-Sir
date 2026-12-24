@@ -1,0 +1,42 @@
+# II PUC Ch 9 Biotechnology: Principles and Processes: Special Edition notes, keyed by NCERT page number.
+SKIP = [161, 162]        # unit opener pages
+NOPYQ = [175, 176]
+MOVE = {'a2015-56': 171, 'k2019-25': 167, 'k2018-34': 167, 'n2016a-5': 167, 'k2018-48': 166, 'k2019-23': 169, 'n2016a-59': 172, 'k2021-31': 172, 'n2016b-14': 166, 'a2014-1': 169, 'k2015-1': 169}
+SEC = {163: '9.1 Principles of biotechnology', 164: '9.1 Genetic engineering and bioprocess engineering', 165: '9.2 Tools of recombinant DNA technology · 9.2.1 Restriction enzymes',
+       166: '9.2.1 Naming restriction enzymes', 167: '9.2.1 Palindromes · Sticky ends', 168: '9.2.1 Gel electrophoresis · 9.2.2 Cloning vectors', 169: '9.2.2 Features of a vector (pBR322)',
+       170: '9.2.2 Insertional inactivation · Vectors for plants and animals · 9.2.3 Competent host', 171: '9.2.3 Transfer methods · 9.3 Processes · 9.3.1 Isolation of DNA',
+       172: '9.3.2 Cutting of DNA · 9.3.3 PCR', 173: '9.3.4 Insertion into host · 9.3.5 Obtaining the foreign gene product', 174: '9.3.5 Bioreactors · 9.3.6 Downstream processing',
+       175: 'Summary', 176: 'Exercises'}
+NOTES = {
+ 163: [{'h': 'Biotechnology', 'c': 't', 'b': ['Using live organisms or enzymes to make useful products', 'EFB: integration of natural science with organisms, cells, parts → products & services']},
+       {'h': 'Two core techniques', 'c': 'p', 'tb': [['Genetic engineering', 'change genetic material (DNA/RNA)'], ['Bioprocess engineering', 'sterile, large-scale culture of microbes/cells']]}],
+ 164: [{'h': 'Why not asexual / sexual?', 'c': 'o', 'b': ['Asexual: no variation', 'Sexual: also carries unwanted genes']},
+       {'h': 'First recombinant DNA (1972)', 'c': 't', 'b': ['<b>Stanley Cohen & Herbert Boyer</b>', 'Antibiotic resistance gene + plasmid of <b>Salmonella typhimurium</b>'], 'tip': 'Plasmid = extrachromosomal circular DNA'},
+       {'h': '3 basic steps', 'c': 'p', 'ck': ['Identify DNA with desirable gene', 'Introduce into host', 'Maintain DNA in host, pass to progeny']}],
+ 165: [{'h': 'Tools', 'c': 't', 'b': ['Restriction enzymes, polymerase, ligase, vectors, host']},
+       {'h': 'Restriction enzymes', 'c': 'p', 'b': ['= "molecular scissors"', 'Nucleases: exonucleases (ends) & <b>endonucleases</b> (inside)', 'First: <b>Hind II</b> (1963): 6 bp recognition sequence'], 'tip': '900+ restriction enzymes from 230+ strains'}],
+ 166: [{'h': 'Naming: EcoRI', 'c': 't', 'tb': [['E', 'genus: Escherichia'], ['co', 'species: coli'], ['R', 'strain RY13'], ['I', 'first enzyme found from it']]},
+       {'h': 'Fig 9.1', 'c': 'b', 'b': ['EcoRI cuts GAATTC → sticky ends']}],
+ 167: [{'h': 'Palindrome', 'c': 't', 'b': ['Reads the same on both strands in the same direction (5\'→3\')', 'e.g. 5\'-GAATTC-3\' / 3\'-CTTAAG-5\'']},
+       {'h': 'Sticky ends', 'c': 'p', 'b': ['Cut a little away from the centre → single-stranded overhangs', 'H-bond with complementary ends → joined by <b>DNA ligase</b>']}],
+ 168: [{'h': 'Gel electrophoresis', 'c': 't', 'b': ['DNA is <b>negative</b> → moves to anode', 'Matrix: <b>agarose</b> (from seaweed)', 'Smaller fragments move farther'], 'tip': 'Stain: <b>ethidium bromide</b> + UV → orange bands'},
+       {'h': 'Elution', 'c': 'p', 'b': ['Cutting bands out of gel and extracting DNA']},
+       {'h': 'Cloning vectors', 'c': 'o', 'b': ['Plasmids, bacteriophages: replicate in bacteria']}],
+ 169: [{'h': 'Features of a vector', 'c': 't', 'tb': [['Ori', 'starts replication; controls copy number'], ['Selectable marker', 'picks transformants: ampicillin, tetracycline, kanamycin resistance'], ['Cloning sites', 'single recognition site for an enzyme']]},
+       {'h': 'pBR322 (Fig 9.4)', 'c': 'p', 'b': ['Genes: amp<sup>R</sup>, tet<sup>R</sup>, ori, rop', 'Sites: Hind III, EcoRI, BamHI, SalI, PvuII, PstI, ClaI']}],
+ 170: [{'h': 'Insertional inactivation', 'c': 't', 'b': ['Insert into <b>β-galactosidase</b> gene', 'No insert → <b>blue</b> colonies; recombinant → <b>no colour</b>'], 'tip': 'Easier than replica plating with antibiotics'},
+       {'h': 'Vectors for plants & animals', 'c': 'p', 'tb': [['Agrobacterium tumefaciens', 'Ti plasmid → tumour in dicots'], ['Retroviruses', 'make normal cells cancerous']], 'warn': 'Disarmed (made non-pathogenic) before use'},
+       {'h': 'Competent host', 'c': 'o', 'b': ['DNA is hydrophilic: cannot pass membrane', 'Bacteria + <b>Ca²⁺</b> → ice → 42 °C heat shock → ice']}],
+ 171: [{'h': 'Other transfer methods', 'c': 't', 'tb': [['Micro-injection', 'into animal cell nucleus'], ['Biolistics (gene gun)', 'gold/tungsten particles coated with DNA → plant cells'], ['Disarmed pathogen', 'infects and transfers DNA']]},
+       {'h': 'Isolating DNA', 'c': 'p', 'tb': [['Bacteria', 'lysozyme'], ['Plant cells', 'cellulase'], ['Fungus', 'chitinase']], 'tip': 'RNA removed by ribonuclease; proteins by protease; DNA precipitates with chilled ethanol'}],
+ 172: [{'h': 'Cutting DNA', 'c': 't', 'b': ['Purified DNA + restriction enzyme', 'Checked by agarose gel electrophoresis']},
+       {'h': 'PCR (Fig 9.6)', 'c': 'p', 'tb': [['Denaturation', 'heat separates strands'], ['Annealing', 'primers bind'], ['Extension', '<b>Taq polymerase</b> (Thermus aquaticus)']], 'tip': 'After 30 cycles: ~1 billion copies'}],
+ 173: [{'h': 'Insertion into host', 'c': 't', 'b': ['Competent cells take up recombinant DNA', 'Selectable marker (e.g. ampicillin) picks transformants']},
+       {'h': 'Recombinant protein', 'c': 'p', 'b': ['Protein from a foreign gene in host', 'Gene must be expressed']},
+       {'h': 'Continuous culture', 'c': 'o', 'b': ['Used medium removed, fresh added', 'Cells stay in <b>log phase</b> → more product']}],
+ 174: [{'h': 'Bioreactors', 'c': 't', 'b': ['100–1000 L vessels for large-scale products', 'Stirred-tank: cylindrical, curved base, mixes well'], 'tip': 'Sparged: air bubbled in to ↑ O₂ transfer'},
+       {'h': 'Bioreactor controls', 'c': 'p', 'ck': ['Agitator', 'Oxygen delivery', 'Foam control', 'Temperature & pH control', 'Sampling ports']},
+       {'h': 'Downstream processing', 'c': 'o', 'b': ['Separation + purification', 'Formulation + preservatives', 'Clinical trials, quality control']}],
+ 175: [{'h': 'Enzyme jobs', 'c': 't', 'tb': [['Restriction enzyme', 'cuts'], ['Ligase', 'joins'], ['Taq polymerase', 'copies in PCR'], ['Lysozyme', 'breaks bacterial wall'], ['Reverse transcriptase', 'makes cDNA']]}],
+ 176: [{'h': 'Board favourites', 'c': 'p', 'b': ['5M: Steps of rDNA technology', '3M: PCR', '3M: pBR322 / features of a vector', '3M: Gel electrophoresis', '2M: Palindrome, sticky ends']}],
+}
