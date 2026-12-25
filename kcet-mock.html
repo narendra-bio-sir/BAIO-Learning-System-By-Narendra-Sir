@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#120D2B">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>KCET Mock Test · timed, exam style | BAIO Learning System</title>
+<meta name="description" content="Free KCET mock tests in exam style: 60 questions in 80 minutes for Physics, Chemistry, Maths and Biology, from real KCET questions (PCM 2019–2026, Biology 2015–2026). Timer, question palette, mark for review, score, chapter-wise weak spots and full answer review.">
+<meta property="og:title" content="KCET Mock Test · 60 questions in 80 minutes — BAIO">
+<meta property="og:description" content="Timed KCET mocks from real KCET questions, with score, weak chapters and answers. Free in the BAIO app.">
+<meta property="og:url" content="https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/kcet-mock.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games/game.css?v=1">
+<style>
+body{font-family:Inter,sans-serif}
+.lang-switcher{display:none}
+[hidden]{display:none!important}
+.topb{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px}
+.topb a,.topb button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:7px 11px;font:700 12.5px Inter,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer}
+h2.sh{font:700 16px 'Space Grotesk',sans-serif;margin:20px 0 4px;color:var(--ink)}
+p.sd{margin:0 0 8px;color:var(--ink-dim);font-size:13px;line-height:1.5}
+.subs{display:flex;gap:8px;margin-top:14px}
+.subs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 13px Inter,sans-serif;padding:9px 4px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.subs .e{font-size:18px;line-height:1}
+.tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tc{display:block;text-align:left;padding:12px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit;position:relative}
+.tc b{display:block;font:800 16px/1.2 'Space Grotesk',sans-serif}
+.tc small{display:block;color:var(--ink-dim);font-size:12px;margin-top:3px;line-height:1.35}
+.tc .bs{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;background:var(--panel2);color:var(--ink-dim)}
+.tc .bs.ok{background:rgba(47,191,113,.18);color:var(--ok)}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chs button{font:600 12px Inter,sans-serif;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-align:left}
+.chs button[aria-pressed="true"]{border-color:transparent}
+.chs h4{width:100%;margin:8px 0 0;font:800 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
+.go{display:block;width:100%;margin-top:10px;padding:12px;border-radius:14px;border:0;font:800 15px Inter,sans-serif;cursor:pointer}
+.go:disabled{opacity:.5;cursor:default}
+.hist{margin-top:4px}
+.hist div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.hist b{font-weight:700}.hist span{color:var(--ink-dim);white-space:nowrap}
+/* exam */
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:10px 0;background:var(--bg)}
+.bar .tt{flex:1;min-width:0;font:700 13px/1.25 Inter,sans-serif;color:var(--ink)}
+.bar .tt small{display:block;font-weight:600;color:var(--ink-dim);font-size:11.5px}
+.tm{font:800 18px 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;padding:6px 11px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.tm.low{color:#fff;background:#E7695B;border-color:#E7695B}
+.sub{border:0;border-radius:12px;padding:9px 13px;font:800 13px Inter,sans-serif;cursor:pointer}
+.qn{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--ink-dim)}
+.qn button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:4px 0}
+.nav{position:sticky;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;padding:10px 0 max(10px,env(safe-area-inset-bottom));background:var(--bg)}
+.nav button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:10px 4px;font:700 12.5px Inter,sans-serif;cursor:pointer}
+.nav button.mr[aria-pressed="true"]{background:#7C4DFF;border-color:#7C4DFF;color:#fff}
+.pal{margin-top:8px;padding:12px;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
+.pal .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:8px}
+.pal .g button{height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);font:700 13px Inter,sans-serif;cursor:pointer;position:relative}
+.pal .g button.an{background:#2FBF71;border-color:#2FBF71;color:#fff}
+.pal .g button.sk{border-color:#E7695B;color:#E7695B}
+.pal .g button.mk{background:#7C4DFF;border-color:#7C4DFF;color:#fff}
+.pal .g button.mk.an:after{content:"";position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:#2FBF71;border:1px solid #fff}
+.pal .g button.cur{outline:2px solid var(--gold);outline-offset:1px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:var(--ink-dim)}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--line);background:var(--panel2)}
+.lg i.an{background:#2FBF71;border-color:#2FBF71}.lg i.sk{border-color:#E7695B;background:none}.lg i.mk{background:#7C4DFF;border-color:#7C4DFF}
+/* question card (same look as the PYQ page) */
+.q{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:var(--panel)}
+.q .tg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.q .tg span{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:99px;background:var(--panel2);color:var(--gold)}
+.q .tg a{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--panel2);color:var(--teal);text-decoration:none}
+.q .qt{font-weight:600;font-size:14.5px;line-height:1.55;color:var(--ink)}
+.q figure{margin:10px 0 2px;text-align:center}
+.q figure img{max-width:100%;max-height:320px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.q .os{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+.q .os.two{grid-template-columns:1fr 1fr}
+.q .os.four{grid-template-columns:repeat(4,1fr)}
+.q .os.four button{justify-content:center;padding:10px 4px}
+.q .os button{display:flex;gap:8px;align-items:flex-start;font:500 13.5px/1.45 Inter,sans-serif;text-align:left;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+.q .os button i{flex:none;font-style:normal;font-weight:800;color:var(--ink-dim)}
+.q .os button.pk{border-color:#5B2EE0;background:rgba(91,46,224,.14)}
+.q .os button.pk i{color:#5B2EE0}
+.q .os button.ok{border-color:var(--ok);background:rgba(47,191,113,.18)}
+.q .os button.no{border-color:var(--bad);background:rgba(231,105,91,.16)}
+.q .os button:disabled{cursor:default}
+.q .ex{margin-top:8px;font-size:13px;line-height:1.55;padding:8px 10px;border-radius:8px;background:var(--panel2);border-left:3px solid var(--gold);color:var(--ink)}
+.q .ex b{color:var(--teal)}
+.q .yr{font-weight:800;font-size:12px}
+.q img.kq{display:block;max-width:100%;height:auto;margin:4px auto 0;padding:4px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.q .ex img.kq{margin-top:8px}
+.q img.qf{display:block;max-width:100%;max-height:340px;height:auto;margin:8px auto;padding:4px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.q .os img.qf{margin:0;max-height:180px}
+.q .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.2;margin:0 2px}
+.q .fr>span{display:block;padding:0 2px}
+.q .fr>span:first-child{border-bottom:1px solid currentColor}
+.q .rt{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
+.q .vec{position:relative;display:inline-block}
+.q .vec::after{content:'\2192';position:absolute;left:0;right:0;top:-.72em;text-align:center;font-size:.72em;line-height:1}
+.q img.qm{display:inline-block;vertical-align:middle;max-width:100%;height:auto;filter:invert(.9)}
+[data-theme="light"] .q img.qm{filter:none}
+.q table.ml.tt2 td{border-color:transparent}
+.q table.ml{border-collapse:collapse;width:100%;margin:8px 0;font-weight:500;font-size:13.5px}
+.q table.ml th,.q table.ml td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+.q table.ml th{background:var(--panel2);font-weight:700}
+.q table.ml.tt{width:auto;margin:2px 0}
+.q table.ml.tt th,.q table.ml.tt td{text-align:center;padding:2px 9px}
+.q .os span{min-width:0;overflow-x:auto}
+.q .epi{display:inline-block;border-top:1.5px solid currentColor;border-radius:50% 50% 0 0/9px 9px 0 0;padding:2px 2px 0}
+@media(max-width:400px){.q .os.two{grid-template-columns:1fr}}
+/* dialog */
+.dlg{position:fixed;inset:0;z-index:60;background:rgba(10,6,30,.55);display:grid;place-items:center;padding:20px}
+.dlg>div{max-width:380px;width:100%;border-radius:22px;background:var(--panel);color:var(--ink);padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.dlg h3{margin:0 0 6px;font:800 18px 'Space Grotesk',sans-serif}
+.dlg p{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--ink-dim)}
+.dlg .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dlg .bt button{border-radius:12px;padding:11px;font:800 13.5px Inter,sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
+/* result */
+.rs{margin-top:12px;border-radius:24px;padding:18px;color:#fff;text-align:center;background:radial-gradient(circle at 88% 20%,rgba(255,120,200,.5),transparent 45%),linear-gradient(135deg,#4A1FD1 0%,#6E3BF0 50%,#9B6BFF 100%)}
+.rs .k{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FFE27A}
+.rs .big{font:800 46px/1.05 'Space Grotesk',sans-serif;margin-top:6px}.rs .big small{font-size:20px;opacity:.85}
+.rs p{margin:6px 0 0;font-size:13.5px;color:rgba(255,255,255,.92)}
+.rs .sc60{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px}
+.st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.st4 div{border-radius:16px;padding:10px 4px;text-align:center;background:var(--panel);border:1px solid var(--line);font-size:11.5px;color:var(--ink-dim)}
+.st4 b{display:block;font:800 20px 'Space Grotesk',sans-serif;color:var(--ink)}
+.wk{margin-top:6px}
+.wk a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13.5px}
+.wk a small{grid-column:1/3;color:var(--ink-dim);font-size:12px}
+.wk a em{font-style:normal;font-weight:800;white-space:nowrap}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.flt button{font:700 12px Inter,sans-serif;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.flt button[aria-pressed="true"]{border-color:transparent}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acts a,.acts button{display:block;text-align:center;border-radius:14px;padding:11px;font:800 13.5px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.src{margin-top:16px;font-size:11.5px;line-height:1.55;color:var(--ink-dim)}
+</style>
+<script src="baio-theme.js?v=8"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="baio-newui.css?v=1">
+<style>
+.subs button,.tc,.chs button,.flt button{border:0;box-shadow:0 6px 16px var(--nu-sh);background:var(--panel)}
+.subs button[aria-pressed="true"],.chs button[aria-pressed="true"],.flt button[aria-pressed="true"],.go,.sub{background:linear-gradient(135deg,#5B2EE0,#A47BFF);color:#fff}
+.tc{border-radius:20px}
+.tc b{color:var(--nu-acc)}
+.q{border:0;border-radius:22px;padding:16px;margin-top:12px;background:var(--panel);box-shadow:0 8px 22px var(--nu-sh)}
+.q .tg span{color:var(--nu-acc)}
+.q .os button{border-radius:16px;padding:11px 12px}
+.q .os button i{display:inline-grid;place-items:center;width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:var(--panel);color:var(--nu-acc);font-size:12px;font-weight:700}
+.q .os button.pk{border-color:#5B2EE0;background:rgba(91,46,224,.16)}
+.q .os button.pk i{background:#5B2EE0;color:#fff}
+.q .os button.ok{border-color:#2FBF71;background:rgba(47,191,113,.16)}
+.q .os button.ok i{background:#2FBF71;color:#fff}
+.q .os button.no{border-color:#E7695B;background:rgba(231,105,91,.14)}
+.q .os button.no i{background:#E7695B;color:#fff}
+.q .ex{border-radius:14px;border-left:4px solid var(--nu-p1)}
+.q .ex b{color:var(--nu-acc)}
+.pal,.st4 div{border:0;box-shadow:0 8px 20px var(--nu-sh)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- setup -->
+  <section id="setup">
+    <div class="topb"><a href="kcet-planner.html">← Planner</a><span style="display:flex;gap:6px"><a href="https://cetonline.karnataka.gov.in/kea/" target="_blank" rel="noopener">🌐 KEA website ↗</a><a href="index.html" aria-label="BAIO home">🏠</a></span></div>
+    <section class="hero">
+      <div class="eyebrow">KCET 2027 · Free practice</div>
+      <h1>⏱️ KCET <span class="accent">Mock Test</span></h1>
+      <p>Exam style: 60 questions in 80 minutes, one subject per paper, no negative marking. Every question is a real KCET question from the app's PYQ bank. You get your score, your weak chapters and every answer.</p>
+    </section>
+    <div class="subs" role="group" aria-label="Subject" id="subs"></div>
+    <h2 class="sh">🏆 Grand Mocks · 60 questions · 80 min</h2>
+    <p class="sd">Mixed from all KCET years, in KCET's own chapter balance. No question repeats between Grand Mocks of the same subject.</p>
+    <div class="tests" id="grand"></div>
+    <h2 class="sh">📅 Real KCET papers</h2>
+    <p class="sd">A full past paper as it was asked (questions outside the current syllabus are left out, so some papers have fewer than 60). Time is 80 seconds a question.</p>
+    <div class="tests" id="years"></div>
+    <h2 class="sh">📚 Chapter test</h2>
+    <p class="sd">Pick one or more chapters: up to 30 KCET questions from them, 80 seconds each.</p>
+    <div class="chs" id="chs"></div>
+    <button class="go" id="chGo" type="button" disabled>Start chapter test</button>
+    <h2 class="sh">🕘 My last tests</h2>
+    <div class="hist" id="hist"></div>
+    <p class="src">Questions: KCET Physics, Chemistry and Maths 2019–2026 and Biology 2015–2026, as in BAIO's PYQ page (answers from KEA's keys or the solved papers). Scores are saved only on this device. A test in progress is saved too: if you close the app, it continues with the clock still running, as in the real exam.</p>
+    <footer>Narendra Sir · Biology Educator · BAIO Learning System</footer>
+  </section>
+
+  <!-- exam -->
+  <section id="exam" hidden>
+    <div class="bar"><div class="tt" id="eTitle"></div><span class="tm" id="tm">80:00</span><button class="sub" id="subBtn" type="button">Submit</button></div>
+    <div class="qn"><span id="qNo"></span><button type="button" id="palBtn">▦ All questions</button></div>
+    <div class="pal" id="pal" hidden></div>
+    <div id="qBox"></div>
+    <div class="nav"><button type="button" id="prev">◀ Prev</button><button type="button" class="mr" id="mark" aria-pressed="false">☆ Review</button><button type="button" id="clr">Clear</button><button type="button" id="next">Next ▶</button></div>
+  </section>
+
+  <!-- result -->
+  <section id="result" hidden>
+    <div class="topb"><button type="button" id="rBack">← All mock tests</button><a href="kcet-planner.html#mocks">🗓️ Planner</a></div>
+    <div class="rs" id="rsTop"></div>
+    <div class="st4" id="rsStats"></div>
+    <h2 class="sh">🎯 Chapters to work on</h2>
+    <p class="sd">Chapters where you lost marks in this test. Tap one to practise its KCET PYQs.</p>
+    <div class="wk" id="weak"></div>
+    <h2 class="sh">📝 Answers</h2>
+    <div class="flt" id="flt"></div>
+    <div id="rev"></div>
+    <div class="acts"><button type="button" id="again">↺ Take another test</button><a href="kcet-planner.html">🗓️ Back to planner</a></div>
+  </section>
+</div>
+<div class="dlg" id="dlg" hidden><div><h3 id="dT"></h3><p id="dP"></p><div class="bt"><button type="button" id="dNo"></button><button type="button" id="dYes" class="go" style="margin:0"></button></div></div></div>
+<script src="games/common.js?v=4"></script>
+<script src="pyq/pyq-kcet.js?v=6"></script>
+<script src="pyq/pyq-kcet-papers.js?v=4"></script>
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  var SUB = { phy:['Physics','⚛️'], che:['Chemistry','🧪'], mat:['Maths','📐'], bio:['Biology','🧬'] };
+  var CHN = {
+    'pu1-phy':['Units and Measurements','Motion in a Straight Line','Motion in a Plane','Laws of Motion','Work, Energy and Power','System of Particles and Rotational Motion','Gravitation','Mechanical Properties of Solids','Mechanical Properties of Fluids','Thermal Properties of Matter','Thermodynamics','Kinetic Theory','Oscillations','Waves'],
+    'pu1-che':['Some Basic Concepts of Chemistry','Structure of Atom','Classification of Elements','Chemical Bonding','Thermodynamics','Equilibrium','Redox Reactions','Organic Chemistry: Basic Principles','Hydrocarbons'],
+    'pu1-mat':['Sets','Relations and Functions','Trigonometric Functions','Complex Numbers','Linear Inequalities','Permutations and Combinations','Binomial Theorem','Sequences and Series','Straight Lines','Conic Sections','3D Geometry (Intro)','Limits and Derivatives','Statistics','Probability'],
+    'pu1-bio':['The Living World','Biological Classification','Plant Kingdom','Animal Kingdom','Morphology of Flowering Plants','Anatomy of Flowering Plants','Structural Organisation in Animals','Cell: The Unit of Life','Biomolecules','Cell Cycle and Cell Division','Photosynthesis','Respiration in Plants','Plant Growth and Development','Breathing and Exchange of Gases','Body Fluids and Circulation','Excretory Products','Locomotion and Movement','Neural Control','Chemical Coordination'],
+    'pu2-phy':['Electric Charges and Fields','Electrostatic Potential and Capacitance','Current Electricity','Moving Charges and Magnetism','Magnetism and Matter','Electromagnetic Induction','Alternating Current','Electromagnetic Waves','Ray Optics','Wave Optics','Dual Nature of Radiation and Matter','Atoms','Nuclei','Semiconductor Electronics'],
+    'pu2-che':['Solutions','Electrochemistry','Chemical Kinetics','d- and f-Block Elements','Coordination Compounds','Haloalkanes and Haloarenes','Alcohols, Phenols and Ethers','Aldehydes, Ketones and Carboxylic Acids','Amines','Biomolecules'],
+    'pu2-mat':['Relations and Functions','Inverse Trigonometric Functions','Matrices','Determinants','Continuity and Differentiability','Application of Derivatives','Integrals','Application of Integrals','Differential Equations','Vector Algebra','Three Dimensional Geometry','Linear Programming','Probability'],
+    'pu2-bio':['Sexual Reproduction in Flowering Plants','Human Reproduction','Reproductive Health','Principles of Inheritance and Variation','Molecular Basis of Inheritance','Evolution','Human Health and Disease','Microbes in Human Welfare','Biotechnology: Principles and Processes','Biotechnology and its Applications','Organisms and Populations','Ecosystem','Biodiversity and Conservation']
+  };
+  function subOf(ch){ var m = ch.match(/-(phy|che|mat)-/); return m ? m[1] : 'bio'; }
+  function chName(ch){ var m = ch.match(/^pu([12])-(?:(phy|che|mat)-)?ch(\d+)$/); if(!m) return ch; var l = CHN['pu' + m[1] + '-' + (m[2] || 'bio')]; return (m[1] === '1' ? 'I' : 'II') + ' PUC · Ch ' + m[3] + ' ' + (l ? l[m[3]-1] : ''); }
+
+  /* ---------- question bank: KCET only ---------- */
+  var BANK = {}, BYID = {};
+  (window.PYQ || []).forEach(function(q){
+    if(q.ex !== 'KCET' || !/^pu[12]-/.test(q.ch)) return;
+    var s = q.s || subOf(q.ch); (BANK[s] = BANK[s] || []).push(q); BYID[q.id] = q;
+  });
+  Object.keys(BANK).forEach(function(s){ BANK[s].sort(function(a, b){ return a.y - b.y || a.n - b.n; }); });
+  function rng(seed){ var h = 1779033703 ^ seed.length; for(var i = 0; i < seed.length; i++){ h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+    return function(){ h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
+  function shuffle(a, r){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function grandSets(s){ var all = shuffle(BANK[s] || [], rng('baio-kcet-grand-' + s)), out = []; for(var i = 0; i + 60 <= all.length; i += 60) out.push(all.slice(i, i + 60)); return out; }
+  function years(s){ var y = {}; (BANK[s] || []).forEach(function(q){ y[q.y] = (y[q.y] || 0) + 1; }); return Object.keys(y).map(Number).sort(function(a, b){ return b - a; }).map(function(k){ return [k, y[k]]; }); }
+
+  /* ---------- storage ---------- */
+  var KEY = 'baio_kcet_mock', S = {};
+  try{ S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ S = {}; }
+  S.hist = S.hist || []; S.best = S.best || {};
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+  var PLAN = { y2022:'diag', y2025:'m1', y2026:'m2' };   /* planner mock tracker rows filled from these tests */
+
+  /* ---------- tests ---------- */
+  function makeTest(spec){
+    var s = spec.s, list = [], title;
+    if(spec.g){ var g = grandSets(s)[spec.g - 1]; if(!g) return null; list = g; title = 'Grand Mock ' + spec.g; }
+    else if(spec.y){ list = (BANK[s] || []).filter(function(q){ return q.y === spec.y; }); title = 'KCET ' + spec.y; }
+    else if(spec.ch){ var set = spec.ch; list = shuffle((BANK[s] || []).filter(function(q){ return set.indexOf(q.ch) > -1; }), Math.random).slice(0, 30); title = 'Chapter test'; }
+    if(!list.length) return null;
+    var key = spec.g ? 'g' + spec.g : spec.y ? 'y' + spec.y : 'ch';
+    return { key:key, s:s, title:title + ' · ' + SUB[s][0], chs:spec.ch || null, ids:list.map(function(q){ return q.id; }), ans:{}, mk:{}, seen:{}, i:0,
+      start:Date.now(), dur:Math.round(list.length * 80) * 1000 };
+  }
+  var T = null, tick = null;
+
+  /* ---------- setup screen ---------- */
+  var sub = 'phy'; try{ sub = localStorage.getItem('baio_kcet_mock_sub') || 'phy'; }catch(e){} if(!SUB[sub]) sub = 'phy';
+  var pick = {};
+  function bestTag(k){ var b = S.best[sub + ':' + k]; return b ? '<span class="bs ok">Best ' + b.r + ' / ' + b.n + '</span>' : '<span class="bs">Not taken</span>'; }
+  function renderSetup(){
+    $('subs').innerHTML = Object.keys(SUB).map(function(s){ return '<button type="button" data-s="' + s + '" aria-pressed="' + (s === sub) + '"><span class="e" aria-hidden="true">' + SUB[s][1] + '</span>' + SUB[s][0] + '</button>'; }).join('');
+    $('grand').innerHTML = grandSets(sub).map(function(g, i){ return '<button type="button" class="tc" data-g="' + (i+1) + '"><b>Grand Mock ' + (i+1) + '</b><small>60 questions · 80 min</small>' + bestTag('g' + (i+1)) + '</button>'; }).join('');
+    $('years').innerHTML = years(sub).map(function(y){ return '<button type="button" class="tc" data-y="' + y[0] + '"><b>KCET ' + y[0] + '</b><small>' + y[1] + ' questions · ' + Math.round(y[1] * 80 / 60) + ' min</small>' + bestTag('y' + y[0]) + '</button>'; }).join('');
+    var cnt = {}; (BANK[sub] || []).forEach(function(q){ cnt[q.ch] = (cnt[q.ch] || 0) + 1; });
+    var h = '';
+    [1,2].forEach(function(c){
+      var l = CHN['pu' + c + '-' + sub]; h += '<h4>' + (c === 1 ? 'I PUC' : 'II PUC') + '</h4>';
+      l.forEach(function(nm, i){ var id = 'pu' + c + '-' + (sub === 'bio' ? '' : sub + '-') + 'ch' + (i+1); if(!cnt[id]) return;
+        h += '<button type="button" data-ch="' + id + '" aria-pressed="' + !!pick[id] + '">' + (i+1) + '. ' + esc(nm) + ' <small style="opacity:.7">(' + cnt[id] + ')</small></button>'; });
+    });
+    $('chs').innerHTML = h;
+    var n = Object.keys(pick).reduce(function(a, k){ return a + (cnt[k] || 0); }, 0);
+    $('chGo').disabled = !n; $('chGo').textContent = n ? 'Start chapter test · ' + Math.min(30, n) + ' questions · ' + Math.round(Math.min(30, n) * 80 / 60) + ' min' : 'Pick chapters to start a test';
+    $('hist').innerHTML = S.hist.length ? S.hist.slice(0, 8).map(function(r){ return '<div><b>' + esc(r.t) + '</b><span>' + r.r + ' / ' + r.n + ' · ' + new Date(r.d).toLocaleDateString('en-IN', { day:'numeric', month:'short' }) + '</span></div>'; }).join('') : '<p class="sd">No tests yet. Start with a Grand Mock.</p>';
+  }
+  function show(id){ ['setup','exam','result'].forEach(function(x){ $(x).hidden = x !== id; }); window.scrollTo(0, 0); }
+
+  /* ---------- exam ---------- */
+  var lab = function(q, i){ return q.ol ? (q.ol === '1234' ? '(' + (i + 1) + ')' : q.ol[i]) : 'ABCD'[i]; };
+  var KI = 'pyq-assets/kcet/';
+  function qHtml(q, mode, mine){   /* mode: 'exam' or 'rev' */
+    var h = '';
+    if(mode === 'rev') h += '<div class="tg"><span>' + esc(q.pl || 'KCET ' + q.y) + ' · Q' + q.n + '</span><a href="pyq.html#' + q.ch + '">' + esc(chName(q.ch)) + '</a></div>';
+    h += '<div class="qt">' + (q.qi ? '<img class="kq" src="' + KI + q.qi + '.webp" width="' + q.qw + '" height="' + q.qh + '" alt="KCET question ' + q.n + '">' : q.q) + '</div>';
+    if(q.img) h += '<figure><img src="' + q.img + '" alt="Diagram for this question"></figure>';
+    var short = q.o.every(function(o){ return o.indexOf('<table') < 0 && o.replace(/<[^>]+>/g, '').length < 24; });
+    h += '<div class="os' + (q.qi ? ' four' : short ? ' two' : '') + '">' + q.o.map(function(o, i){
+      var c = '';
+      if(mode === 'exam'){ if(mine === i) c = 'pk'; }
+      else { if(q.a.indexOf(i) > -1) c = 'ok'; else if(mine === i) c = 'no'; }
+      return '<button type="button" data-o="' + i + '" class="' + c + '"' + (mode === 'rev' ? ' disabled' : '') + ' aria-pressed="' + (mine === i) + '" aria-label="Option ' + lab(q, i) + '"><i>' + lab(q, i) + '</i><span>' + o + '</span></button>';
+    }).join('') + '</div>';
+    if(mode === 'rev'){
+      var all4 = q.a.length === 4, st = mine == null ? '<span class="yr" style="color:var(--ink-dim)">Not answered</span>' : q.a.indexOf(mine) > -1 ? '<span class="yr" style="color:var(--ok)">✓ Correct</span>' : '<span class="yr" style="color:var(--bad)">✗ Your answer: ' + lab(q, mine) + '</span>';
+      h += '<div class="ex">' + st + ' · <b>Answer: ' + (all4 ? 'any option (bonus)' : q.a.map(function(i){ return q.ol ? lab(q, i) : '(' + lab(q, i) + ')'; }).join(' and ')) + '</b>' + (q.x ? ' — ' + q.x : '')
+        + (q.xw ? '<img class="kq" src="' + KI + (q.xi || q.qi) + '-s.webp" width="' + q.xw + '" height="' + q.xh + '" loading="lazy" alt="Worked solution">' : '') + '</div>';
+    }
+    return h;
+  }
+  function saveT(){ S.cur = T; save(); }
+  function left(){ return Math.max(0, T.start + T.dur - Date.now()); }
+  function fmtT(ms){ var s = Math.ceil(ms / 1000), m = Math.floor(s / 60); return (m < 10 ? '0' : '') + m + ':' + String(s % 60).padStart(2, '0'); }
+  function startTick(){ clearInterval(tick); tick = setInterval(function(){ var l = left(); $('tm').textContent = fmtT(l); $('tm').classList.toggle('low', l < 5 * 60e3); if(l <= 0){ clearInterval(tick); finish(true); } }, 500); }
+  function renderQ(){
+    var q = BYID[T.ids[T.i]]; T.seen[T.i] = 1;
+    $('eTitle').innerHTML = esc(T.title) + '<small>' + T.ids.length + ' questions · no negative marking</small>';
+    var na = Object.keys(T.ans).length;
+    $('qNo').textContent = 'Question ' + (T.i + 1) + ' of ' + T.ids.length + ' · ' + na + ' answered';
+    $('qBox').innerHTML = '<div class="q">' + qHtml(q, 'exam', T.ans[T.i]) + '</div>';
+    $('mark').setAttribute('aria-pressed', !!T.mk[T.i]); $('mark').textContent = T.mk[T.i] ? '★ Marked' : '☆ Review';
+    $('prev').disabled = T.i === 0; $('next').textContent = T.i === T.ids.length - 1 ? 'Finish ✓' : 'Next ▶';
+    if(!$('pal').hidden) renderPal();
+    saveT();
+  }
+  function renderPal(){
+    var c = { an:0, mk:0, sk:0, nv:0 };
+    var g = T.ids.map(function(id, i){
+      var cl = []; if(T.ans[i] != null){ cl.push('an'); c.an++; } if(T.mk[i]){ cl.push('mk'); c.mk++; } if(T.ans[i] == null && T.seen[i] && !T.mk[i]){ cl.push('sk'); c.sk++; } if(!T.seen[i]) c.nv++;
+      if(i === T.i) cl.push('cur');
+      return '<button type="button" data-j="' + i + '" class="' + cl.join(' ') + '" aria-label="Question ' + (i+1) + '">' + (i+1) + '</button>';
+    }).join('');
+    $('pal').innerHTML = '<div class="lg"><span><i class="an"></i>Answered ' + c.an + '</span><span><i class="sk"></i>Skipped ' + c.sk + '</span><span><i class="mk"></i>For review ' + c.mk + '</span><span><i></i>Not seen ' + c.nv + '</span></div><div class="g">' + g + '</div>';
+  }
+  function begin(spec){
+    var t = makeTest(spec); if(!t) return;
+    T = t; saveT(); show('exam'); renderQ(); startTick(); $('tm').textContent = fmtT(left());
+  }
+  function ask(t, p, no, yes, cb){ $('dT').textContent = t; $('dP').textContent = p; $('dNo').textContent = no; $('dYes').textContent = yes; $('dlg').hidden = false;
+    $('dNo').onclick = function(){ $('dlg').hidden = true; }; $('dYes').onclick = function(){ $('dlg').hidden = true; cb(); }; }
+  function trySubmit(){
+    var un = T.ids.length - Object.keys(T.ans).length;
+    ask('Submit the test?', un ? 'You have ' + un + ' unanswered question' + (un > 1 ? 's' : '') + '. KCET has no negative marking, so mark a best guess for every question before you submit.' : 'You have answered every question. ' + fmtT(left()) + ' minutes are left to check your answers.',
+      un ? 'Go back and answer' : 'Keep checking', 'Submit now', function(){ finish(false); });
+  }
+
+  /* ---------- result ---------- */
+  var R = null, flt = 'all';
+  function finish(auto){
+    clearInterval(tick);
+    var r = 0, w = 0, by = {};
+    T.ids.forEach(function(id, i){ var q = BYID[id], a = T.ans[i], b = by[q.ch] = by[q.ch] || { r:0, w:0, u:0, n:0 }; b.n++;
+      if(a == null) b.u++; else if(q.a.indexOf(a) > -1){ r++; b.r++; } else { w++; b.w++; } });
+    var used = Math.min(T.dur, Date.now() - T.start);
+    R = { t:T.title, s:T.s, key:T.key, r:r, w:w, u:T.ids.length - r - w, n:T.ids.length, used:used, by:by, ids:T.ids, ans:T.ans, mk:T.mk, auto:auto, chs:T.chs };
+    S.hist.unshift({ t:T.title, r:r, n:T.ids.length, d:Date.now() }); S.hist = S.hist.slice(0, 30);
+    var bk = T.s + ':' + T.key; if(T.key !== 'ch' && (!S.best[bk] || r > S.best[bk].r)) S.best[bk] = { r:r, n:T.ids.length };
+    if(PLAN[T.key]){   /* fill the KCET Planner's mock tracker, scaled to 60 */
+      try{ var P = JSON.parse(localStorage.getItem('baio_kcet_planner') || '{}') || {}; P.sc = P.sc || {}; P.sc[PLAN[T.key] + '-' + T.s] = Math.round(r * 60 / T.ids.length); localStorage.setItem('baio_kcet_planner', JSON.stringify(P)); }catch(e){}
+    }
+    S.cur = null; S.last = R; save(); T = null;
+    renderResult(); show('result');
+  }
+  function renderResult(){
+    var p = Math.round(100 * R.r / R.n), msg = p >= 80 ? 'Excellent! You are KCET-ready in this subject.' : p >= 60 ? 'Good. Fix the chapters below to cross 80%.' : p >= 40 ? 'You are getting there. Revise the chapters below, then take another mock.' : 'Start with the chapters below: read the chapter, then solve its PYQs.';
+    $('rsTop').innerHTML = '<div class="k">' + esc(R.t) + (R.auto ? ' · time up' : '') + '</div><div class="big">' + R.r + ' <small>/ ' + R.n + '</small></div><p>' + msg + '</p>'
+      + (R.n !== 60 ? '<span class="sc60">≈ ' + Math.round(R.r * 60 / R.n) + ' / 60 on the KCET scale</span>' : '') + (PLAN[R.key] ? '<br><span class="sc60">Saved in your KCET Planner mock tracker</span>' : '');
+    $('rsStats').innerHTML = '<div><b style="color:var(--ok)">' + R.r + '</b>correct</div><div><b style="color:var(--bad)">' + R.w + '</b>wrong</div><div><b>' + R.u + '</b>not answered</div><div><b>' + fmtT(R.used) + '</b>time used</div>';
+    var wk = Object.keys(R.by).map(function(ch){ var b = R.by[ch]; return { ch:ch, b:b, lost:b.w + b.u }; }).filter(function(x){ return x.lost; }).sort(function(a, b){ return b.lost - a.lost || a.b.r - b.b.r; });
+    $('weak').innerHTML = wk.length ? wk.slice(0, 10).map(function(x){ return '<a href="pyq.html#' + x.ch + '"><span>' + esc(chName(x.ch)) + '</span><em style="color:var(--bad)">−' + x.lost + '</em><small>' + x.b.r + ' of ' + x.b.n + ' correct · practise its KCET PYQs ›</small></a>'; }).join('') : '<p class="sd">Full marks: no weak chapter in this test. 🎉</p>';
+    renderRev();
+  }
+  function renderRev(){
+    var F = [['all','All ' + R.n],['w','Wrong ' + R.w],['u','Not answered ' + R.u],['m','Marked for review']];
+    $('flt').innerHTML = F.map(function(f){ return '<button type="button" data-f="' + f[0] + '" aria-pressed="' + (flt === f[0]) + '">' + f[1] + '</button>'; }).join('');
+    $('rev').innerHTML = R.ids.map(function(id, i){
+      var q = BYID[id], a = R.ans[i], ok = a != null && q.a.indexOf(a) > -1;
+      if(flt === 'w' && (a == null || ok)) return ''; if(flt === 'u' && a != null) return ''; if(flt === 'm' && !R.mk[i]) return '';
+      return '<div class="q"><div class="tg"><span>Q ' + (i+1) + '</span></div>' + qHtml(q, 'rev', a) + '</div>';
+    }).join('') || '<p class="sd" style="margin-top:10px">No questions here.</p>';
+  }
+
+  /* ---------- events ---------- */
+  $('subs').addEventListener('click', function(e){ var b = e.target.closest('[data-s]'); if(!b) return; sub = b.dataset.s; pick = {}; try{ localStorage.setItem('baio_kcet_mock_sub', sub); }catch(x){} renderSetup(); });
+  $('grand').addEventListener('click', function(e){ var b = e.target.closest('[data-g]'); if(b) begin({ s:sub, g:+b.dataset.g }); });
+  $('years').addEventListener('click', function(e){ var b = e.target.closest('[data-y]'); if(b) begin({ s:sub, y:+b.dataset.y }); });
+  $('chs').addEventListener('click', function(e){ var b = e.target.closest('[data-ch]'); if(!b) return; if(pick[b.dataset.ch]) delete pick[b.dataset.ch]; else pick[b.dataset.ch] = 1; renderSetup(); });
+  $('chGo').addEventListener('click', function(){ begin({ s:sub, ch:Object.keys(pick) }); });
+  $('qBox').addEventListener('click', function(e){ var b = e.target.closest('[data-o]'); if(!b || !T) return; var o = +b.dataset.o; if(T.ans[T.i] === o) delete T.ans[T.i]; else T.ans[T.i] = o; renderQ(); });
+  $('prev').onclick = function(){ if(T.i > 0){ T.i--; renderQ(); window.scrollTo(0, 0); } };
+  $('next').onclick = function(){ if(T.i < T.ids.length - 1){ T.i++; renderQ(); window.scrollTo(0, 0); } else trySubmit(); };
+  $('mark').onclick = function(){ if(T.mk[T.i]) delete T.mk[T.i]; else T.mk[T.i] = 1; renderQ(); };
+  $('clr').onclick = function(){ delete T.ans[T.i]; renderQ(); };
+  $('subBtn').onclick = trySubmit;
+  $('palBtn').onclick = function(){ $('pal').hidden = !$('pal').hidden; if(!$('pal').hidden) renderPal(); };
+  $('pal').addEventListener('click', function(e){ var b = e.target.closest('[data-j]'); if(!b) return; T.i = +b.dataset.j; renderQ(); });
+  $('flt').addEventListener('click', function(e){ var b = e.target.closest('[data-f]'); if(!b) return; flt = b.dataset.f; renderRev(); });
+  $('rBack').onclick = $('again').onclick = function(){ flt = 'all'; renderSetup(); show('setup'); try{ history.replaceState(null, '', location.pathname); }catch(x){} };
+  document.addEventListener('keydown', function(e){ if(!T || $('exam').hidden || !$('dlg').hidden) return; if(e.key === 'ArrowRight') $('next').click(); else if(e.key === 'ArrowLeft') $('prev').click(); else if(/^[1-4]$/.test(e.key)){ T.ans[T.i] = +e.key - 1; renderQ(); } });
+
+  /* ---------- start: a test in progress, a link from the planner (?s=phy&g=1 · &y=2025 · &ch=id,id), or the menu ---------- */
+  var QS = new URLSearchParams(location.search), qs = QS.get('s');
+  if(SUB[qs]){ sub = qs; try{ localStorage.setItem('baio_kcet_mock_sub', sub); }catch(x){} }
+  renderSetup();
+  if(S.cur && S.cur.ids && BYID[S.cur.ids[0]]){
+    T = S.cur;
+    if(left() <= 0) finish(true);
+    else { show('exam'); renderQ(); startTick(); $('tm').textContent = fmtT(left()); }
+  } else if(SUB[qs] && (QS.get('g') || QS.get('y') || QS.get('ch'))){
+    var spec = { s:qs, g:+QS.get('g') || 0, y:+QS.get('y') || 0, ch:QS.get('ch') ? QS.get('ch').split(',') : null };
+    var lbl = spec.g ? 'Grand Mock ' + spec.g : spec.y ? 'KCET ' + spec.y + ' paper' : 'chapter test';
+    var t0 = makeTest(spec);
+    if(t0) ask('Start the ' + lbl + '?', SUB[qs][0] + ': ' + t0.ids.length + ' questions in ' + Math.round(t0.dur / 60000) + ' minutes. The clock starts now and keeps running even if you close the app, as in the real exam.', 'Not now', 'Start ⏱', function(){ begin(spec); });
+  }
+})();
+</script>
+</body>
+</html>
