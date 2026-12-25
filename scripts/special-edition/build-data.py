@@ -19,6 +19,22 @@ CHAPTERS_PU1 = [
   (12, 'Respiration in Plants', 2), (13, 'Plant Growth and Development', 2), (14, 'Breathing and Exchange of Gases', 2),
   (15, 'Body Fluids and Circulation', 2), (16, 'Excretory Products and their Elimination', 2), (17, 'Locomotion and Movement', 2),
   (18, 'Neural Control and Coordination', 2), (19, 'Chemical Coordination and Integration', 2)]
+# II PUC Physics, Chemistry and Maths: (chapter, title, NCERT file, PDF version). Notes in notes/pu2_<sub>_ch<N>.py,
+# auto parts from pcm.py. No PYQ bank for PCM yet: these chapters carry formula boxes and quick checks instead.
+PCM = {
+ 'phy': [(1, 'Electric Charges and Fields', 'leph101', 1), (2, 'Electrostatic Potential and Capacitance', 'leph102', 1), (3, 'Current Electricity', 'leph103', 1),
+         (4, 'Moving Charges and Magnetism', 'leph104', 1), (5, 'Magnetism and Matter', 'leph105', 1), (6, 'Electromagnetic Induction', 'leph106', 1),
+         (7, 'Alternating Current', 'leph107', 1), (8, 'Electromagnetic Waves', 'leph108', 1), (9, 'Ray Optics and Optical Instruments', 'leph201', 1),
+         (10, 'Wave Optics', 'leph202', 1), (11, 'Dual Nature of Radiation and Matter', 'leph203', 1), (12, 'Atoms', 'leph204', 1), (13, 'Nuclei', 'leph205', 1),
+         (14, 'Semiconductor Electronics: Materials, Devices and Simple Circuits', 'leph206', 1)],
+ 'che': [(1, 'Solutions', 'lech101', 1), (2, 'Electrochemistry', 'lech102', 1), (3, 'Chemical Kinetics', 'lech103', 1), (4, 'The d- and f-Block Elements', 'lech104', 1),
+         (5, 'Coordination Compounds', 'lech105', 1), (6, 'Haloalkanes and Haloarenes', 'lech201', 1), (7, 'Alcohols, Phenols and Ethers', 'lech202', 1),
+         (8, 'Aldehydes, Ketones and Carboxylic Acids', 'lech203', 1), (9, 'Amines', 'lech204', 1), (10, 'Biomolecules', 'lech205', 1)],
+ 'mat': [(1, 'Relations and Functions', 'lemh101', 1), (2, 'Inverse Trigonometric Functions', 'lemh102', 1), (3, 'Matrices', 'lemh103', 1), (4, 'Determinants', 'lemh104', 1),
+         (5, 'Continuity and Differentiability', 'lemh105', 1), (6, 'Application of Derivatives', 'lemh106', 1), (7, 'Integrals', 'lemh201', 1),
+         (8, 'Application of Integrals', 'lemh202', 1), (9, 'Differential Equations', 'lemh203', 1), (10, 'Vector Algebra', 'lemh204', 1),
+         (11, 'Three Dimensional Geometry', 'lemh205', 1), (12, 'Linear Programming', 'lemh206', 1), (13, 'Probability', 'lemh207', 1)]}
+SUBNAME = {'bio': 'Biology', 'phy': 'Physics', 'che': 'Chemistry', 'mat': 'Maths'}
 # The app's NEET / KCET question bank: every PYQ line gets its answer, options and explanation.
 import subprocess
 BANK = {q['id']: q for q in json.loads(subprocess.check_output(['node', '-e', """
@@ -81,18 +97,33 @@ def auto_mark(t, c):
             term = ' '.join(term.split()[:4]).rstrip(' .')
             t = '… ' + (m.group(1) + (m.group(2) or '') + m.group(3)).strip() + ' ' + term
     return [cue(t), c] if not t.startswith('… ') else [t, c]
-def chapter(n, k=2):
-    cid = 'pu%d-ch%d' % (k, n)
-    mod = importlib.import_module('pu%d_ch%d' % (k, n))
+SMALL = set('a an and as at by for in of on or the to with from into via vs'.split())
+def tidy(sec):
+    """PCM books print section titles in capitals: '1.5 COULOMB’S LAW' → '1.5 Coulomb’s Law'."""
+    def part(t):
+        if sum(c.isupper() for c in t) < .6 * max(1, sum(c.isalpha() for c in t)): return t
+        out = []
+        for j, w in enumerate(t.split(' ')):
+            lw = w.lower()
+            if j and lw in SMALL: out.append(lw)
+            elif re.fullmatch(r'[A-Z]{2,3}S?', w) and lw not in ('its', 'law', 'one', 'two', 'all', 'how', 'why', 'use', 'ray', 'gas'): out.append(w)
+            else: out.append(w[:1].upper() + w[1:].lower())
+        return ' '.join(out)
+    return ' · '.join(part(x) for x in sec.split(' · '))
+def chapter(n, k=2, sub=None):
+    cid = 'pu%d-%sch%d' % (k, sub + '-' if sub else '', n)
+    mod = importlib.import_module(cid.replace('-', '_'))
     auto = json.load(open(os.path.join(HERE, 'auto', cid + '.json')))
     skip, nopyq, move = set(getattr(mod, 'SKIP', [])), set(getattr(mod, 'NOPYQ', [])), getattr(mod, 'MOVE', {})
     marks = getattr(mod, 'MARK', {})
     pages = []
     for a in auto['pages']:
         if a['pg'] in skip: continue
+        if sub and a['pg'] not in mod.NOTES and a['pg'] in getattr(mod, 'JOIN', {}): continue   # PCM: a page covered by the notes of the page before
         if a['pg'] not in mod.NOTES: raise SystemExit('%s: no notes for page %d' % (cid, a['pg']))
-        pages.append({'pg': a['pg'], 'pi': a['i'] + 1, 'sec': mod.SEC.get(a['pg'], a['sec']),
-                      'mark': [m for m in (auto_mark(t, c) for t, c in marks.get(a['pg'], a['mark'])) if m][:14], 'pyq': [], 'notes': mod.NOTES[a['pg']]})
+        pages.append({'pg': a['pg'], 'pi': a['i'] + 1, 'sec': mod.SEC.get(a['pg'], tidy(a['sec']) if sub else a['sec']),
+                      'mark': [m for m in (auto_mark(t, c) for t, c in marks.get(a['pg'], a['mark'])) if m][:(10 if sub else 14)], 'pyq': [], 'notes': mod.NOTES[a['pg']]})
+        if sub and a['pg'] in getattr(mod, 'JOIN', {}).values(): pages[-1]['to'] = max(k for k, v in mod.JOIN.items() if v == a['pg'])
     by = {p['pg']: p for p in pages}
     for q in auto['pyq']:
         pg = move.get(q['id']) or next((r for r in q['rank'] if r in by and r not in nopyq), None)
@@ -116,5 +147,20 @@ for k, n, title, v in [(1,) + c for c in CHAPTERS_PU1] + [(2,) + c for c in CHAP
     index.append({'id': cid, 'cls': cls, 'n': n, 'title': title, 'pages': '%d–%d' % (pages[0]['pg'], pages[-1]['pg']),
                   'pyq': sum(len(p['pyq']) for p in pages)})
     print(cid, len(pages), 'pages', index[-1]['pyq'], 'PYQs')
+for sub, lst in PCM.items():
+    for n, title, code, v in lst:
+        cid = 'pu2-%s-ch%d' % (sub, n)
+        try:
+            pages = chapter(n, 2, sub)
+        except ModuleNotFoundError:
+            continue   # notes not written yet
+        data = {'id': cid, 'cls': 'II PUC', 'sub': sub, 'n': n, 'title': title,
+                'pdf': '%s%s-%s-special-edition.pdf?v=%d' % (MEDIA, cid, slug(title), v),
+                'ncert': 'https://ncert.nic.in/textbook/pdf/%s.pdf' % code, 'pages': pages}
+        js = '/* Generated by scripts/special-edition/build-data.py: do not edit by hand. */\nwindow.SE_DATA = window.SE_DATA || {};\nwindow.SE_DATA[%s] = %s;\n' % (json.dumps(cid), json.dumps(data, ensure_ascii=False))
+        open(os.path.join(ROOT, 'special-edition', cid + '.js'), 'w').write(js)
+        index.append({'id': cid, 'cls': 'II PUC', 'sub': sub, 'n': n, 'title': title, 'pages': '%d–%d' % (pages[0]['pg'], pages[-1].get('to', pages[-1]['pg'])),
+                      'fx': sum(len(b.get('fx', [])) for p in pages for b in p['notes']), 'qa': sum(len(b.get('qa', [])) for p in pages for b in p['notes'])})
+        print(cid, len(pages), 'pages', index[-1]['fx'], 'formulas', index[-1]['qa'], 'quick checks')
 open(os.path.join(ROOT, 'special-edition', 'chapters.js'), 'w').write(
     '/* Generated by scripts/special-edition/build-data.py: the chapters of Narendra Sir\'s Special Edition. */\nwindow.SE_CHAPTERS = %s;\n' % json.dumps(index, ensure_ascii=False))
