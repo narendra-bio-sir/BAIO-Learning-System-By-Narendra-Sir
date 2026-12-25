@@ -125,7 +125,15 @@ window.PROMO = {
       sum: { f: .02, html: '<div class="k">Nucleosome =</div>'
         + '<div class="r" data-d=".4"><span style="color:#5B2EE0">Histone octamer</span> + <span style="color:#E8337F">≈ 200 bp DNA</span></div>'
         + '<div class="s" data-d=".9">H2A · H2B · H3 · H4, two of each &nbsp;·&nbsp; H1 on the linker DNA</div>'
-        + '<div class="rw" data-d="1.4"><img class="ph" src="../../zone/narendra-sir.jpg" alt=""><div class="pl"><span class="a">🔖 Save for NEET &amp; KCET</span><span class="b">FREE notes in the BAIO app</span></div></div>' } }
+        + '<div class="rw" data-d="1.4"><img class="ph" src="../../zone/narendra-sir.jpg" alt=""><div class="pl"><span class="a">🔖 Save for NEET &amp; KCET</span><span class="b">FREE notes in the BAIO app</span></div></div>' } },
+    { tone: 'warmly',
+      say: 'मैं हूँ Narendra Sir. मेरे सारे channels को follow करो, YouTube, Instagram, Telegram और WhatsApp पर. मिलते हैं अगली video में!',
+      cap: 'Main hoon *Narendra Sir* · Mere saare channels · *follow* karo! · YouTube · Instagram · Telegram · aur WhatsApp · Milte hain agli video mein!',
+      follow: { d: .1, photo: 'zone/narendra-sir.jpg', title: 'Narendra Sir', sub: 'Bio Guru · BAIO Learning System', cta: 'FOLLOW 👇',
+        ch: [{ img: 'icons/youtube.svg', n: 'YouTube', h: '@biogurunarendrasir', d: 4.0 },
+             { img: 'icons/instagram.svg', n: 'Instagram', h: '@new_gen_bioguru', d: 4.95 },
+             { img: 'icons/telegram.svg', n: 'Telegram', h: 't.me/BAIO_Learning_System', d: 5.75 },
+             { img: 'icons/whatsapp.svg', n: 'WhatsApp Channel', h: 'BioGuru Narendra Sir', d: 6.3 }] } }
   ],
   draw(T){
     const t = T.t, p = T.p, at = T.at; let back = '', mid = '', front = '', scr = '';
