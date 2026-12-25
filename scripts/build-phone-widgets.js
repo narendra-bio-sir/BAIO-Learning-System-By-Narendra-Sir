@@ -9,7 +9,7 @@ const run = f => new Function('window', 'document', 'setInterval', 'localStorage
 ['baio-chapters.js', 'zone/content.js', 'widgets/widgets.js'].forEach(run);
 const D = w.BAIOWidgets.DATA, title = {};
 w.BAIO_CHAPTERS.forEach(c => { title['pu' + c.puc.slice(-1) + '-ch' + c.num.replace(/\D/g, '')] = c.title; });
-const chap = id => { const m = /^pu(\d)-ch(\d+)$/.exec(id || ''); return m && title[id] ? (m[1] === '1' ? 'I PUC' : 'II PUC') + ' · Ch ' + m[2] + ' · ' + title[id] : 'NCERT Biology'; };
+const chap = id => { const m = /^pu(\d)-ch(\d+)$/.exec(id || ''); return m && title[id] ? (m[1] === '1' ? 'I PUC' : 'II PUC') + ' · Chapter ' + m[2] : 'NCERT Biology'; };
 const plain = t => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
 const out = JSON.stringify({ exams: D.exams, goals: D.goals, holidays: D.holidays,
   classes: D.classes.map(c => [c[0], 'Ch ' + c[1] + ' ' + title['pu1-ch' + c[1]], c[2] ? 'Part ' + c[2] + ' of 2' : 'Full chapter']),

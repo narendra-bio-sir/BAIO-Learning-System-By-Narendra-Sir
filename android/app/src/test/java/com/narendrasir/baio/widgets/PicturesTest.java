@@ -66,6 +66,7 @@ public class PicturesTest {
         }
       }
     }
+    out = new ArrayList<>(new java.util.TreeSet<>(out));
     if (!out.isEmpty()) throw new AssertionError(out.size() + " cut texts:\nCUT " + String.join("\nCUT ", out));
   }
   @Test @Config(qualifiers = "w411dp-h891dp-notnight-xhdpi") public void light() throws Exception { all("light"); }
