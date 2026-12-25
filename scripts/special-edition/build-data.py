@@ -8,17 +8,43 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 sys.path.insert(0, os.path.join(HERE, 'notes'))
 MEDIA = 'https://narendra-bio-sir.github.io/BAIO-Media/special-edition/'
 CHAPTERS = [   # v = PDF version, bump it when the chapter's PDF is regenerated
-  (1, 'Sexual Reproduction in Flowering Plants', 1), (2, 'Human Reproduction', 1), (3, 'Reproductive Health', 3),
-  (4, 'Principles of Inheritance and Variation', 1), (5, 'Molecular Basis of Inheritance', 1), (6, 'Evolution', 1),
-  (7, 'Human Health and Disease', 1), (8, 'Microbes in Human Welfare', 1), (9, 'Biotechnology: Principles and Processes', 1),
-  (10, 'Biotechnology and its Applications', 1), (11, 'Organisms and Populations', 1), (12, 'Ecosystem', 1), (13, 'Biodiversity and Conservation', 1)]
+  (1, 'Sexual Reproduction in Flowering Plants', 2), (2, 'Human Reproduction', 2), (3, 'Reproductive Health', 4),
+  (4, 'Principles of Inheritance and Variation', 2), (5, 'Molecular Basis of Inheritance', 2), (6, 'Evolution', 2),
+  (7, 'Human Health and Disease', 2), (8, 'Microbes in Human Welfare', 2), (9, 'Biotechnology: Principles and Processes', 2),
+  (10, 'Biotechnology and its Applications', 2), (11, 'Organisms and Populations', 2), (12, 'Ecosystem', 2), (13, 'Biodiversity and Conservation', 2)]
 CHAPTERS_PU1 = [
-  (1, 'The Living World', 1), (2, 'Biological Classification', 1), (3, 'Plant Kingdom', 1), (4, 'Animal Kingdom', 1),
-  (5, 'Morphology of Flowering Plants', 1), (6, 'Anatomy of Flowering Plants', 1), (7, 'Structural Organisation in Animals', 1),
-  (8, 'Cell: The Unit of Life', 1), (9, 'Biomolecules', 1), (10, 'Cell Cycle and Cell Division', 1), (11, 'Photosynthesis in Higher Plants', 1),
-  (12, 'Respiration in Plants', 1), (13, 'Plant Growth and Development', 1), (14, 'Breathing and Exchange of Gases', 1),
-  (15, 'Body Fluids and Circulation', 1), (16, 'Excretory Products and their Elimination', 1), (17, 'Locomotion and Movement', 1),
-  (18, 'Neural Control and Coordination', 1), (19, 'Chemical Coordination and Integration', 1)]
+  (1, 'The Living World', 2), (2, 'Biological Classification', 2), (3, 'Plant Kingdom', 2), (4, 'Animal Kingdom', 2),
+  (5, 'Morphology of Flowering Plants', 2), (6, 'Anatomy of Flowering Plants', 2), (7, 'Structural Organisation in Animals', 2),
+  (8, 'Cell: The Unit of Life', 2), (9, 'Biomolecules', 2), (10, 'Cell Cycle and Cell Division', 2), (11, 'Photosynthesis in Higher Plants', 2),
+  (12, 'Respiration in Plants', 2), (13, 'Plant Growth and Development', 2), (14, 'Breathing and Exchange of Gases', 2),
+  (15, 'Body Fluids and Circulation', 2), (16, 'Excretory Products and their Elimination', 2), (17, 'Locomotion and Movement', 2),
+  (18, 'Neural Control and Coordination', 2), (19, 'Chemical Coordination and Integration', 2)]
+# The app's NEET / KCET question bank: every PYQ line gets its answer, options and explanation.
+import subprocess
+BANK = {q['id']: q for q in json.loads(subprocess.check_output(['node', '-e', """
+global.window={}; for (const f of ['pyq-neet.js','pyq-kcet.js']) require('%s/pyq/'+f);
+console.log(JSON.stringify(window.PYQ.filter(x=>/^pu[12]-ch/.test(x.ch)).map(x=>({id:x.id,ch:x.ch,ex:x.ex,y:x.y,pl:x.pl,q:x.q,o:x.o,a:x.a,x:x.x,img:x.img||''}))))""" % ROOT]))}
+def plain(h): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>|&nbsp;', ' ', h)).strip()
+def stem(h):
+    t = re.split(r'(?<=[a-z\)])(?=1\. )|(?<=\.)\s*(?=[A-D]\.|\(i\))', plain(h))[0]
+    return t[:92].rsplit(' ', 1)[0] + ' …' if len(t) > 95 else t
+def answered(lab, topic, q):
+    """[label, question line, answer, full question] for one PYQ line."""
+    ans = ' / '.join(q['o'][i] for i in q['a'] if i < len(q['o']))
+    if topic.startswith('Ans: '): topic = stem(q['q'])
+    return [lab, topic, ans, {'q': q['q'], 'o': q['o'], 'a': q['a'], 'x': q['x'], 'img': q['img']}]
+CH3_IDS = {'Vasectomy: which statement is wrong': 'n2016b-48'}   # where word overlap picks the wrong NEET 2016 paper
+def match_ch3(phrase, lab, topic):
+    """The legacy Ch 3 file names PYQs by label and topic only: find the bank question they describe."""
+    if topic in CH3_IDS: return BANK[CH3_IDS[topic]]
+    ex, yr = lab.split()[0], lab.split()[-1]           # e.g. 'NEET 2014·16' names two years
+    yrs = {yr.split('·')[0]} | {yr[:2] + y for y in yr.split('·')[1:]}
+    kcet = ex == 'KCET'
+    words = lambda t: set(w for w in re.findall(r'[a-z0-9]+', plain(t).lower()) if len(w) > 2)
+    want = words(phrase + ' ' + topic)
+    cands = [q for q in BANK.values() if q['ch'] == 'pu2-ch3' and str(q['y']) in yrs and (q['ex'] == 'KCET') == kcet]
+    best = max(cands, key=lambda q: len(want & words(q['q'] + ' ' + ' '.join(q['o'][i] for i in q['a']))))
+    return best
 def slug(t): return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 def cue(s, n=8):
     s = re.sub(r'\s+', ' ', s.strip(' ‘’\',.;'))
@@ -36,7 +62,7 @@ def legacy_ch3():
            '3.2 Natural, barrier methods · IUDs', '3.2 IUDs · Pills · Injectables · Emergency', '3.2 Sterilisation · 3.3 MTP',
            '3.4 Sexually transmitted infections', '3.5 Infertility · ART', 'Summary', 'Exercises']
     return [{'pg': 41 + i, 'pi': i + 1, 'sec': sec[i], 'mark': [[cue(t), c] for t, c in p['hl']],
-             'pyq': [[q[1], q[2]] for q in p['pyq']], 'notes': [n for n in p['notes'] if not n.get('legend')]} for i, p in enumerate(P)]
+             'pyq': [answered(q[1], q[2], match_ch3(*q)) for q in p['pyq']], 'notes': [n for n in p['notes'] if not n.get('legend')]} for i, p in enumerate(P)]
 # Words the PDF text joins or splits wrongly
 FIX = {'Primaryproduction': 'Primary production', 'labiamajora': 'labia majora', 'Theplacenta': 'The placenta', 'PestResistant': 'Pest Resistant',
        'TandemRepeats': 'Tandem Repeats', 'diseasecausing': 'disease-causing', 'mucosaassociated': 'mucosa-associated', '5srRNA': '5S rRNA',
@@ -71,7 +97,7 @@ def chapter(n, k=2):
     for q in auto['pyq']:
         pg = move.get(q['id']) or next((r for r in q['rank'] if r in by and r not in nopyq), None)
         if pg is None: pg = next(p['pg'] for p in pages if p['pg'] not in nopyq)
-        by[pg]['pyq'].append([q['lab'], q['topic']])
+        by[pg]['pyq'].append(answered(q['lab'], q['topic'], BANK[q['id']]))
     extra = set(mod.NOTES) - set(by)
     if extra: raise SystemExit('%s: notes for pages not in the chapter: %s' % (cid, sorted(extra)))
     return pages

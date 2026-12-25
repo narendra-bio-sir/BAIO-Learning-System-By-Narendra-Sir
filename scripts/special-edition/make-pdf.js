@@ -7,6 +7,11 @@ const id = process.argv[2] || 'pu2-ch3';
   const srv = await require(path.join(__dirname, '..', 'pu1-ch12', 'serve.js'))();
   const b = await chromium.launch(); const p = await b.newPage();
   await p.goto(srv.url + '/special-edition.html?ch=' + id); await p.waitForSelector('.pg');
+  await p.evaluate(async () => {   // print every PYQ with its full question, options and explanation
+    document.querySelectorAll('.pq details').forEach(d => { d.open = true; });
+    const im = [...document.querySelectorAll('.pq img')]; im.forEach(i => { i.loading = 'eager'; });
+    await Promise.all(im.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  });
   await p.evaluate(() => document.fonts.ready); await p.emulateMedia({ media: 'print' });
   const data = await p.evaluate(i => window.SE_DATA[i], id);
   const out = path.join(__dirname, '..', '..', '..', 'BAIO-Media', 'special-edition', `${id}-${data.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-special-edition.pdf`);
