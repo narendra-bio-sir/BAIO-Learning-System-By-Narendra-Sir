@@ -22,7 +22,8 @@ const SHOTS = {
   'bhPyqaBook1': ['pyq-analysis-book-pu1.html'],
   'podcasts': ['podcasts.html'],
   'timetable': ['pu1-revision-schedule.html'],
-  'pu1-revision-schedule': ['pu1-revision-schedule.html'],
+  // a class day, so the sample shows a class with its presentation and test (not a holiday)
+  'pu1-revision-schedule': ['pu1-revision-schedule.html?today=2026-12-26'],
   'analytics': ['analytics.html'],
   'pyq': ['pyq.html'],
   'pyq-analysis': ['pyq-analysis.html'],
