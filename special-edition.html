@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F5F3FF">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Narendra Sir's Special Edition: NCERT Page Notes | BAIO Learning System</title>
-<meta name="description" content="Free NCERT page-by-page notes by Narendra Sir: what to mark in your NCERT book, NEET and KCET PYQ lines with answers, and handwritten-style notes for every page.">
+<meta name="description" content="Free NCERT page-by-page notes by Narendra Sir for Biology, Physics, Chemistry and Maths: what to mark in your NCERT book, NEET and KCET PYQ lines, formula boxes, quick checks and handwritten-style notes for every page.">
 <script>
 (function(){ try{ var t = localStorage.getItem('baio_theme') || 'light'; if(t === 'light'){ document.documentElement.setAttribute('data-theme', 'light'); } else { var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', '#120D2B'); } }catch(e){ document.documentElement.setAttribute('data-theme', 'light'); } })();
 </script>
@@ -111,8 +111,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
 .nt td{border:1.5px solid color-mix(in srgb,var(--c) 45%,#fff);padding:.05em .4em;vertical-align:top}
 .nt table{table-layout:auto}
 .nt td:first-child{color:var(--c);font-weight:700;white-space:nowrap}
-.nt td.w{white-space:normal;width:38%}
+.nt td.w{white-space:normal;width:48%}
 .nt td{overflow-wrap:anywhere}
+.kp{white-space:nowrap}
 .tip{margin:.25em 0 0 .15em;padding:.15em .5em;background:#FFF3B0;border-radius:6px;transform:rotate(-.5deg)}
 .fx{margin:.3em 0 .25em .15em;padding:.35em .6em;background:#fff;border:2px solid var(--c);border-radius:10px;font-family:'Poppins',sans-serif;font-size:.74em;line-height:1.45;box-shadow:3px 3px 0 color-mix(in srgb,var(--c) 25%,transparent)}
 .fx .r{display:flex;gap:.6em;align-items:baseline;padding:.12em 0;border-bottom:1px dashed #E5E7EB}.fx .r:last-child{border-bottom:0}
@@ -154,7 +155,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
     <div class="hero">
       <span class="tag">NCERT Page Notes</span><span class="tag fr">Free</span>
       <h1>Narendra Sir's Special Edition</h1>
-      <p>Open your NCERT book and follow along: what to mark on every page, which lines came in NEET / KCET, and Sir's handwritten-style notes.</p>
+      <p>Biology, Physics, Chemistry and Maths. Open your NCERT book and follow along: what to mark on every page, NEET / KCET lines, formula boxes and Sir's handwritten-style notes.</p>
       <div class="art" aria-hidden="true">✍️</div>
     </div>
     <div class="sec"><h2>Chapters</h2><span id="chCount"></span></div>
@@ -238,14 +239,23 @@ function listView(){
   }).join('');
 }
 
+/* Keep each short maths bracket, e.g. (x − a) or (px² + qx + r), on one line, so maths breaks only between terms. */
+function keep(s){
+  s = String(s).replace(/\(((?:[^()<>]|<[^>]+>)*)\)/g, function(m, x){
+    var t = x.replace(/<[^>]+>/g, '');
+    return t.length > 16 || /[A-Za-z]{4,}/.test(t) ? m : '<span class="kp">' + m + '</span>';
+  });
+  return s.replace(/(\)<\/span>|<\/sup>)(?=<span class="kp">)/g, '$1<wbr>').replace(/\/(?=\(|<span class="kp">)/g, '/<wbr>');
+}
+
 function block(n){
   var c = COL[n.c] || COL.t, h = '';
   if (n.h) h += '<div class="h" style="color:' + c + ';border-color:' + c + '">' + n.h + '</div>';
-  (n.b || []).forEach(function(x){ h += '<div class="li"><span class="m" style="color:' + c + '">➜</span><span>' + x + '</span></div>'; });
-  if (n.tb) h += '<table style="--c:' + c + '">' + n.tb.map(function(r){ return '<tr><td' + (r[0].replace(/<[^>]+>/g, '').length > 18 ? ' class="w"' : '') + '>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>';
-  (n.ck || []).forEach(function(x){ h += '<div class="li"><span class="m" style="color:' + c + '">☑</span><span>' + x + '</span></div>'; });
-  if (n.fx) h += '<div class="fx" style="--c:' + c + '">' + n.fx.map(function(r){ return '<div class="r">' + (r.length > 1 ? '<i>' + r[0] + '</i><span>' + r[1] + '</span>' : '<span>' + r[0] + '</span>') + '</div>'; }).join('') + '</div>';
-  (n.qa || []).forEach(function(x){ h += '<div class="qa"><div class="q">❓ ' + x[0] + '</div><div class="a">' + x[1] + '</div></div>'; });
+  (n.b || []).forEach(function(x){ h += '<div class="li"><span class="m" style="color:' + c + '">➜</span><span>' + keep(x) + '</span></div>'; });
+  if (n.tb) h += '<table style="--c:' + c + '">' + n.tb.map(function(r){ return '<tr><td' + (r[0].replace(/<[^>]+>/g, '').length > 18 ? ' class="w"' : '') + '>' + keep(r[0]) + '</td><td>' + keep(r[1]) + '</td></tr>'; }).join('') + '</table>';
+  (n.ck || []).forEach(function(x){ h += '<div class="li"><span class="m" style="color:' + c + '">☑</span><span>' + keep(x) + '</span></div>'; });
+  if (n.fx) h += '<div class="fx" style="--c:' + c + '">' + n.fx.map(function(r){ return '<div class="r">' + (r.length > 1 ? '<i>' + keep(r[0]) + '</i><span>' + keep(r[1]) + '</span>' : '<span>' + keep(r[0]) + '</span>') + '</div>'; }).join('') + '</div>';
+  (n.qa || []).forEach(function(x){ h += '<div class="qa"><div class="q">❓ ' + keep(x[0]) + '</div><div class="a">' + keep(x[1]) + '</div></div>'; });
   if (n.tip) h += '<div class="tip">💡 ' + n.tip + '</div>';
   if (n.warn) h += '<div class="warn">⚠️ <b>Trap:</b> ' + n.warn + '</div>';
   return '<div class="bk">' + h + '</div>';
