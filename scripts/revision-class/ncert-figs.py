@@ -21,6 +21,53 @@ FIGS = {
    'fig-13-10': (8, (60, 544, 302, 656)),   # coleoptile experiment
    'fig-13-11': (10, (60, 104, 296, 282)),  # apical dominance
  }),
+ 'pu1-ch2': ('kebo102.pdf', {
+   'fig-2-6': (10, (60, 100, 540, 335)),     # TMV and bacteriophage
+ }),
+ 'pu1-ch3': ('kebo103.pdf', {
+   'fig-3-2c': (5, (68, 425, 285, 668)),     # Funaria gametophyte and sporophyte
+   'fig-3-3b': (8, (315, 108, 502, 432)),    # Equisetum
+ }),
+ 'pu1-ch5': ('kebo105.pdf', {
+   'fig-5-3': (4, (288, 135, 520, 330)),     # regions of the root tip
+   'fig-5-9': (7, (76, 482, 518, 676)),      # hypogynous, perigynous, epigynous
+   'fig-5-14': (11, (58, 480, 285, 610)),    # dicot seed
+ }),
+ 'pu1-ch6': ('kebo106.pdf', {
+   'fig-6-1': (1, (55, 335, 535, 452)),      # stomata
+   'fig-6-3': (3, (55, 80, 300, 556)),       # T.S. dicot and monocot root
+   'fig-6-4': (4, (48, 228, 500, 698)),      # T.S. dicot and monocot stem
+ }),
+ 'pu1-ch9': ('kebo109.pdf', {
+   'fig-9-3': (8, (52, 98, 304, 416)),       # protein structure
+   'fig-9-4': (11, (283, 95, 520, 314)),     # activation energy
+   'fig-9-5': (12, (52, 522, 538, 682)),     # pH, temperature, substrate concentration
+ }),
+ 'pu1-ch10': ('kebo110.pdf', {
+   'fig-10-1': (1, (298, 118, 502, 320)),    # cell cycle
+ }),
+ 'pu1-ch11': ('kebo111.pdf', {
+   'fig-11-2': (5, (88, 492, 510, 686)),     # chloroplast
+   'fig-11-5': (8, (280, 110, 520, 320)),    # Z scheme
+   'fig-11-7': (10, (72, 100, 462, 400)),    # ATP synthesis through chemiosmosis
+   'fig-11-8': (13, (116, 116, 466, 512)),   # Calvin cycle
+   'fig-11-9': (15, (188, 325, 492, 698)),   # Hatch and Slack pathway
+   'fig-11-10': (18, (290, 470, 522, 672)),  # light intensity graph
+ }),
+ 'pu1-ch12': ('kebo112.pdf', {
+   'fig-12-1': (3, (56, 150, 298, 582)),     # glycolysis
+   'fig-12-2': (4, (282, 398, 512, 642)),    # anaerobic respiration
+   'fig-12-3': (6, (272, 98, 514, 324)),    # Krebs cycle
+   'fig-12-4': (7, (52, 98, 326, 542)),      # electron transport system
+ }),
+ 'pu1-ch18': ('kebo118.pdf', {
+   'fig-18-1': (2, (55, 108, 270, 456)),     # neuron
+   'fig-18-3': (4, (152, 444, 486, 686)),    # axon terminal and synapse
+ }),
+ 'pu1-ch19': ('kebo119.pdf', {
+   'fig-19-2': (2, (282, 98, 512, 365)),     # pituitary and hypothalamus
+   'fig-19-4': (5, (150, 244, 494, 508)),    # adrenal gland
+ }),
 }
 pdf, F = FIGS[CHAP]
 d = fitz.open(os.path.join(NC, pdf))
