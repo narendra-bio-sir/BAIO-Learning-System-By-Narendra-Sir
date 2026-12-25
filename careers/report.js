@@ -8,7 +8,7 @@
     en:{ h:'🎯 My personal career report', s:'Enter your roll number and report-card password to see where you stand in all your tests, which careers fit your results, and how BAIO can help.',
       roll:'Roll number', pass:'Report-card password', show:'Show password',  go:'Show my report', busy:'Checking…', bad:'Roll number or password does not match. Use the same password as your report card. Forgot it? Ask Narendra Sir.',
       nodata:'Your results could not be loaded. Please check your internet and try again.',
-      hi:'Hi', puc:['','I PUC','II PUC'], out:'Not you? Sign out', print:'🖨️ Save as PDF', share:'📤 Share my report',
+      hi:'Hi', rollNo:'Roll No.', puc:['','I PUC','II PUC'], out:'Not you? Sign out', print:'🖨️ Save as PDF', share:'📤 Share my report',
       stand:'📊 Where you stand', theory:'Board / theory tests', neet:'NEET mock tests', kpcb:'KCET (PCB) mock tests', kpcm:'KCET (PCM) mock tests', jee:'JEE mock tests',
       rank:function(r,n,l){ return 'Rank '+r+' of '+n+' in '+l; }, latest:function(l,s,m){ return 'Latest: '+l+' · '+s+'/'+m; },
       tests:function(n){ return n+' test'+(n===1?'':'s'); }, up:function(x){ return '↑ up '+x+' pts'; }, down:function(x){ return '↓ down '+x+' pts'; },
@@ -22,7 +22,7 @@
     kn:{ h:'🎯 ನನ್ನ ವೈಯಕ್ತಿಕ ವೃತ್ತಿ ವರದಿ', s:'ಎಲ್ಲಾ ಪರೀಕ್ಷೆಗಳಲ್ಲಿ ನೀವು ಎಲ್ಲಿದ್ದೀರಿ, ಯಾವ ವೃತ್ತಿಗಳು ನಿಮ್ಮ ಫಲಿತಾಂಶಕ್ಕೆ ಹೊಂದುತ್ತವೆ ಮತ್ತು BAIO ಹೇಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ ಎಂದು ನೋಡಲು ರೋಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ರಿಪೋರ್ಟ್ ಕಾರ್ಡ್ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.',
       roll:'ರೋಲ್ ಸಂಖ್ಯೆ', pass:'ರಿಪೋರ್ಟ್ ಕಾರ್ಡ್ ಪಾಸ್‌ವರ್ಡ್', show:'ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ',  go:'ನನ್ನ ವರದಿ ತೋರಿಸಿ', busy:'ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…', bad:'ರೋಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದುತ್ತಿಲ್ಲ. ರಿಪೋರ್ಟ್ ಕಾರ್ಡ್‌ನ ಅದೇ ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ. ಮರೆತಿದ್ದರೆ ನರೇಂದ್ರ ಸರ್ ಅವರನ್ನು ಕೇಳಿ.',
       nodata:'ಫಲಿತಾಂಶ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
-      hi:'ನಮಸ್ಕಾರ', puc:['','ಪ್ರಥಮ ಪಿಯುಸಿ','ದ್ವಿತೀಯ ಪಿಯುಸಿ'], out:'ನೀವಲ್ಲವೇ? ಸೈನ್ ಔಟ್', print:'🖨️ PDF ಆಗಿ ಉಳಿಸಿ', share:'📤 ನನ್ನ ವರದಿ ಹಂಚಿಕೊಳ್ಳಿ',
+      hi:'ನಮಸ್ಕಾರ', rollNo:'ರೋಲ್ ನಂ.', puc:['','ಪ್ರಥಮ ಪಿಯುಸಿ','ದ್ವಿತೀಯ ಪಿಯುಸಿ'], out:'ನೀವಲ್ಲವೇ? ಸೈನ್ ಔಟ್', print:'🖨️ PDF ಆಗಿ ಉಳಿಸಿ', share:'📤 ನನ್ನ ವರದಿ ಹಂಚಿಕೊಳ್ಳಿ',
       stand:'📊 ನೀವು ಎಲ್ಲಿದ್ದೀರಿ', theory:'ಬೋರ್ಡ್ / ಥಿಯರಿ ಪರೀಕ್ಷೆಗಳು', neet:'NEET ಮಾಕ್ ಟೆಸ್ಟ್‌ಗಳು', kpcb:'KCET (PCB) ಮಾಕ್ ಟೆಸ್ಟ್‌ಗಳು', kpcm:'KCET (PCM) ಮಾಕ್ ಟೆಸ್ಟ್‌ಗಳು', jee:'JEE ಮಾಕ್ ಟೆಸ್ಟ್‌ಗಳು',
       rank:function(r,n,l){ return l+' ನಲ್ಲಿ '+n+' ರಲ್ಲಿ '+r+'ನೇ ರ್‍ಯಾಂಕ್'; }, latest:function(l,s,m){ return 'ಇತ್ತೀಚಿನದು: '+l+' · '+s+'/'+m; },
       tests:function(n){ return n+' ಪರೀಕ್ಷೆ'; }, up:function(x){ return '↑ '+x+' ಅಂಕ ಏರಿಕೆ'; }, down:function(x){ return '↓ '+x+' ಅಂಕ ಇಳಿಕೆ'; },
@@ -36,7 +36,7 @@
     hi:{ h:'🎯 मेरी पर्सनल करियर रिपोर्ट', s:'अपना रोल नंबर और रिपोर्ट कार्ड पासवर्ड डालें और देखें कि सभी टेस्ट में आप कहाँ हैं, कौन-से करियर आपके नतीजों के अनुसार सही हैं, और BAIO कैसे मदद करेगा।',
       roll:'रोल नंबर', pass:'रिपोर्ट कार्ड पासवर्ड', show:'पासवर्ड दिखाएँ',  go:'मेरी रिपोर्ट दिखाएँ', busy:'जाँच हो रही है…', bad:'रोल नंबर या पासवर्ड मेल नहीं खाता। रिपोर्ट कार्ड वाला ही पासवर्ड डालें। भूल गए? नरेंद्र सर से पूछें।',
       nodata:'नतीजे लोड नहीं हुए। इंटरनेट जाँचें और फिर कोशिश करें।',
-      hi:'नमस्ते', puc:['','प्रथम पीयूसी','द्वितीय पीयूसी'], out:'आप नहीं? साइन आउट', print:'🖨️ PDF सेव करें', share:'📤 मेरी रिपोर्ट शेयर करें',
+      hi:'नमस्ते', rollNo:'रोल नं.', puc:['','प्रथम पीयूसी','द्वितीय पीयूसी'], out:'आप नहीं? साइन आउट', print:'🖨️ PDF सेव करें', share:'📤 मेरी रिपोर्ट शेयर करें',
       stand:'📊 आप कहाँ हैं', theory:'बोर्ड / थ्योरी टेस्ट', neet:'NEET मॉक टेस्ट', kpcb:'KCET (PCB) मॉक टेस्ट', kpcm:'KCET (PCM) मॉक टेस्ट', jee:'JEE मॉक टेस्ट',
       rank:function(r,n,l){ return l+' में '+n+' में से '+r+'वाँ रैंक'; }, latest:function(l,s,m){ return 'ताज़ा: '+l+' · '+s+'/'+m; },
       tests:function(n){ return n+' टेस्ट'; }, up:function(x){ return '↑ '+x+' अंक ऊपर'; }, down:function(x){ return '↓ '+x+' अंक नीचे'; },
@@ -317,6 +317,14 @@
   /* Teacher mode: the analytics master code unlocks an encrypted list of every student (CAREER_TEACHER),
      so Narendra Sir can open any report instantly. The code is remembered on his phone until he locks it. */
   var TKEY = 'baio_career_teacher', TLIST = null, tq = '';
+  /* Roll number for the report header. The public data file never holds roll numbers (its key is a hash of roll + password),
+     so it comes from the teacher's decrypted list, or from the roll the student typed when they signed in on this device. */
+  var RKEY = 'baio_career_roll';
+  function rollOf(k){
+    if(TLIST){ var t = TLIST.filter(function(x){ return x.k === k; })[0]; if(t) return t.r; }
+    try{ var v = JSON.parse(localStorage.getItem(RKEY) || 'null'); if(v && v.k === k) return v.r; }catch(e){}
+    return '';
+  }
   function unlockTeacher(code){
     var T0 = window.CAREER_TEACHER; if(!T0 || !crypto.subtle) return Promise.resolve(null);
     function b64(x){ return Uint8Array.from(atob(x), function(c){ return c.charCodeAt(0); }); }
@@ -361,7 +369,7 @@
   function reportHtml(r, lang, D){
     var u = T[lang] || T.en, h = '';
     if(TLIST) h += '<div class="rhead" style="background:var(--panel2);border-radius:12px;padding:8px 10px"><div><b style="font-size:14px">👨‍🏫 Teacher view</b></div><button type="button" class="lnk" data-rp="tback">← All students</button></div>';
-    h += '<div class="rhead"><div><b>'+u.hi+', '+esc(r.name)+' 👋</b><small>'+u.puc[r.pu]+' · '+esc(r.sec || '')+'</small></div>'+(TLIST ? '' : '<button type="button" class="lnk" data-rp="out">'+u.out+'</button>')+'</div>';
+    h += '<div class="rhead"><div><b>'+u.hi+', '+esc(r.name)+' 👋</b><small>'+u.puc[r.pu]+' · '+esc(r.sec || '')+(rollOf(me) ? ' · '+u.rollNo+' '+esc(rollOf(me)) : '')+'</small></div>'+(TLIST ? '' : '<button type="button" class="lnk" data-rp="out">'+u.out+'</button>')+'</div>';
     h += goalHtml(r, lang);
     h += '<h4>'+u.stand+'</h4>';
     if(r.th){ var pi = pIdx(r.th.p), col = ['#2F9E6B','#C9A227','#E08A1E','#D0544B'][pi];
@@ -490,7 +498,7 @@
           }
           sha(roll + '|' + pw).then(function(k){
           loading = false;
-          if(DATA[k]){ me = k; try{ localStorage.setItem(KEY, k); }catch(x){} lastErr = ''; }
+          if(DATA[k]){ me = k; try{ localStorage.setItem(KEY, k); localStorage.setItem(RKEY, JSON.stringify({ k:k, r:roll })); }catch(x){} lastErr = ''; }
           else lastErr = T[curLang].bad;
           paint();
           if(me) box.scrollIntoView({ behavior:'smooth', block:'start' });
@@ -499,7 +507,7 @@
       });
     } else if(a === 'out'){
       if(me === LINK){ LINK = null; try{ history.replaceState(null, '', location.pathname); }catch(x){} me = null; try{ me = localStorage.getItem(KEY); }catch(x){} if(me && !(DATA && DATA[me])) me = null; }
-      else { me = null; try{ localStorage.removeItem(KEY); }catch(x){} }
+      else { me = null; try{ localStorage.removeItem(KEY); localStorage.removeItem(RKEY); }catch(x){} }
       paint();
     }
     else if(a === 'print'){ document.body.classList.add('print-report'); window.print(); setTimeout(function(){ document.body.classList.remove('print-report'); }, 800); }
