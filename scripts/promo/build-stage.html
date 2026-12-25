@@ -44,6 +44,17 @@ body{font-family:Poppins,sans-serif;color:#1B1035;background:linear-gradient(175
 #sum .pl span{display:inline-block;font:900 36px Poppins;border-radius:999px;padding:14px 30px;white-space:nowrap}
 #sum .pl .a{background:linear-gradient(135deg,#5B2EE0,#8E5CF7);color:#fff}
 #sum .pl .b{background:#108A76;color:#fff;font-size:28px}
+/* Follow card (same as data-stage.html): beat.follow = {d, photo, title, sub, cta, ch:[{img, n, h, d}]} */
+#fol{position:absolute;inset:0;z-index:9;background:rgba(17,10,40,.78);display:flex;align-items:flex-start;justify-content:center;padding-top:230px;opacity:0}
+#fol .cd{width:900px;background:linear-gradient(160deg,#5B2EE0,#8E5CF7);border-radius:44px;padding:56px 54px 46px;color:#fff;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+#fol .ph{width:230px;height:230px;border-radius:50%;object-fit:cover;border:8px solid #FFD23F;margin:0 auto;display:block}
+#fol h2{font:900 80px/1.05 Poppins;margin-top:22px}
+#fol p{font:600 32px/1.35 Poppins;opacity:.9;margin-top:8px}
+#fol .fw{display:inline-block;font:900 44px Poppins;background:#FFD23F;color:#1B1035;border-radius:999px;padding:12px 40px;margin:30px 0 26px;transform:rotate(-3deg)}
+#fol .c{display:flex;align-items:center;gap:26px;background:#fff;color:#1B1035;border-radius:28px;padding:18px 26px;margin-top:16px;text-align:left;opacity:0}
+#fol img.ic{width:92px;height:92px;object-fit:contain;flex:none}
+#fol .c b{display:block;font:800 38px/1.15 Poppins}
+#fol .c small{display:block;font:600 28px/1.2 Poppins;color:#5a5470}
 </style></head><body>
 <div id="bg"></div>
 <div id="hdr"><div class="lg">B</div><div class="nm">BAIO Learning System</div><div class="tg" id="tg"></div></div>
@@ -54,6 +65,7 @@ body{font-family:Poppins,sans-serif;color:#1B1035;background:linear-gradient(175
 <div id="cap"></div>
 <div id="ft">Narendra Sir · BAIO Learning System</div>
 <div id="sum"></div>
+<div id="fol"><div class="cd"><img class="ph" id="folPh" alt=""><h2 id="folT"></h2><p id="folS"></p><span class="fw" id="folF"></span><div id="folL"></div></div></div>
 <script>
 const Q = new URLSearchParams(location.search), ID = Q.get('c') || 'nucleosome';
 document.write('<script src="' + ID + '.js"><\/script>');
@@ -71,6 +83,7 @@ const BEATS = []; let DUR = 0;
   DUR = t + 0.6; })();
 const SECTION_STARTS = BEATS.filter((b, i) => i === 0 || b.sec).map(b => b.t);
 var READY = true;
+{ const fb = BEATS.find(b => b.follow); if (fb) P.preload = (P.preload || []).concat(fb.follow.photo, fb.follow.ch.map(c => 'scripts/promo/' + c.img)); }
 if (P.preload) { READY = false; let n = P.preload.length; P.preload.forEach(src => { const im = new Image(); im.onload = im.onerror = () => { if (--n === 0) READY = true; }; im.src = '../../' + src; }); }
 
 const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
@@ -138,6 +151,17 @@ function sumFrame(t){ const i = BEATS.findIndex(b => b.sum), e = document.getEle
   e.querySelectorAll('[data-d]').forEach(x => { const v = cl((t - tAt(i, BEATS[i].sum) - +x.dataset.d) / .35); x.style.opacity = v; x.style.transform = `scale(${v ? .8 + .2 * pop(v) : .8})`; });
   return u; }
 
+/* closing Follow card, as in data-stage.html */
+function folFrame(t){ const b = BEATS.find(b => b.follow), e = document.getElementById('fol');
+  if (!b || t < b.t + (b.follow.d || 0)) { e.style.opacity = 0; return false; }
+  const f = b.follow, u = Math.min(1, (t - b.t - (f.d || 0)) / .4);
+  if (!e.dataset.ok) { document.getElementById('folPh').src = '../../' + f.photo; document.getElementById('folT').innerHTML = f.title;
+    document.getElementById('folS').innerHTML = f.sub; document.getElementById('folF').innerHTML = f.cta;
+    document.getElementById('folL').innerHTML = f.ch.map(c => `<div class="c"><img class="ic" src="${c.img}" alt=""><div><b>${c.n}</b><small>${c.h}</small></div></div>`).join(''); e.dataset.ok = 1; }
+  e.style.opacity = u; e.querySelector('.cd').style.transform = `scale(${pop(u)})`;
+  e.querySelectorAll('.c').forEach((r, k) => { const v = cl((t - b.t - f.ch[k].d) / .3); r.style.opacity = v; r.style.transform = `translateX(${(1 - v) * 60}px) scale(${v ? pop(v) : 1})`; });
+  return true; }
+
 /* draw the frame at time t (seconds) */
 function frame(t){
   let i = BEATS.findIndex(b => t >= b.t && t < b.t + b.d); if (i < 0) i = t < BEATS[0].t ? 0 : BEATS.length - 1;
@@ -146,7 +170,7 @@ function frame(t){
   const T = { t, i, b: BEATS[i], lt: t - BEATS[i].t, cam, p: (j, a, dur) => prog(t, j, a, dur), at: (j, a) => tAt(j, a), ease, pop, cl };
   const out = P.draw(T) || {}; document.getElementById('wg').innerHTML = out.world || ''; document.getElementById('sg').innerHTML = out.screen || '';
   const su = sumFrame(t); document.getElementById('stg').style.opacity = 1 - .55 * su;
-  bgFrame(t); ttlFrame(t); lblFrame(t, cam); capFrame(t);
+  bgFrame(t); ttlFrame(t); lblFrame(t, cam); capFrame(t); folFrame(t);
 }
 window.addEventListener('load', () => setTimeout(() => frame(Q.has('t') ? +Q.get('t') : 0), 300));
 </script>
