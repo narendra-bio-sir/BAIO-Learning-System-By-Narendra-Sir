@@ -274,13 +274,15 @@
 
   /* ---------- "Share wishes": a social media banner, Post 1080 x 1080 or Status 1080 x 1920 ---------- */
   var FONT = "Poppins, Inter, 'Noto Sans Kannada', system-ui, sans-serif";
-  function loadImg(src) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
+  /* every wait has a time limit, so a slow network or a font that never arrives cannot stop the banner */
+  function later(p, ms) { return Promise.race([p, new Promise(function (ok) { setTimeout(function () { ok(null); }, ms); })]); }
+  function loadImg(src) { return later(new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i.naturalWidth ? i : null); }; i.onerror = function () { ok(null); }; i.src = src; }), 4000); }
   function rr(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
   function wrapText(x, t, w) { var out = [], line = ''; t.split(' ').forEach(function (wd) { var tr = line ? line + ' ' + wd : wd; if (x.measureText(tr).width > w && line) { out.push(line); line = wd; } else line = tr; }); if (line) out.push(line); return out; }
-  function banner(d, fmt) {
+  function banner(d, fmt, noArt) {
     var story = fmt === 'status', W = 1080, H = story ? 1920 : 1080, M = 72;
     var svgSrc = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="900" height="900">' + d.art + '</svg>');
-    return Promise.all([loadImg('zone/baio-logo.png'), loadImg('qr-code.png?v=2'), d.art ? loadImg(svgSrc) : null, document.fonts ? document.fonts.ready : null]).then(function (im) {
+    return Promise.all([loadImg('zone/baio-logo.png'), loadImg('qr-code.png?v=2'), d.art && !noArt ? loadImg(svgSrc) : null, document.fonts ? later(document.fonts.ready, 1500) : null]).then(function (im) {
       var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d'), C = d.cols;
       /* background: the festival colours, a warm glow, a sprinkle of lights */
       var bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, C[0]); bg.addColorStop(.5, C[1]); bg.addColorStop(1, C[2]); x.fillStyle = bg; x.fillRect(0, 0, W, H);
@@ -303,7 +305,8 @@
       var block = gl2.length * gs * 1.12 + 26 + wl.length * ws * 1.4 + (d.kn ? ks * 1.5 + 6 : 0) + (story ? 70 : 54);
       var top = hy + L + (story ? 50 : 28), avail = cy - (story ? 50 : 30) - block - top;
       var A = Math.max(story ? 300 : 200, Math.min(story ? 720 : 400, avail));
-      if (im[2]) { x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 40; x.shadowOffsetY = 16; x.drawImage(im[2], (W - A) / 2, top + Math.max(0, (avail - A) / 2), A, A); x.restore(); }
+      if (im[2]) { x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 40; x.shadowOffsetY = 16; try { x.drawImage(im[2], (W - A) / 2, top + Math.max(0, (avail - A) / 2), A, A); } catch (er) {} x.restore(); }
+      else if (d.art || noArt) { x.font = Math.round(A * .55) + 'px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText((d.greet.match(/\p{Extended_Pictographic}/u) || ['🎉'])[0], W / 2, top + Math.max(A, avail) / 2); x.textAlign = 'left'; x.textBaseline = 'alphabetic'; }
       var y = top + Math.max(A, avail) + (story ? 30 : 10);
       x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = '800 ' + gs + 'px ' + FONT; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 18;
       gl2.forEach(function (l, i) { x.fillText(l, W / 2, y + gs + i * gs * 1.12); }); y += gs + (gl2.length - 1) * gs * 1.12 + 26; x.shadowBlur = 0;
@@ -330,14 +333,14 @@
         '#bhWishSheet{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,6,30,.6)}#bhWishSheet[hidden]{display:none}' +
         '#bhWishSheet .c{width:100%;max-width:520px;max-height:94vh;overflow:auto;background:var(--panel,#1c1440);color:var(--ink,#fff);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}' +
         '#bhWishSheet h3{margin:0 0 2px;font:800 17px Poppins,Inter,sans-serif}#bhWishSheet .s{margin:0 0 10px;font-size:12.5px;opacity:.75}' +
-        '#bhWishSheet .pv{display:flex;justify-content:center;align-items:center;min-height:200px;background:rgba(127,127,127,.12);border-radius:14px;padding:10px}#bhWishSheet .pv img{display:block;max-width:100%;max-height:48vh;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.3)}' +
+        '#bhWishSheet .pv .ld{margin:0;font-size:14px;opacity:.8;text-align:center;padding:0 12px}#bhWishSheet .pv{display:flex;justify-content:center;align-items:center;min-height:200px;background:rgba(127,127,127,.12);border-radius:14px;padding:10px}#bhWishSheet .pv img{display:block;max-width:100%;max-height:48vh;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.3)}' +
         '#bhWishSheet .f{display:flex;gap:6px;margin:10px 0}#bhWishSheet .f button{flex:1;min-height:38px;border-radius:999px;border:1.5px solid rgba(127,127,127,.4);background:transparent;color:inherit;font:700 13px Inter,sans-serif;cursor:pointer}#bhWishSheet .f button.on{background:#7C4DFF;border-color:#7C4DFF;color:#fff}' +
         '#bhWishSheet .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}#bhWishSheet .g button{min-height:46px;border-radius:12px;border:0;font:700 14px Inter,sans-serif;cursor:pointer}' +
         '#bhWishSheet .b1{background:#F2B33D;color:#2A1A00}#bhWishSheet .b2{background:#22A65A;color:#fff}#bhWishSheet .b3{grid-column:1/-1;background:transparent!important;color:inherit;border:1.5px solid rgba(127,127,127,.4)!important}';
       document.head.appendChild(st);
       sh = document.createElement('div'); sh.id = 'bhWishSheet'; sh.hidden = true; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-labelledby', 'bhWsT');
       sh.innerHTML = '<div class="c"><h3 id="bhWsT">📤 Share wishes</h3><p class="s">A ready banner for WhatsApp Status, Instagram or Facebook. The QR on it opens the BAIO app.</p>' +
-        '<div class="pv"><img alt="Festival wishes banner from Narendra Sir"></div>' +
+        '<div class="pv"><img alt="Festival wishes banner from Narendra Sir" hidden><p class="ld" role="status">Making your banner…</p></div>' +
         '<div class="f" role="radiogroup" aria-label="Banner size"><button type="button" class="on" data-f="post" role="radio" aria-checked="true">Post 1:1</button><button type="button" data-f="status" role="radio" aria-checked="false">Status 9:16</button></div>' +
         '<div class="g"><button type="button" class="b1" data-a="share">📤 Share banner</button><button type="button" class="b1" data-a="save">⬇️ Download</button>' +
         '<button type="button" class="b2" data-a="text" style="grid-column:1/-1">💬 Share as a message</button><button type="button" class="b3" data-a="close">Close</button></div></div>';
@@ -360,11 +363,26 @@
     }
     sh.hidden = false; render();
     function render() {
-      var img = sh.querySelector('.pv img'), want = sheetFmt; sheetBlob = null; img.style.opacity = '.4';
-      banner(sheetData, want).then(function (cv) {
-        if (want !== sheetFmt) return;
-        cv.toBlob(function (b) { if (want !== sheetFmt) return; sheetBlob = b; if (img.src) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(b); img.style.opacity = '1'; }, 'image/jpeg', .9);
-      });
+      var img = sh.querySelector('.pv img'), ld = sh.querySelector('.pv .ld'), want = sheetFmt; sheetBlob = null;
+      img.hidden = true; ld.hidden = false; ld.textContent = 'Making your banner…';
+      var shown = function (b) {
+        if (want !== sheetFmt) return; sheetBlob = b;
+        if (img.src && img.src.indexOf('blob:') === 0) URL.revokeObjectURL(img.src);
+        img.onload = function () { img.hidden = false; ld.hidden = true; };
+        img.onerror = function () { failed(); };
+        img.src = URL.createObjectURL(b);
+      };
+      var failed = function () { if (want !== sheetFmt) return; ld.hidden = false; img.hidden = true; ld.textContent = 'Could not make the banner on this phone. Use Share as a message below.'; };
+      var make = function (noArt) {
+        return banner(sheetData, want, noArt).then(function (cv) {
+          return new Promise(function (ok, no) {
+            try { cv.toBlob(function (b) { b ? ok(b) : no(new Error('empty')); }, 'image/jpeg', .9); }
+            catch (er) { no(er); }   /* e.g. the picture could not be drawn: try again without it */
+          });
+        });
+      };
+      later(make(false), 9000).then(function (b) { return b || make(true); }, function () { return make(true); })
+        .then(function (b) { if (b) shown(b); else failed(); }, failed);
     }
   }
   function onReady(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
