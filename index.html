@@ -4812,6 +4812,9 @@ window.indexHardRefresh = indexHardRefresh;
 /* ---- Home: promo carousel (e-books, PU-II chapter bundle) — swipe, dots, auto-advance every 5 s ---- */
 (function(){try{
   var track=document.getElementById('bhPromoTrack'), dots=document.getElementById('bhPromoDots'); if(!track||!dots) return;
+  /* The one-payment PU-II bundle slide stays hidden while the II PUC monthly plan offer (#bhSub) is on; remove #bhSub when the offer ends and the bundle comes back. */
+  if(track.querySelector('#bhSub')){ var bb=document.getElementById('bhBundle'); if(bb) bb.parentNode.removeChild(bb); }
+  (function(a){ Array.prototype.forEach.call(a,function(x,k){ var l=x.getAttribute('aria-label'); if(l) x.setAttribute('aria-label',l.replace(/^\d+ of \d+:/,(k+1)+' of '+a.length+':')); }); })(track.querySelectorAll('.bh-slide'));
   var slides=track.querySelectorAll('.bh-slide'); dots.innerHTML=''; Array.prototype.forEach.call(slides,function(x,k){ var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.setAttribute('aria-label',(x.getAttribute('aria-label')||'Slide '+(k+1)).replace(/^\d+ of \d+: (new, )?/,'').split(',')[0]); b.setAttribute('aria-selected',k?'false':'true'); dots.appendChild(b); });
   var btns=dots.querySelectorAll('button'), cur=0, timer=null, paused=false, n=slides.length;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
