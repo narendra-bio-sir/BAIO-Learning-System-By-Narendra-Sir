@@ -4982,7 +4982,7 @@ window.indexHardRefresh = indexHardRefresh;
     <div class="bh-opts">
       <button type="button" class="bh-opt bh-v" data-puc="PUC-1"><span class="ic">🌱</span><span><b>I PUC Biology</b><small class="bh-optsub">19 chapters</small></span><span class="ar">›</span></button>
       <button type="button" class="bh-opt bh-pk" data-puc="PUC-2"><span class="ic">🧬</span><span><b>II PUC Biology</b><small class="bh-optsub">13 chapters</small></span><span class="ar">›</span></button>
-      <a class="bh-opt bh-g" href="rapid-revision.html" style="text-decoration:none"><span class="ic">⚡</span><span><b>II PUC Rapid Revision</b><small>SMART &amp; CHAMPIONS · slides, handouts, test blueprints</small></span><span class="ar">›</span></a>
+      <button type="button" class="bh-opt bh-g" id="bhRrOpt"><span class="ic">⚡</span><span><b>Rapid Revision</b><small>I PUC &amp; II PUC · revision classes, tests, slides, handouts</small></span><span class="ar">›</span></button>
     </div>
     <div class="bh-chs" id="bhChList"></div>
   </div>
@@ -4998,20 +4998,41 @@ window.indexHardRefresh = indexHardRefresh;
       o.querySelector('.bh-optsub').textContent=a.length+' chapters · '+live+' live · '+a.filter(started).length+' started'; }); }
   function open(){ home(); sh.classList.add('open'); sh.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
   function close(){ sh.classList.remove('open'); sh.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
-  /* Revision sessions (1-hour class decks), shown on top of the class's chapter list; d = class day in the time table */
+  var back=home;
+  /* Revision sessions (1-hour class decks), listed under Rapid Revision > I PUC / II PUC; d = class day in the time table */
   var REV={ 'PUC-1':[{t:'Cell: The Unit of Life',s:'Ch 8 · 1 hour · 58 large-text slides',d:'2026-12-24',dt:'Thu 24 Dec',h:'pu1-ch8-revision-class.html',ct:'exam-corner.html#session-test-cell',ppt:'https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch8-assets/revision/pu1-ch8-revision-class.pptx?v=2',tt:'pu1-revision-schedule.html'},
     {t:'Plant Growth and Development',s:'Ch 13 · Part 1 · 1 hour + 30-min test · 47 slides',d:'2026-12-26',dt:'Sat 26 Dec',h:'revision-class.html?d=pu1-ch13-p1',ct:'class-test.html?t=pu1-ch13-p1',ppt:'https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch13-assets/revision/pu1-ch13-p1.pptx?v=1',tt:'pu1-revision-schedule.html'},
     {t:'Plant Growth and Development',s:'Ch 13 · Part 2 · 1 hour + 30-min test · 55 slides',d:'2026-12-29',dt:'Tue 29 Dec',h:'revision-class.html?d=pu1-ch13-p2',ct:'class-test.html?t=pu1-ch13-p2',ppt:'https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch13-assets/revision/pu1-ch13-p2.pptx?v=1',tt:'pu1-revision-schedule.html'}] };
-  function show(puc){
-    list.innerHTML='';
+  function head(t){ var hd=document.createElement('div'); hd.className='bh-revh'; hd.textContent=t; list.appendChild(hd); }
+  /* Rapid Revision: pick the class first */
+  function rr(){
+    list.innerHTML=''; back=home;
+    var n=(REV['PUC-1']||[]).length;
+    list.innerHTML='<button type="button" class="bh-opt bh-v" data-rr="PUC-1"><span class="ic">🌱</span><span><b>I PUC Rapid Revision</b><small>'+n+' revision classes · 1-hour slides, 30-min tests, PowerPoint</small></span><span class="ar">›</span></button>'
+      +'<button type="button" class="bh-opt bh-pk" data-rr="PUC-2"><span class="ic">🧬</span><span><b>II PUC Rapid Revision</b><small>SMART &amp; CHAMPIONS · slides, handouts, test blueprints</small></span><span class="ar">›</span></button>';
+    list.querySelectorAll('[data-rr]').forEach(function(b){ b.addEventListener('click',function(){ rrShow(b.getAttribute('data-rr')); }); });
+    title.textContent='Rapid Revision'; sh.classList.add('list'); list.scrollTop=0;
+  }
+  function rrShow(puc){
+    list.innerHTML=''; back=rr;
+    if(puc==='PUC-2'){
+      head('⚡ SMART & CHAMPIONS');
+      var a=document.createElement('a'); a.className='bh-ch'; a.href='rapid-revision.html';
+      a.innerHTML='<span class="e">⚡</span><span class="t"><small>Slides · handouts · test blueprints</small><b>II PUC Rapid Revision</b></span><span class="st">Open ›</span>';
+      list.appendChild(a);
+    }
     (REV[puc]||[]).forEach(function(r,k){
-      if(!k){ var hd=document.createElement('div'); hd.className='bh-revh'; hd.textContent='🎤 Revision session'; list.appendChild(hd); }
+      if(!k) head('🎤 Revision sessions');
       var c=document.createElement('div'); c.className='bh-rev';
       c.innerHTML='<a class="bh-ch" href="'+r.h+'"><span class="e">⏱</span><span class="t"><small>'+esc(r.s)+'</small><b>'+esc(r.t)+' · revision class</b></span><span class="st">Open ›</span></a>'
         +'<span class="pl"><a href="'+r.tt+'#d-'+r.d+'">📅 Time table · '+esc(r.dt)+'</a>'+(r.ct?'<a href="'+r.ct+'">📝 Test</a>':'')+'<a href="'+r.ppt+'" download>⬇️ PowerPoint</a></span>';
       list.appendChild(c);
-      if(k===REV[puc].length-1){ var al=document.createElement('a'); al.className='bh-revall'; al.href='revision-class.html'; al.textContent='All revision classes in time-table order ›'; list.appendChild(al); var h2=document.createElement('div'); h2.className='bh-revh'; h2.textContent='📚 Chapters'; list.appendChild(h2); }
+      if(k===REV[puc].length-1){ var al=document.createElement('a'); al.className='bh-revall'; al.href='revision-class.html'; al.textContent='All revision classes in time-table order ›'; list.appendChild(al); }
     });
+    title.textContent=(puc==='PUC-1'?'I PUC':'II PUC')+' Rapid Revision'; sh.classList.add('list'); list.scrollTop=0;
+  }
+  function show(puc){
+    list.innerHTML=''; back=home;
     chs(puc).forEach(function(c){
       var a=document.createElement('a'); a.className='bh-ch'+(c.live?'':' soon');
       if(c.live) a.href=c.href; else a.setAttribute('aria-disabled','true');
@@ -5022,7 +5043,8 @@ window.indexHardRefresh = indexHardRefresh;
   }
   document.getElementById('bhMyClass').addEventListener('click',open);
   document.getElementById('bhSheetClose').addEventListener('click',close);
-  document.getElementById('bhSheetBack').addEventListener('click',home);
+  document.getElementById('bhSheetBack').addEventListener('click',function(){ back(); });
+  document.getElementById('bhRrOpt').addEventListener('click',rr);
   sh.addEventListener('click',function(e){ if(e.target===sh) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sh.classList.contains('open')) close(); });
   sh.querySelectorAll('.bh-opt[data-puc]').forEach(function(o){ o.addEventListener('click',function(){ show(o.getAttribute('data-puc')); }); });
