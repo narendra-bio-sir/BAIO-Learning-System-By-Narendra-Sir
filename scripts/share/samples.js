@@ -22,6 +22,7 @@ const SHOTS = {
   'bhPyqaBook1': ['pyq-analysis-book-pu1.html'],
   'podcasts': ['podcasts.html'],
   'timetable': ['pu1-revision-schedule.html'],
+  'pu1-revision-schedule': ['pu1-revision-schedule.html'],
   'analytics': ['analytics.html'],
   'pyq': ['pyq.html'],
   'pyq-analysis': ['pyq-analysis.html'],
