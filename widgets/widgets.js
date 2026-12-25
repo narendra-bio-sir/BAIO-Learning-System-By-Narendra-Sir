@@ -2,7 +2,7 @@
    BAIOWidgets.LIST          id, name and what it shows
    BAIOWidgets.mount(el, id) draws one widget into el and keeps it up to date
    BAIOWidgets.pinned() / toggle(id)   the student's Home choice (localStorage 'baio_home_widgets')
-   Dates to change each year: EXAMS, CLASSES, HOLIDAYS below. Test any day with ?today=2027-01-08 */
+   Dates to change each year: EXAMS, CLASSES, HOLIDAYS, GOALS below, then run: node scripts/build-phone-widgets.js Test any day with ?today=2027-01-08 */
 (function () {
   var BASE = (function () { var s = document.currentScript; return s ? s.src.replace(/widgets\/widgets\.js.*$/, '') : ''; })();
 
@@ -215,5 +215,5 @@
   var day = iso(new Date());
   setInterval(function () { var d = iso(new Date()); if (d !== day) { day = d; all(); } }, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) all(); });
-  window.BAIOWidgets = { LIST: LIST, mount: mount, pinned: pinned, toggle: toggle };
+  window.BAIOWidgets = { DATA: { exams: EXAMS, classes: CLASSES, holidays: HOLIDAYS, goals: GOALS }, LIST: LIST, mount: mount, pinned: pinned, toggle: toggle };
 })();
