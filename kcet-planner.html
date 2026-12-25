@@ -82,6 +82,12 @@ ul.tips{margin:0;padding-left:20px}ul.tips li{margin:7px 0;font-size:14px;line-h
 .sb.phy{background:#2B6CB0}.sb.che{background:#B4531F}.sb.mat{background:#6B46C1}.sb.bio{background:#2E7D32}.sb.all{background:#0B1640}
 .tk .c b{font-weight:700}
 .tk .lk{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.sy{margin-top:5px;border:1.3px dashed var(--line);border-radius:9px;padding:4px 8px}
+.sy summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--ink)}
+.sy ul{margin:5px 0 4px;padding-left:17px}.sy li{margin:3px 0;font-size:12.5px;line-height:1.45}
+.sy li.h{list-style:none;margin:8px 0 1px -17px;font:800 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.sy .tg{display:inline-block;font:700 10px Inter,sans-serif;padding:0 6px;border-radius:99px;background:var(--teal-soft);color:var(--teal);white-space:nowrap}
+.sy>a{font-size:11.5px;font-weight:700;color:var(--teal);text-decoration:none}
 .tk .lk a{font-size:11.5px;font-weight:700;text-decoration:none;border:1.3px solid var(--line);border-radius:8px;padding:2px 7px;color:var(--teal);background:var(--panel)}
 /* weightage */
 .wt-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
@@ -124,6 +130,7 @@ p.note{font-size:12px;color:var(--dim);line-height:1.5;margin-top:16px}
 }
 </style>
 <script src="baio-theme.js?v=8"></script>
+<script src="kcet-syllabus/data.js?v=1"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -156,7 +163,7 @@ p.note{font-size:12px;color:var(--dim);line-height:1.5;margin-top:16px}
       <div><b>60 MCQs · 60 marks</b>per paper, 1 mark each</div>
       <div><b>80 minutes</b>per paper: 80 seconds a question</div>
       <div><b>No negative marking</b>never leave a bubble empty</div>
-      <div><b>I PUC + II PUC</b>both years' syllabus, as KEA notifies</div>
+      <div><b>I PUC + II PUC</b>the KEA syllabus for CET-2027: <a href="kcet-syllabus.html" style="color:var(--teal);font-weight:700">see every unit ›</a></div>
     </div>
     <div class="rank">🎓 <b>Engineering rank:</b> KEA ranks you on 50% of your KCET marks in Physics, Chemistry and Maths and 50% of your II PUC board marks in the same three subjects. The board marks you have just earned count for half; KCET decides the other half.</div>
   </section>
@@ -165,6 +172,7 @@ p.note{font-size:12px;color:var(--dim);line-height:1.5;margin-top:16px}
     <h2 class="hd2">🧭 Narendra Sir's strategy for the 29 days</h2>
     <ul class="tips">
       <li><b>Start I PUC first.</b> About 3 in every 10 KCET questions come from I PUC, and you have not revised it for a year. II PUC is fresh from the Board exam, so it only needs to be turned into MCQ speed.</li>
+      <li><b>Study to the KEA syllabus.</b> This plan follows the KEA syllabus for CET-2027: chapters with more teaching periods get more days. Open <b>📄 KCET syllabus</b> under each subject to see exactly which topics to cover that day, and how deep (for example "no derivation" or "qualitative only").</li>
       <li><b>Switch from board mode to MCQ mode.</b> Stop writing long answers. Read, recall, solve: formulas, reactions, NCERT lines and quick tricks.</li>
       <li><b>Practise in the KCET slots.</b> Solve a timed set at 10:30 AM and 2:30 PM every day, so your brain is sharpest at exam time.</li>
       <li><b>Biology is NCERT lines.</b> Read the lines marked in Narendra Sir's Special Edition. Most KCET Biology questions come straight from them.</li>
@@ -185,7 +193,7 @@ p.note{font-size:12px;color:var(--dim);line-height:1.5;margin-top:16px}
 
   <section class="blk" id="plan">
     <h2 class="hd2">🗓️ Day-by-day plan · 18 March to 17 April</h2>
-    <p class="s">Each day lists the chapters for every subject you chose, with links to study the chapter and solve its KCET PYQs. Tick a day when it is done.</p>
+    <p class="s">Each day lists the chapters for every subject you chose, the KEA syllabus topics for them, and links to study the chapter, solve its KCET PYQs and take a chapter test. Tick a day when it is done: its units are ticked on the KCET Syllabus page too.</p>
     <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
     <div style="font-size:12.5px;color:var(--dim)" id="progTxt"></div>
     <div id="days"></div>
@@ -262,16 +270,50 @@ p.note{font-size:12px;color:var(--dim);line-height:1.5;margin-top:16px}
   var STREAM = { pcmb:['phy','che','mat','bio'], pcm:['phy','che','mat'], pcb:['phy','che','bio'] };
 
   /* ---------- the plan: chapters per day ---------- */
+  /* Days per chapter follow the teaching periods in the KEA syllabus for CET-2027 (kcet-syllabus/data.js):
+     a unit with more periods gets more time, so each day carries about the same load. */
   var A = { /* Step 2 · I PUC, 20 – 31 Mar (12 days) */
-    phy:[[1,2],[3],[4],[5],[6],[7],[8,9],[10],[11],[12],[13],[14]],
-    che:[[1],[2],[3],[4],[4],[5],[6],[6],[7],[8],[8],[9]],
-    mat:[[1,2],[3],[4,5],[6],[7],[8],[9],[10],[11],[12],[13],[14]],
-    bio:[[1,2],[3],[4],[5],[6,7],[8],[9,10],[11],[12,13],[14,15],[16,17],[18,19]] };
+    phy:[[1,2],[3],[4],[5],[6],[6],[7],[8,9],[10],[11,12],[13],[14]],
+    che:[[1],[2],[3,7],[4],[4],[5],[5],[6],[6],[8],[8],[9]],
+    mat:[[1],[2],[3],[3],[4,5],[6],[7,8],[9],[10,11],[12],[13],[14]],
+    bio:[[1,2],[3,4],[5],[6,7],[8],[9],[10],[11],[12,13],[14,15],[16,17],[18,19]] };
   var B = { /* Step 3 · II PUC in MCQ mode, 1 – 10 Apr (10 days) */
     phy:[[1],[2],[3],[4,5],[6,7],[8,9],[10],[11],[12,13],[14]],
     che:[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10]],
-    mat:[[1,2],[3,4],[5],[6],[7],[8,9],[10],[11],[12],[13]],
-    bio:[[1],[2,3],[4],[5],[6],[7],[8],[9,10],[11],[12,13]] };
+    mat:[[1,2],[3],[4],[5],[6],[7],[7],[8,9],[10,11],[12,13]],
+    bio:[[1],[2,3],[4],[5],[6],[7,8],[9],[10],[11],[12,13]] };
+  /* ---------- KEA syllabus: units for a chapter, and syncing ticks with kcet-syllabus.html ---------- */
+  var SY = window.KCET_SYL || null, SYKEY = 'baio_kcet_syllabus';
+  function unitsOf(cls, s, chs){
+    if(!SY) return [];
+    var out = [], ids = chs.map(function(n){ return chId(cls, s, n); });
+    SY[s]['pu' + cls].units.forEach(function(u, i){ if(u.ch.some(function(id){ return ids.indexOf(id) > -1; })) out.push({ u:u, k:s + '-pu' + cls + '-' + i }); });
+    return out;
+  }
+  function syPts(u){
+    return u.pts.map(function(p){
+      if(p.indexOf('## ') === 0) return '<li class="h">' + p.slice(3) + '</li>';
+      var tg = ''; p = p.replace(/\s*\[([^\]]+)\]/g, function(_, t){ tg += ' <span class="tg">' + t + '</span>'; return ''; });
+      return '<li>' + p + tg + '</li>';
+    }).join('');
+  }
+  function syncSyllabus(){
+    if(!SY) return;
+    var sv = { s:'phy', d:{} }; try{ var x = JSON.parse(localStorage.getItem(SYKEY) || 'null'); if(x && x.d) sv = x; }catch(e){}
+    sv.a = sv.a || {}; sv.m = sv.m || {};
+    var cov = {};
+    DAYS.forEach(function(day){
+      if(!day.cls || !st.dn[day.d]) return;
+      var P = day.cls === 1 ? A : B;
+      STREAM[st.s].forEach(function(s){ (P[s][day.i] || []).forEach(function(n){ cov[chId(day.cls, s, n)] = 1; }); });
+    });
+    ['phy','che','mat','bio'].forEach(function(s){ ['pu1','pu2'].forEach(function(c){ SY[s][c].units.forEach(function(u, i){
+      var k = s + '-' + c + '-' + i, full = u.ch.every(function(id){ return cov[id]; });
+      if(full && !sv.d[k] && !sv.m[k]){ sv.d[k] = 1; sv.a[k] = 1; }
+      else if(!full && sv.a[k]){ delete sv.d[k]; delete sv.a[k]; }
+    }); }); });
+    try{ localStorage.setItem(SYKEY, JSON.stringify(sv)); }catch(e){}
+  }
   var HOW = {
     1:{ phy:'Formulas and derivation results, then 30 MCQs', che:'Concepts and numericals, then 30 MCQs', mat:'Formulas and solved examples, then 30 problems', bio:'NCERT lines and diagrams, then the KCET PYQs' },
     2:{ phy:'Formula sheet, then KCET PYQs against the clock', che:'Reactions, exceptions and numericals, then KCET PYQs', mat:'Shortcut methods, then KCET PYQs against the clock', bio:'Special Edition lines, then KCET PYQs' } };
@@ -294,7 +336,7 @@ p.note{font-size:12px;color:var(--dim);line-height:1.5;margin-top:16px}
 
   var PH = [
     ['😌','Step 1 · Reset','18 – 19 Mar','One day of rest, then a diagnostic test with the KCET 2022 papers to find your weak subject.'],
-    ['📗','Step 2 · I PUC','20 – 31 Mar · 12 days','All I PUC chapters, one or two per subject a day. This is the part you have not revised for a year.'],
+    ['📗','Step 2 · I PUC','20 – 31 Mar · 12 days','All I PUC units of the KEA syllabus, with more days for the longer ones (Equilibrium, Thermodynamics, Trigonometry, Rotational motion). This is the part you have not revised for a year.'],
     ['📘','Step 3 · II PUC in MCQ mode','1 – 10 Apr · 10 days','II PUC is fresh from the Board exam: now solve its KCET PYQs fast, chapter by chapter, with a Grand Mock on 3, 6 and 9 Apr.'],
     ['🏁','Step 4 · Mocks and revision','11 – 15 Apr','Two full KCET papers (2025 and 2026) in the exam slots, then only revision.']
   ];
@@ -334,7 +376,10 @@ p.note{font-size:12px;color:var(--dim);line-height:1.5;margin-top:16px}
         return (h ? '<a href="' + h + '">📖 Study' + l + '</a>' : '') + '<a href="pyq.html#' + chId(day.cls, s, n) + '">🎯 KCET PYQs' + l + '</a>';
       }).join('');
       lk += '<a href="kcet-mock.html?s=' + s + '&ch=' + chs.map(function(n){ return chId(day.cls, s, n); }).join(',') + '">⏱ Chapter test</a>';
-      out.push('<div><span class="sb ' + s + '">' + SUB[s][1] + '</span><span class="c"><b>' + names + '</b>' + (again ? ' (part 2: the rest + PYQs)' : '') + '<br>' + HOW[day.cls][s] + '<span class="lk">' + lk + '</span></span></div>');
+      var us = unitsOf(day.cls, s, chs), np = 0, sy = '';
+      us.forEach(function(x){ np += x.u.pts.filter(function(p){ return p.indexOf('## ') !== 0; }).length; sy += (us.length > 1 || x.u.ch.length > 1 ? '<li class="h">' + esc(x.u.t) + (x.u.p ? ' · ' + x.u.p + ' periods' : '') + '</li>' : '') + syPts(x.u); });
+      if(sy) sy = '<details class="sy"><summary>📄 KCET syllabus · ' + np + ' topics' + (again ? ' (finish the rest today)' : '') + '</summary><ul>' + sy + '</ul><a href="kcet-syllabus.html?s=' + s + '">Full ' + SUB[s][0] + ' syllabus ›</a></details>';
+      out.push('<div><span class="sb ' + s + '">' + SUB[s][1] + '</span><span class="c"><b>' + names + '</b>' + (again ? ' (part 2: the rest + PYQs)' : '') + '<br>' + HOW[day.cls][s] + sy + '<span class="lk">' + lk + '</span></span></div>');
     });
     var gm = day.cls === 2 ? [2,5,8].indexOf(day.i) : -1;
     if(gm > -1) out.push('<div><span class="sb all">🏆</span><span class="c"><b>Grand Mock ' + (gm + 1) + '</b> in your weakest subject: 60 questions in 80 minutes, in the 2:30 PM slot<span class="lk">' + STREAM[st.s].map(function(s){ return '<a href="kcet-mock.html?s=' + s + '&g=' + (gm + 1) + '">⏱ ' + SUB[s][0] + '</a>'; }).join('') + '</span></span></div>');
@@ -430,8 +475,8 @@ p.note{font-size:12px;color:var(--dim);line-height:1.5;margin-top:16px}
   function render(){ renderTop(); renderPattern(); renderRoutine(); renderDays(); renderWeight(); renderMocks(); renderChk(); }
 
   /* ---------- events ---------- */
-  $('seg').addEventListener('click', function(e){ var b = e.target.closest('[data-s]'); if(!b) return; st.s = b.dataset.s; save(); render(); });
-  $('days').addEventListener('change', function(e){ var c = e.target.closest('[data-dn]'); if(!c) return; if(c.checked) st.dn[c.dataset.dn] = 1; else delete st.dn[c.dataset.dn]; save(); renderTop(); var tot = DAYS.filter(function(d){ return !d.exam; }).length, dn = Object.keys(st.dn).length; $('progBar').style.width = Math.round(100 * dn / tot) + '%'; $('progTxt').textContent = dn + ' of ' + tot + ' study days done'; });
+  $('seg').addEventListener('click', function(e){ var b = e.target.closest('[data-s]'); if(!b) return; st.s = b.dataset.s; save(); syncSyllabus(); render(); });
+  $('days').addEventListener('change', function(e){ var c = e.target.closest('[data-dn]'); if(!c) return; if(c.checked) st.dn[c.dataset.dn] = 1; else delete st.dn[c.dataset.dn]; save(); syncSyllabus(); renderTop(); var tot = DAYS.filter(function(d){ return !d.exam; }).length, dn = Object.keys(st.dn).length; $('progBar').style.width = Math.round(100 * dn / tot) + '%'; $('progTxt').textContent = dn + ' of ' + tot + ' study days done'; });
   $('wseg').addEventListener('click', function(e){ var b = e.target.closest('[data-w]'); if(!b) return; wsub = b.dataset.w; wall = false; renderWeight(); });
   $('wmore').addEventListener('click', function(){ wall = !wall; renderWeight(); });
   $('mts').addEventListener('change', function(e){ var s = e.target.closest('[data-sc]'); if(!s) return; var v = s.value === '' ? null : Math.max(0, Math.min(60, Math.round(+s.value))); if(v == null || isNaN(v)) delete st.sc[s.dataset.sc]; else st.sc[s.dataset.sc] = v; save(); renderMocks(); });

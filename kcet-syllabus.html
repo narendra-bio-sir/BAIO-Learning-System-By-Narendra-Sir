@@ -258,7 +258,9 @@ body.pr .sub{break-before:page}body.pr .sub:first-of-type{break-before:auto}
   $('openAll').onclick = function(){ var ds = $('out').querySelectorAll('details'), open = [].some.call(ds, function(d){ return !d.open; }); [].forEach.call(ds, function(d){ d.open = open; }); this.textContent = open ? 'Close all' : 'Open all'; };
   $('out').addEventListener('change', function(e){
     var k = e.target.dataset && e.target.dataset.k; if(!k) return;
-    if(e.target.checked) st.d[k] = 1; else delete st.d[k];
+    /* a = ticked by the KCET Planner; m = unticked here by hand, so the planner leaves it alone */
+    st.a = st.a || {}; st.m = st.m || {}; delete st.a[k];
+    if(e.target.checked){ st.d[k] = 1; delete st.m[k]; } else { delete st.d[k]; st.m[k] = 1; }
     save(); var d = e.target.closest('details'); d.classList.toggle('done', e.target.checked); tabs();
   });
   paint();
