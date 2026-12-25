@@ -5621,7 +5621,7 @@ window.indexHardRefresh = indexHardRefresh;
     /* a chip in the Favourites row stands for the original tool */
     if(el.hasAttribute('data-fav') && window.baioFav){ var o = window.baioFav.orig(el.getAttribute('data-fav')); if(o) el = o; }
     var k = keyOf(el);
-    cur = { url: linkFor(el), name: nameOf(el), icon: iconOf(el), badge: badgeOf(el), line: lineOf(el), key: k, feats: FEAT[k] || null };
+    cur = { url: linkFor(el), name: nameOf(el), icon: iconOf(el), badge: badgeOf(el), line: lineOf(el), key: k, feats: FEAT[k] || null, head: (HEAD[k] || [])[0] || null, sub: (HEAD[k] || [])[1] || null };
     $id('bhHsTitle').textContent = cur.name;
     $id('bhHsIc').textContent = cur.icon;
     $id('bhHsUrl').textContent = cur.url;
@@ -5655,6 +5655,8 @@ window.indexHardRefresh = indexHardRefresh;
   }
   var FONT = "Poppins, Inter, 'Noto Sans', sans-serif", EMOJI = "'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif";
   /* three features per tool for the banner, keyed like the sample images in share/samples/ */
+  /* banner heading and plan line for tools whose chip name is short (the QR line still names the chip) */
+  var HEAD = { 'pu1-revision-schedule': ['I PUC BIOLOGY REVISION', '📅 Revision plan: 24 Dec to 30 Jan, then the Preparatory Exam (1 to 6 Feb)'] };
   var FEAT = {
     bhFreeNotes: ['Typed notes for every chapter', 'I PUC & II PUC Biology PDFs', 'Download free and read offline'],
     bhGmChip: ["Narendra Sir's mantras", 'Memory tricks and exam tips', 'A new mantra every day'],
@@ -5669,7 +5671,7 @@ window.indexHardRefresh = indexHardRefresh;
     bhPyqaBook1: ['696 NEET and KCET questions', 'Mapped to NCERT topic and page', 'Weightage and year-wise trends'],
     podcasts: ['Short Biology podcasts', 'English, Kannada and Hindi', 'Captions and a quick quiz'],
     timetable: ['Your class time table', 'Every day and period', 'Always on your phone'],
-    'pu1-revision-schedule': ['Day-by-day Biology revision plan', '1-hour revision class presentations', 'A 20-mark test after every class', 'Notes and PYQs for every chapter'],
+    'pu1-revision-schedule': ['16 one-hour class presentations', 'A 20-mark test after every class', 'Notes and NEET/KCET PYQs for every chapter', 'Tick off each class as you revise'],
     analytics: ['Your slip test marks', 'Subject-wise analysis', 'See where to improve'],
     pyq: ['NEET and KCET past questions', 'Physics, Chemistry, Maths, Biology', 'Chapter-wise, with answers'],
     'pyq-analysis': ['Every NEET and KCET Biology PYQ', 'Mapped to NCERT topic and page', 'How often each topic is asked'],
@@ -5811,11 +5813,17 @@ window.indexHardRefresh = indexHardRefresh;
     }
     /* tool name */
     var fs = story ? 92 : 62; x.fillStyle = P.ink; x.font = '800 ' + fs + 'px ' + FONT;
-    var lines = wrap(x, c.name, colW, 3);
-    if(lines.length > 2){ fs = story ? 76 : 52; x.font = '800 ' + fs + 'px ' + FONT; lines = wrap(x, c.name, colW, 3); }
+    var title = c.head || c.name, lines = wrap(x, title, colW, 3);
+    if(lines.length > 2){ fs = story ? 76 : 52; x.font = '800 ' + fs + 'px ' + FONT; lines = wrap(x, title, colW, 3); }
     y += T + fs * (story ? 1.25 : 1.15);
     lines.forEach(function(l, i){ x.fillText(l, M, y + i * fs * 1.12); });
     y += (lines.length - 1) * fs * 1.12 + (story ? 64 : 44);
+    if(c.sub){   /* plan line under the heading */
+      var ss = story ? 34 : 26; x.font = '700 ' + ss + 'px ' + FONT; x.fillStyle = '#F2B33D';
+      var sl = wrap(x, c.sub, colW, 2); y -= story ? 4 : 2;
+      sl.forEach(function(l, i){ x.fillText(l, M, y + i * ss * 1.3); });
+      y += sl.length * ss * 1.3 + (story ? 30 : 20);
+    }
     var feats = c.feats && c.feats.length ? c.feats : [c.line];
     if(story && shot){
       /* phone on the left, features beside it */
