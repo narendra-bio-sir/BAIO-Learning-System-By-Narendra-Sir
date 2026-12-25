@@ -246,7 +246,7 @@ window.BAIO_TOPICS = [
       hi:{h:'सेटिंग्स, इंस्टॉल और ऑफ़लाइन', s:'BAIO को अपना बनाओ — होम के ऊपर ⋮ छुओ।',
           p:['Dark mode, और मौसम व त्योहार वाले रूप के लिए BAIO Theme। नई घोषणाओं के लिए Notifications चालू करो।','BAIO को होम स्क्रीन पर लाने के लिए Install the app, बिना इंटरनेट पढ़ने के लिए Use offline, और नया संस्करण लाने के लिए Check for updates।','Share BAIO दोस्तों के लिए QR कोड और लिंक दिखाता है।','ज़्यादातर पेज English, ಕನ್ನಡ और हिंदी में चलते हैं — पेज के ऊपर बदलो।']} } },
 
-{ id:'tools', ic:'⏰', url:'timetable.html', kw:'tools timer study timer pomodoro time table study tips gallery songs music rapid fire lecturers teacher ಸಾಧನ ಟೈಮರ್ ಹಾಡು टूल टाइमर गाने',
+{ id:'tools', ic:'⏰', url:'pu1-revision-schedule.html', kw:'tools timer study timer pomodoro time table study tips gallery songs music rapid fire lecturers teacher ಸಾಧನ ಟೈಮರ್ ಹಾಡು टूल टाइमर गाने',
   mock:[['card','⏰','Study Timer','25 / 5 · 50 / 10',1],['grid',['🗓️ Time Table','💡 Study Tips','⚡ Rapid Fire'],2],['card','🎶','BAIO Gallery','Theme song · video songs',3],['card','👩‍🏫','For Lecturers','Class plans · toolkit',4]],
   t:{ en:{h:'Study Tools', s:'Small tools that make studying easier.',
           p:['⏰ Study Timer in the ⋮ menu: focus sessions like 25/5 or 50/10, or set your own.','Time Table, Study Tips and Rapid Fire for quick question rounds.','BAIO Gallery: the BAIO theme song and video songs to relax and stay motivated.','For Lecturers: a ready class plan, teaching toolkit and messages for your class group.']},
