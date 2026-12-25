@@ -1,0 +1,160 @@
+/* BAIO · I PUC Electronics · Chapter 5: Applications of DC and AC to Passive Components — original content for the BAIO app */
+window.SUBJECT_APP = {
+  id:"pu1-ele-ch5", subject:"Electronics", cls:'I PUC', ch:5, title:"Applications of DC and AC to Passive Components",
+  premiumKey:"pu1elech5_premium_unlock", codeKey:"ELE-CH5-PU1-PREMIUM", icon:"〰️",
+  eyebrow:"I PUC Electronics (40) · Karnataka DPUE syllabus",
+  tabLabels:{"formulas":{"en":"🔤 Formulas & Terms","kn":"🔤 ಸೂತ್ರಗಳು ಮತ್ತು ಪದಗಳು","hi":"🔤 सूत्र और शब्द"},"numericals":{"en":"✍️ Solved Problems","kn":"✍️ ಬಿಡಿಸಿದ ಸಮಸ್ಯೆಗಳು","hi":"✍️ हल किए प्रश्न"},"neet":{"en":"🧠 Concept Check","kn":"🧠 ಪರಿಕಲ್ಪನೆ ಪರೀಕ್ಷೆ","hi":"🧠 कॉन्सेप्ट चेक"},"kcet":{"en":"✏️ Fill-in-the-Blank Drill","kn":"✏️ ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿ","hi":"✏️ रिक्त स्थान अभ्यास"}},
+  intro:"Transient response of RC and RL circuits to DC (charging, discharging and the time constant); AC through pure R, L and C (reactance and phase); series RL, RC and RLC circuits (impedance, phase angle, power factor); series and parallel resonance, Q factor and bandwidth; and simple RC filters.",
+
+  notes:[
+    {t:"RC circuit with DC", b:[
+      "When a capacitor C charges through resistor R from a DC source V: v<sub>C</sub> = V(1 − e<sup>−t/RC</sup>); the current i = (V/R)e<sup>−t/RC</sup> decays.",
+      "<b>Time constant</b> τ = RC (seconds): the time in which the capacitor charges to <b>63.2%</b> of V (or discharges to 36.8% of its initial voltage).",
+      "Practically, the capacitor is fully charged (≈99%) after <b>5τ</b>.",
+      "Discharging: v<sub>C</sub> = V e<sup>−t/RC</sup>.",
+      "Applications: timing circuits, delay circuits, differentiators and integrators, smoothing filters."]},
+    {t:"RL circuit with DC", b:[
+      "When DC is applied to an RL circuit the current grows: i = (V/R)(1 − e<sup>−Rt/L</sup>), because the inductor opposes the change.",
+      "<b>Time constant</b> τ = L/R: the current reaches 63.2% of its final value V/R in one time constant.",
+      "On switching off, the current decays: i = I<sub>0</sub>e<sup>−Rt/L</sup>; a sudden break can produce a large back-EMF (spark), which is why diodes are placed across relay coils."]},
+    {t:"AC through pure R, L and C", b:[
+      "<b>Pure R:</b> current and voltage are <b>in phase</b>; I = V/R.",
+      "<b>Pure L:</b> current <b>lags</b> voltage by 90°. Inductive reactance X<sub>L</sub> = 2πfL = ωL (Ω), which increases with frequency.",
+      "<b>Pure C:</b> current <b>leads</b> voltage by 90°. Capacitive reactance X<sub>C</sub> = 1/(2πfC) = 1/(ωC) (Ω), which decreases with frequency.",
+      "At DC (f = 0): X<sub>L</sub> = 0 (inductor is a short), X<sub>C</sub> = ∞ (capacitor is an open circuit).",
+      "Memory aid: <b>\"CIVIL\"</b> — in C, I leads V; in L, V leads I.",
+      "Average power in a pure L or pure C over a cycle is zero."]},
+    {t:"Series RL, RC and RLC circuits", b:[
+      "<b>Impedance</b> Z is the total opposition to AC (Ω): I = V/Z.",
+      "Series RL: Z = √(R<sup>2</sup> + X<sub>L</sub><sup>2</sup>), tan φ = X<sub>L</sub>/R, current lags.",
+      "Series RC: Z = √(R<sup>2</sup> + X<sub>C</sub><sup>2</sup>), tan φ = X<sub>C</sub>/R, current leads.",
+      "Series RLC: Z = √(R<sup>2</sup> + (X<sub>L</sub> − X<sub>C</sub>)<sup>2</sup>), tan φ = (X<sub>L</sub> − X<sub>C</sub>)/R. Inductive if X<sub>L</sub> > X<sub>C</sub>, capacitive if X<sub>C</sub> > X<sub>L</sub>.",
+      "<b>Power factor</b> cos φ = R/Z. True power P = VI cos φ (W); apparent power S = VI (VA); reactive power Q = VI sin φ (VAR).",
+      "The voltages across R, L and C are added as phasors, not arithmetically: V = √(V<sub>R</sub><sup>2</sup> + (V<sub>L</sub> − V<sub>C</sub>)<sup>2</sup>)."]},
+    {t:"Resonance", b:[
+      "<b>Series resonance:</b> at frequency f<sub>0</sub> where X<sub>L</sub> = X<sub>C</sub>: <b>f<sub>0</sub> = 1/(2π√(LC))</b>.",
+      "At series resonance Z = R (minimum), current is maximum (I = V/R), power factor = 1, and V<sub>L</sub> = V<sub>C</sub> can be much greater than the supply voltage (voltage magnification). It is an <b>acceptor circuit</b>.",
+      "<b>Quality factor</b> Q = X<sub>L</sub>/R = (1/R)√(L/C) = f<sub>0</sub>/BW.",
+      "<b>Bandwidth</b> BW = f<sub>2</sub> − f<sub>1</sub> = f<sub>0</sub>/Q, between the half-power (−3 dB) frequencies where I = 0.707 I<sub>max</sub>. Higher Q ⇒ sharper selectivity.",
+      "<b>Parallel resonance (tank circuit):</b> L parallel with C; at resonance the impedance is maximum (dynamic resistance R<sub>D</sub> = L/(CR)) and line current is minimum. It is a <b>rejector circuit</b>. f<sub>0</sub> ≈ 1/(2π√(LC)) for low coil resistance.",
+      "Applications: tuning in radio receivers, oscillators, filters."]},
+    {t:"Filters", b:[
+      "A <b>filter</b> passes a selected band of frequencies and attenuates others.",
+      "<b>RC low-pass filter</b> (R in series, output across C): passes low frequencies. <b>RC high-pass filter</b> (C in series, output across R): passes high frequencies.",
+      "<b>Cut-off frequency</b> f<sub>c</sub> = 1/(2πRC), where output = 0.707 of input (−3 dB).",
+      "Band-pass and band-stop filters are obtained by combining low-pass and high-pass sections or using resonant LC circuits.",
+      "In power supplies, a capacitor or LC/π filter smooths rectified DC."]}
+  ],
+
+  formulas:[
+    ["RC time constant","τ = RC","63.2% charge in τ"],
+    ["Capacitor charging","v<sub>C</sub> = V(1 − e<sup>−t/RC</sup>)",""],
+    ["Capacitor discharging","v<sub>C</sub> = V e<sup>−t/RC</sup>",""],
+    ["RL time constant","τ = L/R",""],
+    ["Inductive reactance","X<sub>L</sub> = 2πfL",""],
+    ["Capacitive reactance","X<sub>C</sub> = 1/(2πfC)",""],
+    ["RL impedance","Z = √(R<sup>2</sup> + X<sub>L</sub><sup>2</sup>)",""],
+    ["RC impedance","Z = √(R<sup>2</sup> + X<sub>C</sub><sup>2</sup>)",""],
+    ["RLC impedance","Z = √(R<sup>2</sup> + (X<sub>L</sub> − X<sub>C</sub>)<sup>2</sup>)",""],
+    ["Phase angle","tan φ = (X<sub>L</sub> − X<sub>C</sub>)/R",""],
+    ["Power factor","cos φ = R/Z",""],
+    ["AC power","P = VI cos φ;  S = VI;  Q = VI sin φ",""],
+    ["Resonant frequency","f<sub>0</sub> = 1/(2π√(LC))",""],
+    ["Quality factor","Q = X<sub>L</sub>/R = (1/R)√(L/C)",""],
+    ["Bandwidth","BW = f<sub>0</sub>/Q",""],
+    ["RC filter cut-off","f<sub>c</sub> = 1/(2πRC)",""]
+  ],
+
+  numericals:[
+    {q:"Find the time constant of a circuit with R = 100 kΩ and C = 10 μF. How long does it take to charge fully?",
+     s:["τ = RC = 10<sup>5</sup> × 10 × 10<sup>−6</sup> = 1 s","Full charge ≈ 5τ"], a:"1 s; ≈ 5 s"},
+    {q:"A 12 V source charges a capacitor through a resistor. Find the capacitor voltage after one time constant.",
+     s:["v = 0.632 × 12"], a:"≈ 7.58 V"},
+    {q:"Find the time constant of an RL circuit with L = 2 H and R = 50 Ω.",
+     s:["τ = L/R = 2/50"], a:"40 ms"},
+    {q:"Find X<sub>L</sub> of a 0.1 H inductor at 50 Hz and at 1 kHz.",
+     s:["50 Hz: 2π × 50 × 0.1 ≈ 31.4 Ω","1 kHz: 2π × 1000 × 0.1 ≈ 628 Ω"], a:"31.4 Ω; 628 Ω"},
+    {q:"Find X<sub>C</sub> of a 10 μF capacitor at 50 Hz.",
+     s:["X<sub>C</sub> = 1/(2π × 50 × 10 × 10<sup>−6</sup>)","= 1/(3.14 × 10<sup>−3</sup>)"], a:"≈ 318 Ω"},
+    {q:"A series RL circuit has R = 30 Ω and X<sub>L</sub> = 40 Ω across 100 V AC. Find Z, I, the phase angle and power factor.",
+     s:["Z = √(900 + 1600) = 50 Ω; I = 100/50 = 2 A","tan φ = 40/30 ⇒ φ ≈ 53.1° (lagging); cos φ = 30/50 = 0.6"], a:"50 Ω; 2 A; 53.1° lag; 0.6"},
+    {q:"A series RLC circuit has R = 10 Ω, X<sub>L</sub> = 25 Ω, X<sub>C</sub> = 15 Ω on 200 V. Find Z, I and the true power.",
+     s:["Z = √(100 + 100) ≈ 14.14 Ω; I = 200/14.14 ≈ 14.14 A","cos φ = 10/14.14 = 0.707; P = I<sup>2</sup>R = 200 × 10"], a:"14.14 Ω; 14.14 A; 2000 W"},
+    {q:"Find the resonant frequency of L = 100 μH and C = 100 pF.",
+     s:["√(LC) = √(10<sup>−4</sup> × 10<sup>−10</sup>) = 10<sup>−7</sup>","f<sub>0</sub> = 1/(2π × 10<sup>−7</sup>)"], a:"≈ 1.59 MHz"},
+    {q:"A series resonant circuit has R = 10 Ω, L = 1 mH, C = 10 nF. Find f<sub>0</sub>, Q and bandwidth.",
+     s:["f<sub>0</sub> = 1/(2π√(10<sup>−11</sup>)) ≈ 50.3 kHz","Q = (1/R)√(L/C) = (1/10)√(10<sup>5</sup>) ≈ 31.6","BW = f<sub>0</sub>/Q ≈ 1.59 kHz"], a:"50.3 kHz; 31.6; 1.59 kHz"},
+    {q:"Find the cut-off frequency of an RC low-pass filter with R = 1 kΩ and C = 0.1 μF.",
+     s:["f<sub>c</sub> = 1/(2π × 10<sup>3</sup> × 10<sup>−7</sup>)"], a:"≈ 1.59 kHz"},
+    {q:"At what frequency will a 1 μF capacitor have a reactance of 100 Ω?",
+     s:["f = 1/(2πX<sub>C</sub>C) = 1/(2π × 100 × 10<sup>−6</sup>)"], a:"≈ 1.59 kHz"},
+    {q:"A load draws 5 A at 230 V with power factor 0.8. Find the apparent, true and reactive power.",
+     s:["S = 230 × 5 = 1150 VA; P = 1150 × 0.8 = 920 W","sin φ = 0.6 ⇒ Q = 690 VAR"], a:"1150 VA; 920 W; 690 VAR"}
+  ],
+
+  mcq:[
+    ["The time constant of an RC circuit is","RC|R/C|C/R|1/RC",0,"τ = RC."],
+    ["In one time constant a capacitor charges to","50%|36.8%|100%|63.2% of the supply voltage",3,"1 − e<sup>−1</sup>."],
+    ["A capacitor is practically fully charged after","τ|2τ|5τ|10τ",2,"≈ 99.3%."],
+    ["The time constant of an RL circuit is","LR|L/R|R/L|1/LR",1,"τ = L/R."],
+    ["In a purely resistive AC circuit, current and voltage are","90° apart|in phase|180° apart|45° apart",1,"No reactance."],
+    ["In a pure inductor, current","lags voltage by 90°|leads voltage by 90°|is in phase|lags by 180°",0,"ELI."],
+    ["In a pure capacitor, current","lags voltage by 90°|is in phase|leads by 180°|leads voltage by 90°",3,"ICE."],
+    ["Inductive reactance is","1/(2πfL)|2πfC|2πfL|L/f",2,"X<sub>L</sub>."],
+    ["Capacitive reactance is","2πfC|2πfL|1/(2πfC)|C/f",2,"X<sub>C</sub>."],
+    ["As frequency increases, X<sub>C</sub>","increases|decreases|stays constant|becomes infinite",1,"X<sub>C</sub> ∝ 1/f."],
+    ["At DC, an inductor behaves as a","short circuit|open circuit|capacitor|high resistance",0,"X<sub>L</sub> = 0."],
+    ["At DC, a capacitor behaves as an","short circuit|inductor|resistor|open circuit (after charging)",3,"X<sub>C</sub> = ∞."],
+    ["The impedance of a series RLC circuit is","R + X<sub>L</sub> + X<sub>C</sub>|√(R<sup>2</sup> + X<sub>L</sub><sup>2</sup> + X<sub>C</sub><sup>2</sup>)|X<sub>L</sub> − X<sub>C</sub>|√(R<sup>2</sup> + (X<sub>L</sub> − X<sub>C</sub>)<sup>2</sup>)",3,"Phasor sum."],
+    ["Power factor is","sin φ|tan φ|cos φ = R/Z|Z/R",2,"Ratio of true to apparent power."],
+    ["The resonant frequency of an LC circuit is","2π√(LC)|1/(2π√(LC))|1/(2πLC)|√(LC)/2π",1,"X<sub>L</sub> = X<sub>C</sub>."],
+    ["At series resonance the impedance is","minimum and equal to R|maximum|zero always|infinite",0,"Reactances cancel."],
+    ["At series resonance the current is","maximum|minimum|zero|unchanged",0,"Z minimum."],
+    ["A parallel resonant circuit is called a","acceptor circuit|filter capacitor|rectifier|rejector circuit",3,"Maximum impedance."],
+    ["Bandwidth of a resonant circuit is","Q f<sub>0</sub>|Q/f<sub>0</sub>|f<sub>0</sub>/Q|f<sub>0</sub> − Q",2,"Half-power width."],
+    ["In an RC low-pass filter the output is taken across the","resistor|capacitor|source|ground only",1,"C bypasses high frequencies."]
+  ],
+
+  neet:[
+    ["Doubling the frequency makes the inductive reactance","half|double|four times|unchanged",1,"X<sub>L</sub> ∝ f."],
+    ["Doubling the capacitance makes the resonant frequency","1/√2 times|double|half|√2 times",0,"f<sub>0</sub> ∝ 1/√C."],
+    ["The average power consumed by a pure inductor over a cycle is","maximum|VI|I<sup>2</sup>X<sub>L</sub>|zero",3,"cos 90° = 0."],
+    ["At series resonance the power factor is","zero|0.5|unity|0.707",2,"φ = 0."],
+    ["A higher Q factor means","wider bandwidth|lower resonant frequency|narrower bandwidth and better selectivity|more resistance",2,"BW = f<sub>0</sub>/Q."],
+    ["Why can V<sub>L</sub> exceed the supply voltage in a series resonant circuit?","The inductor generates power|V<sub>L</sub> and V<sub>C</sub> are equal and opposite and cancel each other|The resistance is zero|The frequency is infinite",1,"Voltage magnification Q."],
+    ["If X<sub>C</sub> > X<sub>L</sub> in a series RLC circuit, the circuit is","capacitive (current leads)|inductive|resistive|resonant",0,"Net reactance capacitive."],
+    ["A diode is placed across a relay coil to","increase the coil current|make the relay faster to close|rectify AC|suppress the back-EMF when current is switched off",3,"Freewheeling diode."],
+    ["The half-power points are where the current is","0.5 of the maximum|equal to the maximum|zero|0.707 of the maximum",3,"Power ∝ I<sup>2</sup>."],
+    ["In an RC high-pass filter, at very low frequencies the output is","equal to the input|double the input|nearly zero|infinite",2,"C blocks low frequency."],
+    ["At parallel resonance the line current is","maximum|minimum|infinite|equal to the branch current",1,"Impedance maximum."],
+    ["The dynamic resistance of a parallel resonant circuit is","L/(CR)|CR/L|R|LC/R",0,"R<sub>D</sub>."]
+  ],
+
+  kcet:[
+    ["The product of R and C is called the ____ of the circuit.","impedance|reactance|time constant|bandwidth",2,"τ = RC."],
+    ["The opposition offered by an inductor to AC is called ____ reactance.","capacitive|inductive|resistive|mutual",1,"X<sub>L</sub>."],
+    ["The total opposition to AC in a circuit is called ____.","impedance|resistance|conductance|admittance only",0,"Z."],
+    ["The unit of reactance is ____.","henry|farad|siemens|ohm",3,"Ω."],
+    ["At resonance in a series RLC circuit X<sub>L</sub> = ____.","R|Z|0|X<sub>C</sub>",3,"Condition."],
+    ["A series resonant circuit is called an ____ circuit.","rejector|isolator|acceptor|integrator",2,"Accepts f<sub>0</sub>."],
+    ["The ratio of true power to apparent power is the ____.","Q factor|power factor|form factor|peak factor",1,"cos φ."],
+    ["The unit of apparent power is ____.","volt-ampere (VA)|watt|VAR|joule",0,"S = VI."],
+    ["The frequency at which the output of a filter falls to 70.7% of input is the ____ frequency.","cut-off|resonant|natural|carrier",0,"−3 dB point."],
+    ["A filter that passes high frequencies and blocks low ones is a ____ filter.","low-pass|band-stop|notch|high-pass",3,"By definition."],
+    ["In a pure capacitor the current ____ the voltage by 90°.","lags|equals|leads|opposes",2,"ICE."],
+    ["The figure of merit of a resonant circuit is its ____ factor.","power|quality (Q)|form|crest",1,"Selectivity."]
+  ],
+
+  board:[
+    [1,"Define the time constant of an RC circuit.",["τ = RC: the time taken by the capacitor to charge to 63.2% of the applied voltage."]],
+    [1,"Write the expression for capacitive reactance.",["X<sub>C</sub> = 1/(2πfC)."]],
+    [1,"What is the power factor of a circuit at series resonance?",["Unity (cos φ = 1)."]],
+    [2,"Show that in a pure inductor the current lags the voltage by 90°.",["For i = I<sub>m</sub> sin ωt, v = L di/dt = ωLI<sub>m</sub> cos ωt = V<sub>m</sub> sin(ωt + 90°).","So the voltage leads the current by 90°, i.e. current lags by 90°; X<sub>L</sub> = ωL."]],
+    [2,"Calculate X<sub>L</sub> and X<sub>C</sub> at 1 kHz for L = 10 mH and C = 1 μF.",["X<sub>L</sub> = 2π × 1000 × 0.01 ≈ 62.8 Ω.","X<sub>C</sub> = 1/(2π × 1000 × 10<sup>−6</sup>) ≈ 159 Ω."]],
+    [2,"What is meant by bandwidth and Q factor of a resonant circuit?",["Bandwidth: the range of frequencies f<sub>1</sub> to f<sub>2</sub> between the half-power points (I = 0.707I<sub>max</sub>).","Q factor = f<sub>0</sub>/BW = X<sub>L</sub>/R; it measures the selectivity of the circuit."]],
+    [3,"Explain the charging and discharging of a capacitor through a resistor with a graph.",["On closing the switch, current V/R flows initially; as charge builds, v<sub>C</sub> rises exponentially: v<sub>C</sub> = V(1 − e<sup>−t/RC</sup>) and the current falls as (V/R)e<sup>−t/RC</sup>.","After τ = RC the voltage reaches 63.2% of V; after 5τ it is practically fully charged.","On discharge through R, v<sub>C</sub> = Ve<sup>−t/RC</sup>, falling to 36.8% in one time constant; the graphs are rising and falling exponential curves."]],
+    [3,"A series RLC circuit has R = 20 Ω, L = 0.1 H and C = 100 μF on a 230 V, 50 Hz supply. Find X<sub>L</sub>, X<sub>C</sub>, Z and I.",["X<sub>L</sub> = 2π × 50 × 0.1 = 31.4 Ω; X<sub>C</sub> = 1/(2π × 50 × 10<sup>−4</sup>) = 31.8 Ω.","Z = √(20<sup>2</sup> + (31.4 − 31.8)<sup>2</sup>) ≈ 20 Ω (the circuit is almost at resonance).","I = 230/20 ≈ 11.5 A."]],
+    [5,"Explain series resonance. Derive the expression for the resonant frequency and state the characteristics of a series resonant circuit.",["In a series RLC circuit, Z = √(R<sup>2</sup> + (X<sub>L</sub> − X<sub>C</sub>)<sup>2</sup>). As frequency varies, X<sub>L</sub> rises and X<sub>C</sub> falls; at one frequency they become equal — series resonance.","2πf<sub>0</sub>L = 1/(2πf<sub>0</sub>C) ⇒ f<sub>0</sub><sup>2</sup> = 1/(4π<sup>2</sup>LC) ⇒ f<sub>0</sub> = 1/(2π√(LC)).","At resonance: Z = R (minimum), I = V/R (maximum), power factor 1, current in phase with voltage.","V<sub>L</sub> = V<sub>C</sub> = QV, which may far exceed the supply voltage (voltage magnification).","It accepts the resonant frequency (acceptor circuit); used in radio tuning. Bandwidth = f<sub>0</sub>/Q."]],
+    [5,"Compare series and parallel resonant circuits.",["Series: L, C and R in series; parallel: L (with its resistance) in parallel with C.","Impedance at resonance: series — minimum (= R); parallel — maximum (= L/CR).","Current at resonance: series — maximum; parallel — line current minimum, large circulating current in the tank.","Name: series is an acceptor circuit; parallel is a rejector circuit.","Magnification: series gives voltage magnification; parallel gives current magnification. Uses: series in tuning/acceptor filters; parallel in oscillator tank circuits and IF amplifiers."]]
+  ]
+};
