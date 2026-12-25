@@ -44,6 +44,12 @@ ZONE.FACTS = [
  {t:'Bipolar neurons, with one axon and one dendrite, are found in the retina of the eye.', c:'pu1-ch18'},
  {t:'The corpus callosum is a thick band of nerve fibres that joins the left and right cerebral hemispheres.', c:'pu1-ch18'},
  {t:'The cerebellum is so deeply folded that it gives extra space for many more neurons.', c:'pu1-ch18'},
+ {t:'The pituitary gland sits in a small bony cavity of the skull called the sella turcica.', c:'pu1-ch19'},
+ {t:'The atrial wall of your heart makes a hormone, ANF, that lowers blood pressure.', c:'pu1-ch19'},
+ {t:'The islets of Langerhans make up only 1 to 2 per cent of the pancreas, yet they control blood sugar.', c:'pu1-ch19'},
+ {t:'Oxytocin and vasopressin are made in the hypothalamus and only released by the posterior pituitary.', c:'pu1-ch19'},
+ {t:'The thymus shrinks in old age, so fewer thymosins are made and immunity becomes weaker.', c:'pu1-ch19'},
+ {t:'Your kidneys make erythropoietin, the hormone that tells the body to make more red blood cells.', c:'pu1-ch19'},
  {t:'Robert Brown discovered the nucleus in 1831.', c:'pu1-ch8'},
  {t:'Camillo Golgi first saw the Golgi apparatus in 1898.', c:'pu1-ch8'},
  {t:'Lysosomes are called "suicide bags": their hydrolytic enzymes work best at acidic pH.', c:'pu1-ch8'},
@@ -149,7 +155,11 @@ ZONE.CLUES = [
  {a:'Neuron', o:['Neuron','Nephron','Alveolus','Muscle fibre'], c:['I am a cell','I detect, receive and transmit stimuli','I have dendrites and an axon','I am the unit of the neural system'], ch:'pu1-ch18', e:'🔬'},
  {a:'Synapse', o:['Synapse','Node of Ranvier','Ganglion','Myelin'], c:['I am a junction','I link two neurons','I can be electrical or chemical','Neurotransmitters cross me'], ch:'pu1-ch18', e:'🔌'},
  {a:'Hypothalamus', o:['Hypothalamus','Cerebellum','Pons','Medulla'], c:['I am part of the forebrain','I lie at the base of the thalamus','I control body temperature','I make you hungry and thirsty'], ch:'pu1-ch18', e:'🌡️'},
- {a:'Medulla', o:['Medulla','Thalamus','Cerebrum','Corpus callosum'], c:['I am part of the hindbrain','I connect to the spinal cord','I control breathing','I run cardiovascular reflexes'], ch:'pu1-ch18', e:'🫁'}
+ {a:'Medulla', o:['Medulla','Thalamus','Cerebrum','Corpus callosum'], c:['I am part of the hindbrain','I connect to the spinal cord','I control breathing','I run cardiovascular reflexes'], ch:'pu1-ch18', e:'🫁'},
+ {a:'Insulin', o:['Insulin','Glucagon','Cortisol','Adrenaline'], c:['I am a peptide hormone','β-cells make me','I lower blood sugar','My shortage causes diabetes mellitus'], ch:'pu1-ch19', e:'🍬'},
+ {a:'Thyroid', o:['Thyroid','Thymus','Pineal','Adrenal'], c:['I am in the neck','I have two lobes and an isthmus','I need iodine','I make T₄ and T₃'], ch:'pu1-ch19', e:'🦋'},
+ {a:'Adrenaline', o:['Adrenaline','Aldosterone','Melatonin','Oxytocin'], c:['I am a catecholamine','The adrenal medulla makes me','I raise your heartbeat','I am a fight or flight hormone'], ch:'pu1-ch19', e:'⚡'},
+ {a:'Pituitary', o:['Pituitary','Hypothalamus','Pineal','Thymus'], c:['I sit in the sella turcica','My front part makes GH and TSH','My middle part makes MSH','My back part releases oxytocin'], ch:'pu1-ch19', e:'🧠'}
 ];
 
 /* Meme of the week: images in zone/memes/, newest first. The first one is "this week's meme". */
