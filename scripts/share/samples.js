@@ -41,6 +41,7 @@ const SHOTS = {
   'bhTipsChip': ['study-tips.html'],
   'bhWsChip': ['worksheets.html'],
   'bhRfChip': ['rapid-fire.html'],
+  'bhWidChip': ['widgets.html'],
   'bhPaChip': ['activities.html'],
   'bhLecChip': ['lecturers.html'],
   'bhGzChip': ['games.html'],

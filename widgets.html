@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#F5F3FF">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>BAIO Widgets | BAIO Learning System</title>
+<meta name="description" content="12 study widgets for PU Biology students: next exam, countdown, class schedule, study plan, focus timer, streak, puzzles and more. Pin the ones you like to your BAIO Home.">
+<meta property="og:title" content="BAIO Widgets · Narendra Sir">
+<meta property="og:description" content="Next exam, focus timer, study plan, puzzles and more. Pin them to your BAIO Home.">
+<meta property="og:url" content="https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/widgets.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="subject-apps/app.css?v=4">
+<link rel="stylesheet" href="widgets/widgets.css?v=1">
+<script>(function(){var t='light';try{t=localStorage.getItem('baio_theme')||'light';}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');})();</script>
+<style>
+.wg-in{padding:20px 0 14px}.wg-in h1{font-size:26px;line-height:1.2}.wg-in p{margin:6px 0 0;color:var(--dim);max-width:60ch}
+.wg{grid-column:span 2;display:flex;flex-direction:column;gap:6px;min-width:0}.wg.s1{grid-column:span 1}
+.wg{scroll-margin-top:70px}.wg .bw{flex:1}
+.pin{align-self:flex-start;min-height:40px;border:1.5px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);font:600 13.5px Inter,sans-serif;padding:0 14px;cursor:pointer;margin-bottom:10px}
+.pin[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal)}
+</style>
+<script src="baio-theme.js?v=8"></script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html"><div class="b">B</div><span>BAIO Learning System</span></a>
+  <div class="tools"><a class="ib" href="index.html#bhMyWid" aria-label="BAIO home">🏠</a><button class="ib" id="themeBtn" type="button" aria-label="Toggle theme">🌙</button></div>
+</div></header>
+<main class="wrap">
+  <div class="wg-in"><h1>BAIO Widgets</h1><p>Pin the ones you use every day. They show on your BAIO Home, under Study.</p></div>
+  <div class="bw-grid" id="grid"></div>
+</main>
+<script src="baio-chapters.js?v=3"></script>
+<script src="widgets/widgets.js?v=1"></script>
+<script>
+(function(){
+  var tb = document.getElementById('themeBtn');
+  function theme(t){ document.documentElement.setAttribute('data-theme', t); tb.textContent = t === 'dark' ? '☀️' : '🌙'; }
+  theme(document.documentElement.getAttribute('data-theme'));
+  tb.onclick = function(){ var n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; theme(n); try{ localStorage.setItem('baio_theme', n); }catch(e){} };
+  var g = document.getElementById('grid'), on = BAIOWidgets.pinned();
+  BAIOWidgets.LIST.forEach(function(x){
+    var d = document.createElement('div'); d.className = 'wg' + (x.s ? ' s1' : ''); d.id = x.id; g.appendChild(d);
+    BAIOWidgets.mount(d, x.id);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pin'; d.appendChild(b);
+    function show(p){ b.setAttribute('aria-pressed', p); b.textContent = p ? '✓ On Home' : '+ Add to Home'; b.setAttribute('aria-label', x.name + (p ? ': on Home, tap to remove' : ': add to Home')); }
+    show(on.indexOf(x.id) >= 0); b.onclick = function(){ show(BAIOWidgets.toggle(x.id)); };
+  });
+  /* widgets.html#timer opens at that widget (the cards are drawn after the page loads) */
+  var at = document.getElementById(location.hash.slice(1)); if(at) at.scrollIntoView();
+})();
+</script>
+</body>
+</html>
