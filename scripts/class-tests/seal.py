@@ -13,8 +13,13 @@ opens the documents once the web server's clock has passed the release time.
   python3 scripts/class-tests/seal.py init <private-dir>            # once: new teacher key pair, prints the passcode
   python3 scripts/class-tests/seal.py seal <private-dir> <id> ...   # encrypt the documents of these tests
   python3 scripts/class-tests/seal.py release <private-dir> <id>    # write the release key file (at the release time)
+  python3 scripts/class-tests/seal.py recover <id> ...               # teacher passcode -> restore tests/<id>.js
+
+The test sources (scripts/class-tests/tests/<id>.js) hold the questions and answers in plain text, so they are kept out of
+git (.gitignore). `seal` also stores each source, encrypted under the same key, in the sealed file ('src'); `recover` asks
+for the teacher passcode and writes the sources back into scripts/class-tests/tests/.
 """
-import base64, json, os, secrets, shutil, sys
+import base64, getpass, json, os, secrets, shutil, sys
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -63,6 +68,10 @@ def seal(priv, ids):
             iv = os.urandom(12)
             html = open(os.path.join(priv, f'{i}-{name}.html'), 'rb').read()
             out['docs'][d] = {'iv': b64(iv), 'ct': b64(AESGCM(k).encrypt(iv, html, None))}
+        src = os.path.join(HERE, 'tests', i + '.js')
+        if os.path.exists(src):
+            iv = os.urandom(12)
+            out['src'] = {'iv': b64(iv), 'ct': b64(AESGCM(k).encrypt(iv, open(src, 'rb').read(), None))}
         out['wrap'] = b64(pub.encrypt(k, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None)))
         json.dump(out, open(os.path.join(MEDIA, f'{i}.json'), 'w'))
         shutil.copy(os.path.join(priv, f'{i}-blueprint.pdf'), os.path.join(MEDIA, f'{i}-blueprint.pdf'))
@@ -77,6 +86,23 @@ def release(priv, i):
     print('released', i)
 
 
+def recover(ids):
+    t = json.load(open(os.path.join(MEDIA, 'teacher.json')))
+    code = os.environ.get('BAIO_CT_PASSCODE') or getpass.getpass('teacher passcode: ')
+    ak = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=base64.b64decode(t['salt']), iterations=t['iter']).derive(norm(code).encode())
+    pk = serialization.load_der_private_key(AESGCM(ak).decrypt(base64.b64decode(t['iv']), base64.b64decode(t['ct']), None), None)
+    os.makedirs(os.path.join(HERE, 'tests'), exist_ok=True)
+    for i in ids:
+        j = json.load(open(os.path.join(MEDIA, i + '.json')))
+        k = pk.decrypt(base64.b64decode(j['wrap']), padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None))
+        open(os.path.join(HERE, 'tests', i + '.js'), 'wb').write(AESGCM(k).decrypt(base64.b64decode(j['src']['iv']), base64.b64decode(j['src']['ct']), None))
+        print('recovered', i)
+
+
 if __name__ == '__main__':
-    cmd, priv = sys.argv[1], sys.argv[2]
-    {'init': lambda: init(priv), 'seal': lambda: seal(priv, sys.argv[3:]), 'release': lambda: release(priv, sys.argv[3])}[cmd]()
+    cmd = sys.argv[1]
+    if cmd == 'recover':
+        recover(sys.argv[2:])
+    else:
+        priv = sys.argv[2]
+        {'init': lambda: init(priv), 'seal': lambda: seal(priv, sys.argv[3:]), 'release': lambda: release(priv, sys.argv[3])}[cmd]()

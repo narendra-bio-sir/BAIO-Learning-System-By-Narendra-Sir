@@ -1,5 +1,5 @@
-// SRN Mehta College Kalaburagi · I PUC Biology revision-class tests (20 marks, 30 minutes, Section SHARP), one per class day.
-// Each test is a data file in tests/<id>.js (questions, answers, marking scheme, model solutions, NCERT figures).
+// SRN Mehta PU College Kalaburagi · I PUC Biology revision-class tests (20 marks, 30 minutes, Section SHARP), one per class day.
+// Each test is a data file in tests/<id>.js (questions, answers, marking scheme, model solutions, NCERT figures). The tests/ folder is kept out of git (it holds the answers); seal.py stores each source inside its sealed file and `seal.py recover` restores it.
 // Builds four documents as HTML + PDF:
 //   <id>-question-paper, <id>-answer-key (answers + scheme of valuation), <id>-solutions (full model answers with diagrams),
 //   <id>-blueprint (public: chapter weightage, paper design, topic and difficulty tables, computed from the data).
@@ -11,9 +11,12 @@ const id = process.argv[2], OUT = process.argv[3];
 if (!id || !OUT) { console.error('usage: session-test.js <id> <private-out-dir>'); process.exit(1); }
 const T = require('./tests/' + id + '.js'), M = T.META;
 fs.mkdirSync(OUT, { recursive: true });
-const FIGS = path.join(__dirname, '..', 'revision-class', 'figs', M.chap) + '/';
-const img = f => 'data:image/jpeg;base64,' + fs.readFileSync(FIGS + f + '.jpg').toString('base64');
-const TITLE = 'SRN MEHTA COLLEGE KALABURAGI';
+const FIGROOT = path.join(__dirname, '..', 'revision-class', 'figs') + '/';
+/* fig 'fig-3-2' is in the test's own chapter folder; 'pu1-ch1/fig-1-1' names another chapter (combined tests) */
+const img = f => 'data:image/jpeg;base64,' + fs.readFileSync(FIGROOT + (f.indexOf('/') < 0 ? M.chap + '/' : '') + f + '.jpg').toString('base64');
+const TITLE = 'SRN MEHTA PU COLLEGE KALABURAGI', TEACHER = 'Narendra Sir';
+/* chapters in the test: one, or several for a combined class day ({ n, name, row } each) */
+const CHS = M.chs || [{ n: M.n, name: M.name, row: M.bp.row }];
 
 /* number the questions and check every marking scheme adds up to the question's marks */
 let n = 0;
@@ -29,6 +32,7 @@ body{font-family:'Noto Serif','DejaVu Serif',Georgia,serif;font-size:11.2pt;line
 .hd .t1{font-family:'DejaVu Sans',Arial,sans-serif;font-weight:800;font-size:19pt;letter-spacing:1px}
 .hd .t2{font-family:'DejaVu Sans',Arial,sans-serif;font-weight:700;font-size:12.5pt;margin-top:3px;letter-spacing:.5px}
 .hd .t3{font-size:11pt;margin-top:2px}
+.hd .t4{font-size:9.6pt;margin-top:1px;font-style:italic}
 .meta{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #111;border-radius:4px;font-weight:700;font-size:10.8pt;margin:0 0 6px}
 .meta span{padding:4px 8px;border-right:1px solid #111;text-align:center}.meta span:last-child{border-right:0}
 .who{display:flex;gap:18px;font-size:10.8pt;margin:8px 0 8px}
@@ -52,17 +56,18 @@ td.l,th.l{text-align:left}table.dt td{text-align:left;vertical-align:top}
 @media screen{body{padding:14px}.op,.op.w{grid-template-columns:1fr 1fr}.fig img{max-width:100%}}
 @media screen and (max-width:600px){body{font-size:15px;padding:10px}.hd .t1{font-size:20px}.hd .t2{font-size:14px}.meta{grid-template-columns:1fr 1fr;font-size:13px}.meta span:nth-child(2){border-right:0}.meta span:nth-child(-n+2){border-bottom:1px solid #111}.who{flex-wrap:wrap;gap:8px 14px}.who span{flex:1 1 40%!important}.op,.op.w{grid-template-columns:1fr}table{font-size:12.5px}.sec{flex-wrap:wrap}}`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const chLine = `Chapter ${M.n}: ${M.name}${M.part ? ' · ' + M.part : ''}`;
-const header = sub => `<div class="hd"><div class="t1">${TITLE}</div><div class="t2">I PUC BIOLOGY · REVISION TEST${sub ? ' · ' + sub : ''}</div><div class="t3">${esc(chLine)}</div></div>
+const chLine = CHS.map(c => `Chapter ${c.n}: ${c.name}`).join(' & ') + (M.part ? ' · ' + M.part : '');
+const header = sub => `<div class="hd"><div class="t1">${TITLE}</div><div class="t2">I PUC BIOLOGY · REVISION TEST${sub ? ' · ' + sub : ''}</div><div class="t3">${esc(chLine)}</div><div class="t4">Lecturer name: ${TEACHER}</div></div>
 <div class="meta"><span>Date: ${M.date}</span><span>Time: 30 Minutes</span><span>Max. Marks: 20</span><span>Section: ${M.section}</span></div>`;
 const doc = (title, b) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${css}</style></head><body>${b}</body></html>`;
 const qline = q => `<div class="q"><span class="n">${q.n}.</span><div class="b">${q.q}${q.o ? `<div class="op${q.wide ? ' w' : ''}">${q.o.map((o, i) => `<span>${'abcd'[i]}) ${o}</span>`).join('')}</div>` : ''}</div></div>`;
 const secHead = s => `<div class="sec"><span>${s.code}. ${s.title}</span><span class="mk">${s.answer === 'all' ? s.qs.length : s.answer} × ${s.each} = ${(s.answer === 'all' ? s.qs.length : s.answer) * s.each}</span></div>`;
-const choice = T.SECTIONS.filter(s => s.answer !== 'all').map(s => s.code);
+const and = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join('');
+const choice = T.SECTIONS.filter(s => s.answer !== 'all').map(s => s.code), allSecs = T.SECTIONS.filter(s => s.answer === 'all').map(s => s.code);
 
 const paper = doc('Question paper', `${header('')}
 <div class="who"><span>Name:</span><span style="flex:.6">Reg. No.:</span><span style="flex:.75;white-space:nowrap">Marks obtained:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ 20</span></div>
-<div class="ins"><b>Instructions:</b><ol><li>Answer all questions in Sections ${T.SECTIONS.filter(s => s.answer === 'all').map(s => s.code).join(' and ')}. Follow the internal choice in Sections ${choice.join(' and ')}.</li><li>Draw neat, labelled diagrams wherever necessary.</li></ol></div>
+<div class="ins"><b>Instructions:</b><ol><li>${[allSecs.length ? `Answer all questions in Section${allSecs.length > 1 ? 's' : ''} ${and(allSecs)}.` : '', choice.length ? `Follow the internal choice in Section${choice.length > 1 ? 's' : ''} ${and(choice)}.` : ''].filter(Boolean).join(' ')}</li><li>Draw neat, labelled diagrams wherever necessary.</li></ol></div>
 ${T.SECTIONS.map(s => secHead(s) + (s.words ? `<div class="wb">( ${s.words.join(', &nbsp;')} )</div>` : '') + s.qs.map(qline).join('\n')).join('\n')}
 <div class="end">✦ ✦ ✦ &nbsp; ALL THE BEST &nbsp; ✦ ✦ ✦</div>`);
 
@@ -76,7 +81,7 @@ const schemeOf = q => `<div class="sch"><b>SCHEME OF VALUATION (${q.mk} marks):<
 
 const key = doc('Answer key', `${header('ANSWER KEY')}
 <h2>Sections ${T.SECTIONS.filter(s => s.type !== 'sa').map(s => s.code).join(' &amp; ')}: answers (1 mark each)</h2>${keyTable}
-${written.map(s => `<h2>Section ${s.code}: ${s.each} marks each (any ${s.answer})</h2>` + s.qs.map(q => `<div class="ka"><span class="qq">${q.n}. ${q.q}</span>${schemeOf(q)}</div>`).join('\n')).join('\n')}
+${written.map(s => `<h2>Section ${s.code}: ${s.each} marks each (${s.answer === 'all' ? 'all' : 'any ' + s.answer})</h2>` + s.qs.map(q => `<div class="ka"><span class="qq">${q.n}. ${q.q}</span>${schemeOf(q)}</div>`).join('\n')).join('\n')}
 <p class="note">Give marks for any correct point in the student's own words. Full model answers with diagrams are in the Solutions.</p>`);
 
 const sol = doc('Solutions', `${header('SOLUTIONS')}
@@ -91,9 +96,9 @@ topics.sort((a, b) => { const k = t => t.t.split(' ')[0].split('.').map(Number);
 const setMarks = ALL.reduce((a, q) => a + q.mk, 0);
 const B = M.bp;
 const bp = doc('Blueprint', `<style>h2{margin:9px 0 4px}table{font-size:9.4pt}th,td{padding:3px 5px}</style>${header('BLUEPRINT')}
-<h2>Chapter ${M.n} in the I PUC Biology Blue Print 2026-27</h2>
+<h2>Chapter${CHS.length > 1 ? 's ' + CHS.map(c => c.n).join(' and ') : ' ' + CHS[0].n} in the I PUC Biology Blue Print 2026-27</h2>
 <table><tr><th class="l">Chapter</th><th>1 mark</th><th>2 marks</th><th>3 marks</th><th>5 marks</th><th>Marks</th></tr>
-<tr><td class="l">${M.n}. ${esc(M.name)}</td>${B.row.map(x => `<td>${x || '–'}</td>`).join('')}</tr></table>
+${CHS.map(c => `<tr><td class="l">${c.n}. ${esc(c.name)}</td>${c.row.map(x => `<td>${x || '–'}</td>`).join('')}</tr>`).join('')}</table>
 <p class="note">${B.note}</p>
 <h2>Question paper design</h2>
 <table><tr><th>Section</th><th class="l">Type of question</th><th>Marks each</th><th>Questions set</th><th>To answer</th><th>Marks</th></tr>
