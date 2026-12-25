@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="baio-autotheme.js?v=1"></script>
 <script src="baio-speak.js?v=4"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
@@ -1443,7 +1444,7 @@ body{padding-bottom:96px;}
       document.documentElement.classList.add('baio-launch');
       sessionStorage.setItem('baio_launch','1');
       var m=document.querySelector('meta[name="theme-color"]');
-      if(m){ window.baioLaunchTheme=m.getAttribute('content'); m.setAttribute('content','#F7F5EE'); }
+      if(m){ window.baioLaunchTheme=m.getAttribute('content'); m.setAttribute('content',document.documentElement.getAttribute('data-theme')==='light'?'#F7F5EE':'#0E1F1B'); }
     }
   }catch(e){}
 })();
@@ -1453,6 +1454,12 @@ body{padding-bottom:96px;}
 html.baio-launch #baioLaunch{display:flex;position:fixed;inset:0;z-index:2147483647;background:#F7F5EE;align-items:center;justify-content:center;overflow:hidden;
   font-family:'Poppins',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;transition:opacity .45s ease,transform .45s ease}
 html.baio-launch body{overflow:hidden}
+/* night (dark theme, 6 pm to 7 am): the opening screen is dark too */
+html.baio-launch:not([data-theme="light"]) #baioLaunch{background:#0E1F1B}
+html.baio-launch:not([data-theme="light"]) #baioLaunch .bl-word{color:#EAF6F1}
+html.baio-launch:not([data-theme="light"]) #baioLaunch .bl-word span:nth-child(4){color:#3DBE8B}
+html.baio-launch:not([data-theme="light"]) #baioLaunch .bl-tag{color:#9FBDB4}
+html.baio-launch:not([data-theme="light"]) #baioLaunch .bl-bar{background:rgba(61,190,139,.18)}
 #baioLaunch .bl-stage{position:relative;width:min(61vw,340px);aspect-ratio:1;animation:blLift .9s cubic-bezier(.6,-.25,.3,1.35) .18s both}
 #baioLaunch .bl-tile{position:absolute;inset:0;background:#0F8F7A url(icon-512.png) center/100% 100% no-repeat;overflow:hidden;
   animation:blTile .9s cubic-bezier(.6,-.25,.3,1.35) .18s both;box-shadow:0 0 0 rgba(15,143,122,0)}
