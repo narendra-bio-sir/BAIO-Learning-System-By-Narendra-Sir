@@ -205,6 +205,64 @@
   root.hasAttribute = function (n) { if (pending !== null && isTheme(n)) return pending !== GONE; return oHas.apply(this, arguments); };
 })();
 
+/* The phone's status bar (meta theme-color) follows the page. After load and after every light/dark switch it takes
+   the colour of the bar pinned at the top of the page, or else the page background, so the strip above the app
+   is never dark over a light page (or light over a dark one). */
+(function () {
+  var root = document.documentElement;
+  if (!root || window.__baioStatusBar) return;
+  window.__baioStatusBar = true;
+  var t1 = 0, t2 = 0, last = '';
+  function rgba(c) {
+    var m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return null;
+    var p = m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);
+    return p.length < 3 ? null : [p[0], p[1], p[2], p.length > 3 ? p[3] : 1];
+  }
+  function bg(el) { try { return rgba(getComputedStyle(el).backgroundColor); } catch (e) { return null; } }
+  function pinned(el) { try { var p = getComputedStyle(el).position; return p === 'fixed' || p === 'sticky'; } catch (e) { return false; } }
+  function colour() {
+    var b = document.body; if (!b) return null;
+    /* the page background: body, else html */
+    var base = bg(b); if (!base || base[3] < 0.5) base = bg(root);
+    if (!base || base[3] < 0.5) return null;            /* a picture or gradient page: keep the page's own colour */
+    var c = base.slice(0, 3);
+    /* a bar pinned at the very top (top nav, app bar) covers the page there */
+    var el = null; try { el = document.elementFromPoint(Math.round(innerWidth / 2), 1); } catch (e) {}
+    for (; el && el !== b && el !== root; el = el.parentElement) {
+      if (!pinned(el)) continue;
+      if (el.getBoundingClientRect().height > innerHeight * 0.4) continue;   /* a pop-up's dimmed backdrop, not a top bar */
+      var k = bg(el); if (k && k[3] >= 0.35) { c = [0, 1, 2].map(function (i) { return k[i] * k[3] + c[i] * (1 - k[3]); }); }
+      break;
+    }
+    return '#' + c.map(function (n) { return ('0' + Math.round(n).toString(16)).slice(-2); }).join('');
+  }
+  function sync(fin) {
+    if (root.classList.contains('baio-launch')) return;  /* Home's opening screen sets its own colour */
+    var c = colour(); if (!c) return;
+    var ms = document.querySelectorAll('meta[name="theme-color"]');
+    if (!ms.length) { var n = document.createElement('meta'); n.name = 'theme-color'; (document.head || root).appendChild(n); ms = [n]; }
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i];
+      if (fin && c !== last && m.parentNode) {               /* a fresh tag makes Android repaint the bar even if a change was missed mid-fade */
+        var f = m.cloneNode(false); f.setAttribute('content', c); m.parentNode.replaceChild(f, m);
+      } else if ((m.getAttribute('content') || '').toLowerCase() !== c) m.setAttribute('content', c);
+    }
+    if (fin) last = c;
+  }
+  function soon() {
+    clearTimeout(t1); clearTimeout(t2);
+    t1 = setTimeout(function () { sync(false); }, 0);
+    t2 = setTimeout(function () { sync(true); }, 560);     /* after the 0.45 s fade has settled */
+  }
+  var mo = new MutationObserver(soon);                   /* pages switch with data-theme, a few with a class */
+  mo.observe(root, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+  function watchBody() { if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['data-theme', 'class'] }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { watchBody(); soon(); }); else { watchBody(); soon(); }
+  window.addEventListener('load', soon);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) soon(); });
+  document.addEventListener('baio-launch-done', function () { setTimeout(soon, 520); });
+})();
+
 /* PDFs, audio and slide decks are served from the BAIO-Media site (kept out of this repo so the
    site stays small). Browsers ignore `download` on links to another site, so for those links fetch
    the file and save it under its name; if that fails, open it in a new tab. Links without
