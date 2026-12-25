@@ -1283,6 +1283,7 @@ button.bh-tile{border:0;text-align:left;font:inherit;cursor:pointer;width:100%;}
 .bh-rev .pl{display:flex;flex-wrap:wrap;gap:8px;padding:0 2px 2px}
 .bh-rev .pl a{flex:1 1 auto;text-align:center;white-space:nowrap;text-decoration:none;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:99px;background:var(--bh-card);color:var(--bh-ink);border:1.5px solid rgba(124,77,255,.3)}
 .bh-rev .pl a:first-child{background:var(--bh-p1,#5B2EE0);border-color:var(--bh-p1,#5B2EE0);color:#fff}
+.bh-revall{display:block;text-align:right;font-size:12.5px;font-weight:800;color:var(--bh-p1,#5B2EE0);text-decoration:none;padding:2px 4px 0}
 .bh-ch.locked .st{color:var(--bh-muted);}
 .bh-mfoot{display:block;text-align:center;font-weight:700;font-size:13.5px;color:#5B2EE0 !important;padding:12px 0 2px;text-decoration:none;}
 /* ⋮ More menu (Home header, after the bell) */
@@ -4998,16 +4999,18 @@ window.indexHardRefresh = indexHardRefresh;
   function open(){ home(); sh.classList.add('open'); sh.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
   function close(){ sh.classList.remove('open'); sh.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
   /* Revision sessions (1-hour class decks), shown on top of the class's chapter list; d = class day in the time table */
-  var REV={ 'PUC-1':[{t:'Cell: The Unit of Life',s:'Ch 8 · 1 hour · 58 large-text slides',d:'2026-12-24',dt:'Thu 24 Dec',h:'pu1-ch8-revision-class.html',ppt:'https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch8-assets/revision/pu1-ch8-revision-class.pptx?v=2',tt:'pu1-revision-schedule.html'}] };
+  var REV={ 'PUC-1':[{t:'Cell: The Unit of Life',s:'Ch 8 · 1 hour · 58 large-text slides',d:'2026-12-24',dt:'Thu 24 Dec',h:'pu1-ch8-revision-class.html',ct:'exam-corner.html#session-test-cell',ppt:'https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch8-assets/revision/pu1-ch8-revision-class.pptx?v=2',tt:'pu1-revision-schedule.html'},
+    {t:'Plant Growth and Development',s:'Ch 13 · Part 1 · 1 hour + 30-min test · 47 slides',d:'2026-12-26',dt:'Sat 26 Dec',h:'revision-class.html?d=pu1-ch13-p1',ct:'class-test.html?t=pu1-ch13-p1',ppt:'https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch13-assets/revision/pu1-ch13-p1.pptx?v=1',tt:'pu1-revision-schedule.html'},
+    {t:'Plant Growth and Development',s:'Ch 13 · Part 2 · 1 hour + 30-min test · 55 slides',d:'2026-12-29',dt:'Tue 29 Dec',h:'revision-class.html?d=pu1-ch13-p2',ct:'class-test.html?t=pu1-ch13-p2',ppt:'https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch13-assets/revision/pu1-ch13-p2.pptx?v=1',tt:'pu1-revision-schedule.html'}] };
   function show(puc){
     list.innerHTML='';
     (REV[puc]||[]).forEach(function(r,k){
       if(!k){ var hd=document.createElement('div'); hd.className='bh-revh'; hd.textContent='🎤 Revision session'; list.appendChild(hd); }
       var c=document.createElement('div'); c.className='bh-rev';
       c.innerHTML='<a class="bh-ch" href="'+r.h+'"><span class="e">⏱</span><span class="t"><small>'+esc(r.s)+'</small><b>'+esc(r.t)+' · revision class</b></span><span class="st">Open ›</span></a>'
-        +'<span class="pl"><a href="'+r.tt+'#d-'+r.d+'">📅 Time table · '+esc(r.dt)+'</a><a href="'+r.ppt+'" download>⬇️ PowerPoint</a></span>';
+        +'<span class="pl"><a href="'+r.tt+'#d-'+r.d+'">📅 Time table · '+esc(r.dt)+'</a>'+(r.ct?'<a href="'+r.ct+'">📝 Test</a>':'')+'<a href="'+r.ppt+'" download>⬇️ PowerPoint</a></span>';
       list.appendChild(c);
-      if(k===REV[puc].length-1){ var h2=document.createElement('div'); h2.className='bh-revh'; h2.textContent='📚 Chapters'; list.appendChild(h2); }
+      if(k===REV[puc].length-1){ var al=document.createElement('a'); al.className='bh-revall'; al.href='revision-class.html'; al.textContent='All revision classes in time-table order ›'; list.appendChild(al); var h2=document.createElement('div'); h2.className='bh-revh'; h2.textContent='📚 Chapters'; list.appendChild(h2); }
     });
     chs(puc).forEach(function(c){
       var a=document.createElement('a'); a.className='bh-ch'+(c.live?'':' soon');
