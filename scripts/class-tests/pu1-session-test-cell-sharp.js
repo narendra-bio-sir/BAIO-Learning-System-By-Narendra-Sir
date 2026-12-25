@@ -2,7 +2,7 @@
 // Pattern follows the I PUC Biology Blue Print 2026-27: Ch 8 = 2 × 1 + 2 × 2 + 3 × 5 (no 3-mark questions), scaled to 20 marks:
 //   A 4 MCQ × 1 · B 2 fill-ups × 1 · C any 2 of 3 × 2 · D any 2 of 3 × 5 = 20. Questions follow the I PUC Question Bank style
 //   (most from exam-corner/cell-mock-data.js); answers follow the NCERT text; diagrams are the NCERT crops in scripts/pu1-ch8-revision/figs.
-// Builds 3 PDFs (question paper, answer key, blueprint) into BAIO-Media/exam-corner/pu-board-2026-27/ (PDFs are not kept in this repo).
+// Builds 4 PDFs (question paper, answer key, solutions, blueprint) into BAIO-Media/exam-corner/pu-board-2026-27/ (PDFs are not kept in this repo).
 // Run: NODE_PATH=<global node_modules with playwright> node scripts/class-tests/pu1-session-test-cell-sharp.js [out-dir]
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..', 'pu1-ch8-revision', 'figs') + '/';
@@ -100,6 +100,16 @@ const key = doc(`${header('ANSWER KEY')}
 <p class="note">${one.map(q => `<b>Q${q.n}:</b> ${esc(q.e)}`).join(' ')} "${WORDS[1]}" in the word box is the extra word.</p>
 <h2>Section C: 2 marks each (any two)</h2>${longKey('B', 2)}
 <h2>Section D: 5 marks each (any two)</h2>${longKey('D', 5)}`);
+/* solutions: every question with its full model answer and NCERT diagram, without the marking scheme (for students to revise from) */
+const solOne = q => `<div class="ka"><span class="qq">${q.n}. ${esc(q.q)}</span>${q.o ? `<div class="op${q.wide ? ' w' : ''}">${q.o.map((o, i) => `<span>${'abcd'[i]}) ${esc(o)}</span>`).join('')}</div>` : ''}
+<p><b>Answer: ${q.o ? `${'abcd'[q.a]}) ${esc(q.o[q.a])}` : esc(q.a)}</b></p><p class="note">${esc(q.e)}</p></div>`;
+const solLong = t => by(t).map(q => `<div class="ka"><span class="qq">${q.n}. ${esc(q.q)}</span>${q.m}${q.fig ? `<div class="fig"><img src="${img(q.fig)}"><div>${q.figT}</div></div>` : ''}</div>`).join('\n');
+const sol = doc(`${header('SOLUTIONS')}
+<h2>Section A: Multiple choice questions</h2>${by('mcq').map(solOne).join('\n')}
+<h2>Section B: Fill in the blanks</h2><div class="wb">( ${WORDS.join(', &nbsp;')} )</div>${by('fib').map(solOne).join('\n')}<p class="note">"${WORDS[1]}" in the word box is the extra word.</p>
+<h2>Section C: Short answers (2 marks each)</h2>${solLong('B')}
+<h2>Section D: Long answers (5 marks each)</h2>${solLong('D')}
+<div class="end">✦ ✦ ✦ &nbsp; Narendra Sir · BAIO &nbsp; ✦ ✦ ✦</div>`);
 const bp = doc(`<style>h2{margin:9px 0 4px}table{font-size:9.4pt}th,td{padding:3px 5px}</style>${header('BLUEPRINT')}
 <h2>Chapter 8 in the I PUC Biology Blue Print 2026-27</h2>
 <table><tr><th class="l">Chapter</th><th>1 mark</th><th>2 marks</th><th>3 marks</th><th>5 marks</th><th>Marks</th><th>Weightage</th></tr>
@@ -130,7 +140,7 @@ const bp = doc(`<style>h2{margin:9px 0 4px}table{font-size:9.4pt}th,td{padding:3
 (async () => {
   const { chromium } = require('playwright');
   const b = await chromium.launch();
-  for (const [name, html] of [[BASE, paper], [BASE + '-answer-key', key], [BASE + '-blueprint', bp]]){
+  for (const [name, html] of [[BASE, paper], [BASE + '-answer-key', key], [BASE + '-solutions', sol], [BASE + '-blueprint', bp]]){
     const p = await b.newPage(); await p.setContent(html, { waitUntil: 'load' });
     await p.pdf({ path: OUT + name + '.pdf', format: 'A4', printBackground: true, margin: { top: '12mm', bottom: '12mm', left: '15mm', right: '15mm' } });
     await p.close();
