@@ -21,6 +21,7 @@ body{font-family:Inter,system-ui,sans-serif}
 .tc{border:1.5px solid var(--line);border-radius:16px;background:var(--panel);padding:14px;scroll-margin-top:80px}
 .tc.hi{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,180,40,.25)}
 .tc-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.tc-h .rn{display:inline-block;font:800 11px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-style:normal;color:#7C4DFF;margin-bottom:2px}
 .tc-h b{display:block;font:800 15.5px/1.3 'Space Grotesk',sans-serif}
 .tc-h small{display:block;font:600 12.5px Inter;color:var(--dim);margin-top:2px}
 .tc-h span{flex:none;padding:3px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);font:700 12px Inter;color:var(--dim);white-space:nowrap}
@@ -114,6 +115,8 @@ body{font-family:Inter,system-ui,sans-serif}
     { id: 'pu1-ch6', t: 'Ch 6 · Anatomy of Flowering Plants', s: 'Tissue systems, dicot and monocot root, stem and leaf', dl: 'Thu 28 Jan', rel: '2027-01-28T00:00:00+05:30' },
     { id: 'pu1-ch18-ch1', t: 'Ch 18 + Ch 1 · Neural Control and Coordination & The Living World', s: 'Neuron, nerve impulse, synapse, brain · nomenclature, taxonomic categories', dl: 'Sat 30 Jan', rel: '2027-01-30T00:00:00+05:30' }
   ];
+  /* Revision Test II, III, ... in time-table order, as printed on the question papers (Test I was Ch 8 on 24 Dec) */
+  function rn(i){ var n = i + 2; return [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce(function(r, p){ while(n >= p[0]){ r += p[1]; n -= p[0]; } return r; }, ''); }
   var DOCS = [['paper', '📝', 'Question paper'], ['key', '🔑', 'Answer key'], ['sol', '✅', 'Solutions']];
   var SITE = 'https://narendra-bio-sir.github.io';
   var SAME = location.origin === SITE, MEDIA = (SAME ? '' : SITE) + '/BAIO-Media/class-tests/';
@@ -131,10 +134,10 @@ body{font-family:Inter,system-ui,sans-serif}
 
   function render(){
     var own = !!teacherKey;
-    $('list').innerHTML = TESTS.map(function(x){
+    $('list').innerHTML = TESTS.map(function(x, n){
       var st = state[x.id], open = !!st.k, cls = open ? (own && !st.pub ? 'own' : 'ok') : '';
       var msg = st.msg || (open ? (cls === 'own' ? '🔒 Only you can see these. Students see them only after you release them.' : '✅ Open: question paper, answer key and solutions.') : '🔒 Opens for students only when Sir releases it, after the test on ' + x.dl + '.');
-      return '<div class="tc' + (x.id === HI ? ' hi' : '') + '" id="t-' + x.id + '"><div class="tc-h"><div><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></div><span>📅 ' + esc(x.dl) + '</span></div>' +
+      return '<div class="tc' + (x.id === HI ? ' hi' : '') + '" id="t-' + x.id + '"><div class="tc-h"><div><em class="rn">Revision Test ' + rn(n) + '</em><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></div><span>📅 ' + esc(x.dl) + '</span></div>' +
         '<p class="tc-st ' + cls + '">' + esc(msg) + '</p><div class="tc-b">' +
         DOCS.map(function(d, i){ return '<button type="button" data-t="' + x.id + '" data-d="' + d[0] + '"' + (i === 0 ? ' class="pri"' : '') + (open ? '' : ' disabled') + '><span class="i">' + (open ? d[1] : '🔒') + '</span>' + d[2] + '</button>'; }).join('') +
         '<a href="' + MEDIA + x.id + '-blueprint.pdf" target="_blank" rel="noopener"><span class="i">📐</span>Blueprint</a></div>' +
@@ -198,7 +201,7 @@ body{font-family:Inter,system-ui,sans-serif}
     if(!x || !st.k) return;
     load(id).then(function(p){ return S.decrypt({ name: 'AES-GCM', iv: u8(p.docs[d].iv) }, st.k, u8(p.docs[d].ct)); }).then(function(buf){
       $('df').srcdoc = new TextDecoder().decode(buf);
-      $('dt').textContent = name + ' · ' + x.t.replace(' · Plant Growth and Development', '');
+      $('dt').textContent = 'Revision Test ' + rn(TESTS.indexOf(x)) + ' · ' + name + ' · ' + x.t.replace(' · Plant Growth and Development', '');
       $('dv').classList.add('on'); document.body.style.overflow = 'hidden';
       if(!dvOn){ dvOn = true; history.pushState({ ctDoc: 1 }, ''); }
     }).catch(function(){ alert('Could not open the document. Check your connection and try again.'); });

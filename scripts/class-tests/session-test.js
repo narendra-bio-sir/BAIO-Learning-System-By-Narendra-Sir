@@ -86,7 +86,12 @@ td.l,th.l{text-align:left}table.dt td{text-align:left;vertical-align:top}
 @media screen and (max-width:600px){body{font-size:15px;padding:10px}.hd .t1{font-size:20px}.hd .t2{font-size:14px}.meta{grid-template-columns:1fr 1fr;font-size:13px}.meta span:nth-child(2){border-right:0}.meta span:nth-child(-n+2){border-bottom:1px solid #111}.who{flex-wrap:wrap;gap:8px 14px}.who span{flex:1 1 40%!important}.op,.op.w{grid-template-columns:1fr}table{font-size:12.5px}.sec{flex-wrap:wrap}}`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const chLine = CHS.map(c => `Chapter ${c.n}: ${c.name}`).join(' & ') + (M.part ? ' · ' + M.part : '');
-const header = sub => `<div class="hd"><div class="t1">${TITLE}</div><div class="t2">I PUC BIOLOGY · REVISION TEST${sub ? ' · ' + sub : ''}</div><div class="t3">${esc(chLine)}</div><div class="t4">Lecturer name: ${TEACHER}</div></div>
+/* Revision Test II, III, ... XVII in time-table order (the same order as TESTS in class-test.html) */
+const ORDER = ['pu1-ch13-p1', 'pu1-ch13-p2', 'pu1-ch3-p1', 'pu1-ch3-p2', 'pu1-ch9-p1', 'pu1-ch9-p2', 'pu1-ch11-p1', 'pu1-ch11-p2',
+  'pu1-ch12-p1', 'pu1-ch12-p2', 'pu1-ch19', 'pu1-ch5', 'pu1-ch10', 'pu1-ch2', 'pu1-ch6', 'pu1-ch18-ch1'];
+const roman = n => [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce((r, [v, l]) => { while (n >= v) { r += l; n -= v; } return r; }, '');
+const RN = ORDER.indexOf(M.id) > -1 ? roman(ORDER.indexOf(M.id) + 2) : '';   /* Test I was Ch 8 on 24 Dec, so 26 Dec is II */
+const header = sub => `<div class="hd"><div class="t1">${TITLE}</div><div class="t2">I PUC BIOLOGY · REVISION TEST${RN ? ' – ' + RN : ''}${sub ? ' · ' + sub : ''}</div><div class="t3">${esc(chLine)}</div><div class="t4">Lecturer name: ${TEACHER}</div></div>
 <div class="meta"><span>Date: ${M.date}</span><span>Time: 30 Minutes</span><span>Max. Marks: 20</span><span>Section: ${M.section}</span></div>`;
 const doc = (title, b) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${css}</style></head><body>${b}</body></html>`;
 const qline = q => `<div class="q"><span class="n">${q.n}.</span><div class="b">${q.q}${q.qimg ? `<div class="qf"><img src="${img(q.qimg)}" style="height:${q.qfigH || 34}mm"></div>` : ''}${q.o ? `<div class="op${q.wide ? ' w' : ''}">${q.o.map((o, i) => `<span>${'abcd'[i]}) ${o}</span>`).join('')}</div>` : ''}</div></div>`;
