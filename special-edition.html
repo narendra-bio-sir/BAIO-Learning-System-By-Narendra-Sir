@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F5F3FF">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Narendra Sir's Special Edition: NCERT Page Notes | BAIO Learning System</title>
-<meta name="description" content="Free NCERT page-by-page notes by Narendra Sir: what to mark in your NCERT book, NEET and KCET PYQ lines, and handwritten-style notes for every page.">
+<meta name="description" content="Free NCERT page-by-page notes by Narendra Sir: what to mark in your NCERT book, NEET and KCET PYQ lines with answers, and handwritten-style notes for every page.">
 <script>
 (function(){ try{ var t = localStorage.getItem('baio_theme') || 'light'; if(t === 'light'){ document.documentElement.setAttribute('data-theme', 'light'); } else { var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', '#120D2B'); } }catch(e){ document.documentElement.setAttribute('data-theme', 'light'); } })();
 </script>
@@ -84,7 +84,23 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
 .mk span{font:400 12.5px/1.35 'Poppins';padding:3px 8px;border-radius:6px;color:#1F2A44}
 .pq{padding:10px 16px 6px;background:#FFF5F5;border-bottom:1px solid #F8DCDC}
 .pq h3{color:#C62828}
-.pq div{display:flex;gap:8px;align-items:baseline;font-size:12.5px;margin-bottom:6px;line-height:1.4}
+.pq .qi{margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #F3C4C4}
+.pq .qi:last-child{border-bottom:0;margin-bottom:4px}
+.pq .ql{display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.4}
+.pq .qa{margin:5px 0 0;padding:5px 9px;border-radius:8px;background:#E8F7EE;border:1px solid #BFE6CD;color:#145A32;font-size:12.5px;line-height:1.4}
+.pq .qa b{color:#0E7C66}
+.pq details{margin-top:4px;font-size:12px;line-height:1.45}
+.pq summary{cursor:pointer;color:#C62828;font-weight:600;font-size:11.5px;padding:2px 0;list-style:none}
+.pq summary::-webkit-details-marker{display:none}
+.pq summary::before{content:'▸ '}.pq details[open] summary::before{content:'▾ '}
+.pq .qf{margin-top:4px;padding:7px 9px;background:#fff;border-radius:8px;border:1px solid #F3D3D3}
+.pq .qf p{margin:0 0 5px}
+.pq .qf img{display:block;max-width:100%;max-height:260px;margin:4px 0 6px;border-radius:6px}
+.pq .qf ol{margin:0 0 5px;padding-left:22px}
+.pq .qf li{margin:2px 0}
+.pq .qf li.ok{color:#145A32;font-weight:600}
+.pq .qf li.ok::after{content:' ✔'}
+.pq .qf .qx{color:#4B5563;margin:0}
 .pq em{flex:none;font:700 11px/1 'Poppins';font-style:normal;color:#fff;background:#E53935;border-radius:6px;padding:4px 6px}
 .nt{padding:14px 16px 16px;background:#FFFDF5 repeating-linear-gradient(#FFFDF5 0 29px,#E9EFF8 29px 30px);font:400 17.5px/1.3 'Kalam',cursive;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 22px;align-items:start}
 .bk{margin-bottom:10px}
@@ -110,7 +126,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
  .hero{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .lg{color:#444}
  .pg{box-shadow:none;border:1px solid #DDD;margin-top:10px}
- .hd{break-after:avoid}.mk,.pq,.bk,.hd{break-inside:avoid}
+ .hd{break-after:avoid}.mk,.pq .qi,.bk,.hd{break-inside:avoid}
+ .pq summary{display:none}
  .pg,.pg *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .nt{font-size:15px;background:#FFFDF5!important}
 }
@@ -139,7 +156,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
       <ol>
         <li>Keep your NCERT textbook open at the same page number.</li>
         <li>Mark the lines in <b>"Mark in your book"</b> with the same colours.</li>
-        <li>Put a star on the <b>PYQ</b> lines: they have come in NEET / KCET.</li>
+        <li>Put a star on the <b>PYQ</b> lines: they have come in NEET / KCET. The answer is given under each one.</li>
         <li>Read Sir's notes for that page, then close the book and say them aloud.</li>
       </ol>
     </div>
@@ -192,7 +209,7 @@ function listView(){
   });
   $('chs').innerHTML = list.map(function(c){
     return '<a class="ch" href="?ch=' + c.id + '"><div class="nb">' + c.n + '</div><div class="bd"><div class="k">' + c.cls + ' · Chapter ' + c.n +
-      '</div><b>' + esc(c.title) + '</b><small>NCERT pages ' + c.pages + ' · ' + c.pyq + ' PYQ lines · notes</small></div><span class="go">Open ›</span></a>';
+      '</div><b>' + esc(c.title) + '</b><small>NCERT pages ' + c.pages + ' · ' + c.pyq + ' PYQ lines with answers · notes</small></div><span class="go">Open ›</span></a>';
   }).join('');
 }
 
@@ -205,6 +222,18 @@ function block(n){
   if (n.tip) h += '<div class="tip">💡 ' + n.tip + '</div>';
   if (n.warn) h += '<div class="warn">⚠️ <b>Trap:</b> ' + n.warn + '</div>';
   return '<div class="bk">' + h + '</div>';
+}
+
+// One PYQ line: label, question, the answer, and the full question with options and explanation (from the app's question bank).
+function pyqItem(q){
+  var h = '<div class="qi"><div class="ql"><em>' + esc(q[0]) + '</em><span>' + esc(q[1]) + '</span></div>';
+  if (q[2]) h += '<div class="qa"><b>Ans:</b> ' + q[2] + '</div>';
+  var f = q[3];
+  if (f) h += '<details><summary>Full question and explanation</summary><div class="qf"><p>' + f.q + '</p>' +
+    (f.img ? '<img src="' + f.img + '" alt="Diagram for ' + esc(q[0]) + ' question" loading="lazy">' : '') +
+    '<ol type="a">' + f.o.map(function(o, i){ return '<li' + (f.a.indexOf(i) > -1 ? ' class="ok"' : '') + '>' + o + '</li>'; }).join('') + '</ol>' +
+    (f.x ? '<p class="qx">💡 ' + f.x + '</p>' : '') + '</div></details>';
+  return h + '</div>';
 }
 
 function chapterView(d){
@@ -222,7 +251,7 @@ function chapterView(d){
     var h = '<article class="pg" id="p' + p.pg + '"><div class="hd"><div class="no"><small>NCERT</small>p. ' + p.pg + '</div><b>' + esc(p.sec) + '</b>' +
       '<a class="op" href="' + d.ncert + '#page=' + (p.pi || i + 1) + '" target="_blank" rel="noopener" aria-label="Open NCERT page ' + p.pg + ' on the official NCERT website">NCERT ↗</a></div>';
     if (p.mark.length) h += '<div class="mk"><h3>Mark in your book</h3><div class="c">' + p.mark.map(function(m){ return '<span class="' + MK[m[1]] + '">' + esc(m[0]) + '</span>'; }).join('') + '</div></div>';
-    if (p.pyq.length) h += '<div class="pq"><h3>★ PYQ lines on this page</h3>' + p.pyq.map(function(q){ return '<div><em>' + esc(q[0]) + '</em><span>' + esc(q[1]) + '</span></div>'; }).join('') + '</div>';
+    if (p.pyq.length) h += '<div class="pq"><h3>★ PYQ lines on this page · with answers</h3>' + p.pyq.map(pyqItem).join('') + '</div>';
     return h + '<div class="nt">' + p.notes.map(block).join('') + '</div></article>';
   }).join('');
   $('listView').hidden = true; $('chView').hidden = false;
