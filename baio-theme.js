@@ -161,6 +161,50 @@
   window.BAIO_APP_THEME = { refresh: apply, current: function () { return applied || 'original'; } };
 })();
 
+/* Smooth light <-> dark switch on every page. Pages switch with documentElement.setAttribute('data-theme', ...)
+   or removeAttribute('data-theme'); when that happens right after a tap, the whole page cross-fades from the old
+   look to the new one (View Transitions), so cards, gradients, text and pictures all change together.
+   Phones without View Transitions get a colour fade instead. Page loads, reduced motion and background
+   syncs stay instant. While the fade starts, getAttribute/hasAttribute already report the new theme. */
+(function () {
+  var root = document.documentElement;
+  if (!root || root.__baioThemeFade) return;
+  root.__baioThemeFade = true;
+  var oSet = root.setAttribute, oRem = root.removeAttribute, oGet = root.getAttribute, oHas = root.hasAttribute;
+  var GONE = {}, pending = null, waiting = false, fadeT = 0, MS = 450;
+  var st = document.createElement('style'); st.id = 'baio-theme-fade';
+  st.textContent = '::view-transition-old(root),::view-transition-new(root){animation-duration:' + MS + 'ms;animation-timing-function:cubic-bezier(.4,0,.2,1)}'
+    + 'html.baio-tt,html.baio-tt *,html.baio-tt *:before,html.baio-tt *:after{transition:background-color ' + MS + 'ms ease,color ' + MS + 'ms ease,border-color ' + MS + 'ms ease,fill ' + MS + 'ms ease,stroke ' + MS + 'ms ease,box-shadow ' + MS + 'ms ease,outline-color ' + MS + 'ms ease!important}';
+  (document.head || root).appendChild(st);
+  function isTheme(n) { return String(n).toLowerCase() === 'data-theme'; }
+  function now() { return oHas.call(root, 'data-theme') ? oGet.call(root, 'data-theme') : GONE; }
+  function commit(v) { if (v === GONE) oRem.call(root, 'data-theme'); else oSet.call(root, 'data-theme', v); }
+  function refresh() { try { if (window.BAIO_APP_THEME) window.BAIO_APP_THEME.refresh(); } catch (e) {} }
+  function canFade() {
+    if (document.readyState !== 'complete' || document.visibilityState === 'hidden') return false;
+    try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false; } catch (e) {}
+    var ua = navigator.userActivation; return !ua || ua.isActive;   /* only when the student just tapped */
+  }
+  function change(v) {
+    if (waiting) { pending = v; return; }               /* a fade is about to start: it takes the latest choice */
+    if (v === now()) return commit(v);
+    if (!canFade()) return commit(v);
+    if (document.startViewTransition) {
+      pending = v; waiting = true;
+      try {
+        document.startViewTransition(function () { var p = pending; pending = null; waiting = false; commit(p); refresh(); });
+      } catch (e) { var p = pending; pending = null; waiting = false; commit(p); }
+      return;
+    }
+    root.classList.add('baio-tt'); commit(v); clearTimeout(fadeT);
+    fadeT = setTimeout(function () { root.classList.remove('baio-tt'); }, MS + 80);
+  }
+  root.setAttribute = function (n, v) { if (isTheme(n)) return change(String(v)); return oSet.apply(this, arguments); };
+  root.removeAttribute = function (n) { if (isTheme(n)) return change(GONE); return oRem.apply(this, arguments); };
+  root.getAttribute = function (n) { if (pending !== null && isTheme(n)) return pending === GONE ? null : pending; return oGet.apply(this, arguments); };
+  root.hasAttribute = function (n) { if (pending !== null && isTheme(n)) return pending !== GONE; return oHas.apply(this, arguments); };
+})();
+
 /* PDFs, audio and slide decks are served from the BAIO-Media site (kept out of this repo so the
    site stays small). Browsers ignore `download` on links to another site, so for those links fetch
    the file and save it under its name; if that fails, open it in a new tab. Links without
