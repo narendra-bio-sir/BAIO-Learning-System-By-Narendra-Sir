@@ -315,10 +315,9 @@
       x.save(); x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = 30; x.shadowOffsetY = 10; rr(x, M, cy, W - 2 * M, CH, 30); x.fillStyle = '#fff'; x.fill(); x.restore();
       var q = CH - (story ? 44 : 32), qp = (CH - q) / 2; if (im[1]) x.drawImage(im[1], M + qp, cy + qp, q, q);
       var tx = M + qp + q + 28, tw2 = W - M - 28 - tx;
-      x.fillStyle = '#1E1442'; x.font = '800 ' + (story ? 44 : 34) + 'px ' + FONT; x.fillText('Open the BAIO app', tx, cy + (story ? 72 : 54));
-      x.fillStyle = '#4B4470'; x.font = '500 ' + (story ? 28 : 22) + 'px ' + FONT; x.fillText('Scan the QR or visit', tx, cy + (story ? 118 : 88));
-      x.fillStyle = '#5B2EE0'; x.font = '700 ' + (story ? 27 : 21) + 'px ' + FONT;
-      wrapText(x, 'narendra-bio-sir.github.io/ BAIO-Learning-System-By-Narendra-Sir', tw2).forEach(function (l, i) { x.fillText(l, tx, cy + (story ? 160 : 120) + i * (story ? 36 : 28)); });
+      x.fillStyle = '#1E1442'; x.font = '800 ' + (story ? 46 : 36) + 'px ' + FONT; x.fillText('Open the BAIO app', tx, cy + CH * .38);
+      x.fillStyle = '#4B4470'; x.font = '500 ' + (story ? 30 : 24) + 'px ' + FONT; x.fillText('Scan the QR code with your phone camera', tx, cy + CH * .6);
+      x.fillStyle = '#5B2EE0'; x.font = '700 ' + (story ? 28 : 22) + 'px ' + FONT; x.fillText('Notes · MCQs · PYQs · Class tests', tx, cy + CH * .8);
       if (story) { x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '600 32px ' + FONT; x.textAlign = 'center'; x.fillText('Biology All In One · NEET · KCET · PU Biology', W / 2, H - 60); x.textAlign = 'left'; }
       return cv;
     });
