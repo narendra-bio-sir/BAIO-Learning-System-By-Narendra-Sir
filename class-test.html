@@ -31,7 +31,7 @@ body{font-family:Inter,system-ui,sans-serif}
 .tc-st.own{background:rgba(240,180,40,.16)}
 .tc-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .tc-b a,.tc-b button{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:800 13.5px/1.25 Inter,sans-serif;text-decoration:none;cursor:pointer;text-align:left}
-.tc-b button.pri{background:#0F6B57;border-color:#0F6B57;color:#fff}
+.tc-b button.pri,.tc-b a.pri{background:#0F6B57;border-color:#0F6B57;color:#fff}
 .tc-b button:disabled{opacity:.55;cursor:not-allowed}
 .tc-b .i{font-size:18px;flex:none}
 .tc-l{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font:700 12.5px Inter}
@@ -99,6 +99,9 @@ body{font-family:Inter,system-ui,sans-serif}
      by scripts/class-tests/seal.py into BAIO-Media/class-tests/<id>.json (AES-GCM). The teacher opens them with the passcode;
      students get the key from class-tests/release/<id>.json, published only when Sir releases the test (rel is just the earliest day to look for it). */
   var TESTS = [
+    /* Revision Test I (24 Dec) is already open to everyone: its PDFs are public in BAIO-Media/exam-corner (scripts/class-tests/pu1-session-test-cell-sharp.js) */
+    { id: 'pu1-ch8', t: 'Ch 8 · Cell: The Unit of Life', s: 'Cell theory, prokaryotic and eukaryotic cells, cell membrane, cell organelles, nucleus', dl: 'Thu 24 Dec', rel: '2026-12-24T00:00:00+05:30',
+      page: 'pu1-ch8-revision-class.html', pub: (function(b){ return { paper: b + '.pdf', key: b + '-answer-key.pdf', sol: b + '-solutions.pdf', bp: b + '-blueprint.pdf' }; })('https://narendra-bio-sir.github.io/BAIO-Media/exam-corner/pu-board-2026-27/biology-i-puc-session-test-cell-sharp-20m') },
     { id: 'pu1-ch13-p1', t: 'Ch 13 · Plant Growth and Development · Part 1', s: 'Growth, phases, growth rates, differentiation, development', dl: 'Sat 26 Dec', rel: '2026-12-26T00:00:00+05:30', deck: 'pu1-ch13-p1' },
     { id: 'pu1-ch13-p2', t: 'Ch 13 · Plant Growth and Development · Part 2', s: 'Plant growth regulators: discovery, the five groups, uses', dl: 'Tue 29 Dec', rel: '2026-12-29T00:00:00+05:30', deck: 'pu1-ch13-p2' },
     { id: 'pu1-ch3-p1', t: 'Ch 3 · Plant Kingdom · Part 1', s: 'Classification systems, algae, bryophytes', dl: 'Wed 30 Dec', rel: '2026-12-30T00:00:00+05:30' },
@@ -116,8 +119,8 @@ body{font-family:Inter,system-ui,sans-serif}
     { id: 'pu1-ch6', t: 'Ch 6 · Anatomy of Flowering Plants', s: 'Tissue systems, dicot and monocot root, stem and leaf', dl: 'Thu 28 Jan', rel: '2027-01-28T00:00:00+05:30' },
     { id: 'pu1-ch18-ch1', t: 'Ch 18 + Ch 1 · Neural Control and Coordination & The Living World', s: 'Neuron, nerve impulse, synapse, brain · nomenclature, taxonomic categories', dl: 'Sat 30 Jan', rel: '2027-01-30T00:00:00+05:30' }
   ];
-  /* Revision Test II, III, ... in time-table order, as printed on the question papers (Test I was Ch 8 on 24 Dec) */
-  function rn(i){ var n = i + 2; return [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce(function(r, p){ while(n >= p[0]){ r += p[1]; n -= p[0]; } return r; }, ''); }
+  /* Revision Test I, II, III, ... in time-table order, as printed on the question papers */
+  function rn(i){ var n = i + 1; return [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce(function(r, p){ while(n >= p[0]){ r += p[1]; n -= p[0]; } return r; }, ''); }
   var DOCS = [['paper', '📝', 'Question paper'], ['key', '🔑', 'Answer key'], ['sol', '✅', 'Solutions']];
   var SITE = 'https://narendra-bio-sir.github.io';
   var SAME = location.origin === SITE, MEDIA = (SAME ? '' : SITE) + '/BAIO-Media/class-tests/';
@@ -132,10 +135,16 @@ body{font-family:Inter,system-ui,sans-serif}
 
   var state = {}, payload = {}, teacherKey = null;
   TESTS.forEach(function(x){ state[x.id] = { k: null, msg: '', pub: false }; });
+  var SEALED = TESTS.filter(function(x){ return !x.pub; });
 
   function render(){
     var own = !!teacherKey;
     $('list').innerHTML = TESTS.map(function(x, n){
+      if(x.pub) return '<div class="tc' + (x.id === HI ? ' hi' : '') + '" id="t-' + x.id + '"><div class="tc-h"><div><em class="rn">Revision Test ' + rn(n) + '</em><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></div><span>📅 ' + esc(x.dl) + '</span></div>' +
+        '<p class="tc-st ok">✅ Open: question paper, answer key and solutions.</p><div class="tc-b">' +
+        DOCS.map(function(d, i){ return '<a href="' + x.pub[d[0]] + '" target="_blank" rel="noopener"' + (i === 0 ? ' class="pri"' : '') + '><span class="i">' + d[1] + '</span>' + d[2] + '</a>'; }).join('') +
+        '<a href="' + x.pub.bp + '" target="_blank" rel="noopener"><span class="i">📐</span>Blueprint</a></div>' +
+        '<div class="tc-l"><a href="' + x.page + '">⏱ 1-hour revision class ›</a></div></div>';
       var st = state[x.id], open = !!st.k, cls = open ? (own && !st.pub ? 'own' : 'ok') : '';
       var msg = st.msg || (open ? (cls === 'own' ? '🔒 Only you can see these. Students see them only after you release them.' : '✅ Open: question paper, answer key and solutions.') : '🔒 Opens for students only when Sir releases it, after the test on ' + x.dl + '.');
       return '<div class="tc' + (x.id === HI ? ' hi' : '') + '" id="t-' + x.id + '"><div class="tc-h"><div><em class="rn">Revision Test ' + rn(n) + '</em><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></div><span>📅 ' + esc(x.dl) + '</span></div>' +
@@ -155,7 +164,7 @@ body{font-family:Inter,system-ui,sans-serif}
   /* teacher: unwrap each test key with the private key saved on this phone */
   function teacherOpen(){
     return S.importKey('pkcs8', u8(teacherKey), { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['decrypt']).then(function(pk){
-      return Promise.all(TESTS.map(function(x){
+      return Promise.all(SEALED.map(function(x){
         return load(x.id).then(function(p){ return S.decrypt({ name: 'RSA-OAEP' }, pk, u8(p.wrap)); })
           .then(function(k){ return aes(k); }).then(function(k){ state[x.id].k = k; state[x.id].msg = ''; })
           .catch(function(){ state[x.id].msg = 'Could not load this test. Check your connection and try again.'; })
@@ -174,7 +183,7 @@ body{font-family:Inter,system-ui,sans-serif}
   }
   function refresh(){
     if(teacherKey) return teacherOpen().then(render, render);
-    return Promise.all(TESTS.filter(function(x){ return !state[x.id].k; }).map(studentOpen)).then(render);
+    return Promise.all(SEALED.filter(function(x){ return !state[x.id].k; }).map(studentOpen)).then(render);
   }
 
   $('mc').onclick = function(){ $('md').classList.remove('on'); };
@@ -227,7 +236,7 @@ body{font-family:Inter,system-ui,sans-serif}
   /* from the test day, keep checking for Sir's release while the page is open */
   setInterval(function(){
     if(teacherKey || document.hidden) return;
-    var due = TESTS.some(function(x){ var r = Date.parse(x.rel); return !state[x.id].k && Date.now() >= r && Date.now() < r + 14 * 86400000; });
+    var due = SEALED.some(function(x){ var r = Date.parse(x.rel); return !state[x.id].k && Date.now() >= r && Date.now() < r + 14 * 86400000; });
     if(due) refresh();
   }, 60000);
 })();
