@@ -127,9 +127,40 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
 .subs button.on{background:#1E1B4B;color:#fff;border-color:#1E1B4B}:root:not([data-theme="light"]) .subs button.on{background:#B39BFF;color:#120D2B;border-color:#B39BFF}
 .warn{margin:.25em 0 0 .15em;padding:.15em .5em;background:#FFE3E3;border:1.5px dashed #E53935;border-radius:6px}
 .foot{margin-top:22px;text-align:center;font:400 14px 'Kalam',cursive;color:var(--muted)}
+/* Download PDF + Print: Rs 100 per chapter (reading stays free) */
+.acn{margin:8px 2px 0;font-size:12px;color:var(--muted);text-align:center}
+.acts .lk{position:relative}
+.buy-ov{position:fixed;inset:0;z-index:60;background:rgba(8,6,24,.6);display:flex;align-items:flex-end;justify-content:center}
+.buy{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.buy .bh{display:flex;align-items:flex-start;gap:12px}.buy .bh div{flex:1}
+.buy .bh small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.buy .bh b{display:block;font-size:17px;line-height:1.3;margin-top:2px}
+.buy .x{flex:none;width:36px;height:36px;border-radius:12px;border:0;background:var(--bg);color:var(--ink);font-size:16px;cursor:pointer}
+.buy .pr{margin:12px 0 2px;font:800 30px/1 'Poppins';color:#0E7C66}:root:not([data-theme="light"]) .buy .pr{color:#3DD6A8}
+.buy .pr small{font:600 12px 'Poppins';color:var(--muted);margin-left:6px}
+.buy ul{margin:8px 0 12px;padding-left:20px;font-size:13px;line-height:1.6;color:var(--muted)}.buy ul b{color:var(--ink)}
+.buy .bt{display:block;width:100%;border:0;border-radius:14px;padding:13px 12px;margin-top:8px;font:700 14px 'Poppins';text-align:center;cursor:pointer;color:#fff;background:var(--btn)}
+.buy .bt.wa{background:#1FAF55}
+.buy ol{margin:10px 0 0;padding-left:20px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.buy .cd{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.buy .cd h4{margin:0 0 4px;font-size:14px}.buy .cd p{margin:0 0 8px;font-size:12px;color:var(--muted)}
+.buy .fr2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.buy .fr2 .w{grid-column:1/-1}
+.buy label{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.buy input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:600 14px 'Poppins';background:var(--bg);color:var(--ink)}
+.buy .msg{margin-top:8px;font-size:12.5px;font-weight:600;min-height:1em}.buy .msg.bad{color:#E53935}.buy .msg.good{color:#0E9F6E}
+/* the notes can't be selected, copied, long-pressed or dragged, and they blur while the app is in the background
+   (the recent-apps preview) or loses focus; there is no watermark */
+#pages{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#pages img{-webkit-user-drag:none;pointer-events:none}
+#pages,.hero{transition:filter .15s}
+html.se-veil #pages,html.se-veil #chView .hero{filter:blur(16px)}
 [hidden]{display:none!important}
 @media print{
  @page{size:A4;margin:12mm}
+ /* printing is part of the Rs 100 pack: without it the page prints only this note */
+ html:not(.se-paid) body>*{display:none!important}
+ html:not(.se-paid) body::before{content:"Printing these notes is part of the \20B9 100 download pack. Open the chapter in the BAIO app and tap Print to get it.";display:block;margin:40mm 10mm;font:600 16px/1.5 Poppins,sans-serif;color:#1F2A44;text-align:center}
+ html.se-veil #pages,html.se-veil #chView .hero{filter:none}
  body{background:#fff;color:#1F2A44}
  .top,.acts,.nc,.jump,.hero .art,.ib,#listView,.foot,.pg .hd .op{display:none!important}
  .ncp{display:block;font-size:11px;color:#333;margin:8px 0 0}
@@ -149,7 +180,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
 <div class="wrap">
   <div class="top">
     <a class="ib" id="back" href="index.html" aria-label="Back">←</a>
-    <div class="t"><small>BAIO · Free</small><b id="topT">Narendra Sir's Special Edition</b></div>
+    <div class="t"><small>BAIO · Free to read</small><b id="topT">Narendra Sir's Special Edition</b></div>
     <button class="ib" id="share" type="button" aria-label="Share">↗</button>
   </div>
 
@@ -178,7 +209,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
 
   <section id="chView" hidden>
     <div class="hero">
-      <span class="tag" id="chTag"></span><span class="tag fr">Free</span>
+      <span class="tag" id="chTag"></span><span class="tag fr">Free to read</span>
       <h1 id="chTitle"></h1>
       <p id="chSub"></p>
       <div class="art" aria-hidden="true">📗</div>
@@ -187,6 +218,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
       <a class="p" id="pdf" href="#" target="_blank" rel="noopener">Download PDF</a>
       <button class="s" id="prt" type="button">Print</button>
     </div>
+    <p class="acn" id="acn" hidden>Reading here is free. Download PDF and Print: &#8377;100 for this chapter, one time.</p>
     <a class="nc" id="ncert" href="#" target="_blank" rel="noopener"><span class="i" aria-hidden="true">📖</span><span><b>Open NCERT chapter (official)</b><small>Free on NCERT's own website. Open it alongside these notes.</small></span><span class="go">Open ↗</span></a>
     <p class="ncp" id="ncertP"></p>
     <div class="lg"><span><i class="y"></i>key point</span><span><i class="pk"></i>definition</span><span><i class="g"></i>number / year</span><span id="lgPyq"><em>PYQ</em>asked in NEET / KCET</span><span id="lgFx" hidden><i style="background:#fff;border:2px solid #0E7C66"></i>formula box · ❓ quick check with answer</span></div>
@@ -283,7 +315,6 @@ function chapterView(d){
   $('lgPyq').hidden = !bio; $('lgFx').hidden = bio;
   $('chTitle').textContent = d.title;
   $('chSub').textContent = 'NCERT pages ' + d.pages[0].pg + '–' + (last.to || last.pg) + '. Keep your NCERT book open and go page by page.';
-  $('pdf').href = d.pdf;
   $('ncert').href = d.ncert;
   $('ncertP').textContent = 'Official NCERT chapter (free): ' + d.ncert.replace(/^https?:\/\//, '');
   $('back').href = 'special-edition.html?cls=' + (d.cls === 'I PUC' ? 'pu1' : 'pu2') + '&sub=' + sub;
@@ -312,17 +343,90 @@ function chapterView(d){
   if (!ch) { listView(); return; }
   var s = document.createElement('script');
   s.src = 'special-edition/' + ch.id + '.js';
-  s.onload = function(){ var d = window.SE_DATA && window.SE_DATA[ch.id]; if (d) chapterView(d); else listView(); };
+  s.onload = function(){ var d = window.SE_DATA && window.SE_DATA[ch.id]; if (d) { chapterView(d); SE_PAY.wire(ch, d); } else listView(); };
   s.onerror = listView;
   document.body.appendChild(s);
 })();
 
-$('prt').addEventListener('click', function(){ window.print(); });
+/* Download PDF + Print: Rs 100 per chapter, unlocked with Narendra Sir's code (ns-gen.html key SE-<CHAPTER ID>,
+   e.g. SE-PU1-CH1, SE-PU2-PHY-CH3). Reading the notes here stays free. */
+var SE_PAY = (function(){
+const CODE_SALT = 'BAIO-STUDENT-LOCK-2026', CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const norm = s => (s || '').toString().trim().toUpperCase().replace(/\s+/g, ' ');
+function fnv(str){ let h = 0x811c9dc5; for(let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; }
+function code(nm, roll, section, ck){
+  const key = CODE_SALT + '|' + norm(nm) + '|' + norm(roll) + '|' + norm(section) + (ck ? '|' + norm(ck) : '');
+  let n = (BigInt(fnv(key)) << 32n) | BigInt(fnv(key.split('').reverse().join('') + CODE_SALT));
+  const base = BigInt(CODE_CHARS.length); let c = '';
+  for(let i = 0; i < 8; i++){ c += CODE_CHARS[Number(n % base)]; n = n / base; }
+  return c.slice(0, 4) + '-' + c.slice(4, 8);
+}
+  var PRICE = 100, STORE = 'baio_se_unlock', WHO = 'baio_se_who', WA = '919008968389', cur = null, root = document.documentElement;
+  function rj(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function owned(id){ var s = rj(STORE) || {}; return !!(s[id] || s['*']); }
+  function label(c){ return c.cls + (c.sub && c.sub !== 'bio' ? ' ' + SUBN[c.sub] : '') + ' Ch ' + c.n + ' ' + c.title; }
+  function who(){ return Object.assign({}, rj('baio_student') || {}, rj('baio_mm_who') || {}, rj(WHO) || {}); }
+  function paint(){
+    var own = !!cur && owned(cur.id), a = $('pdf');
+    root.classList.toggle('se-paid', own);
+    if (own) { a.href = cur.d.pdf; a.textContent = 'Download PDF'; $('prt').textContent = 'Print'; }
+    else { a.removeAttribute('href'); a.setAttribute('role', 'button'); a.textContent = '🔒 Download PDF · ₹' + PRICE; $('prt').textContent = '🔒 Print · ₹' + PRICE; }
+    a.classList.toggle('lk', !own); $('prt').classList.toggle('lk', !own); $('acn').hidden = own;
+  }
+  function close(){ var o = $('buyOv'); if (o) o.remove(); document.body.style.overflow = ''; }
+  function sheet(then){
+    close();
+    var c = cur.c, w = who(), note = 'Special Edition ' + label(c),
+        msg = 'Hi Narendra Sir, I paid ₹' + PRICE + ' for the BAIO ' + note + ' (Download PDF + Print).\n\nName: ' + (w.name || '') + '\nRoll Number: ' + (w.roll || '') + '\nSection: ' + (w.section || '') + '\n\n(Attaching my payment screenshot below)';
+    var o = document.createElement('div'); o.className = 'buy-ov'; o.id = 'buyOv';
+    o.innerHTML = '<div class="buy" role="dialog" aria-modal="true" aria-labelledby="buyT"><div class="bh"><div><small>' + esc(c.cls + (c.sub && c.sub !== 'bio' ? ' ' + SUBN[c.sub] : '') + ' · Chapter ' + c.n) + '</small><b id="buyT">Download and print: ' + esc(c.title) + '</b></div><button type="button" class="x" id="buyX" aria-label="Close">✕</button></div>' +
+      '<div class="pr">₹' + PRICE + '<small>one time · this chapter</small></div>' +
+      '<ul><li><b>Download PDF</b> of Sir\'s Special Edition notes for this chapter</li><li><b>Print</b> the notes, page by page with the NCERT page numbers</li><li>Reading the notes here in the app stays free</li></ul>' +
+      '<button type="button" class="bt" id="buyUpi">📲 Pay ₹' + PRICE + ' by UPI</button>' +
+      '<a class="bt wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">💬 Send payment screenshot</a>' +
+      '<ol><li>Pay ₹' + PRICE + ' by UPI (PhonePe, Google Pay, Paytm or BHIM).</li><li>Send the screenshot to Narendra Sir on WhatsApp with your name, roll number and section.</li><li>He sends your unlock code. Enter it below.</li></ol>' +
+      '<div class="cd"><h4>🔓 Enter my code</h4><p>Type your details exactly as you sent them to Narendra Sir.</p><div class="fr2">' +
+      '<div class="w"><label for="cName">Name</label><input id="cName" autocomplete="name" value="' + esc(w.name || '') + '"></div>' +
+      '<div><label for="cRoll">Roll number</label><input id="cRoll" value="' + esc(w.roll || '') + '"></div><div><label for="cSec">Section</label><input id="cSec" value="' + esc(w.section || '') + '"></div>' +
+      '<div class="w"><label for="cCode">Unlock code</label><input id="cCode" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false"></div></div>' +
+      '<button type="button" class="bt" id="cGo">🔓 Unlock Download and Print</button><div class="msg" id="cMsg" role="status" aria-live="polite"></div></div></div>';
+    document.body.appendChild(o); document.body.style.overflow = 'hidden';
+    o.addEventListener('click', function(e){ if (e.target === o) close(); });
+    $('buyX').onclick = close;
+    $('buyUpi').onclick = function(){ if (window.BAIO_UPI) BAIO_UPI.open({ amount: PRICE, note: note }); else location.href = 'upi://pay?pa=paytm.s4qa42a@pty&pn=Narendra%20Sir&am=' + PRICE + '&cu=INR&tn=' + encodeURIComponent(note); };
+    var ci = $('cCode'); ci.oninput = function(){ var v = ci.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8); ci.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v; };
+    $('cGo').onclick = function(){
+      var nm = $('cName').value, roll = $('cRoll').value, sec = $('cSec').value, k = ci.value.toUpperCase().trim(), m = $('cMsg');
+      if (!norm(nm) || !norm(roll) || !norm(sec) || k.length < 9) { m.className = 'msg bad'; m.textContent = 'Please fill your name, roll number, section and the 8-letter code.'; return; }
+      if (code(nm, roll, sec, 'SE-' + c.id.toUpperCase()) !== k) { m.className = 'msg bad'; m.textContent = '❌ That code does not match these details. Check the spelling of your name, roll number and section.'; return; }
+      try { var s = rj(STORE) || {}; s[c.id] = { ts: Date.now(), by: 'code' }; localStorage.setItem(STORE, JSON.stringify(s)); localStorage.setItem(WHO, JSON.stringify({ name: nm.trim(), roll: roll.trim(), section: sec.trim() })); } catch (e) {}
+      m.className = 'msg good'; m.textContent = '✅ Unlocked! Download PDF and Print are now open for this chapter on this phone.';
+      paint(); setTimeout(function(){ close(); if (then) then(); }, 1100);
+    };
+  }
+  $('pdf').addEventListener('click', function(e){ if (cur && !owned(cur.id)) { e.preventDefault(); sheet(); } });
+  $('prt').addEventListener('click', function(){ if (!cur) return; if (owned(cur.id)) window.print(); else sheet(); });
+  /* browser-menu printing and Ctrl+P / Ctrl+S / copy are blocked until the chapter is bought (print CSS shows a note) */
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (k === 's' || ((k === 'p') && !(cur && owned(cur.id))))) { e.preventDefault(); if (k === 'p' && cur) sheet(); }
+  });
+  ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function(t){ document.addEventListener(t, function(e){ if (e.target && e.target.closest && e.target.closest('#pages')) e.preventDefault(); }); });
+  /* blur the notes while the app is in the background or loses focus (recent-apps preview, screen tools) */
+  function veil(on){ root.classList.toggle('se-veil', on && !$('chView').hidden); }
+  document.addEventListener('visibilitychange', function(){ veil(document.visibilityState === 'hidden'); });
+  window.addEventListener('blur', function(){ veil(true); });
+  window.addEventListener('focus', function(){ veil(false); });
+  window.addEventListener('pagehide', function(){ veil(true); });
+  window.addEventListener('pageshow', function(){ veil(false); if (cur) paint(); });
+  return { wire: function(c, d){ cur = { id: c.id, c: c, d: d }; paint(); } };
+})();
 $('share').addEventListener('click', function(){
   var u = location.href, t = "Narendra Sir's Special Edition: free NCERT page notes";
   if (navigator.share) navigator.share({ title: t, url: u }).catch(function(){});
   else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function(){ alert('Link copied'); });
 });
 </script>
+<script src="pay/upi.js?v=6"></script>
 </body>
 </html>
