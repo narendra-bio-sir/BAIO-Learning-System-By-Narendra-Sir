@@ -167,7 +167,7 @@ footer{margin:18px 0 30px;text-align:center;font-size:12px;color:var(--dim)}
   /* I PUC Biology chapters (NCERT 2024-25 order) */
   var CH = { 1:'The Living World', 2:'Biological Classification', 3:'Plant Kingdom', 5:'Morphology of Flowering Plants', 6:'Anatomy of Flowering Plants', 8:'Cell: The Unit of Life', 9:'Biomolecules', 10:'Cell Cycle and Cell Division', 11:'Photosynthesis in Higher Plants', 12:'Respiration in Plants', 13:'Plant Growth and Development', 18:'Neural Control and Coordination', 19:'Chemical Coordination and Integration' };
   var APP = { 5:1, 6:1, 8:1, 9:1, 10:1, 11:1, 12:1, 13:1, 18:1, 19:1 };   /* I PUC chapter apps that are live */
-  var REV = { 8:'pu1-ch8-revision-class.html' };   /* 1-hour revision class decks (also in Home > My Classes > I PUC) */
+  var REV = { '8-0':'pu1-ch8-revision-class.html', '13-1':'revision-class.html?d=pu1-ch13-p1', '13-2':'revision-class.html?d=pu1-ch13-p2' };   /* 1-hour revision class decks by chapter-part (also in Home > My Classes > I PUC and revision-class.html) */
   /* Schedule (Section Sharp). c: [[chapter, part]] (part 0 = whole chapter, 1/2 = first/second half); h: holiday; t: test; p: preparatory exam */
   var S = {
     '2026-12-24':{ c:[[8,0]] }, '2026-12-25':{ h:'Christmas' },
@@ -195,11 +195,12 @@ footer{margin:18px 0 30px;text-align:center;font-size:12px;color:var(--dim)}
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
 
   function partTag(p){ return p === 0 ? '<span class="pt f">Full chapter</span>' : '<span class="pt">Part ' + p + ' of 2</span>'; }
-  function links(n, short){
-    return (REV[n] ? '<a href="' + REV[n] + '">⏱ ' + (short ? 'Revision class' : '1-hour revision class') + '</a>' : '') + '<a href="special-edition.html?ch=pu1-ch' + n + '">✍️ ' + (short ? 'Notes' : 'Special Edition') + '</a>' + (APP[n] ? '<a href="pu1-ch' + n + '.html">📖 ' + (short ? 'App' : 'Chapter app') + '</a>' : '') + '<a href="pyq.html#pu1-ch' + n + '">🎯 ' + (short ? 'PYQs' : 'NEET / KCET PYQs') + '</a>';
+  function links(n, short, p){
+    var rv = REV[n + '-' + (p || 0)];
+    return (rv ? '<a href="' + rv + '">⏱ ' + (short ? 'Revision class' : '1-hour revision class') + '</a>' : '') + '<a href="special-edition.html?ch=pu1-ch' + n + '">✍️ ' + (short ? 'Notes' : 'Special Edition') + '</a>' + (APP[n] ? '<a href="pu1-ch' + n + '.html">📖 ' + (short ? 'App' : 'Chapter app') + '</a>' : '') + '<a href="pyq.html#pu1-ch' + n + '">🎯 ' + (short ? 'PYQs' : 'NEET / KCET PYQs') + '</a>';
   }
   function classLine(c, withLinks, short){
-    return c.map(function(x){ return '<div><b>Ch ' + x[0] + ' · ' + CH[x[0]] + '</b> ' + partTag(x[1]) + (withLinks ? '<div class="lk">' + links(x[0], short) + '</div>' : '') + '</div>'; }).join('');
+    return c.map(function(x){ return '<div><b>Ch ' + x[0] + ' · ' + CH[x[0]] + '</b> ' + partTag(x[1]) + (withLinks ? '<div class="lk">' + links(x[0], short, x[1]) + '</div>' : '') + '</div>'; }).join('');
   }
   function what(d){
     var o = S[d];
