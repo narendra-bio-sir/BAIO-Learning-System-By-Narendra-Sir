@@ -245,7 +245,8 @@
     christmas: ['May this season bring you joy, peace and happy moments with your family.']
   };
   var APP = 'https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/';
-  function wishCard(key, greetText, c1, c2) {
+  function wishCard(key, greetText, cols) {
+    var c1 = cols[0], c2 = cols[2];
     var w = WISH[key], hero0 = document.querySelector('#bhHome .bh-hero'); if (!w || !hero0 || document.getElementById('bhWish')) return;
     var seen = 'baio_wish_' + YMD + '_' + key; try { if (localStorage.getItem(seen) && !f) return; } catch (e) {}
     var text = w[0].replace('{Y}', MD === '01-01' ? Y : Y + 1);
@@ -265,13 +266,110 @@
     hero0.parentNode.insertBefore(c, hero0.nextSibling);
     c.querySelector('.x').onclick = function () { c.remove(); try { localStorage.setItem(seen, '1'); } catch (e) {} };
     c.querySelector('.sh').onclick = function () {
-      var msg = greetText + '\n' + text + (w[1] ? '\n' + w[1] : '') + '\n— Narendra Sir, BAIO Learning System\n' + APP;
-      if (navigator.share) navigator.share({ title: greetText, text: msg }).catch(function () {});
-      else window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      var msg = greetText + '\n' + text + (w[1] ? '\n' + w[1] : '') + '\n— Narendra Sir, BAIO Learning System\nOpen the BAIO app: ' + APP;
+      var art = document.querySelector('#bhHome .bh-hero > svg');
+      wishSheet({ key: key, greet: greetText, text: text, kn: w[1] || '', cols: cols, msg: msg, art: art ? art.innerHTML : '' });
     };
   }
+
+  /* ---------- "Share wishes": a social media banner, Post 1080 x 1080 or Status 1080 x 1920 ---------- */
+  var FONT = "Poppins, Inter, 'Noto Sans Kannada', system-ui, sans-serif";
+  function loadImg(src) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
+  function rr(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+  function wrapText(x, t, w) { var out = [], line = ''; t.split(' ').forEach(function (wd) { var tr = line ? line + ' ' + wd : wd; if (x.measureText(tr).width > w && line) { out.push(line); line = wd; } else line = tr; }); if (line) out.push(line); return out; }
+  function banner(d, fmt) {
+    var story = fmt === 'status', W = 1080, H = story ? 1920 : 1080, M = 72;
+    var svgSrc = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="900" height="900">' + d.art + '</svg>');
+    return Promise.all([loadImg('zone/baio-logo.png'), loadImg('qr-code.png?v=2'), d.art ? loadImg(svgSrc) : null, document.fonts ? document.fonts.ready : null]).then(function (im) {
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d'), C = d.cols;
+      /* background: the festival colours, a warm glow, a sprinkle of lights */
+      var bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, C[0]); bg.addColorStop(.5, C[1]); bg.addColorStop(1, C[2]); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+      var gl = x.createRadialGradient(W * .5, H * .3, 0, W * .5, H * .3, W * .75); gl.addColorStop(0, 'rgba(255,230,150,.35)'); gl.addColorStop(1, 'rgba(255,230,150,0)'); x.fillStyle = gl; x.fillRect(0, 0, W, H);
+      x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(0, 0, W, H);
+      var seed = 5, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }, SP = ['#FFE27A', '#FFFFFF', '#FFB4D9', '#B9F5E8'];
+      for (var i = 0; i < (story ? 90 : 60); i++) { x.globalAlpha = .25 + rnd() * .5; x.fillStyle = SP[i % 4]; x.beginPath(); x.arc(rnd() * W, rnd() * H, 2 + rnd() * 5, 0, 7); x.fill(); }
+      x.globalAlpha = 1;
+      /* header: BAIO logo and name */
+      var hy = story ? 90 : 64, L = story ? 104 : 88;
+      x.save(); rr(x, M, hy, L, L, L * .24); x.clip(); if (im[0]) x.drawImage(im[0], M, hy, L, L); else { x.fillStyle = '#1E9E5A'; x.fillRect(M, hy, L, L); } x.restore();
+      x.textBaseline = 'alphabetic'; x.fillStyle = '#FFD54A'; x.font = '800 ' + (story ? 32 : 28) + 'px ' + FONT;
+      if ('letterSpacing' in x) x.letterSpacing = '6px'; x.fillText('BAIO LEARNING SYSTEM', M + L + 26, hy + L * .44); if ('letterSpacing' in x) x.letterSpacing = '0px';
+      x.fillStyle = '#fff'; x.font = '500 ' + (story ? 32 : 28) + 'px ' + FONT; x.fillText('by Narendra Sir · Biology Educator', M + L + 26, hy + L * .86);
+      /* text block, measured first so the drawing gets the space that is left */
+      var tw = W - 2 * M, gs = story ? 92 : 70, ws = story ? 42 : 33, ks = story ? 38 : 30;
+      x.font = '800 ' + gs + 'px ' + FONT; var gl2 = wrapText(x, d.greet, tw); if (gl2.length > 2) { gs = Math.round(gs * .82); x.font = '800 ' + gs + 'px ' + FONT; gl2 = wrapText(x, d.greet, tw); }
+      x.font = '500 ' + ws + 'px ' + FONT; var wl = wrapText(x, d.text, tw);
+      var CH = story ? 230 : 178, cy = H - (story ? 140 : M) - CH;
+      var block = gl2.length * gs * 1.12 + 26 + wl.length * ws * 1.4 + (d.kn ? ks * 1.5 + 6 : 0) + (story ? 70 : 54);
+      var top = hy + L + (story ? 50 : 28), avail = cy - (story ? 50 : 30) - block - top;
+      var A = Math.max(story ? 300 : 200, Math.min(story ? 720 : 400, avail));
+      if (im[2]) { x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 40; x.shadowOffsetY = 16; x.drawImage(im[2], (W - A) / 2, top + Math.max(0, (avail - A) / 2), A, A); x.restore(); }
+      var y = top + Math.max(A, avail) + (story ? 30 : 10);
+      x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = '800 ' + gs + 'px ' + FONT; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 18;
+      gl2.forEach(function (l, i) { x.fillText(l, W / 2, y + gs + i * gs * 1.12); }); y += gs + (gl2.length - 1) * gs * 1.12 + 26; x.shadowBlur = 0;
+      x.font = '500 ' + ws + 'px ' + FONT; x.fillStyle = 'rgba(255,255,255,.95)'; wl.forEach(function (l, i) { x.fillText(l, W / 2, y + ws + i * ws * 1.4); }); y += ws + (wl.length - 1) * ws * 1.4;
+      if (d.kn) { x.font = '700 ' + ks + 'px ' + FONT; x.fillStyle = '#FFE27A'; x.fillText(d.kn, W / 2, y + ks * 1.5); y += ks * 1.5; }
+      x.font = 'italic 700 ' + (story ? 36 : 30) + 'px ' + FONT; x.fillStyle = '#FFE27A'; x.fillText('— Narendra Sir', W / 2, y + (story ? 64 : 50));
+      x.textAlign = 'left';
+      /* bottom card: QR and the BAIO app link */
+      x.save(); x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = 30; x.shadowOffsetY = 10; rr(x, M, cy, W - 2 * M, CH, 30); x.fillStyle = '#fff'; x.fill(); x.restore();
+      var q = CH - (story ? 44 : 32), qp = (CH - q) / 2; if (im[1]) x.drawImage(im[1], M + qp, cy + qp, q, q);
+      var tx = M + qp + q + 28, tw2 = W - M - 28 - tx;
+      x.fillStyle = '#1E1442'; x.font = '800 ' + (story ? 44 : 34) + 'px ' + FONT; x.fillText('Open the BAIO app', tx, cy + (story ? 72 : 54));
+      x.fillStyle = '#4B4470'; x.font = '500 ' + (story ? 28 : 22) + 'px ' + FONT; x.fillText('Scan the QR or visit', tx, cy + (story ? 118 : 88));
+      x.fillStyle = '#5B2EE0'; x.font = '700 ' + (story ? 27 : 21) + 'px ' + FONT;
+      wrapText(x, 'narendra-bio-sir.github.io/ BAIO-Learning-System-By-Narendra-Sir', tw2).forEach(function (l, i) { x.fillText(l, tx, cy + (story ? 160 : 120) + i * (story ? 36 : 28)); });
+      if (story) { x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '600 32px ' + FONT; x.textAlign = 'center'; x.fillText('Biology All In One · NEET · KCET · PU Biology', W / 2, H - 60); x.textAlign = 'left'; }
+      return cv;
+    });
+  }
+  var sheetData = null, sheetFmt = 'post', sheetBlob = null;
+  function wishSheet(d) {
+    sheetData = d; var sh = document.getElementById('bhWishSheet');
+    if (!sh) {
+      var st = document.createElement('style'); st.textContent =
+        '#bhWishSheet{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,6,30,.6)}#bhWishSheet[hidden]{display:none}' +
+        '#bhWishSheet .c{width:100%;max-width:520px;max-height:94vh;overflow:auto;background:var(--panel,#1c1440);color:var(--ink,#fff);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}' +
+        '#bhWishSheet h3{margin:0 0 2px;font:800 17px Poppins,Inter,sans-serif}#bhWishSheet .s{margin:0 0 10px;font-size:12.5px;opacity:.75}' +
+        '#bhWishSheet .pv{display:flex;justify-content:center;align-items:center;min-height:200px;background:rgba(127,127,127,.12);border-radius:14px;padding:10px}#bhWishSheet .pv img{display:block;max-width:100%;max-height:48vh;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.3)}' +
+        '#bhWishSheet .f{display:flex;gap:6px;margin:10px 0}#bhWishSheet .f button{flex:1;min-height:38px;border-radius:999px;border:1.5px solid rgba(127,127,127,.4);background:transparent;color:inherit;font:700 13px Inter,sans-serif;cursor:pointer}#bhWishSheet .f button.on{background:#7C4DFF;border-color:#7C4DFF;color:#fff}' +
+        '#bhWishSheet .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}#bhWishSheet .g button{min-height:46px;border-radius:12px;border:0;font:700 14px Inter,sans-serif;cursor:pointer}' +
+        '#bhWishSheet .b1{background:#F2B33D;color:#2A1A00}#bhWishSheet .b2{background:#22A65A;color:#fff}#bhWishSheet .b3{grid-column:1/-1;background:transparent!important;color:inherit;border:1.5px solid rgba(127,127,127,.4)!important}';
+      document.head.appendChild(st);
+      sh = document.createElement('div'); sh.id = 'bhWishSheet'; sh.hidden = true; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-labelledby', 'bhWsT');
+      sh.innerHTML = '<div class="c"><h3 id="bhWsT">📤 Share wishes</h3><p class="s">A ready banner for WhatsApp Status, Instagram or Facebook. The QR on it opens the BAIO app.</p>' +
+        '<div class="pv"><img alt="Festival wishes banner from Narendra Sir"></div>' +
+        '<div class="f" role="radiogroup" aria-label="Banner size"><button type="button" class="on" data-f="post" role="radio" aria-checked="true">Post 1:1</button><button type="button" data-f="status" role="radio" aria-checked="false">Status 9:16</button></div>' +
+        '<div class="g"><button type="button" class="b1" data-a="share">📤 Share banner</button><button type="button" class="b1" data-a="save">⬇️ Download</button>' +
+        '<button type="button" class="b2" data-a="text" style="grid-column:1/-1">💬 Share as a message</button><button type="button" class="b3" data-a="close">Close</button></div></div>';
+      document.body.appendChild(sh);
+      var close = function () { sh.hidden = true; };
+      sh.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (e.target === sh) return close(); if (!b) return;
+        if (b.dataset.f) { sheetFmt = b.dataset.f; [].forEach.call(sh.querySelectorAll('.f button'), function (o) { var on = o === b; o.classList.toggle('on', on); o.setAttribute('aria-checked', on ? 'true' : 'false'); }); return render(); }
+        var a = b.dataset.a, d2 = sheetData, name = 'BAIO-' + d2.key + '-wishes-' + sheetFmt + '.jpg';
+        if (a === 'close') return close();
+        if (a === 'text') { if (navigator.share) navigator.share({ title: d2.greet, text: d2.msg }).catch(function () {}); else window.open('https://wa.me/?text=' + encodeURIComponent(d2.msg), '_blank', 'noopener'); return; }
+        if (!sheetBlob) return;
+        var save = function () { var u = URL.createObjectURL(sheetBlob), l = document.createElement('a'); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); };
+        if (a === 'save') return save();
+        var file = null; try { file = new File([sheetBlob], name, { type: 'image/jpeg' }); } catch (er) {}
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: d2.greet, text: d2.msg }).catch(function () {});
+        else save();   /* this phone cannot share pictures from a web page: save it instead */
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sh.hidden) close(); });
+    }
+    sh.hidden = false; render();
+    function render() {
+      var img = sh.querySelector('.pv img'), want = sheetFmt; sheetBlob = null; img.style.opacity = '.4';
+      banner(sheetData, want).then(function (cv) {
+        if (want !== sheetFmt) return;
+        cv.toBlob(function (b) { if (want !== sheetFmt) return; sheetBlob = b; if (img.src) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(b); img.style.opacity = '1'; }, 'image/jpeg', .9);
+      });
+    }
+  }
   function onReady(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
-  if (wishOnly && !(f && f !== 'christmas')) { onReady(function () { wishCard('christmas', 'Merry Christmas 🎄', '#12704A', '#B3262E'); }); return; }
+  if (wishOnly && !(f && f !== 'christmas')) { onReady(function () { wishCard('christmas', 'Merry Christmas 🎄', ['#0B4A33', '#12704A', '#B3262E']); }); return; }
 
   /* which festival is today */
   var id = f && F[f] ? f : null;
@@ -433,6 +531,6 @@
     var set0 = window.BAIO_SEASON.set;
     window.BAIO_SEASON.set = function (c) { set0(c); try { apply(); } catch (e) {} };
   }
-  function start() { greet(); pageFx(); decorate(); wishCard(id, P.greet, g[0], g[2]); }
+  function start() { greet(); pageFx(); decorate(); wishCard(id, P.greet, g); }
   onReady(start);
 })();
