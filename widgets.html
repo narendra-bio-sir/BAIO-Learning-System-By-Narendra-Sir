@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#F5F3FF">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>BAIO Widgets | BAIO Learning System</title>
-<meta name="description" content="12 study widgets for PU Biology students: next exam, countdown, class schedule, study plan, focus timer, streak, puzzles and more. Open this page whenever you need them.">
+<meta name="description" content="12 study widgets for PU Biology students: next exam, countdown, class schedule, study plan, focus timer, streak, puzzles and more. Pin the ones you like to your BAIO Home.">
 <meta property="og:title" content="BAIO Widgets · Narendra Sir">
-<meta property="og:description" content="Next exam, focus timer, study plan, puzzles and more, all on one page.">
+<meta property="og:description" content="Next exam, focus timer, study plan, puzzles and more. Pin them to your BAIO Home.">
 <meta property="og:url" content="https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/widgets.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,10 +28,10 @@
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="index.html"><div class="b">B</div><span>BAIO Learning System</span></a>
-  <div class="tools"><a class="ib" href="index.html" aria-label="BAIO home">🏠</a><button class="ib" id="themeBtn" type="button" aria-label="Toggle theme">🌙</button></div>
+  <div class="tools"><a class="ib" href="index.html#bhMyWid" aria-label="BAIO home">🏠</a><button class="ib" id="themeBtn" type="button" aria-label="Toggle theme">🌙</button></div>
 </div></header>
 <main class="wrap">
-  <div class="wg-in"><h1>BAIO Widgets</h1><p>Your study tools on one page: next exam, countdown, streak, progress, focus timer and more. Find it in Free Tools on Home.</p></div>
+  <div class="wg-in"><h1>BAIO Widgets</h1><p>Pin the ones you use every day. They show on your BAIO Home, under Study.</p></div>
   <div class="bw-grid" id="grid"></div>
 </main>
 <script src="baio-chapters.js?v=3"></script>
@@ -42,10 +42,13 @@
   function theme(t){ document.documentElement.setAttribute('data-theme', t); tb.textContent = t === 'dark' ? '☀️' : '🌙'; }
   theme(document.documentElement.getAttribute('data-theme'));
   tb.onclick = function(){ var n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; theme(n); try{ localStorage.setItem('baio_theme', n); }catch(e){} };
-  var g = document.getElementById('grid');
+  var g = document.getElementById('grid'), on = BAIOWidgets.pinned();
   BAIOWidgets.LIST.forEach(function(x){
     var d = document.createElement('div'); d.className = 'wg' + (x.s ? ' s1' : ''); d.id = x.id; g.appendChild(d);
     BAIOWidgets.mount(d, x.id);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pin'; d.appendChild(b);
+    function show(p){ b.setAttribute('aria-pressed', p); b.textContent = p ? '✓ On Home' : '+ Add to Home'; b.setAttribute('aria-label', x.name + (p ? ': on Home, tap to remove' : ': add to Home')); }
+    show(on.indexOf(x.id) >= 0); b.onclick = function(){ show(BAIOWidgets.toggle(x.id)); };
   });
   /* widgets.html#timer opens at that widget (the cards are drawn after the page loads) */
   var at = document.getElementById(location.hash.slice(1)); if(at) at.scrollIntoView();
