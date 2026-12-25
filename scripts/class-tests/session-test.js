@@ -4,7 +4,7 @@
 //   <id>-question-paper, <id>-answer-key (answers + scheme of valuation), <id>-solutions (full model answers with diagrams),
 //   <id>-blueprint (public: chapter weightage, paper design, topic and difficulty tables, computed from the data).
 // The paper, key and solutions are NOT published as they are: seal.py encrypts them into BAIO-Media, and they open for
-// the teacher (passcode) at once and for students at the release time (see class-test.html). Write them to a private folder.
+// the teacher (passcode) at once and for students only when Sir releases the test (see class-test.html). Write them to a private folder.
 // Run: NODE_PATH=<node_modules with playwright> node scripts/class-tests/session-test.js <id> <private-out-dir>
 const fs = require('fs'), path = require('path');
 const id = process.argv[2], OUT = process.argv[3];

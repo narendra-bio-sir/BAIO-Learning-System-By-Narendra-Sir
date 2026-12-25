@@ -2,7 +2,7 @@
 // Blueprint: Ch 13 carries 2 × 1 + 1 × 2 + 1 × 3 = 7 marks (no 5-mark questions); scaled to 20 as 5 × 1 + 3 × 2 + 3 × 3.
 const META = {
   id: 'pu1-ch13-p1', chap: 'pu1-ch13', n: 13, name: 'Plant Growth and Development', part: 'Part 1: growth, differentiation, development',
-  date: '26-12-2026', dateLabel: 'Sat 26 Dec', release: '2026-12-26T17:00:00+05:30', section: 'SHARP', deck: 'pu1-ch13-p1',
+  date: '26-12-2026', dateLabel: 'Sat 26 Dec', release: 'manual: only when Sir says', section: 'SHARP', deck: 'pu1-ch13-p1',
   bp: { row: [2, 1, 1, 0, 7], note: 'Chapter 13 has <b>no 5-mark questions</b> in the blueprint. The test keeps its 1-, 2- and 3-mark mix, scaled to 20 marks for 30 minutes (5 + 6 + 9). Part 1 tests NCERT sections 13.1 to 13.3, revised in the first hour of the class.' }
 };
 const SECTIONS = [

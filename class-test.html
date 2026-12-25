@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#0B1B14">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Revision Tests · I PUC Biology | BAIO Learning System</title>
-<meta name="description" content="30-minute, 20-mark revision tests after each I PUC Biology revision class. Question paper, answer key and solutions open at 5 PM on the test day.">
+<meta name="description" content="30-minute, 20-mark revision tests after each I PUC Biology revision class. Question paper, answer key and solutions open for students when Sir releases them after the test.">
 <meta property="og:title" content="I PUC Biology revision tests · 20 marks, 30 minutes — Narendra Sir">
-<meta property="og:description" content="Question paper, answer key and solutions open at 5 PM on the test day. Free in the BAIO app.">
+<meta property="og:description" content="Question paper, answer key and solutions open when Sir releases them after the test. Free in the BAIO app.">
 <meta property="og:url" content="https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/class-test.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -95,17 +95,16 @@ body{font-family:Inter,system-ui,sans-serif}
 
   /* One test per revision class, in time-table order. Documents are built by scripts/class-tests/session-test.js and sealed
      by scripts/class-tests/seal.py into BAIO-Media/class-tests/<id>.json (AES-GCM). The teacher opens them with the passcode;
-     students get the key from class-tests/release/<id>.json, published at the release time. */
+     students get the key from class-tests/release/<id>.json, published only when Sir releases the test (rel is just the earliest day to look for it). */
   var TESTS = [
-    { id: 'pu1-ch13-p1', t: 'Ch 13 · Plant Growth and Development · Part 1', s: 'Growth, phases, growth rates, differentiation, development', dl: 'Sat 26 Dec', rel: '2026-12-26T17:00:00+05:30', deck: 'pu1-ch13-p1' },
-    { id: 'pu1-ch13-p2', t: 'Ch 13 · Plant Growth and Development · Part 2', s: 'Plant growth regulators: discovery, the five groups, uses', dl: 'Tue 29 Dec', rel: '2026-12-29T17:00:00+05:30', deck: 'pu1-ch13-p2' }
+    { id: 'pu1-ch13-p1', t: 'Ch 13 · Plant Growth and Development · Part 1', s: 'Growth, phases, growth rates, differentiation, development', dl: 'Sat 26 Dec', rel: '2026-12-26T00:00:00+05:30', deck: 'pu1-ch13-p1' },
+    { id: 'pu1-ch13-p2', t: 'Ch 13 · Plant Growth and Development · Part 2', s: 'Plant growth regulators: discovery, the five groups, uses', dl: 'Tue 29 Dec', rel: '2026-12-29T00:00:00+05:30', deck: 'pu1-ch13-p2' }
   ];
   var DOCS = [['paper', '📝', 'Question paper'], ['key', '🔑', 'Answer key'], ['sol', '✅', 'Solutions']];
   var SITE = 'https://narendra-bio-sir.github.io';
   var SAME = location.origin === SITE, MEDIA = (SAME ? '' : SITE) + '/BAIO-Media/class-tests/';
   var TKEY = 'baio_ct_teacher_v1', S = crypto && crypto.subtle;
   function u8(b){ var s = atob(b), a = new Uint8Array(s.length); for(var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
-  function relLabel(x){ return '5:00 PM, ' + x.dl; }
   /* past the release time by the web server's clock (falls back to this device's clock off the site) */
   function getJSON(url, fresh){
     var h = {}; if(SAME) h['x-baio-offline'] = '1';   /* straight to the network, past the app's offline cache */
@@ -114,13 +113,13 @@ body{font-family:Inter,system-ui,sans-serif}
   }
 
   var state = {}, payload = {}, teacherKey = null;
-  TESTS.forEach(function(x){ state[x.id] = { k: null, msg: '' }; });
+  TESTS.forEach(function(x){ state[x.id] = { k: null, msg: '', pub: false }; });
 
   function render(){
     var own = !!teacherKey;
     $('list').innerHTML = TESTS.map(function(x){
-      var st = state[x.id], open = !!st.k, cls = open ? (own && Date.now() < Date.parse(x.rel) ? 'own' : 'ok') : '';
-      var msg = st.msg || (open ? (cls === 'own' ? '🔒 Only you can see these now. Students see them from ' + relLabel(x) + '.' : '✅ Open: question paper, answer key and solutions.') : '🔒 Opens for students at ' + relLabel(x) + '.');
+      var st = state[x.id], open = !!st.k, cls = open ? (own && !st.pub ? 'own' : 'ok') : '';
+      var msg = st.msg || (open ? (cls === 'own' ? '🔒 Only you can see these. Students see them only after you release them.' : '✅ Open: question paper, answer key and solutions.') : '🔒 Opens for students only when Sir releases it, after the test on ' + x.dl + '.');
       return '<div class="tc' + (x.id === HI ? ' hi' : '') + '" id="t-' + x.id + '"><div class="tc-h"><div><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></div><span>📅 ' + esc(x.dl) + '</span></div>' +
         '<p class="tc-st ' + cls + '">' + esc(msg) + '</p><div class="tc-b">' +
         DOCS.map(function(d, i){ return '<button type="button" data-t="' + x.id + '" data-d="' + d[0] + '"' + (i === 0 ? ' class="pri"' : '') + (open ? '' : ' disabled') + '><span class="i">' + (open ? d[1] : '🔒') + '</span>' + d[2] + '</button>'; }).join('') +
@@ -141,18 +140,19 @@ body{font-family:Inter,system-ui,sans-serif}
       return Promise.all(TESTS.map(function(x){
         return load(x.id).then(function(p){ return S.decrypt({ name: 'RSA-OAEP' }, pk, u8(p.wrap)); })
           .then(function(k){ return aes(k); }).then(function(k){ state[x.id].k = k; state[x.id].msg = ''; })
-          .catch(function(){ state[x.id].msg = 'Could not load this test. Check your connection and try again.'; });
+          .catch(function(){ state[x.id].msg = 'Could not load this test. Check your connection and try again.'; })
+          .then(function(){ return getJSON(MEDIA + 'release/' + x.id + '.json', true).then(function(){ state[x.id].pub = true; }, function(){ state[x.id].pub = false; }); });
       }));
     });
   }
-  /* students: the key file appears at the release time */
+  /* students: the key file appears only when Sir releases the test */
   function studentOpen(x){
     var rel = Date.parse(x.rel);
-    if(Date.now() < rel - 15 * 60000){ state[x.id].msg = ''; return Promise.resolve(); }
+    if(Date.now() < rel){ state[x.id].msg = ''; return Promise.resolve(); }
     return getJSON(MEDIA + 'release/' + x.id + '.json', true).then(function(r){
       if(r.now < rel){ state[x.id].msg = ''; return; }
-      return aes(u8(r.j.k)).then(function(k){ state[x.id].k = k; state[x.id].msg = ''; });
-    }).catch(function(){ state[x.id].msg = Date.now() >= rel ? '⏳ Opening now. If it does not open in a minute or two, tap Check again.' : ''; });
+      return aes(u8(r.j.k)).then(function(k){ state[x.id].k = k; state[x.id].pub = true; state[x.id].msg = ''; });
+    }).catch(function(){ state[x.id].msg = ''; });
   }
   function refresh(){
     if(teacherKey) return teacherOpen().then(render, render);
@@ -206,10 +206,10 @@ body{font-family:Inter,system-ui,sans-serif}
     var el = HI && $('t-' + HI); if(el) el.scrollIntoView({ block: 'start' });
     var d = q.get('doc'); if(HI && d) openDoc(HI, d);
   });
-  /* keep checking around the release time while the page is open */
+  /* from the test day, keep checking for Sir's release while the page is open */
   setInterval(function(){
     if(teacherKey || document.hidden) return;
-    var due = TESTS.some(function(x){ var r = Date.parse(x.rel); return !state[x.id].k && Date.now() >= r - 5 * 60000 && Date.now() < r + 6 * 3600000; });
+    var due = TESTS.some(function(x){ var r = Date.parse(x.rel); return !state[x.id].k && Date.now() >= r && Date.now() < r + 14 * 86400000; });
     if(due) refresh();
   }, 60000);
 })();
