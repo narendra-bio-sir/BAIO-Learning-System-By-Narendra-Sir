@@ -89,6 +89,7 @@ footer{margin:18px 0 30px;text-align:center;font-size:12px;color:var(--dim)}
   .prh .r{text-align:right;font:700 11px Inter,sans-serif;color:#0B1640}.prh .r small{display:block;font-weight:500;color:#55607A}
   .prf{margin-top:8px;font-size:9.5px;color:#55607A;border-top:1px solid #D8DEE8;padding-top:5px}
 }
+  .dy.hl{outline:3px solid #7C4DFF;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -166,6 +167,7 @@ footer{margin:18px 0 30px;text-align:center;font-size:12px;color:var(--dim)}
   /* I PUC Biology chapters (NCERT 2024-25 order) */
   var CH = { 1:'The Living World', 2:'Biological Classification', 3:'Plant Kingdom', 5:'Morphology of Flowering Plants', 6:'Anatomy of Flowering Plants', 8:'Cell: The Unit of Life', 9:'Biomolecules', 10:'Cell Cycle and Cell Division', 11:'Photosynthesis in Higher Plants', 12:'Respiration in Plants', 13:'Plant Growth and Development', 18:'Neural Control and Coordination', 19:'Chemical Coordination and Integration' };
   var APP = { 5:1, 6:1, 8:1, 9:1, 10:1, 11:1, 12:1, 13:1, 18:1, 19:1 };   /* I PUC chapter apps that are live */
+  var REV = { 8:'pu1-ch8-revision-class.html' };   /* 1-hour revision class decks (also in Home > My Classes > I PUC) */
   /* Schedule (Section Sharp). c: [[chapter, part]] (part 0 = whole chapter, 1/2 = first/second half); h: holiday; t: test; p: preparatory exam */
   var S = {
     '2026-12-24':{ c:[[8,0]] }, '2026-12-25':{ h:'Christmas' },
@@ -194,7 +196,7 @@ footer{margin:18px 0 30px;text-align:center;font-size:12px;color:var(--dim)}
 
   function partTag(p){ return p === 0 ? '<span class="pt f">Full chapter</span>' : '<span class="pt">Part ' + p + ' of 2</span>'; }
   function links(n, short){
-    return '<a href="special-edition.html?ch=pu1-ch' + n + '">✍️ ' + (short ? 'Notes' : 'Special Edition') + '</a>' + (APP[n] ? '<a href="pu1-ch' + n + '.html">📖 ' + (short ? 'App' : 'Chapter app') + '</a>' : '') + '<a href="pyq.html#pu1-ch' + n + '">🎯 ' + (short ? 'PYQs' : 'NEET / KCET PYQs') + '</a>';
+    return (REV[n] ? '<a href="' + REV[n] + '">⏱ ' + (short ? 'Revision class' : '1-hour revision class') + '</a>' : '') + '<a href="special-edition.html?ch=pu1-ch' + n + '">✍️ ' + (short ? 'Notes' : 'Special Edition') + '</a>' + (APP[n] ? '<a href="pu1-ch' + n + '.html">📖 ' + (short ? 'App' : 'Chapter app') + '</a>' : '') + '<a href="pyq.html#pu1-ch' + n + '">🎯 ' + (short ? 'PYQs' : 'NEET / KCET PYQs') + '</a>';
   }
   function classLine(c, withLinks, short){
     return c.map(function(x){ return '<div><b>Ch ' + x[0] + ' · ' + CH[x[0]] + '</b> ' + partTag(x[1]) + (withLinks ? '<div class="lk">' + links(x[0], short) + '</div>' : '') + '</div>'; }).join('');
@@ -257,6 +259,10 @@ footer{margin:18px 0 30px;text-align:center;font-size:12px;color:var(--dim)}
   $('days').addEventListener('change', function(e){ var c = e.target.closest('[data-dn]'); if(!c) return; if(c.checked) st.dn[c.dataset.dn] = 1; else delete st.dn[c.dataset.dn]; save(); });
   $('printBtn').onclick = function(){ window.print(); };
   renderTop(); renderDays();
+  /* #d-YYYY-MM-DD (e.g. from Home > My Classes): show that day, even if it is hidden by "Only Biology days" */
+  (function(){ var h = decodeURIComponent(location.hash.slice(1)); if(!/^d-\d{4}-\d{2}-\d{2}$/.test(h)) return;
+    var el = $(h); if(!el && $('onlyBio').checked){ $('onlyBio').checked = false; st.all = 1; renderDays(); el = $(h); }
+    if(el){ el.classList.add('hl'); setTimeout(function(){ el.scrollIntoView({ block:'center' }); }, 60); } })();
 })();
 </script>
 </body>
