@@ -56,7 +56,9 @@
 .stage svg.inst .it,.stage svg.inst .arr path.ln,.stage svg.inst .arr .hd{transition:none!important}
 .stage svg .hl{animation:hl 1s ease-in-out 3;transform-box:fill-box;transform-origin:center}
 @keyframes hl{50%{transform:scale(1.07);filter:drop-shadow(0 0 6px #f3d27a)}}
-.stage svg .spin{animation:spin 2.4s linear infinite}
+/* spin turns only the shape (ring, spokes); the labels inside stay still and readable */
+.stage svg .spin > :not(text){animation:spin 2.4s linear infinite;transform-box:view-box;transform-origin:var(--o,center)}
+.stage svg .spin > circle{stroke-dasharray:6 4}
 @keyframes spin{to{transform:rotate(360deg)}}
 .stage svg .tok text{font:800 8.5px Inter,sans-serif;text-anchor:middle;fill:#fff}
 [data-theme="light"] .stage svg .tok text{fill:#14213a}
@@ -102,7 +104,7 @@
   <footer>Narendra Sir · Biology Educator · BAIO Learning System · Facts from NCERT Class XI</footer>
 </div>
 <script src="common.js?v=4"></script>
-<script src="anims.js?v=2"></script>
+<script src="anims.js?v=3"></script>
 <script>
 GZ.nav();
 GZ.i18n({
@@ -144,7 +146,7 @@ function build(){
     } else if(it.k==='txt'){
       const t=el('text',{x:it.x,y:it.y,'text-anchor':it.a||'middle',class:it.cls},g); t.textContent=it.t;
     } else if(it.k==='raw'){
-      g.innerHTML=it.svg; if(it.cx!=null) g.style.transformOrigin=`${it.cx}px ${it.cy}px`;
+      g.innerHTML=it.svg; if(it.cx!=null){ g.style.transformOrigin=`${it.cx}px ${it.cy}px`; g.style.setProperty('--o',`${it.cx}px ${it.cy}px`); }
     }
   });
 }
