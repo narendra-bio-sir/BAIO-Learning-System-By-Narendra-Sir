@@ -147,6 +147,8 @@ body{font-family:Inter,sans-serif}
 .q .os button.ok i{background:#2FBF71;color:#fff}
 .q .os button.no{border-color:#E7695B;background:rgba(231,105,91,.14)}
 .q .os button.no i{background:#E7695B;color:#fff}
+/* italics inside an option (species names) must not take the A-D badge style */
+.q .os button span i,.q .os button.ok span i,.q .os button.no span i{display:inline;width:auto;height:auto;flex:none;border-radius:0;background:none;color:inherit;font:inherit;font-style:italic}
 .q .ex{border-radius:14px;border-left:4px solid var(--nu-p1);background:var(--panel2)}
 .q .ex b{color:var(--nu-acc)}
 .empty{border-radius:20px;border:1.5px dashed var(--line)}
@@ -167,6 +169,7 @@ body{font-family:Inter,sans-serif}
     <div class="stats" id="stats"></div>
     <a class="art-l" id="artl" href="pyq-insights.html">📊 <span><b>Which chapters are asked most?</b> Read the chapter-by-chapter article</span> →</a>
     <a class="art-l" id="artl2" href="pyq-analysis.html">🎯 <span><b>I PUC &amp; II PUC topic-wise analysis</b> Every NEET &amp; KCET question, all 32 chapters, mapped to its NCERT topic and page</span> →</a>
+    <a class="art-l" id="artl3" href="non-ncert-pyq.html">🔎 <span><b>Non-NCERT PYQs</b> Biology questions beyond NCERT and from the deleted syllabus, each with an NCERT check</span> →</a>
     <div id="list"></div>
     <p class="src"><b>NEET 2021–2026 and RE-NEET 2026 (all subjects):</b> every question is typed out from the paper, with diagrams redrawn or reproduced. Answers for 2021–2023 are from the solved-paper answer keys, 2025 (code 45), 2026 and RE-NEET 2026 from the answer keys supplied with the papers, and 2024 (Test Booklet T3) are worked out by BAIO and marked “BAIO answer”. A question with no correct option as printed is treated as a bonus and every option is accepted. <b>KCET Biology 2015–2021:</b> questions from the official KEA question papers; answers from KEA's answer keys (final keys for 2015–2020, KEA's published provisional key for 2021). <b>KCET Physics, Chemistry and Maths 2019–2026 and Biology 2022–2026:</b> each question is shown as it appears in the solved paper, with the answer and, where the paper has one, the worked solution. Chapter tags for these are BAIO's. <b>NEET / AIPMT 2013–2016:</b> no official answer keys are available for these years, so answers are worked out by BAIO from NCERT and marked “BAIO answer”. Questions on topics no longer in the current NCERT syllabus, and questions KEA gave grace marks for, are left out. Full KCET papers: <a href="ncert-library.html#kcet">KCET papers &amp; keys</a>.</p>
   </section>
@@ -270,7 +273,7 @@ function renderHome(){
   $('#mCh').setAttribute('aria-pressed', mode === 'ch'); $('#mYr').setAttribute('aria-pressed', mode === 'yr');
   document.querySelectorAll('.subs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === sub));
   const QQ = QS(), t = tally(QQ);
-  $('#artl').hidden = sub !== 'bio'; $('#artl2').hidden = sub !== 'bio';
+  $('#artl').hidden = sub !== 'bio'; $('#artl2').hidden = sub !== 'bio'; $('#artl3').hidden = sub !== 'bio';
   $('#brf').hidden = sub !== 'bio';
   document.querySelectorAll('#brf button').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === br));
   $('#stats').innerHTML = '<span><b>' + QQ.length + '</b> ' + (sub === 'bio' && br ? BR[br] : SUB[sub]) + ' questions</span>' + exams().map(ex => '<span><b>' + ex + '</b> ' + yRange(ex) + '</span>').join('')
