@@ -1,0 +1,158 @@
+/* Running Notes: I PUC Biology Ch 7, Structural Organisation in Animals.
+   Every fact is from NCERT Class XI Biology, Chapter 7 (Reprint 2026-27). */
+window.RN = { id: 'pu1-ch7', cls: 'I PUC', chapter: 7, title: 'Structural Organisation in Animals', blocks: [
+['title', 'Structural Organisation<br>in Animals', '~ Narendra Sir\'s running notes · NCERT · I PUC ~'],
+
+['h', 'Cells to organ systems'],
+['li', 'Unicellular organisms: ==one cell does all functions==.'],
+['li', 'Hydra: different cell types, ==thousands== of each; human body: ==billions of cells==.'],
+['li', '{Tissue}: group of similar cells + ==intercellular substances== doing a specific function.', 1],
+['li', 'All complex animals have only ==four basic types of tissues==.', 1],
+['li', 'Tissues form ==organs== (stomach, lung, heart, kidney).'],
+['li', 'Two or more organs with a common function = ==organ system== (digestive, respiratory...).'],
+['li', 'Shows ==division of labour== for survival of the whole body.', 1],
+['li', 'The ==heart== has ==all four tissues==: epithelial, connective, muscular, neural.', 1],
+['li', 'Increasing complexity of organs shows an ==evolutionary trend==.'],
+
+['h', 'Morphology and anatomy'],
+['li', '{Morphology}: study of ==form or externally visible features==.'],
+['li', 'In animals, {anatomy} = morphology of ==internal organs==.'],
+['li', 'Frog represents ==vertebrates== in this chapter.'],
+
+['h', 'Frogs'],
+['li', 'Live on land and in freshwater; class ==Amphibia==, phylum ==Chordata==.'],
+['li', 'Most common Indian species: ==Rana tigrina== (Indian bullfrog).', 1],
+['li', 'Body temperature varies with surroundings = ==cold blooded (poikilotherms)==.', 1],
+['li', 'Change colour to hide from enemies (camouflage); protective coloration = ==mimicry==.', 1],
+['table', ['Season', 'Shelter in burrows', 'Called'], [
+  ['peak summer', 'from extreme heat', '==aestivation== (summer sleep)'],
+  ['winter', 'from extreme cold', '==hibernation== (winter sleep)']], [28, 34, 38]],
+
+['h', 'Morphology of frog'],
+['li', 'Skin ==smooth, slippery (mucus)==, always moist.'],
+['li', 'Dorsal side ==olive green with dark irregular spots==; ventral side ==uniformly pale yellow==.'],
+['li', 'Frog ==never drinks water==; absorbs it through the skin.', 1],
+['li', 'Body: ==head and trunk==; ==neck and tail absent==.', 1],
+['li', 'Pair of ==nostrils== above the mouth.'],
+['li', 'Bulged eyes covered by a ==nictitating membrane== (protects in water).', 1],
+['li', 'Membranous ==tympanum (ear)== on either side of eyes.'],
+['li', 'Hind limbs: ==five digits==, larger, muscular. Fore limbs: ==four digits==.', 1],
+['li', '==Webbed digits== help in swimming.'],
+
+['h', 'Sexual dimorphism'],
+['li', 'Male frogs have ==sound producing vocal sacs==.', 1],
+['li', 'Males have a ==copulatory pad on the first digit of the fore limbs==.', 1],
+['li', 'Both are ==absent in females==.'],
+
+['h', 'Digestive system'],
+['li', 'Alimentary canal ==short==: frogs are ==carnivores== → reduced intestine.', 1],
+['flow', ['Mouth → {buccal cavity}', '{Pharynx} → short {oesophagus}', '{Stomach}', '{Intestine} → {rectum}', 'Opens out by the ==cloaca==']],
+['li', 'Liver secretes ==bile==, stored in the ==gall bladder==.'],
+['li', '==Pancreas== produces pancreatic juice with digestive enzymes.'],
+['li', 'Food captured by the ==bilobed tongue==.', 1],
+
+['h', 'Digestion in frog'],
+['li', 'Stomach walls secrete ==HCl and gastric juices==.'],
+['li', 'Partially digested food = ==chyme== → ==duodenum==.', 1],
+['li', 'Duodenum receives bile and pancreatic juice through a ==common bile duct==.'],
+['li', 'Bile ==emulsifies fat==; pancreatic juice digests ==carbohydrates and proteins==.'],
+['li', 'Absorption by finger-like ==villi and microvilli==.'],
+['li', 'Undigested waste → rectum → out through cloaca.'],
+
+['h', 'Respiration in frog'],
+['table', ['Where', 'Organs', 'Called'], [
+  ['in water', '==skin==', '==cutaneous respiration=='],
+  ['on land', '==buccal cavity, skin, lungs==', 'lungs = ==pulmonary respiration==']], [22, 40, 38]],
+['li', 'Dissolved oxygen exchanged through skin by ==diffusion==.'],
+['li', 'Lungs: pair of ==elongated, pink, sac-like== structures in the ==thorax==.'],
+['li', 'Air: nostrils → buccal cavity → lungs.'],
+['li', 'During ==aestivation and hibernation==, gas exchange is ==through skin==.', 1],
+
+['h', 'Circulatory system'],
+['li', 'Well-developed ==closed type==; also a ==lymphatic system==.', 1],
+['li', 'Lymphatic system: ==lymph, lymph channels, lymph nodes==.'],
+['li', 'Heart: ==three chambers (two atria, one ventricle)==, covered by ==pericardium==.', 1],
+['li', 'Triangular ==sinus venosus== joins the ==right atrium==; receives blood from ==vena cava==.', 1],
+['li', 'Ventricle opens into a sac-like ==conus arteriosus== on the ventral side.', 1],
+['li', 'Arteries = arterial system; veins = venous system.'],
+['table', ['Portal system', 'Connects'], [
+  ['{Hepatic portal}', '==liver and intestine=='],
+  ['{Renal portal}', '==kidney and lower parts of body==']], [38, 62]],
+
+['h', 'Blood and lymph'],
+['li', 'Blood = ==plasma + cells==.'],
+['li', 'Cells: ==RBC (erythrocytes), WBC (leucocytes), platelets==.'],
+['li', 'Frog ==RBCs are nucleated==, contain ==haemoglobin==.', 1],
+['li', 'Lymph ==lacks a few proteins and RBCs==.', 1],
+['li', 'Frog has ==single circulation==.'],
+
+['h', 'Excretory system'],
+['li', 'Pair of ==kidneys, ureters, cloaca, urinary bladder==.'],
+['li', 'Kidneys: ==compact, dark red, bean-like==, on both sides of vertebral column.'],
+['li', 'Units: ==uriniferous tubules or nephrons==.'],
+['li', 'Males: ureters act as ==urinogenital duct== into cloaca.', 1],
+['li', 'Females: ==ureters and oviduct open separately== in cloaca.', 1],
+['li', 'Thin-walled ==urinary bladder== ventral to rectum, opens in cloaca.'],
+['li', 'Frog excretes ==urea== → ==ureotelic==.', 1],
+
+['h', 'Control and coordination'],
+['li', 'Both ==neural system and endocrine glands==.'],
+['li', 'Endocrine glands: ==pituitary, thyroid, parathyroid, thymus, pineal body, pancreatic islets, adrenals, gonads==.'],
+['table', ['Division', 'Parts'], [
+  ['{CNS}', '==brain and spinal cord=='],
+  ['{PNS}', '==cranial and spinal nerves=='],
+  ['{ANS}', '==sympathetic and parasympathetic==']], [25, 75]],
+['li', '==Ten pairs of cranial nerves==.', 1],
+['li', 'Brain enclosed in a bony ==brain box (cranium)==.'],
+
+['h', 'Frog brain'],
+['table', ['Part', 'Includes'], [
+  ['{Fore-brain}', '==olfactory lobes, paired cerebral hemispheres, unpaired diencephalon=='],
+  ['{Mid-brain}', '==pair of optic lobes=='],
+  ['{Hind-brain}', '==cerebellum, medulla oblongata==']], [28, 72]],
+['li', 'Medulla passes out through the ==foramen magnum== → spinal cord in vertebral column.', 1],
+
+['h', 'Sense organs'],
+['table', ['Sense', 'Organ'], [
+  ['touch', '==sensory papillae=='],
+  ['taste', '==taste buds=='],
+  ['smell', '==nasal epithelium=='],
+  ['vision', '==eyes=='],
+  ['hearing', '==tympanum with internal ears==']], [35, 65]],
+['li', '==Eyes and internal ears== are well-organised; others are cell aggregations around nerve endings.'],
+['li', 'Eyes: spherical, in the orbit; ==simple eyes== (one unit).'],
+['li', '==External ear absent==; only tympanum seen.'],
+['li', 'Ear = organ of ==hearing and balancing (equilibrium)==.', 1],
+
+['h', 'Male reproductive system'],
+['li', 'Pair of ==yellowish ovoid testes==.'],
+['li', 'Attached to upper part of kidneys by a double fold of peritoneum = ==mesorchium==.', 1],
+['li', '==10–12 vasa efferentia== arise from testes.', 1],
+['flow', ['Testis', '==Vasa efferentia== enter kidneys', 'Open into ==Bidder\'s canal==', '==Urinogenital duct==', '==Cloaca==']],
+['li', 'Cloaca passes ==faecal matter, urine and sperms== to the exterior.'],
+
+['h', 'Female reproductive system'],
+['li', 'Pair of ==ovaries== near kidneys, with ==no functional connection to kidneys==.', 1],
+['li', 'Pair of ==oviducts== open into the cloaca ==separately==.'],
+['li', 'A mature female lays ==2500 to 3000 ova== at a time.', 1],
+['li', 'Fertilisation ==external, in water==.'],
+['li', 'Larval stage = ==tadpole== → ==metamorphosis== → adult.', 1],
+
+['h', 'Importance of frogs'],
+['li', 'Eat insects and ==protect crops==.'],
+['li', 'Maintain ==ecological balance==: link in food chain and food web.'],
+['li', 'Muscular ==legs used as food== in some countries.'],
+
+['h', 'Quick revision'],
+['table', ['Fact', 'Answer'], [
+  ['Common Indian frog', 'Rana tigrina'],
+  ['Summer sleep', 'aestivation'],
+  ['Eye protection in water', 'nictitating membrane'],
+  ['Male frog features', 'vocal sacs, copulatory pad'],
+  ['Joins right atrium', 'sinus venosus'],
+  ['Nitrogenous waste', 'urea (ureotelic)'],
+  ['Cranial nerves', '10 pairs'],
+  ['Testis attachment', 'mesorchium'],
+  ['Ova at a time', '2500–3000']], [50, 50]],
+['box', 'Narendra Sir\'s Challenge', 'A frog buried deep in mud through summer has no access to air in its lungs. How does it still get oxygen?']
+]};
