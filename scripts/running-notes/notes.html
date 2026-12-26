@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <!-- BAIO Running Notes: handwritten-style notebook pages (1080x1350, 4:5).
      notes.html?c=<id> lays out data/<id>.js and splits it into pages by itself; render.js screenshots each .page.
      Block types (in RN.blocks):
@@ -62,6 +63,9 @@ table.wide td{padding:5px 7px;overflow-wrap:anywhere}
 .box{margin:16px 0 0;border:2.5px dashed #E07A6A;border-radius:16px;background:#FFF6F2;padding:10px 22px 14px}
 .box h4{font:700 32px 'Kalam',cursive;color:#C62B2B;font-weight:400}
 .box div{font-size:30px;line-height:42px}
+/* copy guard: builder page for the rendered pictures; the text can't be selected, copied, long-pressed or printed */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+@media print{body>*{display:none!important}body::before{content:"Running Notes can be viewed in the BAIO app only.";display:block;margin:40mm 10mm;font:600 16px/1.5 sans-serif;color:#1F2A44;text-align:center}}
 </style></head><body>
 <div id="out"></div>
 <script>
@@ -124,6 +128,16 @@ table.wide td{padding:5px 7px;overflow-wrap:anywhere}
     ps.forEach(function(p, i){ p.querySelector('.pn').textContent = (i + 1) + '/' + ps.length; });
     document.title = 'ready ' + ps.length;
   }
+})();
+</script>
+<script>
+/* copy guard: block copy, cut, select-all, save, print, long-press and drag on this builder page */
+(function(){
+  ['copy', 'cut', 'contextmenu', 'dragstart', 'selectstart'].forEach(function(t){ document.addEventListener(t, function(e){ e.preventDefault(); }, true); });
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    if((e.ctrlKey || e.metaKey) && ['a', 'c', 'x', 'p', 's', 'u'].indexOf(k) > -1) e.preventDefault();
+  }, true);
 })();
 </script>
 </body></html>

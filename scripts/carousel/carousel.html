@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <!-- BAIO study carousel slide (1080x1350, Instagram 4:5). carousel.html?c=<id>&s=<n> (n from 1).
      The copy is in data/<id>.js and the drawn diagrams in figs.js. render.js writes assets/social/carousel/<id>/NN.jpg. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=block">
@@ -90,6 +91,9 @@ td.a{font-weight:800;color:var(--v)}
 .end-ft{left:0;right:0;bottom:0;height:96px;background:#140A36;display:flex;align-items:center;justify-content:space-between;padding:0 56px;font:700 24px Poppins;color:#fff}
 .end-ft::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px;background:var(--y)}
 .end-ft .pg{background:var(--y);color:#24125E;font:800 21px Poppins;border-radius:99px;padding:5px 16px}
+/* copy guard: builder page for the rendered pictures; the text can't be selected, copied, long-pressed or printed */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+@media print{body>*{display:none!important}body::before{content:"Revision Slides can be viewed in the BAIO app only.";display:block;margin:40mm 10mm;font:600 16px/1.5 sans-serif;color:#1F2A44;text-align:center}}
 </style></head><body>
 <script src="figs.js"></script>
 <script src="figs-gen.js"></script>
@@ -150,6 +154,16 @@ td.a{font-weight:800;color:var(--v)}
     for(var z = 1.6; z > 1; z -= 0.02){ ct.style.zoom = z.toFixed(2); if(fits()) return; }
     ct.style.zoom = 1;
   });
+})();
+</script>
+<script>
+/* copy guard: block copy, cut, select-all, save, print, long-press and drag on this builder page */
+(function(){
+  ['copy', 'cut', 'contextmenu', 'dragstart', 'selectstart'].forEach(function(t){ document.addEventListener(t, function(e){ e.preventDefault(); }, true); });
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    if((e.ctrlKey || e.metaKey) && ['a', 'c', 'x', 'p', 's', 'u'].indexOf(k) > -1) e.preventDefault();
+  }, true);
 })();
 </script>
 </body></html>
