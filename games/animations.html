@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../baio-autotheme.js?v=1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#0B1B14">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Biology Animations | BAIO Game Zone</title>
+<meta name="description" content="Step-by-step animations of glycolysis, Krebs cycle, electron transport chain, chemiosmosis, Calvin cycle, C4 pathway, photorespiration and the endomembrane system. BAIO by Narendra Sir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home-skin.css?v=1">
+<style>
+.pack{margin-top:18px}
+.pack h3{font-size:15px;color:var(--gold)}
+.pack h3 small{font:600 11.5px Inter;color:var(--ink-dim);margin-left:6px}
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
+.mcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+.mcard:hover{border-color:var(--gold)}
+.mcard .e{font-size:26px}
+.mcard b{font:800 14.5px 'Space Grotesk',sans-serif;line-height:1.25}
+.mcard em{font-style:normal;font:600 11px Inter;color:var(--teal);margin-top:auto}
+.vhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.vhead h2{font-size:19px}
+.tbtn{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:700 12.5px Inter,sans-serif;cursor:pointer;min-height:38px}
+.tbtn.on{border-color:var(--teal);color:var(--teal)}
+.tbtn[disabled]{opacity:.4;cursor:default}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:0}
+.tally span{padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font:700 12px Inter,sans-serif}
+.tally span b{color:var(--gold);margin-left:4px;display:inline-block}
+.tally span b.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.6)}}
+.stage{margin-top:10px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 15%,#173328 0%,#0d1c16 80%);padding:6px;display:flex;justify-content:center}
+[data-theme="light"] .stage{background:radial-gradient(120% 90% at 50% 15%,#ffffff 0%,#eef3ef 80%)}
+.stage svg{width:100%;max-width:520px;height:auto;max-height:58vh;display:block;overflow:visible}
+.stage svg .tx{fill:#e9f1ec;font:600 12px Inter,sans-serif}
+[data-theme="light"] .stage svg .tx{fill:#14213a}
+.stage svg .tx.sm{font-size:10.5px;font-weight:600;opacity:.78}
+.stage svg .tx.b{font-weight:800}
+.stage svg .tx.big{font:800 17px 'Space Grotesk',sans-serif;fill:#f3d27a}
+[data-theme="light"] .stage svg .tx.big{fill:#8A6A1A}
+.stage svg .tx.enz{fill:#c7a6ff;font-style:italic}
+[data-theme="light"] .stage svg .tx.enz{fill:#6b3fc0}
+.stage svg .tx.red{fill:#ff8f8f}
+[data-theme="light"] .stage svg .tx.red{fill:#c03030}
+.stage svg .hion{fill:#ff6fb0;font:800 11px Inter,sans-serif;text-anchor:middle}
+.stage svg .it{transition:opacity .5s}
+.stage svg .it.hid{opacity:0;pointer-events:none}
+.stage svg .arr path.ln{transition:stroke-dashoffset .7s ease-out}
+.stage svg .arr .hd{transition:opacity .3s .55s}
+.stage svg.inst .it,.stage svg.inst .arr path.ln,.stage svg.inst .arr .hd{transition:none!important}
+.stage svg .hl{animation:hl 1s ease-in-out 3;transform-box:fill-box;transform-origin:center}
+@keyframes hl{50%{transform:scale(1.07);filter:drop-shadow(0 0 6px #f3d27a)}}
+.stage svg .spin{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage svg .tok text{font:800 8.5px Inter,sans-serif;text-anchor:middle;fill:#fff}
+[data-theme="light"] .stage svg .tok text{fill:#14213a}
+.cap{margin-top:10px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);min-height:96px;font-size:15px;line-height:1.6}
+.cap .stp{font:800 11px Inter;color:var(--teal);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:4px}
+.cap b{color:var(--gold)}
+[data-theme="light"] .cap b{color:#8A6A1A}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.ctrl .main{background:var(--gold);border-color:var(--gold);color:#1a1406;min-width:110px}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}
+.dots i.on{background:var(--gold)}
+.dots i.done{background:var(--teal)}
+.quiz{margin-top:12px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.quiz .q{font:800 16px/1.4 'Space Grotesk',Inter,sans-serif}
+</style>
+<script src="../baio-theme.js?v=10"></script>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero" id="hero">
+    <div class="eyebrow" data-i18n="eyebrow">BAIO Game Zone · Biology Animations</div>
+    <h1 data-i18n-html="h1">🎬 Biology <span class="accent">Animations</span></h1>
+    <p data-i18n="intro">Watch the hardest pathways move, one step at a time. Play, pause, step back, and count every ATP and NADH. Then check yourself.</p>
+  </section>
+  <section id="picker"></section>
+  <section id="viewer" hidden>
+    <div class="vhead"><button class="tbtn" id="back">← <span data-i18n="all">All animations</span></button><span class="score" id="vscore"></span></div>
+    <div style="margin-top:10px"><h2 id="vtitle"></h2><div class="muted" id="vch"></div></div>
+    <div class="tally" id="tally"></div>
+    <div class="stage"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <div class="cap" id="cap"></div>
+    <div class="ctrl">
+      <button class="tbtn" id="bRe" data-i18n="restart">⏮ Restart</button>
+      <button class="tbtn" id="bPrev" data-i18n="prev">◀ Back</button>
+      <button class="tbtn main" id="bPlay"></button>
+      <button class="tbtn" id="bNext" data-i18n="next">Next ▶</button>
+      <button class="tbtn" id="bVoice" data-i18n="voice">🔊 Read aloud</button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div id="quiz"></div>
+  </section>
+  <footer>Narendra Sir · Biology Educator · BAIO Learning System · Facts from NCERT Class XI</footer>
+</div>
+<script src="common.js?v=4"></script>
+<script src="anims.js?v=1"></script>
+<script>
+GZ.nav();
+GZ.i18n({
+ en:{eyebrow:'BAIO Game Zone · Biology Animations', h1:'🎬 Biology <span class="accent">Animations</span>', intro:'Watch the hardest pathways move, one step at a time. Play, pause, step back, and count every ATP and NADH. Then check yourself.',
+  all:'All animations', restart:'⏮ Restart', prev:'◀ Back', next:'Next ▶', play:'▶ Play', pause:'⏸ Pause', again:'🔁 Replay', voice:'🔊 Read aloud', step:'Step', of:'of', check:'✅ Check yourself (3 questions)', steps:'steps', watch:'Watch →'},
+ kn:{eyebrow:'BAIO ಗೇಮ್ ಝೋನ್ · ಜೀವಶಾಸ್ತ್ರ ಅನಿಮೇಷನ್', h1:'🎬 ಜೀವಶಾಸ್ತ್ರ <span class="accent">ಅನಿಮೇಷನ್</span>', intro:'ಕಠಿಣ ಪ್ರಕ್ರಿಯೆಗಳನ್ನು ಹಂತ ಹಂತವಾಗಿ ಚಲಿಸುವುದನ್ನು ನೋಡಿ. ಪ್ಲೇ, ಪಾಸ್, ಹಿಂದೆ ಹೋಗಿ, ಪ್ರತಿ ATP ಮತ್ತು NADH ಎಣಿಸಿ. ನಂತರ ನಿಮ್ಮನ್ನು ಪರೀಕ್ಷಿಸಿ.',
+  all:'ಎಲ್ಲ ಅನಿಮೇಷನ್‌ಗಳು', restart:'⏮ ಮೊದಲಿನಿಂದ', prev:'◀ ಹಿಂದೆ', next:'ಮುಂದೆ ▶', play:'▶ ಪ್ಲೇ', pause:'⏸ ನಿಲ್ಲಿಸಿ', again:'🔁 ಮತ್ತೆ ನೋಡಿ', voice:'🔊 ಓದಿ ಹೇಳು', step:'ಹಂತ', of:'/', check:'✅ ನಿಮ್ಮನ್ನು ಪರೀಕ್ಷಿಸಿ (3 ಪ್ರಶ್ನೆ)', steps:'ಹಂತಗಳು', watch:'ನೋಡಿ →'},
+ hi:{eyebrow:'BAIO गेम ज़ोन · बायोलॉजी एनिमेशन', h1:'🎬 बायोलॉजी <span class="accent">एनिमेशन</span>', intro:'सबसे कठिन प्रक्रियाओं को एक-एक स्टेप में चलते देखो। प्ले, पॉज़, पीछे जाओ, और हर ATP और NADH गिनो। फिर खुद को जाँचो।',
+  all:'सभी एनिमेशन', restart:'⏮ शुरू से', prev:'◀ पीछे', next:'आगे ▶', play:'▶ प्ले', pause:'⏸ रोको', again:'🔁 फिर से देखो', voice:'🔊 पढ़कर सुनाओ', step:'स्टेप', of:'/', check:'✅ खुद को जाँचो (3 प्रश्न)', steps:'स्टेप', watch:'देखो →'}});
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg', COL=window.ANIM_COL;
+const col=k=>COL[k]||k;
+
+/* ---------- picker ---------- */
+function drawPicker(){
+  $('#picker').innerHTML=ANIM_GROUPS.map(([g,t,ch])=>`<div class="pack"><h3>${t}<small>${ch}</small></h3><div class="models">${Object.entries(ANIMS).filter(([,a])=>a.grp===g).map(([id,a])=>{ const b=GZ.best('anim-'+id); return `<button class="mcard" data-id="${id}"><span class="e">${a.emoji}</span><b>${a.t}</b><span class="muted" style="font-size:11.5px">${a.steps.length} ${GZ.t('steps')}</span><em>${b!=null?`✅ ${b}/30`:GZ.t('watch')}</em></button>`; }).join('')}</div></div>`).join('');
+  $('#picker').querySelectorAll('.mcard').forEach(b=>b.onclick=()=>open(b.dataset.id));
+}
+
+/* ---------- rendering ---------- */
+const S={id:null,A:null,k:-1,playing:false,timer:null,flows:[],els:{},tally:{},voice:false};
+const el=(tag,attrs={},parent)=>{ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; };
+function build(){
+  const A=S.A, svg=$('#svg'); svg.innerHTML=''; S.els={};
+  svg.setAttribute('viewBox',`0 0 ${A.vb[0]} ${A.vb[1]}`);
+  const layer=el('g',{},svg); S.tokLayer=el('g',{},svg);
+  A.items.forEach(it=>{
+    const g=el('g',{class:'it'+(it.on?'':' hid')},layer); S.els[it.id]={g,it};
+    if(it.k==='box'){
+      const c=col(it.c), fs=it.fs||(String(it.t).includes('\n')?10.5:11.5), lines=String(it.t).split('\n');
+      el('rect',{x:it.x-it.w/2,y:it.y-it.h/2,width:it.w,height:it.h,rx:9,fill:c,'fill-opacity':.2,stroke:c,'stroke-width':1.8},g);
+      lines.forEach((l,i)=>{ const t=el('text',{x:it.x,y:it.y+fs*.36+(i-(lines.length-1)/2)*fs*1.18,'text-anchor':'middle',class:'tx b',style:`font-size:${fs}px`},g); t.textContent=l; });
+    } else if(it.k==='arr'){
+      g.classList.add('arr'); const c=col(it.c), p=it.pts;
+      const d='M'+p.map(q=>q.join(' ')).join(' L');
+      const path=el('path',{d,fill:'none',stroke:c,'stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':it.on?0:1,class:'ln'},g);
+      const [x2,y2]=p[p.length-1], [x1,y1]=p[p.length-2], a=Math.atan2(y2-y1,x2-x1), L=8;
+      const hd=el('polygon',{points:[[x2,y2],[x2-L*Math.cos(a-.45),y2-L*Math.sin(a-.45)],[x2-L*Math.cos(a+.45),y2-L*Math.sin(a+.45)]].map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' '),fill:c,class:'hd',opacity:it.on?1:0},g);
+      S.els[it.id].path=path; S.els[it.id].hd=hd;
+    } else if(it.k==='txt'){
+      const t=el('text',{x:it.x,y:it.y,'text-anchor':it.a||'middle',class:it.cls},g); t.textContent=it.t;
+    } else if(it.k==='raw'){
+      g.innerHTML=it.svg; if(it.cx!=null) g.style.transformOrigin=`${it.cx}px ${it.cy}px`;
+    }
+  });
+}
+function vis(id,on){ const e=S.els[id]; if(!e) return; e.g.classList.toggle('hid',!on); if(e.path){ e.path.setAttribute('stroke-dashoffset',on?0:1); e.hd.setAttribute('opacity',on?1:0); } }
+function apply(step,live){
+  step.act.forEach(a=>{
+    const [op,...r]=a;
+    if(op==='show'||op==='draw') r.forEach(id=>vis(id,true));
+    else if(op==='hide') r.forEach(id=>vis(id,false));
+    else if(op==='add'){ S.tally[r[0]]=(S.tally[r[0]]||0)+r[1]; if(live) S.bump=r[0]; }
+    else if(!live) return;
+    else if(op==='hl') r.forEach(id=>{ const g=S.els[id]&&S.els[id].g; if(g){ g.classList.remove('hl'); void g.getBBox; requestAnimationFrame(()=>g.classList.add('hl')); } });
+    else if(op==='spin'){ const g=S.els[r[0]]&&S.els[r[0]].g; if(g){ g.classList.remove('hl'); g.classList.add('spin'); } }
+    else if(op==='flow') addFlow(r[0],r[1],r[2],r[3]||{});
+  });
+}
+function addFlow(label,pts,c,o){
+  const segs=[]; let tot=0; for(let i=1;i<pts.length;i++){ const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); segs.push(l); tot+=l; }
+  const n=o.n||(o.dot?3:1), toks=[], cc=col(c);
+  for(let i=0;i<n;i++){
+    const g=el('g',{class:'tok',opacity:0},S.tokLayer);
+    if(o.dot||!label) el('circle',{r:4.5,fill:cc,stroke:'#fff','stroke-width':1},g);
+    else { const w=Math.max(18,label.length*6+8); el('rect',{x:-w/2,y:-8,width:w,height:16,rx:8,fill:cc,stroke:'#fff','stroke-width':1},g); const t=el('text',{y:3},g); t.textContent=label; }
+    toks.push(g);
+  }
+  S.flows.push({pts,segs,tot,toks,dur:Math.max(900,tot*9),t0:performance.now()});
+}
+function posAt(f,u){ let d=u*f.tot; for(let i=0;i<f.segs.length;i++){ if(d<=f.segs[i]||i===f.segs.length-1){ const r=f.segs[i]?Math.min(1,d/f.segs[i]):0, a=f.pts[i], b=f.pts[i+1]; return [a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r]; } d-=f.segs[i]; } return f.pts[0]; }
+function tick(now){
+  S.flows.forEach(f=>{ const n=f.toks.length; f.toks.forEach((g,i)=>{ let u=(now-f.t0)/f.dur - i*(1/n)*.7; if(u<0){ g.setAttribute('opacity',0); return; } u%=1.5; if(u>1){ g.setAttribute('opacity',0); return; }
+    const [x,y]=posAt(f,u); g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`); g.setAttribute('opacity',u<.1?u*10:u>.9?(1-u)*10:1); }); });
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function clearLive(){ S.flows=[]; if(S.tokLayer) S.tokLayer.innerHTML=''; Object.values(S.els).forEach(e=>e.g.classList.remove('hl','spin')); }
+
+function go(k){
+  const A=S.A; k=Math.max(0,Math.min(A.steps.length-1,k));
+  clearLive(); const svg=$('#svg');
+  if(k<=S.k||S.k<0){ // rebuild silently up to k-1
+    svg.classList.add('inst'); A.items.forEach(it=>vis(it.id,!!it.on)); S.tally={}; A.tally.forEach(t=>S.tally[t]=0);
+    for(let i=0;i<k;i++) apply(A.steps[i],false);
+    svg.getBoundingClientRect(); svg.classList.remove('inst');
+  } else { for(let i=S.k+1;i<k;i++) apply(A.steps[i],false); }
+  S.k=k; S.bump=null; apply(A.steps[k],true);
+  drawTally(); drawCap(); speak();
+  if(k===A.steps.length-1) showQuizBtn(); else $('#quiz').innerHTML='';
+}
+function drawTally(){
+  const A=S.A; $('#tally').innerHTML=A.tally.map(t=>`<span>${t}<b class="${S.bump===t?'bump':''}">${S.tally[t]||0}</b></span>`).join('');
+}
+function drawCap(){
+  const A=S.A, n=A.steps.length;
+  $('#cap').innerHTML=`<span class="stp">${GZ.t('step')} ${S.k+1} ${GZ.t('of')} ${n}</span>${A.steps[S.k].cap}`;
+  $('#dots').innerHTML=A.steps.map((_,i)=>`<i class="${i===S.k?'on':i<S.k?'done':''}" data-i="${i}"></i>`).join('');
+  $('#dots').querySelectorAll('i').forEach(d=>d.onclick=()=>{ stop(); go(+d.dataset.i); });
+  $('#bPrev').disabled=S.k===0; $('#bNext').disabled=S.k===n-1;
+  $('#bPlay').textContent=S.playing?GZ.t('pause'):(S.k===n-1?GZ.t('again'):GZ.t('play'));
+}
+function stepTime(){ const t=S.A.steps[S.k].cap.replace(/<[^>]+>/g,''); return Math.max(4200,t.length*62); }
+function sched(){ clearTimeout(S.timer); if(!S.playing) return; S.timer=setTimeout(()=>{ if(S.voice&&speechSynthesis.speaking){ sched(); return; } if(S.k<S.A.steps.length-1){ go(S.k+1); sched(); } else { S.playing=false; drawCap(); } },stepTime()); }
+function play(){ if(S.k===S.A.steps.length-1){ S.k=-1; go(0); } S.playing=true; drawCap(); sched(); }
+function stop(){ S.playing=false; clearTimeout(S.timer); if(S.A) drawCap(); }
+function speak(){
+  if(!S.voice||!window.speechSynthesis) return; speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(S.A.steps[S.k].cap.replace(/<[^>]+>/g,'').replace(/₂/g,'2').replace(/₃/g,'3').replace(/₄/g,'4').replace(/⁺/g,' plus').replace(/→/g,' to ').replace(/−/g,' minus ').replace(/α/g,'alpha'));
+  u.lang='en-IN'; u.rate=.95; speechSynthesis.speak(u);
+}
+
+/* ---------- quiz ---------- */
+function showQuizBtn(){ $('#quiz').innerHTML=`<div class="btns"><button class="btn primary" id="qGo">${GZ.t('check')}</button></div>`; $('#qGo').onclick=startQuiz; }
+let Q=null;
+function startQuiz(){ stop(); Q={i:0,score:0,list:GZ.shuffle(S.A.quiz)}; askQ(); }
+function askQ(){
+  const [q,right,...wrong]=Q.list[Q.i], opts=GZ.shuffle([right,...wrong]);
+  $('#quiz').innerHTML=`<div class="quiz"><div class="muted">${Q.i+1} / ${Q.list.length}</div><div class="q">${q}</div><div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div><div id="qv"></div></div>`;
+  $('#quiz').scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('#quiz').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===right; $('#quiz').querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(x.textContent===right) x.classList.add('ok'); }); if(!ok) b.classList.add('bad');
+    if(ok) Q.score+=10; $('#vscore').textContent=`${Q.score} pts`;
+    $('#qv').innerHTML=`<div class="verdict ${ok?'good':'badv'}">${ok?'✅ Correct!':'❌ Answer: '+right}</div><div class="btns"><button class="btn primary" id="qN">${Q.i<Q.list.length-1?GZ.c('next'):GZ.c('done')}</button></div>`;
+    $('#qN').onclick=()=>{ Q.i++; if(Q.i<Q.list.length) askQ(); else finish(); };
+  });
+}
+function finish(){
+  const max=Q.list.length*10, best=GZ.saveBest('anim-'+S.id,Q.score); $('#vscore').textContent='';
+  $('#quiz').innerHTML=`<div class="quiz result"><div class="eyebrow">${S.A.t}</div><div class="big">${Q.score} / ${max}</div><div class="stars">${GZ.stars(Q.score,max)}</div><p class="muted">${GZ.rating(Q.score,max)} · ${GZ.c('best')}: ${best}</p>
+   <div class="btns"><button class="btn primary" id="qA">${GZ.c('again')}</button><button class="btn teal" id="qS">${GZ.c('share')}</button><button class="btn" id="qW">${GZ.t('again')}</button></div></div>`;
+  $('#qA').onclick=startQuiz; $('#qW').onclick=()=>{ $('#quiz').innerHTML=''; S.k=-1; go(0); play(); };
+  $('#qS').onclick=()=>GZ.share(`🎬 I watched the ${S.A.t} animation and scored ${Q.score}/${max} on BAIO Game Zone. Can you beat me?`,`games/animations.html#${S.id}`,{icon:'🎬',game:S.A.t,sub:'Biology Animations',score:Q.score,max,color:['#13b5a0','#4a8fe0']});
+}
+
+/* ---------- open / navigation ---------- */
+function open(id){
+  const A=ANIMS[id]; if(!A) return; stop(); S.id=id; S.A=A; S.k=-1;
+  $('#hero').hidden=true; $('#picker').hidden=true; $('#viewer').hidden=false;
+  $('#vtitle').textContent=`${A.emoji} ${A.t}`; $('#vch').textContent=A.ch; $('#quiz').innerHTML=''; $('#vscore').textContent='';
+  if(location.hash.slice(1)!==id) history.replaceState(null,'','#'+id);
+  build(); go(0); window.scrollTo(0,0);
+}
+function close(){ stop(); if(window.speechSynthesis) speechSynthesis.cancel(); clearLive(); $('#viewer').hidden=true; $('#hero').hidden=false; $('#picker').hidden=false; history.replaceState(null,'',location.pathname); drawPicker(); }
+$('#back').onclick=close;
+$('#bRe').onclick=()=>{ stop(); S.k=-1; go(0); };
+$('#bPrev').onclick=()=>{ stop(); go(S.k-1); };
+$('#bNext').onclick=()=>{ stop(); go(S.k+1); };
+$('#bPlay').onclick=()=>S.playing?stop():play();
+$('#bVoice').onclick=()=>{ S.voice=!S.voice; $('#bVoice').classList.toggle('on',S.voice); if(S.voice) speak(); else if(window.speechSynthesis) speechSynthesis.cancel(); };
+if(!window.speechSynthesis) $('#bVoice').hidden=true;
+GZ.onLang(()=>{ if(S.A&&!$('#viewer').hidden) drawCap(); else drawPicker(); });
+GZ.startLang();
+(function(){ const id=location.hash.slice(1); if(ANIMS[id]) open(id); else drawPicker(); })();
+</script>
+</body>
+</html>
