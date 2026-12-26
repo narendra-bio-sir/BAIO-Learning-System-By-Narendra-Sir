@@ -154,6 +154,15 @@ button:focus-visible,a:focus-visible{outline:3px solid #B39BFF;outline-offset:2p
 #pages img{-webkit-user-drag:none;pointer-events:none}
 #pages,.hero{transition:filter .15s}
 html.se-veil #pages,html.se-veil #chView .hero{filter:blur(16px)}
+/* screenshot guard (same as Flash Cards): until the chapter is bought, the notes carry a faint "not for sharing"
+   watermark and are hidden behind a tap-to-continue shield whenever a screenshot looks likely */
+.seshield{display:none;position:fixed;inset:0;z-index:99999;background:rgba(5,12,9,.55);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);color:#fff;font:700 20px/1.6 Poppins,Inter,sans-serif;text-align:center;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;padding:20px}
+.seshield span{font-weight:500;font-size:14px;opacity:.85}
+html.se-hide .seshield{display:flex}
+html.se-hide #pages,html.se-hide #chView .hero{filter:blur(28px)}
+.sewm{display:none;position:fixed;inset:0;z-index:50;pointer-events:none;background-repeat:repeat}
+html.se-wm .sewm{display:block}
+#pages img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 [hidden]{display:none!important}
 @media print{
  @page{size:A4;margin:12mm}
@@ -161,6 +170,7 @@ html.se-veil #pages,html.se-veil #chView .hero{filter:blur(16px)}
  html:not(.se-paid) body>*{display:none!important}
  html:not(.se-paid) body::before{content:"Printing these notes is part of the \20B9 100 download pack. Open the chapter in the BAIO app and tap Print to get it.";display:block;margin:40mm 10mm;font:600 16px/1.5 Poppins,sans-serif;color:#1F2A44;text-align:center}
  html.se-veil #pages,html.se-veil #chView .hero{filter:none}
+ .seshield,.sewm{display:none!important} html.se-hide #pages,html.se-hide #chView .hero{filter:none}
  body{background:#fff;color:#1F2A44}
  .top,.acts,.nc,.jump,.hero .art,.ib,#listView,.foot,.pg .hd .op{display:none!important}
  .ncp{display:block;font-size:11px;color:#333;margin:8px 0 0}
@@ -177,6 +187,8 @@ html.se-veil #pages,html.se-veil #chView .hero{filter:blur(16px)}
 <script src="baio-theme.js?v=10"></script>
 </head>
 <body>
+<div class="seshield" id="seShield" role="button" tabindex="0"></div>
+<div class="sewm" id="seWm" aria-hidden="true"></div>
 <div class="wrap">
   <div class="top">
     <a class="ib" id="back" href="index.html" aria-label="Back">←</a>
@@ -255,6 +267,7 @@ var CLS = (function(){
   try { return localStorage.getItem('baio_se_cls') || 'I PUC'; } catch (e) { return 'I PUC'; }
 })();
 function listView(){
+  if (window.SE_PAY && SE_PAY.guard) setTimeout(SE_PAY.guard, 0);
   var subs = SUBS.filter(function(x){ return TOTAL[CLS][x[0]] && (x[0] === 'bio' || SE_CHAPTERS.some(function(c){ return c.cls === CLS && c.sub === x[0]; })); });
   if (!subs.some(function(x){ return x[0] === SUB; })) SUB = 'bio';
   $('subs').innerHTML = subs.length > 1 ? subs.map(function(x){ return '<button type="button" role="tab" data-sub="' + x[0] + '" class="' + (x[0] === SUB ? 'on' : '') + '" aria-selected="' + (x[0] === SUB) + '">' + x[1] + '</button>'; }).join('') : '';
@@ -419,7 +432,32 @@ function code(nm, roll, section, ck){
   window.addEventListener('focus', function(){ veil(false); });
   window.addEventListener('pagehide', function(){ veil(true); });
   window.addEventListener('pageshow', function(){ veil(false); if (cur) paint(); });
-  return { wire: function(c, d){ cur = { id: c.id, c: c, d: d }; paint(); } };
+  /* ---- screenshot guard, same mechanism as Flash Cards ----
+     A web page cannot block or detect a phone's Power+Volume screenshot. What it can do until the chapter is bought:
+     put a faint "not for sharing" watermark (with the student's name) over the notes, so any screenshot carries it,
+     and hide the notes behind a tap-to-continue shield the moment the page loses focus, is hidden, the 3-finger
+     screenshot swipe starts, or PrintScreen / Cmd-Shift-3/4/5 / Ctrl-P / Ctrl-S is pressed. */
+  function guarded(){ return !!cur && !$('chView').hidden && !owned(cur.id); }
+  function wm(){
+    var on = guarded(); root.classList.toggle('se-wm', on); if (!on) return;
+    var w = who(), t = 'BAIO · Narendra Sir · Not for sharing' + (w.name ? ' · ' + w.name : '');
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220"><text x="180" y="120" text-anchor="middle" transform="rotate(-28 180 110)" font-family="Poppins,Arial,sans-serif" font-size="14" font-weight="700" fill="rgba(120,120,140,0.10)">' + esc(t) + '</text></svg>';
+    $('seWm').style.backgroundImage = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+  }
+  function seHide(){ if (!guarded()) return; $('seShield').innerHTML = '🔒 Notes hidden<span>Tap here to continue reading</span>'; root.classList.add('se-hide'); }
+  function seShow(){ root.classList.remove('se-hide'); }
+  $('seShield').addEventListener('click', seShow);
+  $('seShield').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); seShow(); } });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) seHide(); });
+  window.addEventListener('blur', seHide); window.addEventListener('pagehide', seHide);
+  document.addEventListener('touchstart', function(e){ if (e.touches && e.touches.length >= 3) seHide(); }, { passive: true, capture: true });
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    if (k === 'printscreen' || ((e.ctrlKey || e.metaKey) && (k === 'p' || k === 's')) || (e.metaKey && e.shiftKey && ['3', '4', '5', 's'].indexOf(k) > -1)) { if (guarded()) { seHide(); e.preventDefault(); } }
+  });
+  document.addEventListener('keyup', function(e){ if ((e.key || '').toLowerCase() === 'printscreen') { seHide(); try { navigator.clipboard && navigator.clipboard.writeText('').catch(function(){}); } catch (_) {} } });
+  var paint0 = paint; paint = function(){ paint0(); wm(); if (!guarded()) seShow(); };
+  return { wire: function(c, d){ cur = { id: c.id, c: c, d: d }; paint(); }, guard: function(){ wm(); if (!guarded()) seShow(); } };
 })();
 $('share').addEventListener('click', function(){
   var u = location.href, t = "Narendra Sir's Special Edition: free NCERT page notes";
