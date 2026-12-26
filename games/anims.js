@@ -240,4 +240,82 @@ A.endomembrane={t:'Endomembrane system', emoji:'📦', grp:'cell', ch:'I PUC Ch 
   ['Which organelle is the major site of lipid synthesis?','Smooth ER','Rough ER','Golgi apparatus','Lysosome'],
   ['Vesicles from the ER fuse with which part of the Golgi apparatus?','The cis (forming) face','The trans (maturing) face','The lysosome','The nuclear envelope']]};
 }
+/* ===================== 9-11. FERMENTATION ===================== */
+A.fermentation={t:'Fermentation: fates of pyruvic acid', emoji:'🍶', grp:'resp', ch:'I PUC Ch 12 · Respiration in Plants', vb:[400,462], tally:[],
+ items:[ box('g',200,32,'Glucose (6C)','sug',{w:150}), arr('a1',[[200,47],[200,92]]), txt('gl',210,74,'Glycolysis · cytoplasm',{a:'start',cls:'tx b sm'}),
+  box('p',200,108,'2 Pyruvic acid (3C)','acid',{w:180}),
+  arr('bl',[[160,123],[74,196]],'red'), arr('bm',[[200,123],[200,196]],'red'), arr('br',[[240,123],[326,196]],'o2'),
+  txt('no',92,150,'no O₂',{a:'end',cls:'tx b sm red'}), txt('no2',192,166,'no O₂',{a:'end',cls:'tx b sm red'}), box('o2',306,148,'O₂','o2',{w:40,h:22}),
+  box('L',72,216,'Lactic acid\nfermentation','acid',{w:130}), box('M',200,216,'Alcoholic\nfermentation','sug',{w:114}), box('R',328,216,'Aerobic\nrespiration','o2',{w:130}),
+  arr('dL',[[72,234],[72,264]]), arr('dM',[[200,234],[200,264]]), arr('dR',[[328,234],[328,264]]),
+  box('pL',72,282,'2 Lactic acid','red',{w:124}), box('pM',200,282,'2 Ethanol\n+ 2 CO₂','red',{w:114}), box('pR',328,282,'CO₂ + H₂O','co2',{w:124}),
+  txt('wL1',72,320,'muscles (O₂ low),',{cls:'tx sm'}), txt('wL2',72,334,'some bacteria',{cls:'tx sm'}), txt('wM',200,320,'yeast',{cls:'tx sm'}), txt('wR',328,320,'mitochondria',{cls:'tx sm'}),
+  box('eL',72,364,'net 2 ATP','en',{w:100,h:24}), box('eM',200,364,'net 2 ATP','en',{w:100,h:24}), box('eR',328,364,'up to 38 ATP','en',{w:110,h:24}),
+  box('nad',200,406,'Fermentation: NADH + H⁺ → NAD⁺, reused in glycolysis','nad',{w:350,h:24,fs:10.5}),
+  box('low',200,440,'Less than 7% of glucose energy released · acid or alcohol is hazardous','co2',{w:380,h:24,fs:10}) ],
+ steps:[
+  {cap:'Every pathway starts the same way: <b>glycolysis</b> in the <b>cytoplasm</b> splits one glucose into <b>two pyruvic acid</b> molecules.', act:[['show','g'],['draw','a1'],['show','gl','p']]},
+  {cap:'Pyruvic acid is the key product of glycolysis. Cells handle it in <b>three major ways</b>: <b>lactic acid fermentation</b>, <b>alcoholic fermentation</b> and <b>aerobic respiration</b>.', act:[['draw','bl','bm','br'],['show','L','M','R','no','no2','o2']]},
+  {cap:'<b>Fermentation</b> takes place under <b>anaerobic conditions</b> (without O₂) in many prokaryotes and unicellular eukaryotes. It is an <b>incomplete oxidation</b> of glucose.', act:[['hl','L','M','no','no2']]},
+  {cap:'<b>Lactic acid fermentation</b>: some <b>bacteria</b>, and <b>muscle cells</b> during exercise when oxygen is inadequate, reduce pyruvic acid to <b>lactic acid</b>.', act:[['draw','dL'],['show','pL','wL1','wL2']]},
+  {cap:'<b>Alcoholic fermentation</b>: in <b>yeast</b>, pyruvic acid is converted to <b>CO₂ and ethanol</b>.', act:[['draw','dM'],['show','pM','wM']]},
+  {cap:'<b>Aerobic respiration</b>: with oxygen, pyruvic acid enters the <b>mitochondria</b> and is <b>completely oxidised</b> to CO₂ and H₂O (Krebs cycle and electron transport system).', act:[['draw','dR'],['show','pR','wR']]},
+  {cap:'Energy: fermentation makes ATP only in glycolysis, a <b>net 2 ATP</b> per glucose. Aerobic respiration can give a net gain of <b>38 ATP</b>.', act:[['show','eL','eM','eR'],['hl','eR']]},
+  {cap:'In both fermentations, <b>NADH + H⁺</b> is the reducing agent. It is <b>reoxidised to NAD⁺</b>, which glycolysis needs to keep going.', act:[['show','nad']]},
+  {cap:'Fermentation releases <b>less than 7%</b> of the energy in glucose, and not all of it is trapped as ATP. It is also <b>hazardous</b>: acid or alcohol is produced.', act:[['show','low'],['hl','low']]}],
+ quiz:[['Under which conditions does fermentation take place?','Anaerobic (without oxygen)','Aerobic (with oxygen)','Only in light','Only in mitochondria'],
+  ['What percentage of the energy in glucose is released in fermentation?','Less than 7%','About 40%','About 70%','100%'],
+  ['What are the end products when pyruvic acid is completely oxidised?','CO₂ and H₂O','Ethanol and CO₂','Lactic acid','Acetaldehyde']]};
+
+const ferm=(alc)=>({
+ vb:[400,456], tally:alc?['ATP (net)','NADH','CO₂','Ethanol']:['ATP (net)','NADH','Lactic acid'],
+ items:[ raw('cell',`<rect x="6" y="8" width="388" height="372" rx="26" fill="${C.sug}" fill-opacity=".06" stroke="${alc?C.sug:C.red}" stroke-width="2"/>`,{on:1}),
+  txt('cl',16,28,alc?'Yeast cell · cytoplasm · no O₂':'Muscle cell (O₂ inadequate) or lactic acid bacteria',{a:'start',cls:'tx b sm'}),
+  box('g',200,52,'Glucose (6C)','sug',{w:170}), arr('a1',[[200,67],[200,118]]), txt('gl',190,98,'Glycolysis',{a:'end',cls:'tx b'}),
+  box('e1',300,80,'2 ATP (net)','en',{w:110,h:24}), box('n1',300,106,'2 NAD⁺ → 2 NADH','nad',{w:130,h:24}),
+  box('p',200,134,'2 Pyruvic acid (3C)','acid',{w:190}),
+  ...(alc?[
+   arr('a2',[[200,149],[200,206]]), txt('z1a',190,174,'pyruvic acid',{a:'end',cls:'tx sm enz'}), txt('z1b',190,187,'decarboxylase',{a:'end',cls:'tx sm enz'}),
+   arr('c1',[[200,178],[268,178]],'co2'), box('co2',306,178,'2 CO₂','co2',{w:70,h:24}),
+   box('ac',200,222,'2 Acetaldehyde (2C)','sug',{w:190}),
+   arr('a3',[[200,237],[200,294]]), txt('z2a',190,262,'alcohol',{a:'end',cls:'tx sm enz'}), txt('z2b',190,275,'dehydrogenase',{a:'end',cls:'tx sm enz'}),
+   box('n2',310,266,'2 NADH → 2 NAD⁺','nad',{w:136,h:24}), arr('rc',[[378,266],[388,266],[388,106],[366,106]],'nad'), txt('nr',334,240,'NAD⁺ reused',{cls:'tx sm'}),
+   box('pr',200,310,'2 Ethanol (2C)','red',{w:190}),
+   box('sum',200,352,'Glucose → 2 Ethanol + 2 CO₂ · net 2 ATP','en',{w:300,h:26}),
+   box('f2',200,436,'Yeasts poison themselves at about 13% alcohol','red',{w:320,h:24})
+  ]:[
+   arr('a2',[[200,149],[200,294]]), txt('z1a',190,214,'lactate',{a:'end',cls:'tx sm enz'}), txt('z1b',190,227,'dehydrogenase',{a:'end',cls:'tx sm enz'}),
+   box('n2',310,222,'2 NADH → 2 NAD⁺','nad',{w:136,h:24}), arr('rc',[[378,222],[388,222],[388,106],[366,106]],'nad'), txt('nr',326,252,'NAD⁺ reused',{cls:'tx sm'}),
+   box('pr',200,310,'2 Lactic acid (3C)','red',{w:190}), txt('nc',302,314,'no CO₂ released',{a:'start',cls:'tx sm red'}),
+   box('sum',200,352,'Glucose → 2 Lactic acid · net 2 ATP','en',{w:300,h:26}),
+   box('f2',200,436,'Lactic acid build-up in muscles causes fatigue','red',{w:320,h:24})
+  ]),
+  box('f1',200,404,'Less than 7% of the energy in glucose is released','co2',{w:320,h:24}) ]});
+const glyStep={cap:'First, <b>glycolysis</b> in the cytoplasm: one glucose → <b>2 pyruvic acid</b>, with a net gain of <b>2 ATP</b> and <b>2 NADH + H⁺</b>.', act:[['draw','a1'],['show','gl','e1','n1','p'],['flow','ATP',[[244,80],[214,80]],'en'],['add','ATP (net)',2],['add','NADH',2]]};
+A.alcoholic=Object.assign({t:'Alcoholic fermentation', emoji:'🍞', grp:'resp', ch:'I PUC Ch 12 · Respiration in Plants'},ferm(true),{
+ steps:[
+  {cap:'In <b>fermentation</b> by <b>yeast</b>, glucose is incompletely oxidised under <b>anaerobic conditions</b>: pyruvic acid is converted to <b>CO₂ and ethanol</b>.', act:[['show','cl','g']]},
+  glyStep,
+  {cap:'The enzyme <b>pyruvic acid decarboxylase</b> removes CO₂ from pyruvic acid, forming <b>acetaldehyde</b> (2C). 2 CO₂ per glucose.', act:[['draw','a2','c1'],['show','z1a','z1b','co2','ac'],['flow','CO₂',[[204,178],[270,178]],'co2'],['add','CO₂',2]]},
+  {cap:'<b>Alcohol dehydrogenase</b> reduces acetaldehyde to <b>ethanol</b>. The reducing agent is <b>NADH + H⁺</b>, which is reoxidised to NAD⁺.', act:[['draw','a3'],['show','z2a','z2b','n2','pr'],['flow','NADH',[[244,266],[206,266]],'nad'],['add','NADH',-2],['add','Ethanol',2]]},
+  {cap:'The <b>NAD⁺</b> goes back to glycolysis, so glycolysis can keep running without oxygen.', act:[['draw','rc'],['show','nr'],['flow','NAD⁺',[[378,266],[388,266],[388,106],[368,106]],'nad',{n:2}]]},
+  {cap:'Overall: <b>glucose → 2 ethanol + 2 CO₂</b>. ATP is made only in glycolysis: <b>net 2 ATP</b> per glucose.', act:[['show','sum'],['hl','sum']]},
+  {cap:'Not much energy is released: <b>less than 7%</b> of the energy in glucose, and not all of it is trapped as ATP. The process is hazardous: <b>yeasts poison themselves to death</b> when alcohol reaches about <b>13 per cent</b>.', act:[['show','f1','f2']]}],
+ quiz:[['Which two enzymes convert pyruvic acid to ethanol in yeast?','Pyruvic acid decarboxylase and alcohol dehydrogenase','Lactate dehydrogenase and hexokinase','PEP carboxylase and RuBisCO','Citrate synthase and ATP synthase'],
+  ['At about what alcohol concentration do yeasts poison themselves?','13 per cent','1 per cent','50 per cent','90 per cent'],
+  ['What is the net gain of ATP when one glucose is fermented to alcohol?','2','4','38','0']]});
+A.lactic=Object.assign({t:'Lactic acid fermentation', emoji:'💪', grp:'resp', ch:'I PUC Ch 12 · Respiration in Plants'},ferm(false),{
+ steps:[
+  {cap:'Some <b>bacteria</b> produce <b>lactic acid</b> from pyruvic acid. In animal cells too, like <b>muscles during exercise</b>, when oxygen is inadequate, pyruvic acid is reduced to lactic acid.', act:[['show','cl','g']]},
+  glyStep,
+  {cap:'The enzyme <b>lactate dehydrogenase</b> reduces pyruvic acid directly to <b>lactic acid</b> (3C). The reducing agent is <b>NADH + H⁺</b>. <b>No CO₂</b> is released.', act:[['draw','a2'],['show','z1a','z1b','n2','pr','nc'],['flow','NADH',[[244,222],[206,222]],'nad'],['add','NADH',-2],['add','Lactic acid',2]]},
+  {cap:'NADH + H⁺ is reoxidised to <b>NAD⁺</b>, which goes back to glycolysis, so glycolysis can continue.', act:[['draw','rc'],['show','nr'],['flow','NAD⁺',[[378,222],[388,222],[388,106],[368,106]],'nad',{n:2}]]},
+  {cap:'Overall: <b>glucose → 2 lactic acid</b>, with a <b>net 2 ATP</b> per glucose, all from glycolysis.', act:[['show','sum'],['hl','sum']]},
+  {cap:'Less than <b>7%</b> of the energy in glucose is released. Repeated muscle activity can build up lactic acid and cause <b>fatigue</b>. (Lactic acid bacteria also turn milk into curd: Class XII.)', act:[['show','f1','f2']]}],
+ quiz:[['Which enzyme reduces pyruvic acid to lactic acid in muscles?','Lactate dehydrogenase','Alcohol dehydrogenase','Pyruvic acid decarboxylase','Hexokinase'],
+  ['Which is the reducing agent in lactic acid fermentation?','NADH + H⁺','FADH₂','NADPH','ATP'],
+  ['How many CO₂ are released when one glucose forms lactic acid?','None','2','6','1']]});
+
+/* picker order: fermentation right after glycolysis */
+['glycolysis','fermentation','alcoholic','lactic','krebs','etc','chemiosmosis','calvin','c4','photoresp','endomembrane'].forEach(k=>{ const v=A[k]; delete A[k]; A[k]=v; });
 })();
