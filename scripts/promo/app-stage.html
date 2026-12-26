@@ -162,6 +162,10 @@ async function run(a){
   if (a.k === 'click') { const e = find(a); if (e) e.click(); else console.warn('click: not found', JSON.stringify(a)); }
   else if (a.k === 'hold') { const e = find(a); if (!e) return console.warn('hold: not found', JSON.stringify(a)); ptr(e, 'pointerdown'); await wait(a.ms || 750); ptr(e, 'pointerup'); }
   else if (a.k === 'js') { new WIN.Function(a.js)(); }
+  else if (a.k === 'goto') {   // open another BAIO page in the same phone (localStorage carries over), then tidy it like the first
+    await new Promise(r => { F.addEventListener('load', r, { once: true }); F.src = '../../' + a.page; });
+    await wait(a.ms || 2200); settle();
+  }
   if (a.wait) await wait(a.wait);   // let the page's own short timers fire inside this video frame
 }
 /* continuous actions: scroll (y0 -> y1, or to an element: to = selector) and typing (v, letter by letter) */

@@ -23,6 +23,10 @@
 .wg{scroll-margin-top:70px}.wg .bw{flex:1}
 .pin{align-self:flex-start;min-height:40px;border:1.5px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);font:600 13.5px Inter,sans-serif;padding:0 14px;cursor:pointer;margin-bottom:10px}
 .pin[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal)}
+.wg-vid{margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.wg-vid summary{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer;list-style:none}
+.wg-vid summary::-webkit-details-marker{display:none}.wg-vid summary small{color:var(--dim);font-weight:500}
+.wg-vid video{display:block;width:100%;max-width:300px;aspect-ratio:9/16;margin:0 auto 14px;border-radius:12px;background:#000}
 </style>
 <script src="baio-theme.js?v=10"></script>
 </head>
@@ -33,6 +37,7 @@
 </div></header>
 <main class="wrap">
   <div class="wg-in"><h1>BAIO Widgets</h1><p>Pin the ones you use every day. They show on your BAIO Home, under Study.</p></div>
+  <details class="wg-vid" id="wgVid"><summary>▶️ Watch how BAIO Widgets work <small>1:38 · Hinglish</small></summary><video controls playsinline preload="none" poster="reels/promo-widgets-cover.jpg?v=1" src="https://narendra-bio-sir.github.io/BAIO---Videos/reels/promo-widgets.mp4?v=1"></video></details>
   <div class="bw-grid" id="grid"></div>
 </main>
 <script src="baio-chapters.js?v=3"></script>
@@ -51,6 +56,8 @@
     function show(p){ b.setAttribute('aria-pressed', p); b.textContent = p ? '✓ On Home' : '+ Add to Home'; b.setAttribute('aria-label', x.name + (p ? ': on Home, tap to remove' : ': add to Home')); }
     show(on.indexOf(x.id) >= 0); b.onclick = function(){ show(BAIOWidgets.toggle(x.id)); };
   });
+  /* the promo video stops when its box is closed */
+  var wv = document.getElementById('wgVid'); wv.addEventListener('toggle', function(){ if(!wv.open) wv.querySelector('video').pause(); });
   /* widgets.html#timer opens at that widget (the cards are drawn after the page loads) */
   var at = document.getElementById(location.hash.slice(1)); if(at) at.scrollIntoView();
 })();
