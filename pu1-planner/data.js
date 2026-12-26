@@ -24,7 +24,7 @@ window.PU1_PLAN = {
     [16,'🫘','Excretory Products and their Elimination',6,6,[1,0,0,1],5,''],
     [17,'💪','Locomotion and Movement',7,6,[1,0,0,1],5,''],
     [18,'🧠','Neural Control and Coordination',5,4,[1,0,1,0],5,'pu1-ch18.html'],
-    [19,'⚗️','Chemical Coordination and Integration',7,6,[1,0,0,1],5,'']
+    [19,'⚗️','Chemical Coordination and Integration',7,6,[1,0,0,1],5,'pu1-ch19.html']
   ],
   units: {
     1:{ en:'Diversity in the Living World', kn:'ಜೀವ ಜಗತ್ತಿನ ವೈವಿಧ್ಯ', hi:'जीव जगत में विविधता' },

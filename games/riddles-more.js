@@ -122,6 +122,16 @@ const MORE = {
   ['Cerebellum',['I am part of the hindbrain.','My surface is very convoluted.','I hold space for many more neurons.'],['Cerebrum','Thalamus','Midbrain']],
   ['Limbic system',['I include the amygdala and hippocampus.','I am in the inner parts of the cerebrum.','I deal with emotions and motivation.'],['Brain stem','Corpora quadrigemina','Cerebral aqueduct']],
  ],
+ 'pu1-ch19':[
+  ['Glucagon',['α-cells make me.','I break glycogen into glucose.','I am a hyperglycemic hormone.'],['Insulin','Secretin','Thymosin']],
+  ['Aldosterone',['I am a mineralocorticoid.','I help the kidney reabsorb Na⁺ and water.','I help keep blood pressure.'],['Cortisol','Adrenaline','ANF']],
+  ['ANF',['The atrial wall makes me.','I widen blood vessels.','I bring blood pressure down.'],['Erythropoietin','Aldosterone','Gastrin']],
+  ['Erythropoietin',['The kidney\'s JG cells make me.','I stimulate erythropoiesis.','More red blood cells are formed because of me.'],['ANF','Renin','Secretin']],
+  ['Secretin',['The GI tract makes me.','I act on the exocrine pancreas.','I bring out water and bicarbonate.'],['Gastrin','CCK','GIP']],
+  ['Hypothalamus',['I am the base of the diencephalon.','My neurosecretory cells make GnRH and somatostatin.','I control the pituitary.'],['Thalamus','Pineal','Medulla']],
+  ['Corpus luteum',['I form from a ruptured follicle.','I make mainly progesterone.','I support pregnancy.'],['Graafian follicle','Leydig cell','Thymus']],
+  ['Cyclic AMP',['I am a second messenger.','I carry a protein hormone\'s message inside the cell.','IP₃ and Ca²⁺ do a job like mine.'],['Receptor','Steroid','Genome']],
+ ],
  'pu2-ch1':[
   ['Endothecium',['I am a wall layer of the microsporangium.','I lie just below the epidermis.','I help the anther split open.'],['Tapetum','Middle layer','Epidermis']],
   ['Megaspore mother cell',['I am a large cell in the nucellus.','I have dense cytoplasm and a big nucleus.','I divide by meiosis to form four megaspores.'],['Microspore mother cell','Functional megaspore','Egg cell']],

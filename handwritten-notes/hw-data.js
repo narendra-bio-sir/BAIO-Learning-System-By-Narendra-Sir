@@ -11,4 +11,5 @@ window.HWN = {"pu1-ch2":{"f":"https://narendra-bio-sir.github.io/BAIO-Media/ch2/
 "pu1-ch12":{"f":"https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch12-assets/pdf-handwritten_notes.pdf","pages":10,"kb":1848,"ck":"CH12-PU1-HWNOTES","uk":"pu1ch12_hw_unlock"},
 "pu1-ch13":{"f":"https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch13-assets/pdf-handwritten_notes.pdf","pages":11,"kb":1991,"ck":"CH13-PU1-HWNOTES","uk":"pu1ch13_hw_unlock"},
 "pu1-ch18":{"f":"https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch18-assets/pdf-handwritten_notes.pdf","pages":11,"kb":2124,"ck":"CH18-PU1-HWNOTES","uk":"pu1ch18_hw_unlock"},
+"pu1-ch19":{"f":"https://narendra-bio-sir.github.io/BAIO-Media/pu1-ch19-assets/pdf-handwritten_notes.pdf","pages":12,"kb":2296,"ck":"CH19-PU1-HWNOTES","uk":"pu1ch19_hw_unlock"},
 "pu2-ch9":{"f":"https://narendra-bio-sir.github.io/BAIO-Media/ch9/assets/pdf-handwritten.pdf","pages":15,"kb":2795,"ck":"CH9-HWNOTES","uk":"ch9_hw_unlock"}};

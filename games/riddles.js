@@ -122,6 +122,16 @@ window.RIDDLES = [
   ['Medulla',['I am part of the hindbrain.','I connect to the spinal cord.','I control breathing and heart reflexes.'],['Thalamus','Cerebrum','Midbrain']],
   ['Corpus callosum',['I am a band of nerve fibres.','I join the two cerebral hemispheres.','I lie deep in the cerebrum.'],['Cerebral aqueduct','Pons','Spinal cord']],
  ]},
+ {id:'pu1-ch19', pu:1, ch:19, t:'Chemical Coordination and Integration', page:'pu1-ch19.html', r:[
+  ['Pituitary',['I sit in the sella turcica.','My front part makes GH, prolactin and TSH.','My middle part makes MSH.'],['Pineal','Thymus','Thyroid']],
+  ['Thyroid',['I have two lobes and an isthmus.','I need iodine.','I make T₄ and T₃.'],['Parathyroid','Adrenal','Pancreas']],
+  ['Insulin',['I am made by β-cells.','I lower blood sugar.','Without enough of me you get diabetes mellitus.'],['Glucagon','Cortisol','Adrenaline']],
+  ['Adrenaline',['I come from the adrenal medulla.','I widen your pupils and raise your heartbeat.','I am a fight or flight hormone.'],['Aldosterone','Melatonin','Thyroxine']],
+  ['Melatonin',['I am made by the pineal gland.','I keep your 24-hour rhythm.','I help the sleep-wake cycle.'],['Oxytocin','Prolactin','Insulin']],
+  ['Parathyroid hormone',['Four small glands make me.','I raise blood calcium.','I am a hypercalcaemic hormone.'],['Thyrocalcitonin','Glucagon','ANF']],
+  ['Oxytocin',['The hypothalamus makes me.','The neurohypophysis releases me.','I contract the uterus at childbirth and eject milk.'],['Vasopressin','Prolactin','MSH']],
+  ['Thymus',['I lie behind the sternum.','I make thymosins.','I shrink in old age.'],['Thyroid','Pineal','Adrenal']],
+ ]},
  {id:'pu2-ch1', pu:2, ch:1, t:'Sexual Reproduction in Flowering Plants', page:'pu2-ch1.html', r:[
   ['Tapetum',['I am the innermost wall layer of the microsporangium.','My cells often have more than one nucleus.','I nourish the developing pollen grains.'],['Endothecium','Epidermis','Middle layer']],
   ['Sporopollenin',['I am found in the exine of pollen.','Strong acids, alkalis and high heat cannot destroy me.','I am the most resistant organic material known.'],['Pectin','Cellulose','Lignin']],
