@@ -64,7 +64,9 @@ td{border:2px solid #1E1E1E;padding:6px 12px;vertical-align:top}
 <script>
 (function(){
   var id = new URLSearchParams(location.search).get('c') || 'pu2-ch5';
-  var s = document.createElement('script'); s.src = 'data/' + id + '.js'; s.onload = build; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = 'data/' + id + '.js';
+  /* lay out only once the handwriting fonts are in, or the page breaks are measured with the fallback font */
+  s.onload = function(){ Promise.all(['31px "Patrick Hand"', '700 37px Kalam', '400 30px Kalam'].map(function(f){ return document.fonts.load(f); })).then(function(){ return document.fonts.ready; }).then(build, build); }; document.head.appendChild(s);
   function md(t){
     return String(t)
       .replace(/==(.+?)==/g, '<mark>$1</mark>')
