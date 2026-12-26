@@ -57,6 +57,19 @@ body{font-family:Inter,system-ui,sans-serif}
 @media (hover:none){.fs .nv{display:none}}
 .fnext{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;border:0;border-radius:999px;padding:12px 20px;background:#FFD86B;color:#24125E;font:800 14px Inter,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;white-space:nowrap}
 .fs.end .fnext{display:block}
+/* screenshot guard (same mechanism as Flash Cards and Special Edition): the slides can't be selected, long-pressed,
+   saved or dragged; a faint "not for sharing" watermark with the student's name sits over them; they blur when the app
+   goes to the background, and hide behind a tap-to-continue shield when a screenshot looks likely */
+.tr,.ftr,.tr img,.ftr img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.tr,.ftr{transition:filter .15s}
+html.rs-veil .tr,html.rs-veil .ftr{filter:blur(16px)}
+.rsshield{display:none;position:fixed;inset:0;z-index:99999;background:rgba(5,12,9,.55);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);color:#fff;font:700 20px/1.6 Poppins,Inter,sans-serif;text-align:center;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;padding:20px}
+.rsshield span{font-weight:500;font-size:14px;opacity:.85}
+html.rs-hide .rsshield{display:flex}
+html.rs-hide .tr,html.rs-hide .ftr{filter:blur(28px)}
+.rswm{position:fixed;inset:0;z-index:2500;pointer-events:none;background-repeat:repeat}
+.fs .rswm{position:absolute;z-index:1}
+@media print{body>*{display:none!important}body::before{content:"Revision Slides can be viewed in the BAIO app only.";display:block;margin:40mm 10mm;font:600 16px/1.5 Poppins,sans-serif;color:#1F2A44;text-align:center}}
 </style>
 <script src="baio-theme.js?v=10"></script>
 </head>
@@ -86,16 +99,19 @@ body{font-family:Inter,system-ui,sans-serif}
     <button class="btn ghost" id="open" type="button">Full screen</button>
     <button class="btn teal" id="share" type="button">Share this chapter</button>
   </div>
-  <p class="tip">Swipe left and right. Tap a slide for full screen, then swipe through the chapter. Long-press a slide to save it.</p>
+  <p class="tip">Swipe left and right. Tap a slide for full screen, then swipe through the chapter.</p>
   <footer>BAIO Learning System · Narendra Sir · Revision Slides</footer>
 </main>
 <div class="fs" id="fs" role="dialog" aria-modal="true" aria-label="Full screen slides">
   <div class="ftr" id="ftr" tabindex="0"></div>
+  <div class="rswm" aria-hidden="true"></div>
   <div class="fbar"><b id="fc"></b><button class="fx" id="fx" type="button" aria-label="Close full screen">✕</button></div>
   <button class="nv p" id="fp" type="button" aria-label="Previous slide">‹</button>
   <button class="nv n" id="fn" type="button" aria-label="Next slide">›</button>
   <button class="fnext" id="fnext" type="button"></button>
 </div>
+<div class="rsshield" id="rsShield" role="button" tabindex="0"></div>
+<div class="rswm" id="rsWm" aria-hidden="true"></div>
 <script>
 (function(){
   function $(id){ return document.getElementById(id); }
@@ -222,6 +238,42 @@ body{font-family:Inter,system-ui,sans-serif}
     if(navigator.share) navigator.share({ title: t, text: t + ' by Narendra Sir (BAIO)', url: url }).catch(function(){});
     else location.href = 'https://wa.me/?text=' + encodeURIComponent(t + ' by Narendra Sir (BAIO): ' + url);
   };
+  /* ---- screenshot guard ----
+     A web page cannot block or detect a phone's Power+Volume screenshot. What it can do: keep the slides from being
+     long-pressed, saved or dragged; put a faint watermark with the student's name over them, so any screenshot carries it;
+     blur them while the app is in the background (the recent-apps preview); and hide them behind a tap-to-continue
+     shield the moment the page loses focus, is hidden, the 3-finger screenshot swipe starts, or
+     PrintScreen / Cmd-Shift-3/4/5 / Ctrl-P / Ctrl-S is pressed. */
+  var root = document.documentElement;
+  function rj(k){ try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }
+  function esc(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  (function wm(){
+    var w = Object.assign({}, rj('baio_student') || {}, rj('baio_mm_who') || {});
+    var t = 'BAIO · Narendra Sir · Not for sharing' + (w.name ? ' · ' + w.name : '');
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240"><text x="180" y="60" text-anchor="middle" transform="rotate(-28 180 50)" font-family="Poppins,Arial,sans-serif" font-size="14" font-weight="700" fill="rgba(120,120,140,0.16)">' + esc(t) + '</text><text x="180" y="180" text-anchor="middle" transform="rotate(-28 180 170)" font-family="Poppins,Arial,sans-serif" font-size="14" font-weight="700" fill="rgba(255,255,255,0.2)">' + esc(t) + '</text></svg>';
+    [].forEach.call(document.querySelectorAll('.rswm'), function(el){ el.style.backgroundImage = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")'; });
+  })();
+  function veil(on){ root.classList.toggle('rs-veil', on); }
+  function rsHide(){ $('rsShield').innerHTML = '🔒 Slides hidden<span>Tap here to continue revising</span>'; root.classList.add('rs-hide'); }
+  function rsShow(){ root.classList.remove('rs-hide'); }
+  $('rsShield').addEventListener('click', rsShow);
+  $('rsShield').addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); rsShow(); } });
+  document.addEventListener('visibilitychange', function(){ veil(document.hidden); if(document.hidden) rsHide(); });
+  window.addEventListener('blur', function(){ veil(true); rsHide(); });
+  window.addEventListener('focus', function(){ veil(false); });
+  window.addEventListener('pagehide', function(){ veil(true); rsHide(); });
+  window.addEventListener('pageshow', function(){ veil(false); });
+  document.addEventListener('touchstart', function(e){ if(e.touches && e.touches.length >= 3) rsHide(); }, { passive: true, capture: true });
+  [tr, ftr].forEach(function(el){
+    el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    el.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  });
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    if(k === 'printscreen' || ((e.ctrlKey || e.metaKey) && (k === 'p' || k === 's')) || (e.metaKey && e.shiftKey && ['3', '4', '5', 's'].indexOf(k) > -1)){ rsHide(); e.preventDefault(); }
+  });
+  document.addEventListener('keyup', function(e){ if((e.key || '').toLowerCase() === 'printscreen'){ rsHide(); try{ navigator.clipboard && navigator.clipboard.writeText('').catch(function(){}); }catch(_){} } });
+
   show(cur, 0);
   /* slide counts written by scripts/carousel/render.js */
   fetch(MEDIA + 'index.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
