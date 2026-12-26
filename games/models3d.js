@@ -681,5 +681,140 @@ MODELS['energy-pyramid']={zoom:.72, t:'Pyramid of energy', pack:'eco', emoji:'�
   A.note('A pyramid of energy is always upright and can never be inverted, because some energy is lost as heat each time it passes to the next trophic level.');
  }};
 
+/* ----- I PUC Ch 6: dicot root T.S. ----- */
+MODELS['root-ts']={zoom:.7, t:'Dicot root T.S.', pack:'plant', emoji:'🥕', ch:'I PUC Ch 6 · Anatomy of Flowering Plants', view:[.25,1,.7],
+ build(A){ seed=131; const H=.9, top=H/2;
+  A.part('epi','Epiblema (epidermis)','The outermost layer of the root. Many of its cells protrude in the form of unicellular root hairs.','What is the outermost layer of a root called?');
+  A.add('epi',new T.Mesh(annulus(2.9,3.02,H),A.mat('epi','#c9a46a'))); A.anchor('epi',[-2.96,top,0]);
+  A.part('rh','Root hairs','Unicellular elongations of the epiblema cells. They help absorb water and minerals from the soil.','Which unicellular outgrowths of the epiblema absorb water and minerals?');
+  const rhm=A.mat('rh','#e8cf9a'); let tip=null; for(let i=0;i<14;i++){ const a=i/14*2*PI+R(-.1,.1), L=R(.7,1.2), y=R(-.25,.3); const d=V(Math.cos(a),0,Math.sin(a)), p0=d.clone().multiplyScalar(3.0).setY(y);
+    const p1=p0.clone().add(d.clone().multiplyScalar(L*.5)).add(V(0,R(-.15,.15),0)), p2=p0.clone().add(d.clone().multiplyScalar(L)).add(V(0,R(-.25,.25),0)); if(i===3) tip=p1; A.add('rh',new T.Mesh(tube([p0,p1,p2],.045,12,false,6),rhm)); }
+  A.anchor('rh',[tip.x,tip.y,tip.z]);
+  A.part('cor','Cortex','Several layers of thin-walled parenchyma cells with intercellular spaces.','Which region of the root has several layers of thin-walled parenchyma with intercellular spaces?');
+  A.add('cor',new T.Mesh(annulus(1.42,2.9,H),A.mat('cor','#efe3c4')));
+  { const p=[]; for(let r=1.62;r<2.8;r+=.29){ const n=Math.round(2*PI*r/.3); for(let i=0;i<n;i++){ const a=i/n*2*PI+r; p.push(V(Math.cos(a)*r,top,Math.sin(a)*r)); } } A.add('cor',inst(sph(.13,10,6),A.mat('cor2','#e2d2a8'),p,o=>o.scale.set(1,.3,1))); }
+  A.anchor('cor',[Math.cos(-2.3)*2.2,top,Math.sin(-2.3)*2.2]);
+  A.part('end','Endodermis','The innermost layer of the cortex: a single layer of barrel-shaped cells with no intercellular spaces.','Which innermost layer of the cortex has barrel-shaped cells with no intercellular spaces?');
+  A.add('end',new T.Mesh(annulus(1.3,1.42,H*1.02),A.mat('end','#d9b36a'))); A.anchor('end',[Math.cos(2.4)*1.36,top,Math.sin(2.4)*1.36]);
+  A.part('cas','Casparian strips','Deposits of suberin, a water-impermeable waxy material, on the tangential and radial walls of the endodermal cells.','What are the suberin deposits on the walls of endodermal cells called?');
+  const csm=A.mat('cas','#6b3e1e'); for(let i=0;i<36;i++){ const a=i/36*2*PI; const b=new T.Mesh(new T.BoxGeometry(.13,H*1.04,.025),csm); b.position.set(Math.cos(a)*1.36,0,Math.sin(a)*1.36); b.rotation.y=-a; A.add('cas',b); }
+  A.anchor('cas',[1.36,top+.02,0]);
+  A.part('peri','Pericycle','A few layers of thick-walled parenchyma just inside the endodermis. Lateral roots, and the vascular cambium during secondary growth, start from these cells.','From which layer of the root do lateral roots arise?');
+  A.add('peri',new T.Mesh(annulus(1.14,1.3,H*1.02),A.mat('peri','#f2e2a0'))); A.anchor('peri',[Math.cos(-1.2)*1.22,top,Math.sin(-1.2)*1.22]);
+  A.part('conj','Conjunctive tissue','Parenchyma cells that lie between the xylem and the phloem.','What are the parenchyma cells between the xylem and phloem of a root called?');
+  A.add('conj',new T.Mesh(annulus(.3,1.14,H*.98),A.mat('conj','#f6efd8'))); A.anchor('conj',[Math.cos(PI/4+.42)*.62,top-.01,Math.sin(PI/4+.42)*.62]);
+  A.part('xyl','Xylem (exarch)','There are usually two to four xylem patches; this root has four. Protoxylem (small vessels) lies towards the periphery and metaxylem (large vessels) towards the centre, so the root xylem is exarch.','In a root, which tissue has its protoxylem towards the periphery (exarch)?');
+  const xm=A.mat('xyl','#d0464f'); for(let k=0;k<4;k++){ const a=k*PI/2; [[.42,.12],[.62,.1],[.8,.08],[.95,.065],[1.06,.05]].forEach(([r,rad])=>A.add('xyl',at(new T.Mesh(cyl(rad,rad,H*1.06,14),xm),Math.cos(a)*r,0,Math.sin(a)*r))); }
+  A.anchor('xyl',[Math.cos(PI)*.8,top+.03,0]);
+  A.part('phl','Phloem','Phloem patches alternate with the xylem patches, lying on different radii (radial arrangement).','Which tissue alternates with the xylem patches on different radii in a root?');
+  const pm=A.mat('phl','#58b368'); for(let k=0;k<4;k++){ const a=k*PI/2+PI/4; [[0,0],[.13,.06],[-.13,.06],[.07,-.11],[-.07,-.11]].forEach(([dx,dr])=>{ const r=.82+dr; A.add('phl',at(new T.Mesh(cyl(.055,.055,H*1.04,10),pm),Math.cos(a)*r-Math.sin(a)*dx,0,Math.sin(a)*r+Math.cos(a)*dx)); }); }
+  A.anchor('phl',[Math.cos(PI/4)*.82,top+.02,Math.sin(PI/4)*.82]);
+  A.part('pith','Pith','Small or inconspicuous in a dicot root.','Is the pith large or small in a dicot root?');
+  A.add('pith',new T.Mesh(annulus(0,.3,H*.98),A.mat('pith','#fbf6e4'))); A.anchor('pith',[0,top,0]);
+  A.note('All the tissues inside the endodermis (pericycle, vascular bundles and pith) form the stele. Radial bundles and exarch xylem are the tell-tale signs of a root.');
+ }};
+
+/* ----- I PUC Ch 10: mitotic anaphase (animated) ----- */
+MODELS['anaphase']={zoom:.7, t:'Mitosis: anaphase', pack:'cell', emoji:'↕️', ch:'I PUC Ch 10 · Cell Cycle and Cell Division',
+ build(A){ seed=107; const P=2.55, Y=V(0,1,0);
+  A.part('mem','Cell membrane','The cell lengthens as the chromosomes move apart. In an animal cell, cytokinesis follows: a furrow in the plasma membrane deepens and divides the cytoplasm into two.','In an animal cell, what divides the cytoplasm into two during cytokinesis?',{shell:true});
+  const mem=new T.Mesh(sph(3.0,48,32),A.mat('mem','#8fd3c3',{opacity:.16})); A.add('mem',mem); A.anchor('mem',[2.2,2.2,0]);
+  A.part('cen','Centrioles (poles)','The centrosomes, each with a pair of centrioles, sit at the two poles of the spindle.','What sits at each pole of the spindle in a dividing animal cell?');
+  const cm=A.mat('cen','#2EE6C5'), am=A.mat('ast','#9ff0e0',{opacity:.8}); [-1,1].forEach(s=>{ A.add('cen',at(new T.Mesh(cyl(.07,.07,.34,12),cm),0,s*P,0)); A.add('cen',rot(at(new T.Mesh(cyl(.07,.07,.34,12),cm),.12,s*P,0),0,0,PI/2));
+    for(let i=0;i<12;i++){ const d=V(R(-1,1),s*R(.2,1),R(-1,1)).normalize(); A.add('cen',new T.Mesh(tube([V(0,s*P,0),V(0,s*P,0).add(d.multiplyScalar(R(.4,.65)))],.015,2,false,4),am)); } A.proxy('cen',[0,s*P,0],.35); });
+  A.anchor('cen',[0,P+.2,0]);
+  A.part('chr','Daughter chromosomes','The centromere of every chromosome splits at the same time; the two sister chromatids, now called the chromosomes of the future daughter nuclei, move to opposite poles.','At which stage do sister chromatids separate and move to opposite poles?');
+  A.part('cmr','Centromere (leading edge)','As each chromosome moves away from the equatorial plate, its centromere faces the pole and is at the leading edge, with the arms trailing behind.','Which part of a moving anaphase chromosome leads, facing the pole?');
+  A.part('spn','Spindle fibres','Spindle fibres joined to the kinetochores draw the chromosomes towards the poles; other fibres run from pole to pole.','Which fibres draw the chromosomes towards the poles?');
+  const cols=['#e05d5d','#4a8fe0','#e0a93a','#9b6ad8','#3fae6a','#ec6fa4'], cmm=A.mat('cmr','#ffffff'), sp=A.mat('spn','#cfe8ff',{opacity:.75}), fibGeo=cyl(.018,.018,1,6), items=[];
+  for(let i=0;i<6;i++){ const a=i/6*2*PI+.3, rr=i%2?1.25:.7, c=V(Math.cos(a)*rr,0,Math.sin(a)*rr), tan=V(-Math.sin(a),0,Math.cos(a)), len=R(.4,.6), mat=A.mat('chr'+i,cols[i]);
+    [-1,1].forEach(s=>{ const back=V(0,-s,0), g=new T.Group();
+      g.add(new T.Mesh(tube([tan.clone().multiplyScalar(len).add(back.clone().multiplyScalar(.75)),tan.clone().multiplyScalar(len*.45).add(back.clone().multiplyScalar(.22)),V(0,0,0),tan.clone().multiplyScalar(-len*.45).add(back.clone().multiplyScalar(.22)),tan.clone().multiplyScalar(-len).add(back.clone().multiplyScalar(.75))],.1,40,false,10),mat));
+      A.add('chr',g); const k=new T.Mesh(sph(.12,12,10),cmm); A.add('cmr',k); const f=new T.Mesh(fibGeo,sp); A.add('spn',f); items.push({c,s,g,k,f}); }); }
+  for(let i=0;i<5;i++){ const a=i/5*2*PI; A.add('spn',new T.Mesh(tube([V(0,-P,0),V(Math.cos(a)*1.6,0,Math.sin(a)*1.6),V(0,P,0)],.014,30,false,4),sp)); }
+  const aChr=V(), aCmr=V(), aSpn=V(); A.anchor('chr',aChr); A.anchor('cmr',aCmr); A.anchor('spn',aSpn);
+  const upd=p=>{ const d=.15+1.85*p, f=1-.35*p; items.forEach(o=>{ const pos=V(o.c.x*f,o.s*d,o.c.z*f), pole=V(0,o.s*P,0), dir=pos.clone().sub(pole), L=dir.length();
+      o.g.position.copy(pos); o.k.position.copy(pos); o.f.position.copy(pole).add(dir.clone().multiplyScalar(.5)); o.f.quaternion.setFromUnitVectors(Y,dir.normalize()); o.f.scale.set(1,L,1); });
+    aChr.copy(items[2].g.position).add(V(0,.5,0)); aCmr.copy(items[7].k.position); aSpn.copy(items[4].f.position); mem.scale.set(1-.08*p,1+.12*p,1-.08*p); };
+  upd(1); A.anim(t=>{ const c=t%7, x=c<1?0:c<5?(c-1)/4:1; upd(x*x*(3-2*x)); });
+  A.note('Watch the sister chromatids separate: centromeres lead, arms trail. Next is telophase, when a nuclear envelope forms again around each set of chromosomes at the poles.');
+ }};
+
+/* ----- II PUC Ch 2: male reproductive system ----- */
+MODELS['male-repro']={zoom:.8, t:'Male reproductive system', pack:'repro', emoji:'♂️', ch:'II PUC Ch 2 · Human Reproduction', slice:{n:[0,0,-1],on:false}, view:[.85,.3,.6],
+ build(A){ seed=211;
+  A.part('bla','Urinary bladder','Stores urine. The urethra starts from it, and each vas deferens loops over it.','Over which organ does the vas deferens loop?');
+  A.add('bla',at(new T.Mesh(ell(1.25,1.05,1.0),A.mat('bla','#f2d57a',{opacity:.55})),0,2.2,0)); A.anchor('bla',[0,2.9,.5]);
+  A.part('sv','Seminal vesicles','Paired accessory glands behind the bladder. Each sends a duct that joins the vas deferens. With the prostate and bulbourethral glands, their secretions form the seminal plasma, rich in fructose, calcium and certain enzymes.','Which paired accessory glands behind the bladder send a duct to join the vas deferens?');
+  const svm=A.mat('sv','#c9a0dc'); [-1,1].forEach(s=>{ const pts=[]; for(let i=0;i<=10;i++){ const u=i/10; pts.push(V(s*(.38+.7*u)+Math.sin(u*14)*.06,.95+.75*u,-.95+Math.cos(u*14)*.06)); } A.add('sv',new T.Mesh(tube(pts,.17,60,false,10),svm)); });
+  A.anchor('sv',[-.95,1.5,-.95]);
+  A.part('pro','Prostate','A single accessory gland around the urethra just below the bladder. Its secretion is part of the seminal plasma.','Which single accessory gland lies around the urethra just below the bladder?');
+  A.add('pro',at(new T.Mesh(ell(.6,.48,.55),A.mat('pro','#e39b6b',{opacity:.8})),0,.62,-.05)); A.anchor('pro',[.45,.55,.3]);
+  A.part('bul','Bulbourethral glands','Paired accessory glands below the prostate. Their secretions also help in the lubrication of the penis.','Which paired glands help in the lubrication of the penis?');
+  const bm=A.mat('bul','#f0c36a'); [-1,1].forEach(s=>{ A.add('bul',at(new T.Mesh(sph(.13,14,10),bm),s*.3,-.02,.02)); A.proxy('bul',[s*.3,-.02,.02],.22); }); A.anchor('bul',[-.3,-.02,.02]);
+  A.part('ure','Urethra','Starts from the urinary bladder and runs through the penis to its external opening, the urethral meatus.','Which duct runs from the bladder through the penis to the urethral meatus?');
+  A.add('ure',new T.Mesh(tube([V(0,1.15,0),V(0,.6,0),V(0,.05,.05),V(0,-.35,.45),V(0,-.75,1.1),V(0,-1.5,1.55),V(0,-2.55,1.62)],.07,80,false,8),A.mat('ure','#f7e27a'))); A.anchor('ure',[0,.1,.06]);
+  A.part('pen','Penis','The male external genitalia, made of special tissue that helps in erection to aid insemination. Its enlarged end, the glans penis, is covered by a loose fold of skin, the foreskin.','What is the enlarged end of the penis called?');
+  const pm=A.mat('pen','#e8a98c',{opacity:.42}); A.add('pen',new T.Mesh(tube([V(0,-.3,.45),V(0,-.72,1.1),V(0,-1.5,1.55),V(0,-2.3,1.6)],.3,40,false,18),pm)); A.add('pen',at(new T.Mesh(ell(.36,.4,.36),A.mat('pen2','#e38f86',{opacity:.55})),0,-2.45,1.61));
+  A.anchor('pen',[.3,-1.5,1.55]);
+  A.part('scr','Scrotum','The pouch that holds the testes outside the abdominal cavity. It keeps them 2–2.5 °C below the normal internal body temperature, which is needed for spermatogenesis.','Which pouch keeps the testes at a lower temperature for spermatogenesis?',{shell:true});
+  A.add('scr',at(new T.Mesh(ell(1.75,1.05,.95),A.mat('scr','#d9a28b',{opacity:.18})),0,-2.15,.2)); A.anchor('scr',[-1.55,-2.6,.2]);
+  A.part('tes','Testes','The primary male sex organs, oval, about 4–5 cm long and 2–3 cm wide. Each testis has about 250 compartments called testicular lobules.','How many testicular lobules does each testis have?');
+  A.part('st','Seminiferous tubules','One to three highly coiled tubules in each testicular lobule, where sperms are produced. They are lined by spermatogonia and Sertoli cells; Leydig cells between them secrete androgens.','In which coiled tubules of the testis are sperms produced?');
+  const tm=A.mat('tes','#f3c1b5',{opacity:.5}), stm=A.mat('st','#d6455a'); [-1,1].forEach(s=>{ const C=V(s*.82,-2.1,.3); A.add('tes',at(new T.Mesh(ell(.45,.62,.42),tm),C.x,C.y,C.z));
+    const pts=[]; let q=C.clone(); for(let i=0;i<34;i++){ q=q.clone().add(V(R(-.22,.22),R(-.25,.25),R(-.22,.22))); const d=q.clone().sub(C); const n=V(d.x/.36,d.y/.52,d.z/.33); if(n.length()>1) q=C.clone().add(d.multiplyScalar(.8/n.length())); pts.push(q); } A.add('st',new T.Mesh(tube(pts,.045,220,false,6),stm)); });
+  A.anchor('tes',[.82,-1.6,.55]); A.anchor('st',[-.82,-2.1,.3]);
+  A.part('ve','Vasa efferentia','The seminiferous tubules open into the vasa efferentia through the rete testis. The vasa efferentia leave the testis and open into the epididymis.','Through which ducts do sperms leave the testis to enter the epididymis?');
+  const vm=A.mat('ve','#9b6ad8'); [-1,1].forEach(s=>{ for(let i=0;i<4;i++){ const z=.05-i*.05, y=-1.62-i*.07; A.add('ve',new T.Mesh(tube([V(s*.8,y-.1,.12),V(s*(.84+i*.02),y+.02,z),V(s*.86,y-.02,-.08)],.025,12,false,5),vm)); } });
+  A.anchor('ve',[.84,-1.66,.05]);
+  A.part('epi','Epididymis','A coiled duct along the posterior surface of each testis. It receives the vasa efferentia and leads to the vas deferens.','Which duct lies along the posterior surface of each testis?');
+  const em=A.mat('epi','#7a5cc7'); [-1,1].forEach(s=>A.add('epi',new T.Mesh(tube([V(s*.84,-1.62,-.08),V(s*.98,-1.95,-.22),V(s*.95,-2.4,-.2),V(s*.86,-2.72,-.06)],.13,40,false,10),em))); A.anchor('epi',[-.98,-1.95,-.22]);
+  A.part('vd','Vas deferens','Runs from the epididymis up into the abdomen and loops over the urinary bladder. It receives a duct from the seminal vesicle and opens into the urethra as the ejaculatory duct.','Which duct ascends to the abdomen and loops over the urinary bladder?');
+  const vdm=A.mat('vd','#4a8fe0'); [-1,1].forEach(s=>A.add('vd',new T.Mesh(tube([V(s*.86,-2.72,-.06),V(s*.7,-2.2,-.45),V(s*.72,-1.1,.0),V(s*.98,.4,.35),V(s*1.45,1.7,.35),V(s*1.35,2.95,-.05),V(s*.85,2.7,-1.05),V(s*.5,1.5,-1.0),V(s*.33,.98,-.55)],.06,120,false,8),vdm)));
+  A.anchor('vd',[1.45,1.7,.35]);
+  A.part('ej','Ejaculatory duct','Formed where the vas deferens joins the duct of the seminal vesicle. It opens into the urethra.','Which duct, formed by the vas deferens and the seminal vesicle duct, opens into the urethra?');
+  const ejm=A.mat('ej','#2ec4a6'); [-1,1].forEach(s=>A.add('ej',new T.Mesh(tube([V(s*.33,.98,-.55),V(s*.18,.78,-.3),V(0,.6,0)],.05,20,false,8),ejm))); A.anchor('ej',[.2,.8,-.3]);
+  A.note('Path of sperms: seminiferous tubules → rete testis → vasa efferentia → epididymis → vas deferens → ejaculatory duct → urethra → urethral meatus.');
+ }};
+
+/* ----- II PUC Ch 2: female reproductive system ----- */
+MODELS['female-repro']={zoom:1.0, t:'Female reproductive system', pack:'repro', emoji:'♀️', ch:'II PUC Ch 2 · Human Reproduction', slice:{n:[0,0,-1],on:true}, view:[.25,.2,1],
+ build(A){ seed=223;
+  const prof=[[0,-.8],[.5,-.8],[.62,-.5],[.85,0],[1.05,.6],[1.02,1.1],[.75,1.45],[.35,1.62],[0,1.66]];
+  const lathe=sc=>{ const g=new T.LatheGeometry(prof.map(([r,y])=>new T.Vector2(Math.max(r*sc,.001),y*sc+.45*(1-sc))),48); g.scale(1,1,.62); return g; };
+  A.part('peri','Perimetrium','The outer thin membranous layer of the uterine wall.','Which is the outer thin membranous layer of the uterus?',{shell:true});
+  A.add('peri',new T.Mesh(lathe(1),A.mat('peri','#f4b6c2',{opacity:.3}))); A.anchor('peri',[-1.0,1.0,0]);
+  A.part('myo','Myometrium','The middle, thick layer of smooth muscle in the uterine wall. It shows strong contractions during delivery of the baby.','Which uterine layer contracts strongly during delivery?');
+  A.add('myo',new T.Mesh(lathe(.95),A.mat('myo','#d9707e'))); A.anchor('myo',[.78,.15,0]);
+  A.part('endo','Endometrium','The inner glandular layer that lines the uterine cavity. It undergoes cyclical changes during the menstrual cycle.','Which uterine layer undergoes cyclical changes during the menstrual cycle?');
+  A.add('endo',new T.Mesh(lathe(.55),A.mat('endo','#f7a8c0'))); A.anchor('endo',[.2,.75,0]);
+  A.part('ut','Uterus','A single organ, also called the womb, shaped like an inverted pear. It is supported by ligaments attached to the pelvic wall.','Which organ, also called the womb, is shaped like an inverted pear?');
+  A.proxy('ut',[0,1.25,0],.5); A.anchor('ut',[0,1.55,0]);
+  A.part('cer','Cervix','The narrow part through which the uterus opens into the vagina. Its cavity, the cervical canal, together with the vagina forms the birth canal.','Through which narrow part does the uterus open into the vagina?');
+  const cg=cyl(.4,.36,.75,28); cg.scale(1,1,.62); A.add('cer',at(new T.Mesh(cg,A.mat('cer','#c95f73')),0,-1.15,0)); A.anchor('cer',[.36,-1.15,0]);
+  A.part('vag','Vagina','The muscular canal below the cervix. With the cervical canal it forms the birth canal.','Which canal, with the cervical canal, forms the birth canal?');
+  const vg=cyl(.4,.55,1.6,28,true); vg.scale(1,1,.62); A.add('vag',at(new T.Mesh(vg,A.mat('vag','#e8a0b0',{opacity:.7})),0,-2.3,0)); A.anchor('vag',[-.5,-2.6,0]);
+  A.part('isth','Isthmus','The last part of the fallopian tube. It has a narrow lumen and joins the uterus.','Which narrow part of the oviduct joins the uterus?');
+  A.part('amp','Ampulla','The wider part of the fallopian tube after the infundibulum. Fertilisation takes place at the ampullary–isthmic junction.','At which junction of the oviduct does fertilisation take place?');
+  A.part('inf','Infundibulum','The funnel-shaped part of the fallopian tube (oviduct) closest to the ovary. Each fallopian tube is about 10–12 cm long.','What is the funnel-shaped part of the oviduct near the ovary called?');
+  A.part('fim','Fimbriae','Finger-like projections on the edge of the infundibulum. They help collect the ovum after ovulation.','Which finger-like projections collect the ovum after ovulation?');
+  A.part('ov','Ovaries','The primary female sex organs. They produce the ovum and several steroid hormones. One lies on each side of the lower abdomen; each is about 2–4 cm long.','Which organs produce the ovum and ovarian hormones?');
+  A.part('fol','Ovarian follicles','Follicles in the ovarian stroma each hold an oocyte. The mature Graafian follicle ruptures to release the secondary oocyte (ovum): this is ovulation.','Which mature follicle ruptures to release the ovum?');
+  A.part('lig','Ligaments','Each ovary is connected to the pelvic wall and the uterus by ligaments.','What connects each ovary to the pelvic wall and the uterus?');
+  const im=A.mat('isth','#e07a8a'), amm=A.mat('amp','#e5899a'), ifm=A.mat('inf','#eb9aa9'), fm=A.mat('fim','#f0aab7'), om=A.mat('ov','#f2c9a0'), flm=A.mat('fol','#fff1c4'), lm=A.mat('lig','#d8b6a8');
+  [-1,1].forEach(s=>{
+    A.add('isth',new T.Mesh(tube([V(s*.92,1.2,0),V(s*1.35,1.36,0),V(s*1.75,1.46,0)],.065,20,false,8),im));
+    A.add('amp',new T.Mesh(tube([V(s*1.75,1.46,0),V(s*2.3,1.66,0),V(s*2.85,1.56,0),V(s*3.12,1.22,0)],.13,30,false,10),amm));
+    const gI=new T.Group(), gF=new T.Group(); gI.add(new T.Mesh(cyl(.13,.42,.55,22,true),ifm));
+    for(let i=0;i<10;i++){ const f=i/10*2*PI; const c=new T.Mesh(capsule(.04,.26,8),fm); c.position.set(Math.cos(f)*.46,-.36,Math.sin(f)*.46*.8); c.rotation.set(Math.sin(f)*.5,0,-Math.cos(f)*.5); gF.add(c); }
+    [gI,gF].forEach(g=>{ g.position.set(s*3.17,.92,0); g.rotation.z=-.5*s; }); A.add('inf',gI); A.add('fim',gF);
+    A.add('ov',at(new T.Mesh(ell(.55,.33,.3),om),s*2.4,.18,0));
+    [[.2,.06,.0,.13],[-.22,.1,.05,.09],[.0,-.12,-.05,.08],[-.05,.12,-.1,.07],[.3,-.08,.04,.06]].forEach(([x,y,z,r])=>{ A.add('fol',at(new T.Mesh(sph(r,12,10),flm),s*2.4+x*s,.18+y,z)); A.proxy('fol',[s*2.4+x*s,.18+y,z],r+.06); });
+    A.add('lig',new T.Mesh(tube([V(s*1.9,.25,0),V(s*1.42,.42,0),V(s*.95,.62,0)],.045,20,false,6),lm)); A.add('lig',new T.Mesh(tube([V(s*2.9,.2,0),V(s*3.4,.0,0),V(s*3.9,-.15,0)],.045,20,false,6),lm)); });
+  A.anchor('isth',[1.35,1.36,0]); A.anchor('amp',[-2.3,1.66,0]); A.anchor('inf',[3.17,.92,0]); A.anchor('fim',[-3.45,.48,0]);
+  A.anchor('ov',[2.62,.2,0]); A.anchor('fol',[-2.6,.24,0]); A.anchor('lig',[-1.42,.42,0]);
+  A.note('Shown in section (front half sliced away), like the textbook figure. Path of the ovum: ovary → fimbriae → infundibulum → ampulla, where it may be fertilised at the ampullary–isthmic junction.');
+ }};
+
 window.PACKS=[['cell','🧫 Cell in 3D','I PUC Ch 8 & 10'],['plant','🌱 Plant anatomy in 3D','I PUC Ch 6'],['body','🫀 Human body in 3D','I PUC Ch 14–18'],['dna','🧬 DNA in 3D','II PUC Ch 5'],['repro','🌸 Reproduction in 3D','II PUC Ch 1 & 2'],['micro','🦠 Microbes & Immunity in 3D','I PUC Ch 2, 8 · II PUC Ch 5, 7'],['eco','🌍 Ecology in 3D','II PUC Ch 12']];
 })();
