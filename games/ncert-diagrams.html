@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../baio-autotheme.js?v=1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#0B1B14">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Animated NCERT Diagrams | BAIO Game Zone</title>
+<meta name="description" content="NCERT Class XI biology diagrams explained step by step: the camera moves to each part, labels appear one by one with the concept, then a quick label quiz. Plant Kingdom, Biomolecules, Photosynthesis, Respiration and more. BAIO by Narendra Sir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home-skin.css?v=1">
+<style>
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 2px;margin-top:14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 12.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#1a1406}
+.pack{margin-top:18px}
+.pack h3{font-size:15px;color:var(--gold)}
+.pack h3 small{font:600 11.5px Inter;color:var(--ink-dim);margin-left:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:8px}
+.fcard{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+.fcard:hover{border-color:var(--gold)}
+.fcard .th{height:104px;border-radius:11px;background:#fff center/contain no-repeat;border:1px solid rgba(0,0,0,.06)}
+.fcard .fn{font:800 11px Inter;color:var(--teal);letter-spacing:.04em}
+.fcard b{font:800 13.5px/1.3 'Space Grotesk',sans-serif}
+.fcard em{font-style:normal;font:600 11px Inter;color:var(--ink-dim);margin-top:auto}
+.vhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.vhead h2{font-size:18.5px;line-height:1.3}
+.tbtn{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:700 12.5px Inter,sans-serif;cursor:pointer;min-height:38px}
+.tbtn.on{border-color:var(--teal);color:var(--teal)}
+.tbtn[disabled]{opacity:.4;cursor:default}
+.stagebox{margin-top:10px;display:flex;justify-content:center}
+.stage{position:relative;overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.18);touch-action:pan-y}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.45,0,.2,1)}
+.cam.inst{transition:none}
+.cam img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.cam svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.patch{transition:opacity .6s ease}
+.patch.off{opacity:0}
+.glow{fill:rgba(240,180,41,.16);stroke:#e39b12;animation:glow 1.1s ease-in-out 3;transition:opacity .4s}
+.ring{fill:rgba(19,181,160,.12);stroke:#0f9c89;stroke-dasharray:6 4;animation:glow 1.1s ease-in-out 3}
+@keyframes glow{50%{fill:rgba(240,180,41,.36);stroke-width:var(--sw2)}}
+.qmark{fill:#14213a;font:800 1px Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+.zoomhint{position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(20,33,58,.72);color:#fff;font:700 11px Inter;pointer-events:none;transition:opacity .4s}
+.cap{margin-top:10px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);min-height:96px;font-size:15px;line-height:1.6}
+.cap .stp{font:800 11px Inter;color:var(--teal);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:4px}
+.cap b{color:var(--gold)}
+[data-theme="light"] .cap b{color:#8A6A1A}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.ctrl .main{background:var(--gold);border-color:var(--gold);color:#1a1406;min-width:110px}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}
+.dots i.on{background:var(--gold)}
+.dots i.done{background:var(--teal)}
+.quiz{margin-top:12px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.quiz .q{font:800 16px/1.4 'Space Grotesk',Inter,sans-serif}
+.nextfig{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+.nextfig .tbtn{flex:1;text-align:center}
+.src{margin-top:8px;font:600 11px Inter;color:var(--ink-dim);text-align:center}
+</style>
+<script src="../baio-theme.js?v=10"></script>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero" id="hero">
+    <div class="eyebrow" data-i18n="eyebrow">BAIO Game Zone · Animated NCERT Diagrams</div>
+    <h1 data-i18n-html="h1">🖼️ Animated <span class="accent">NCERT Diagrams</span></h1>
+    <p data-i18n="intro">The real NCERT figures, explained one part at a time. The view moves to each part, its labels appear with the concept, and at the end you name the parts yourself.</p>
+  </section>
+  <section id="picker"><div class="chips" id="chips"></div><div id="list"></div></section>
+  <section id="viewer" hidden>
+    <div class="vhead"><button class="tbtn" id="back">← <span data-i18n="all">All diagrams</span></button><span class="score" id="vscore"></span></div>
+    <div style="margin-top:10px"><h2 id="vtitle"></h2><div class="muted" id="vch"></div></div>
+    <div class="stagebox"><div class="stage" id="stage"><div class="cam" id="cam"><img id="img" alt=""><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg></div><span class="zoomhint" id="zh"></span></div></div>
+    <div class="src" data-i18n="src">Figure from NCERT Biology Class XI</div>
+    <div class="cap" id="cap"></div>
+    <div class="ctrl">
+      <button class="tbtn" id="bRe" data-i18n="restart">⏮ Restart</button>
+      <button class="tbtn" id="bPrev" data-i18n="prev">◀ Back</button>
+      <button class="tbtn main" id="bPlay"></button>
+      <button class="tbtn" id="bNext" data-i18n="next">Next ▶</button>
+      <button class="tbtn" id="bVoice" data-i18n="voice">🔊 Read aloud</button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div id="quiz"></div>
+    <div class="nextfig" id="nav"></div>
+  </section>
+  <footer>Narendra Sir · Biology Educator · BAIO Learning System · Figures and facts from NCERT Class XI</footer>
+</div>
+<script src="common.js?v=4"></script>
+<script src="ncert-diagrams.js?v=1"></script>
+<script>
+GZ.nav();
+GZ.i18n({
+ en:{eyebrow:'BAIO Game Zone · Animated NCERT Diagrams', h1:'🖼️ Animated <span class="accent">NCERT Diagrams</span>', intro:'The real NCERT figures, explained one part at a time. The view moves to each part, its labels appear with the concept, and at the end you name the parts yourself.',
+  all:'All diagrams', allch:'All chapters', restart:'⏮ Restart', prev:'◀ Back', next:'Next ▶', play:'▶ Play', pause:'⏸ Pause', again:'🔁 Replay', voice:'🔊 Read aloud', step:'Step', of:'of',
+  check:'✅ Name the parts (3 questions)', steps:'steps', watch:'Watch →', ch:'Ch', fig:'Fig.', q:'Name the part marked ?', zoom:'Zoomed in', prevfig:'← Previous diagram', nextfig:'Next diagram →', src:'Figure from NCERT Biology Class XI'},
+ kn:{eyebrow:'BAIO ಗೇಮ್ ಝೋನ್ · NCERT ಚಿತ್ರ ಅನಿಮೇಷನ್', h1:'🖼️ NCERT <span class="accent">ಚಿತ್ರಗಳ ಅನಿಮೇಷನ್</span>', intro:'ನಿಜವಾದ NCERT ಚಿತ್ರಗಳು, ಒಂದೊಂದೇ ಭಾಗವಾಗಿ ವಿವರಿಸಲಾಗಿದೆ. ನೋಟ ಪ್ರತಿ ಭಾಗಕ್ಕೆ ಚಲಿಸುತ್ತದೆ, ಅದರ ಹೆಸರುಗಳು ಪರಿಕಲ್ಪನೆಯೊಂದಿಗೆ ಕಾಣಿಸುತ್ತವೆ, ಕೊನೆಯಲ್ಲಿ ನೀವೇ ಭಾಗಗಳನ್ನು ಹೆಸರಿಸಿ.',
+  all:'ಎಲ್ಲ ಚಿತ್ರಗಳು', allch:'ಎಲ್ಲ ಅಧ್ಯಾಯಗಳು', restart:'⏮ ಮೊದಲಿನಿಂದ', prev:'◀ ಹಿಂದೆ', next:'ಮುಂದೆ ▶', play:'▶ ಪ್ಲೇ', pause:'⏸ ನಿಲ್ಲಿಸಿ', again:'🔁 ಮತ್ತೆ ನೋಡಿ', voice:'🔊 ಓದಿ ಹೇಳು', step:'ಹಂತ', of:'/',
+  check:'✅ ಭಾಗಗಳನ್ನು ಹೆಸರಿಸಿ (3 ಪ್ರಶ್ನೆ)', steps:'ಹಂತಗಳು', watch:'ನೋಡಿ →', ch:'ಅಧ್ಯಾಯ', fig:'ಚಿತ್ರ', q:'? ಗುರುತಿನ ಭಾಗವನ್ನು ಹೆಸರಿಸಿ', zoom:'ಹತ್ತಿರದ ನೋಟ', prevfig:'← ಹಿಂದಿನ ಚಿತ್ರ', nextfig:'ಮುಂದಿನ ಚಿತ್ರ →', src:'ಚಿತ್ರ: NCERT ಜೀವಶಾಸ್ತ್ರ XI'},
+ hi:{eyebrow:'BAIO गेम ज़ोन · एनिमेटेड NCERT चित्र', h1:'🖼️ एनिमेटेड <span class="accent">NCERT चित्र</span>', intro:'असली NCERT चित्र, एक-एक भाग करके समझाए गए। व्यू हर भाग पर जाता है, उसके लेबल कॉन्सेप्ट के साथ आते हैं, और आखिर में भागों के नाम तुम खुद बताओ।',
+  all:'सभी चित्र', allch:'सभी अध्याय', restart:'⏮ शुरू से', prev:'◀ पीछे', next:'आगे ▶', play:'▶ प्ले', pause:'⏸ रोको', again:'🔁 फिर से देखो', voice:'🔊 पढ़कर सुनाओ', step:'स्टेप', of:'/',
+  check:'✅ भागों के नाम बताओ (3 प्रश्न)', steps:'स्टेप', watch:'देखो →', ch:'अध्याय', fig:'चित्र', q:'? वाले भाग का नाम बताओ', zoom:'ज़ूम किया', prevfig:'← पिछला चित्र', nextfig:'अगला चित्र →', src:'चित्र: NCERT जीवविज्ञान XI'}});
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg', FIGS=window.NCERT_FIGS, CHS=window.NCERT_CH;
+const byId=Object.fromEntries(FIGS.map(f=>[f.id,f]));
+const img=id=>`ncert-figs/${id}.webp?v=1`;
+
+/* ---------- picker ---------- */
+let CHF=0;
+function drawPicker(){
+  $('#chips').innerHTML=`<button class="chip${CHF?'':' on'}" data-c="0">${GZ.t('allch')}</button>`+CHS.map(([c,n])=>`<button class="chip${CHF===c?' on':''}" data-c="${c}">${GZ.t('ch')} ${c} · ${n}</button>`).join('');
+  $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ CHF=+b.dataset.c; drawPicker(); });
+  $('#list').innerHTML=CHS.filter(([c])=>!CHF||c===CHF).map(([c,n])=>`<div class="pack"><h3>${GZ.t('ch')} ${c} · ${n}<small>${FIGS.filter(f=>f.ch===c).length}</small></h3><div class="figs">${FIGS.filter(f=>f.ch===c).map(f=>{ const b=GZ.best('ncert-'+f.id);
+    return `<button class="fcard" data-id="${f.id}"><span class="th" style="background-image:url('${img(f.id)}')"></span><span class="fn">${f.e} ${GZ.t('fig')} ${f.fig}</span><b>${f.t}</b><em>${b!=null?`✅ ${b}/30`:`${f.steps.length} ${GZ.t('steps')} · ${GZ.t('watch')}`}</em></button>`; }).join('')}</div></div>`).join('');
+  $('#list').querySelectorAll('.fcard').forEach(b=>b.onclick=()=>open(b.dataset.id));
+}
+
+/* ---------- stage ---------- */
+const S={F:null,k:-1,playing:false,timer:null,voice:false,sz:[0,0],patch:[],q:null};
+const el=(tag,a={},p)=>{ const e=document.createElementNS(NS,tag); for(const k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; };
+function size(){
+  const F=S.F, box=$('.stagebox').clientWidth||340, maxH=Math.max(260,window.innerHeight*.6);
+  let w=box, h=w*F.h/F.w; if(h>maxH){ h=maxH; w=h*F.w/F.h; }
+  S.sz=[w,h]; const st=$('#stage'); st.style.width=w+'px'; st.style.height=h+'px'; $('#cam').style.width=w+'px'; $('#cam').style.height=h+'px';
+}
+function build(){
+  const F=S.F, svg=$('#svg'); svg.innerHTML=''; svg.setAttribute('viewBox',`0 0 ${F.w} ${F.h}`);
+  $('#img').src=img(F.id); $('#img').alt=`NCERT Fig. ${F.fig}: ${F.t}`;
+  S.sw=Math.max(2,F.w/260); svg.style.setProperty('--sw2',S.sw*2.2);
+  S.patch=F.labels.map(L=>{ const [x,y,w,h]=L.b, p=F.w*.006;
+    return el('rect',{x:x*F.w-p,y:y*F.h-p,width:w*F.w+2*p,height:h*F.h+2*p,rx:p,fill:L.bg,class:'patch'+(F.cover?'':' off')},svg); });
+  S.fx=el('g',{},svg);
+}
+function cam(a,inst){
+  const [W,H]=S.sz, c=$('#cam'); let s=1,tx=0,ty=0;
+  if(a){ const [x,y,w,h]=a; s=Math.min(2.8,Math.max(1,Math.min(1/w,1/h)*.94)); const cx=(x+w/2)*W, cy=(y+h/2)*H;
+    tx=Math.min(0,Math.max(W-s*W,W/2-s*cx)); ty=Math.min(0,Math.max(H-s*H,H/2-s*cy)); }
+  c.classList.toggle('inst',!!inst); c.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(3)})`;
+  $('#zh').textContent='🔍 '+GZ.t('zoom')+' ×'+s.toFixed(1); $('#zh').style.opacity=s>1.05?1:0;
+  if(inst){ c.getBoundingClientRect(); c.classList.remove('inst'); }
+}
+function box(b,cls,pad){ const F=S.F, [x,y,w,h]=b, p=F.w*(pad||.008); return el('rect',{x:x*F.w-p,y:y*F.h-p,width:w*F.w+2*p,height:h*F.h+2*p,rx:p*1.4,class:cls,'stroke-width':S.sw},S.fx); }
+function go(k,inst){
+  const F=S.F; k=Math.max(0,Math.min(F.steps.length-1,k)); S.k=k; S.q=null; S.fx.innerHTML='';
+  const shown=new Set(); F.steps.slice(0,k+1).forEach(s=>(s.s||[]).forEach(i=>shown.add(i)));
+  if(k===F.steps.length-1&&F.cover) F.labels.forEach((_,i)=>shown.add(i));
+  if(F.cover) S.patch.forEach((p,i)=>p.classList.toggle('off',shown.has(i)));
+  const st=F.steps[k]; (st.s||[]).forEach(i=>box(F.labels[i].b,'glow')); (st.h||[]).forEach(b=>box(b,'ring',.002));
+  cam(st.a,inst); drawCap(); speak();
+  if(k===F.steps.length-1) showQuizBtn(); else $('#quiz').innerHTML='';
+}
+function drawCap(){
+  const F=S.F, n=F.steps.length;
+  $('#cap').innerHTML=`<span class="stp">${GZ.t('step')} ${S.k+1} ${GZ.t('of')} ${n}</span>${F.steps[S.k].c}`;
+  $('#dots').innerHTML=F.steps.map((_,i)=>`<i class="${i===S.k?'on':i<S.k?'done':''}" data-i="${i}"></i>`).join('');
+  $('#dots').querySelectorAll('i').forEach(d=>d.onclick=()=>{ stop(); go(+d.dataset.i); });
+  $('#bPrev').disabled=S.k===0; $('#bNext').disabled=S.k===n-1;
+  $('#bPlay').textContent=S.playing?GZ.t('pause'):(S.k===n-1?GZ.t('again'):GZ.t('play'));
+}
+function stepTime(){ const t=S.F.steps[S.k].c.replace(/<[^>]+>/g,''); return Math.max(4500,t.length*62); }
+function sched(){ clearTimeout(S.timer); if(!S.playing) return; S.timer=setTimeout(()=>{ if(S.voice&&speechSynthesis.speaking){ sched(); return; } if(S.k<S.F.steps.length-1){ go(S.k+1); sched(); } else { S.playing=false; drawCap(); } },stepTime()); }
+function play(){ if(S.k===S.F.steps.length-1) go(0); S.playing=true; drawCap(); sched(); }
+function stop(){ S.playing=false; clearTimeout(S.timer); if(S.F&&S.k>=0) drawCap(); }
+function speak(){
+  if(!S.voice||!window.speechSynthesis) return; speechSynthesis.cancel();
+  const t=S.F.steps[S.k].c.replace(/<[^>]+>/g,'').replace(/₀/g,'0').replace(/₁/g,'1').replace(/₂/g,'2').replace(/₃/g,'3').replace(/₄/g,'4').replace(/₅/g,'5').replace(/₆/g,'6').replace(/⁺/g,' plus').replace(/⁻/g,' minus').replace(/→/g,' to ').replace(/α/g,'alpha').replace(/β/g,'beta').replace(/×/g,' times ');
+  const u=new SpeechSynthesisUtterance(t); u.lang='en-IN'; u.rate=.95; speechSynthesis.speak(u);
+}
+
+/* ---------- quiz: name the part marked ? ---------- */
+function qpool(F){ const seen=new Set(); return F.labels.map((L,i)=>({L,i})).filter(({L})=>{ const t=L.t.trim(); if(t.length<3||seen.has(t)) return false; seen.add(t); return true; }); }
+function showQuizBtn(){ const P=qpool(S.F); $('#quiz').innerHTML=P.length>=4?`<div class="btns"><button class="btn primary" id="qGo">${GZ.t('check')}</button></div>`:''; if(P.length>=4) $('#qGo').onclick=startQuiz; }
+let Q=null;
+function startQuiz(){ stop(); const P=qpool(S.F); Q={i:0,score:0,list:GZ.shuffle(P).slice(0,3),P}; askQ(); }
+function askQ(){
+  const F=S.F, it=Q.list[Q.i], right=it.L.t, wrong=GZ.shuffle(Q.P.filter(p=>p.L.t!==right)).slice(0,3).map(p=>p.L.t), opts=GZ.shuffle([right,...wrong]);
+  S.patch.forEach((p,i)=>p.classList.toggle('off',i!==it.i)); S.patch[it.i].classList.remove('off');
+  S.fx.innerHTML=''; const [x,y,w,h]=it.L.b; box(it.L.b,'glow');
+  const t=el('text',{x:(x+w/2)*F.w,y:(y+h/2)*F.h,class:'qmark',style:`font-size:${Math.max(h*F.h*.9,F.w*.025)}px`},S.fx); t.textContent='?';
+  cam([Math.max(0,x-.18),Math.max(0,y-.18),Math.min(1,w+.36),Math.min(1,h+.36)]);
+  $('#quiz').innerHTML=`<div class="quiz"><div class="muted">${Q.i+1} / ${Q.list.length}</div><div class="q">${GZ.t('q')}</div><div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div><div id="qv"></div></div>`;
+  window.scrollTo({top:$('#stage').getBoundingClientRect().top+scrollY-74,behavior:'smooth'});
+  $('#quiz').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===right; $('#quiz').querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(x.textContent===right) x.classList.add('ok'); }); if(!ok) b.classList.add('bad');
+    S.patch[it.i].classList.add('off'); t.remove();
+    if(ok) Q.score+=10; $('#vscore').textContent=`${Q.score} pts`;
+    $('#qv').innerHTML=`<div class="verdict ${ok?'good':'badv'}">${ok?'✅ Correct!':'❌ Answer: '+right}</div><div class="btns"><button class="btn primary" id="qN">${Q.i<Q.list.length-1?GZ.c('next'):GZ.c('done')}</button></div>`;
+    $('#qN').onclick=()=>{ Q.i++; if(Q.i<Q.list.length) askQ(); else finish(); };
+  });
+}
+function finish(){
+  const F=S.F, max=Q.list.length*10, best=GZ.saveBest('ncert-'+F.id,Q.score); $('#vscore').textContent='';
+  S.patch.forEach(p=>p.classList.add('off')); S.fx.innerHTML=''; cam(null);
+  $('#quiz').innerHTML=`<div class="quiz result"><div class="eyebrow">${GZ.t('fig')} ${F.fig} · ${F.t}</div><div class="big">${Q.score} / ${max}</div><div class="stars">${GZ.stars(Q.score,max)}</div><p class="muted">${GZ.rating(Q.score,max)} · ${GZ.c('best')}: ${best}</p>
+   <div class="btns"><button class="btn primary" id="qA">${GZ.c('again')}</button><button class="btn teal" id="qS">${GZ.c('share')}</button><button class="btn" id="qW">${GZ.t('again')}</button></div></div>`;
+  $('#qA').onclick=startQuiz; $('#qW').onclick=()=>{ $('#quiz').innerHTML=''; go(0); play(); };
+  $('#qS').onclick=()=>GZ.share(`🖼️ I learnt NCERT Fig. ${F.fig} (${F.t}) on BAIO and named ${Q.score/10} of ${max/10} parts. Can you?`,`games/ncert-diagrams.html#${F.id}`,{icon:'🖼️',game:`Fig. ${F.fig} ${F.t}`,sub:'Animated NCERT Diagrams',score:Q.score,max,color:['#e39b12','#13b5a0']});
+}
+
+/* ---------- open / navigation ---------- */
+function open(id){
+  const F=byId[id]; if(!F) return; stop(); S.F=F; S.k=-1;
+  $('#hero').hidden=true; $('#picker').hidden=true; $('#viewer').hidden=false;
+  $('#vtitle').textContent=`${F.e} ${GZ.t('fig')} ${F.fig} · ${F.t}`; $('#vch').textContent=`I PUC ${GZ.t('ch')} ${F.ch} · ${(CHS.find(c=>c[0]===F.ch)||[])[1]||''}`;
+  $('#quiz').innerHTML=''; $('#vscore').textContent='';
+  if(location.hash.slice(1)!==id) history.replaceState(null,'','#'+id);
+  const i=FIGS.indexOf(F), pv=FIGS[i-1], nx=FIGS[i+1];
+  $('#nav').innerHTML=(pv?`<button class="tbtn" data-id="${pv.id}">${GZ.t('prevfig')}</button>`:'')+(nx?`<button class="tbtn" data-id="${nx.id}">${GZ.t('nextfig')}</button>`:'');
+  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>open(b.dataset.id));
+  size(); build(); go(0,true); window.scrollTo(0,0);
+}
+function close(){ stop(); if(window.speechSynthesis) speechSynthesis.cancel(); $('#viewer').hidden=true; $('#hero').hidden=false; $('#picker').hidden=false; history.replaceState(null,'',location.pathname); S.F=null; drawPicker(); }
+$('#back').onclick=close;
+$('#bRe').onclick=()=>{ stop(); go(0); };
+$('#bPrev').onclick=()=>{ stop(); go(S.k-1); };
+$('#bNext').onclick=()=>{ stop(); go(S.k+1); };
+$('#bPlay').onclick=()=>S.playing?stop():play();
+$('#bVoice').onclick=()=>{ S.voice=!S.voice; $('#bVoice').classList.toggle('on',S.voice); if(S.voice) speak(); else if(window.speechSynthesis) speechSynthesis.cancel(); };
+if(!window.speechSynthesis) $('#bVoice').hidden=true;
+let rt; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(S.F&&!$('#viewer').hidden){ size(); if(S.q==null) cam(S.F.steps[S.k].a,true); } },150); });
+GZ.onLang(()=>{ if(S.F&&!$('#viewer').hidden){ open(S.F.id); } else drawPicker(); });
+GZ.startLang();
+(function(){ const id=location.hash.slice(1); if(byId[id]) open(id); else drawPicker(); })();
+</script>
+</body>
+</html>
