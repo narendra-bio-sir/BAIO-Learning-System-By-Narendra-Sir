@@ -56,7 +56,9 @@
 .stage svg.inst .it,.stage svg.inst .arr path.ln,.stage svg.inst .arr .hd{transition:none!important}
 .stage svg .hl{animation:hl 1s ease-in-out 3;transform-box:fill-box;transform-origin:center}
 @keyframes hl{50%{transform:scale(1.07);filter:drop-shadow(0 0 6px #f3d27a)}}
-.stage svg .spin{animation:spin 2.4s linear infinite}
+/* spin turns only the shape (ring, spokes); the labels inside stay still and readable */
+.stage svg .spin > :not(text){animation:spin 2.4s linear infinite;transform-box:view-box;transform-origin:var(--o,center)}
+.stage svg .spin > circle{stroke-dasharray:6 4}
 @keyframes spin{to{transform:rotate(360deg)}}
 .stage svg .tok text{font:800 8.5px Inter,sans-serif;text-anchor:middle;fill:#fff}
 [data-theme="light"] .stage svg .tok text{fill:#14213a}
@@ -81,6 +83,7 @@
     <div class="eyebrow" data-i18n="eyebrow">BAIO Game Zone · Biology Animations</div>
     <h1 data-i18n-html="h1">🎬 Biology <span class="accent">Animations</span></h1>
     <p data-i18n="intro">Watch the hardest pathways move, one step at a time. Play, pause, step back, and count every ATP and NADH. Then check yourself.</p>
+    <a class="btn teal" href="ncert-diagrams.html" style="display:inline-flex;margin-top:10px;text-decoration:none">🖼️ <span data-i18n="ncd" style="margin-left:6px">Animated NCERT Diagrams →</span></a>
   </section>
   <section id="picker"></section>
   <section id="viewer" hidden>
@@ -102,15 +105,15 @@
   <footer>Narendra Sir · Biology Educator · BAIO Learning System · Facts from NCERT Class XI</footer>
 </div>
 <script src="common.js?v=4"></script>
-<script src="anims.js?v=2"></script>
+<script src="anims.js?v=4"></script>
 <script>
 GZ.nav();
 GZ.i18n({
- en:{eyebrow:'BAIO Game Zone · Biology Animations', h1:'🎬 Biology <span class="accent">Animations</span>', intro:'Watch the hardest pathways move, one step at a time. Play, pause, step back, and count every ATP and NADH. Then check yourself.',
+ en:{ncd:'Animated NCERT Diagrams →', eyebrow:'BAIO Game Zone · Biology Animations', h1:'🎬 Biology <span class="accent">Animations</span>', intro:'Watch the hardest pathways move, one step at a time. Play, pause, step back, and count every ATP and NADH. Then check yourself.',
   all:'All animations', restart:'⏮ Restart', prev:'◀ Back', next:'Next ▶', play:'▶ Play', pause:'⏸ Pause', again:'🔁 Replay', voice:'🔊 Read aloud', step:'Step', of:'of', check:'✅ Check yourself (3 questions)', steps:'steps', watch:'Watch →'},
- kn:{eyebrow:'BAIO ಗೇಮ್ ಝೋನ್ · ಜೀವಶಾಸ್ತ್ರ ಅನಿಮೇಷನ್', h1:'🎬 ಜೀವಶಾಸ್ತ್ರ <span class="accent">ಅನಿಮೇಷನ್</span>', intro:'ಕಠಿಣ ಪ್ರಕ್ರಿಯೆಗಳನ್ನು ಹಂತ ಹಂತವಾಗಿ ಚಲಿಸುವುದನ್ನು ನೋಡಿ. ಪ್ಲೇ, ಪಾಸ್, ಹಿಂದೆ ಹೋಗಿ, ಪ್ರತಿ ATP ಮತ್ತು NADH ಎಣಿಸಿ. ನಂತರ ನಿಮ್ಮನ್ನು ಪರೀಕ್ಷಿಸಿ.',
+ kn:{ncd:'NCERT ಚಿತ್ರಗಳ ಅನಿಮೇಷನ್ →', eyebrow:'BAIO ಗೇಮ್ ಝೋನ್ · ಜೀವಶಾಸ್ತ್ರ ಅನಿಮೇಷನ್', h1:'🎬 ಜೀವಶಾಸ್ತ್ರ <span class="accent">ಅನಿಮೇಷನ್</span>', intro:'ಕಠಿಣ ಪ್ರಕ್ರಿಯೆಗಳನ್ನು ಹಂತ ಹಂತವಾಗಿ ಚಲಿಸುವುದನ್ನು ನೋಡಿ. ಪ್ಲೇ, ಪಾಸ್, ಹಿಂದೆ ಹೋಗಿ, ಪ್ರತಿ ATP ಮತ್ತು NADH ಎಣಿಸಿ. ನಂತರ ನಿಮ್ಮನ್ನು ಪರೀಕ್ಷಿಸಿ.',
   all:'ಎಲ್ಲ ಅನಿಮೇಷನ್‌ಗಳು', restart:'⏮ ಮೊದಲಿನಿಂದ', prev:'◀ ಹಿಂದೆ', next:'ಮುಂದೆ ▶', play:'▶ ಪ್ಲೇ', pause:'⏸ ನಿಲ್ಲಿಸಿ', again:'🔁 ಮತ್ತೆ ನೋಡಿ', voice:'🔊 ಓದಿ ಹೇಳು', step:'ಹಂತ', of:'/', check:'✅ ನಿಮ್ಮನ್ನು ಪರೀಕ್ಷಿಸಿ (3 ಪ್ರಶ್ನೆ)', steps:'ಹಂತಗಳು', watch:'ನೋಡಿ →'},
- hi:{eyebrow:'BAIO गेम ज़ोन · बायोलॉजी एनिमेशन', h1:'🎬 बायोलॉजी <span class="accent">एनिमेशन</span>', intro:'सबसे कठिन प्रक्रियाओं को एक-एक स्टेप में चलते देखो। प्ले, पॉज़, पीछे जाओ, और हर ATP और NADH गिनो। फिर खुद को जाँचो।',
+ hi:{ncd:'एनिमेटेड NCERT चित्र →', eyebrow:'BAIO गेम ज़ोन · बायोलॉजी एनिमेशन', h1:'🎬 बायोलॉजी <span class="accent">एनिमेशन</span>', intro:'सबसे कठिन प्रक्रियाओं को एक-एक स्टेप में चलते देखो। प्ले, पॉज़, पीछे जाओ, और हर ATP और NADH गिनो। फिर खुद को जाँचो।',
   all:'सभी एनिमेशन', restart:'⏮ शुरू से', prev:'◀ पीछे', next:'आगे ▶', play:'▶ प्ले', pause:'⏸ रोको', again:'🔁 फिर से देखो', voice:'🔊 पढ़कर सुनाओ', step:'स्टेप', of:'/', check:'✅ खुद को जाँचो (3 प्रश्न)', steps:'स्टेप', watch:'देखो →'}});
 const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg', COL=window.ANIM_COL;
 const col=k=>COL[k]||k;
@@ -144,7 +147,7 @@ function build(){
     } else if(it.k==='txt'){
       const t=el('text',{x:it.x,y:it.y,'text-anchor':it.a||'middle',class:it.cls},g); t.textContent=it.t;
     } else if(it.k==='raw'){
-      g.innerHTML=it.svg; if(it.cx!=null) g.style.transformOrigin=`${it.cx}px ${it.cy}px`;
+      g.innerHTML=it.svg; if(it.cx!=null){ g.style.transformOrigin=`${it.cx}px ${it.cy}px`; g.style.setProperty('--o',`${it.cx}px ${it.cy}px`); }
     }
   });
 }
