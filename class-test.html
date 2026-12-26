@@ -100,10 +100,10 @@ body{font-family:Inter,system-ui,sans-serif}
      students get the key from class-tests/release/<id>.json, published only when Sir releases the test (rel is just the earliest day to look for it). */
   var TESTS = [
     /* Revision Test I (24 Dec) is already open to everyone: its PDFs are public in BAIO-Media/exam-corner (scripts/class-tests/pu1-session-test-cell-sharp.js) */
-    { id: 'pu1-ch8', t: 'Ch 8 · Cell: The Unit of Life', s: 'Cell theory, prokaryotic and eukaryotic cells, cell membrane, cell organelles, nucleus', dl: 'Thu 24 Dec', rel: '2026-12-24T00:00:00+05:30',
+    { id: 'pu1-ch8', no: 1, t: 'Ch 8 · Cell: The Unit of Life', s: 'Cell theory, prokaryotic and eukaryotic cells, cell membrane, cell organelles, nucleus', dl: 'Thu 24 Dec', rel: '2026-12-24T00:00:00+05:30',
       page: 'pu1-ch8-revision-class.html', pub: (function(b){ return { paper: b + '.pdf', key: b + '-answer-key.pdf', sol: b + '-solutions.pdf', bp: b + '-blueprint.pdf' }; })('https://narendra-bio-sir.github.io/BAIO-Media/exam-corner/pu-board-2026-27/biology-i-puc-session-test-cell-sharp-20m') },
-    { id: 'pu1-ch13-p1', t: 'Ch 13 · Plant Growth and Development · Part 1', s: 'Growth, phases, growth rates, differentiation, development', dl: 'Sat 26 Dec', rel: '2026-12-26T00:00:00+05:30', deck: 'pu1-ch13-p1' },
-    { id: 'pu1-ch13-p2', t: 'Ch 13 · Plant Growth and Development · Part 2', s: 'Plant growth regulators: discovery, the five groups, uses', dl: 'Tue 29 Dec', rel: '2026-12-29T00:00:00+05:30', deck: 'pu1-ch13-p2' },
+    /* No class on Sat 26 Dec: Ch 13 is one full-chapter class and one test on Tue 29 Dec (Parts 1 and 2 merged). */
+    { id: 'pu1-ch13', no: 2, t: 'Ch 13 · Plant Growth and Development · Full chapter', s: 'Growth, phases, growth rates, differentiation, development, plant growth regulators', dl: 'Tue 29 Dec', rel: '2026-12-29T00:00:00+05:30', deck: 'pu1-ch13' },
     { id: 'pu1-ch3-p1', t: 'Ch 3 · Plant Kingdom · Part 1', s: 'Classification systems, algae, bryophytes', dl: 'Wed 30 Dec', rel: '2026-12-30T00:00:00+05:30' },
     { id: 'pu1-ch3-p2', t: 'Ch 3 · Plant Kingdom · Part 2', s: 'Pteridophytes, gymnosperms, angiosperms, life cycles', dl: 'Thu 31 Dec', rel: '2026-12-31T00:00:00+05:30' },
     { id: 'pu1-ch9-p1', t: 'Ch 9 · Biomolecules · Part 1', s: 'Chemical analysis, primary and secondary metabolites, proteins, polysaccharides, nucleic acids', dl: 'Sat 2 Jan', rel: '2027-01-02T00:00:00+05:30' },
@@ -119,8 +119,9 @@ body{font-family:Inter,system-ui,sans-serif}
     { id: 'pu1-ch6', t: 'Ch 6 · Anatomy of Flowering Plants', s: 'Tissue systems, dicot and monocot root, stem and leaf', dl: 'Thu 28 Jan', rel: '2027-01-28T00:00:00+05:30' },
     { id: 'pu1-ch18-ch1', t: 'Ch 18 + Ch 1 · Neural Control and Coordination & The Living World', s: 'Neuron, nerve impulse, synapse, brain · nomenclature, taxonomic categories', dl: 'Sat 30 Jan', rel: '2027-01-30T00:00:00+05:30' }
   ];
-  /* Revision Test I, II, III, ... in time-table order, as printed on the question papers */
-  function rn(i){ var n = i + 1; return [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce(function(r, p){ while(n >= p[0]){ r += p[1]; n -= p[0]; } return r; }, ''); }
+  /* Revision Test I, II, IV, V, ... as printed on the question papers. Ch 13 became one test (II), and the later tests keep their
+     printed numbers (Ch 3 Part 1 is still IV) until Sir asks for them to be renumbered, so III is unused for now. */
+  function rn(i){ var n = TESTS[i].no || i + 2; return [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce(function(r, p){ while(n >= p[0]){ r += p[1]; n -= p[0]; } return r; }, ''); }
   var DOCS = [['paper', '📝', 'Question paper'], ['key', '🔑', 'Answer key'], ['sol', '✅', 'Solutions']];
   var SITE = 'https://narendra-bio-sir.github.io';
   var SAME = location.origin === SITE, MEDIA = (SAME ? '' : SITE) + '/BAIO-Media/class-tests/';
