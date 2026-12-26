@@ -143,6 +143,7 @@ function buildModel(id){
     proxy:(k,p,r)=>{ const m=new THREE.Mesh(new THREE.SphereGeometry(r,8,6),new THREE.MeshBasicMaterial({visible:false})); m.position.set(...p); m.userData.part=k; m.userData.proxy=true; group.add(m); },
     anchor:(k,p)=>{ S.parts[k].anchor=p&&p.isVector3?p:new THREE.Vector3(...p); },   // a Vector3 stays live (animated parts)
     tag:(t,p)=>S.tags.push([t,new THREE.Vector3(...p)]),
+    deco:mesh=>{ mesh.traverse(o=>{ o.raycast=()=>{}; }); group.add(mesh); },   // see-through outlines etc.: drawn, never tapped or labelled
     note:t=>{ S.note=t; }, anim:f=>anims.push(f)
   };
   M.build(A);

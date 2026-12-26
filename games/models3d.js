@@ -448,7 +448,7 @@ MODELS['stem-ts']={zoom:.7, t:'Dicot stem T.S.', pack:'plant', emoji:'🌱', ch:
  }};
 
 /* ----- I PUC Ch 14: lungs ----- */
-MODELS['lungs']={zoom:.74, t:'Lungs & airways', pack:'body', emoji:'🫁', ch:'I PUC Ch 14 · Breathing and Exchange of Gases', spin:false,
+MODELS['lungs']={zoom:.74, t:'Respiratory system: lungs & airways', pack:'systems', emoji:'🫁', ch:'I PUC Ch 14 · Breathing and Exchange of Gases', spin:false,
  build(A){ seed=141;
   A.part('lar','Larynx','A cartilaginous box (the sound box) that helps in sound production. It leads into the trachea.','Which cartilaginous box is called the sound box?');
   A.add('lar',at(new T.Mesh(cyl(.38,.32,.7,16),A.mat('lar','#d9c7a1')),0,4.25,0));
@@ -816,5 +816,269 @@ MODELS['female-repro']={zoom:1.0, t:'Female reproductive system', pack:'repro', 
   A.note('Shown in section (front half sliced away), like the textbook figure. Path of the ovum: ovary → fimbriae → infundibulum → ampulla, where it may be fertilised at the ampullary–isthmic junction.');
  }};
 
-window.PACKS=[['cell','🧫 Cell in 3D','I PUC Ch 8 & 10'],['plant','🌱 Plant anatomy in 3D','I PUC Ch 6'],['body','🫀 Human body in 3D','I PUC Ch 14–18'],['dna','🧬 DNA in 3D','II PUC Ch 5'],['repro','🌸 Reproduction in 3D','II PUC Ch 1 & 2'],['micro','🦠 Microbes & Immunity in 3D','I PUC Ch 2, 8 · II PUC Ch 5, 7'],['eco','🌍 Ecology in 3D','II PUC Ch 12']];
+/* ================= HUMAN BODY SYSTEMS (whole-body frame: head top y≈4.5, feet y≈-4.5, facing +z; subject's right = -x) ================= */
+const rod=(p,q,r,m,seg=12)=>{ const P=V(...p),Q=V(...q),d=Q.clone().sub(P),L=d.length(); const me=new T.Mesh(capsule(r,Math.max(L-2*r,.02),seg),m); me.position.copy(P).add(Q).multiplyScalar(.5); me.quaternion.setFromUnitVectors(V(0,1,0),d.normalize()); return me; };
+const outline=(A,legs)=>{ const m=A.mat('_body','#9fd7ff',{opacity:.08}), d=x=>A.deco(x);
+  d(at(new T.Mesh(ell(.55,.66,.6),m),0,3.9,0)); d(at(new T.Mesh(cyl(.22,.26,.55,16),m),0,3.15,0)); d(at(new T.Mesh(ell(1.05,1.75,.62),m),0,1.35,0)); d(at(new T.Mesh(ell(.95,.62,.56),m),0,-.3,0));
+  if(legs){ [-1,1].forEach(s=>{ d(rod([s*1.05,2.45,0],[s*1.25,.8,0],.2,m)); d(rod([s*1.25,.8,0],[s*1.45,-.9,.08],.16,m)); d(rod([s*.45,-.55,0],[s*.44,-2.6,0],.28,m)); d(rod([s*.44,-2.6,0],[s*.42,-4.2,0],.2,m)); d(at(new T.Mesh(ell(.14,.08,.32),m),s*.42,-4.38,.18)); }); } };
+
+/* ----- I PUC Ch 17: skeletal system ----- */
+MODELS['skeleton']={zoom:.8, t:'Skeletal system', pack:'systems', emoji:'🦴', ch:'I PUC Ch 17 · Locomotion and Movement', view:[.35,.12,1],
+ build(A){ seed=171; const B='#efe6cf', CT='#bfe3ec', zS=y=>-.38+.06*Math.sin((y-.4)*1.9);
+  const bone=(k,p,q,r,m)=>{ A.add(k,rod(p,q,r,m)); }, ball=(k,p,r,m)=>A.add(k,at(new T.Mesh(sph(r,14,10),m),...p));
+  A.part('sk','Skull','22 bones: 8 cranial bones form the hard protective cranium around the brain, and 14 facial bones form the front of the skull. With the U-shaped hyoid and the 3 ear ossicles in each middle ear, the skull region has 29 bones. It articulates with the vertebral column by two occipital condyles (dicondylic skull).','How many bones make up the human skull?');
+  const skm=A.mat('sk',B), dk=A.mat('sk2','#3a3328'); A.add('sk',at(new T.Mesh(ell(.58,.64,.68),skm),0,3.98,-.06)); A.add('sk',at(new T.Mesh(ell(.4,.38,.36),skm),0,3.58,.24));
+  A.add('sk',new T.Mesh(tube([V(-.35,3.5,0),V(-.33,3.2,.24),V(0,3.07,.46),V(.33,3.2,.24),V(.35,3.5,0)],.07,30,false,8),skm)); [-1,1].forEach(s=>A.add('sk',at(new T.Mesh(sph(.12,14,10),dk),s*.19,3.75,.52))); A.add('sk',at(new T.Mesh(ell(.05,.08,.04),dk),0,3.55,.6));
+  A.anchor('sk',[0,4.45,.1]);
+  const vert=(k,m,y,r,h)=>{ const z=zS(y); A.add(k,at(new T.Mesh(cyl(r,r,h,14),m),0,y,z)); A.add(k,rod([0,y,z-r*.8],[0,y-.04,z-r-.13],.025,m,6)); };
+  A.part('cer','Cervical vertebrae (7)','The 7 neck vertebrae. Their number is seven in almost all mammals, including humans. The first one, the atlas, articulates with the occipital condyles of the skull.','How many cervical vertebrae does a human have?');
+  { const m=A.mat('cer',B); for(let i=0;i<7;i++) vert('cer',m,3.02-i*.08,.075,.055); } A.anchor('cer',[0,2.8,zS(2.8)]);
+  A.part('tho','Thoracic vertebrae (12)','The 12 vertebrae of the chest. The ribs are attached to them; thoracic vertebrae, ribs and sternum together form the rib cage.','To which vertebrae are the ribs attached dorsally?');
+  const yT=[]; { const m=A.mat('tho',B); for(let i=0;i<12;i++){ const y=2.46-i*.135; yT.push(y); vert('tho',m,y,.09+i*.004,.085); } } A.anchor('tho',[0,1.2,zS(1.2)-.15]);
+  A.part('lum','Lumbar vertebrae (5)','The 5 large vertebrae of the lower back. The whole vertebral column has 26 vertebrae, each with a neural canal through which the spinal cord passes.','How many lumbar vertebrae are there?');
+  { const m=A.mat('lum',B); for(let i=0;i<5;i++) vert('lum',m,.84-i*.16,.15,.12); } A.anchor('lum',[0,.5,zS(.5)]);
+  A.part('sac','Sacrum & coccyx','The sacral (1, fused) and coccygeal (1, fused) regions at the lower end of the vertebral column.','Which two fused regions form the lower end of the vertebral column?');
+  { const m=A.mat('sac',B); A.add('sac',rot(at(new T.Mesh(ell(.25,.3,.1),m),0,-.12,-.42),.25,0,0)); A.add('sac',rot(at(new T.Mesh(new T.ConeGeometry(.08,.2,10),m),0,-.5,-.36),PI-.3,0,0)); } A.anchor('sac',[0,-.15,-.5]);
+  A.part('ste','Sternum','A flat bone on the ventral midline of the thorax. The true ribs are joined to it by hyaline cartilage.','Which flat bone lies on the ventral midline of the thorax?');
+  { const m=A.mat('ste',B); const g=new T.BoxGeometry(.2,1.05,.06); A.add('ste',at(new T.Mesh(g,m),0,1.88,.63)); A.add('ste',at(new T.Mesh(new T.ConeGeometry(.07,.16,8),m),0,1.27,.62)); A.add('ste',rot(at(new T.Mesh(new T.ConeGeometry(.07,.16,8),m),0,1.27,.62),PI,0,0)); } A.anchor('ste',[0,2.0,.66]);
+  const W=[.42,.55,.66,.74,.8,.84,.86,.86,.84,.8,.74,.66];
+  A.part('tr','True ribs (1st–7th pairs)','Attached dorsally to the thoracic vertebrae and ventrally to the sternum by hyaline cartilage. Each rib is a thin flat bone with two articulation surfaces at its dorsal end (bicephalic).','Which rib pairs are joined to the sternum directly by hyaline cartilage?');
+  A.part('fr','False ribs (8th–10th pairs)','Vertebrochondral ribs: they do not join the sternum directly but join the 7th rib with the help of hyaline cartilage.','Which ribs join the seventh rib instead of the sternum?');
+  A.part('flr','Floating ribs (11th & 12th pairs)','The last two pairs of ribs. They are not connected ventrally.','Which rib pairs are not connected ventrally?');
+  const rm={tr:A.mat('tr',B),fr:A.mat('fr',B),flr:A.mat('flr',B)}, cm={tr:A.mat('tr2',CT),fr:A.mat('fr2',CT)};
+  for(let i=0;i<12;i++){ const k=i<7?'tr':i<10?'fr':'flr', y=yT[i], w=W[i];
+    [-1,1].forEach(s=>{ const back=[V(s*.1,y,-.36),V(s*.4,y,-.42),V(s*w*.95,y-.12,-.15),V(s*w,y-.25,.15)];
+      if(k==='flr'){ A.add(k,new T.Mesh(tube([...back.slice(0,3),V(s*w*.92,y-.24,.08)],.028,30,false,6),rm[k])); return; }
+      const F=V(s*w*.52,y-.45,.56); A.add(k,new T.Mesh(tube([...back,V(s*w*.8,y-.36,.42),F],.03,40,false,6),rm[k]));
+      const end=k==='tr'?V(s*.1,2.32-i*.14,.64):V(s*.27,1.47-(i-7)*.02,.63); A.add(k,new T.Mesh(tube([F,F.clone().lerp(end,.5).add(V(0,.04,.04)),end],.022,12,false,6),cm[k])); }); }
+  A.anchor('tr',[-W[3]*.8,yT[3]-.36,.42]); A.anchor('fr',[W[8]*.8,yT[8]-.36,.42]); A.anchor('flr',[-W[11]*.95,yT[11]-.12,-.15]);
+  A.part('cla','Clavicle (collar bone)','A long slender bone with two curvatures. With the scapula it forms one half of the pectoral girdle; it articulates with the acromion of the scapula.','Which long slender bone with two curvatures is called the collar bone?');
+  A.part('sca','Scapula','A large triangular flat bone on the dorsal side of the thorax, between the 2nd and 7th ribs. Below its acromion is the glenoid cavity, which takes the head of the humerus to form the shoulder joint.','Which triangular flat bone lies on the back of the thorax between the 2nd and 7th ribs?');
+  const clm=A.mat('cla',B), scm=A.mat('sca',B), scd=A.mat('sca2','#5a4c38');
+  [-1,1].forEach(s=>{ A.add('cla',new T.Mesh(tube([V(s*.12,2.42,.6),V(s*.42,2.5,.52),V(s*.72,2.55,.3),V(s*.97,2.6,.02)],.04,24,false,8),clm));
+    const sh=new T.Shape(); sh.moveTo(0,0); sh.lineTo(.62,.05); sh.lineTo(.05,-1.0); sh.closePath(); const sm=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.035,bevelEnabled:false}),scm); sm.scale.x=s; sm.rotation.y=-s*.55; sm.position.set(s*.34,2.56,-.58); A.add('sca',sm);
+    A.add('sca',at(new T.Mesh(sph(.075,12,8),scd),s*.9,2.47,-.2)); });
+  A.anchor('cla',[.55,2.52,.48]); A.anchor('sca',[-.5,2.0,-.6]);
+  A.part('hum','Humerus','The bone of the upper arm. Its head fits into the glenoid cavity of the scapula (shoulder joint, a ball and socket joint).','Which bone of the upper arm fits into the glenoid cavity?');
+  A.part('ru','Radius & ulna','The two bones of the forearm, running side by side from the elbow to the wrist.','Which two bones form the forearm?');
+  A.part('car','Carpals (8)','The 8 wrist bones.','How many carpals (wrist bones) are there in each hand?');
+  A.part('mc','Metacarpals (5)','The 5 palm bones.','How many metacarpals are there in each hand?');
+  A.part('ph','Phalanges (14 per limb)','The bones of the digits: 14 in each hand and 14 in each foot, 2 in the thumb or big toe and 3 in every other digit.','How many phalanges are there in each hand?');
+  const hm=A.mat('hum',B), rum=A.mat('ru',B), cam=A.mat('car',B), mcm=A.mat('mc',B), phm=A.mat('ph',B);
+  [-1,1].forEach(s=>{ ball('hum',[s*.98,2.45,-.12],.12,hm); bone('hum',[s*1.02,2.42,-.12],[s*1.18,.9,-.08],.06,hm); ball('hum',[s*1.18,.88,-.06],.085,hm);
+    bone('ru',[s*1.24,.82,.02],[s*1.42,-.55,.12],.04,rum); bone('ru',[s*1.15,.85,-.1],[s*1.32,-.55,0],.042,rum);
+    for(let r=0;r<2;r++) for(let c=0;c<4;c++) ball('car',[s*(1.3+c*.055),-.63-r*.085,.06],.045,cam);
+    [[1.29,0],[1.35,0],[1.41,0],[1.47,0],[1.52,.2]].forEach(([x,ang],f)=>{ const top=V(s*x,-.76,.06), dir=V(s*Math.sin(ang),-Math.cos(ang),0); const mE=top.clone().addScaledVector(dir,f===4?.22:.3); A.add('mc',rod(top.toArray(),mE.toArray(),.022,mcm,6));
+      const n=f===4?2:3, Ls=f===4?[.15,.12]:[.17,.12,.09]; let p=mE.clone().addScaledVector(dir,.02); for(let j=0;j<n;j++){ const q=p.clone().addScaledVector(dir,Ls[j]); A.add('ph',rod(p.toArray(),q.toArray(),.019,phm,6)); p=q.clone().addScaledVector(dir,.015); } }); });
+  A.anchor('hum',[1.1,1.65,-.1]); A.anchor('ru',[-1.33,.1,.05]); A.anchor('car',[1.38,-.67,.06]); A.anchor('mc',[-1.38,-.92,.06]); A.anchor('ph',[1.41,-1.3,.06]);
+  A.part('pel','Pelvic girdle','Two coxal bones, each formed by the fusion of the ilium, ischium and pubis. The femur fits into a cavity called the acetabulum. The two halves meet ventrally at the pubic symphysis, which contains fibrous cartilage.','Which three bones fuse to form each coxal bone?');
+  const pm=A.mat('pel',B), pd=A.mat('pel2','#5a4c38'), pc=A.mat('pel3',CT);
+  { const lg=new T.LatheGeometry([[.4,-.5],[.46,-.38],[.56,-.2],[.67,0],[.71,.1],[.67,.14]].map(([r,y])=>new T.Vector2(r,y)),40,.75,2*PI-1.5); lg.scale(1,1,.6); A.add('pel',at(new T.Mesh(lg,pm),0,-.12,-.18)); }
+  [-1,1].forEach(s=>{ const ring=at(new T.Mesh(new T.TorusGeometry(.14,.05,8,20),pm),s*.27,-.62,.14); ring.rotation.y=s*.6; A.add('pel',ring); A.add('pel',at(new T.Mesh(sph(.08,12,8),pd),s*.45,-.53,.06)); });
+  A.add('pel',at(new T.Mesh(new T.BoxGeometry(.07,.16,.08),pc),0,-.62,.24)); A.anchor('pel',[-.5,-.05,-.1]);
+  A.part('fem','Femur','The thigh bone, the longest bone of the body. Its head fits into the acetabulum of the pelvic girdle (hip joint).','Which is the longest bone of the human body?');
+  A.part('pat','Patella (knee cap)','A cup-shaped bone that covers the knee ventrally.','Which bone covers the knee ventrally?');
+  A.part('tf','Tibia & fibula','The two bones of the lower leg, between the knee and the ankle: the thicker tibia and the slender fibula.','Which two bones form the lower leg?');
+  A.part('tar','Tarsals (7)','The 7 ankle bones.','How many tarsals (ankle bones) are there in each foot?');
+  A.part('mt','Metatarsals (5)','The 5 bones of the sole of the foot.','How many metatarsals are there in each foot?');
+  const fm=A.mat('fem',B), ptm=A.mat('pat',B), tfm=A.mat('tf',B), tam=A.mat('tar',B), mtm=A.mat('mt',B);
+  [-1,1].forEach(s=>{ ball('fem',[s*.47,-.53,.05],.1,fm); bone('fem',[s*.47,-.53,.05],[s*.62,-.68,0],.055,fm); bone('fem',[s*.6,-.66,0],[s*.44,-2.55,.02],.065,fm); ball('fem',[s*.44,-2.6,.02],.1,fm);
+    A.add('pat',at(new T.Mesh(ell(.085,.105,.05),ptm),s*.44,-2.6,.14)); ball('tf',[s*.43,-2.74,.02],.1,tfm); bone('tf',[s*.43,-2.74,.03],[s*.4,-4.2,0],.058,tfm); bone('tf',[s*.54,-2.8,-.04],[s*.5,-4.22,-.04],.03,tfm);
+    ball('tar',[s*.42,-4.42,-.1],.08,tam); ball('tar',[s*.42,-4.3,.0],.07,tam); [[.33,.1],[.4,.12],[.47,.12],[.36,.2],[.46,.2]].forEach(([x,z])=>ball('tar',[s*x,-4.38,z],.045,tam));
+    [.32,.38,.44,.5,.56].forEach((x,f)=>{ A.add('mt',rod([s*x,-4.4,.24],[s*(x+.01*s*0),-4.45,.5],.024,mtm,6)); const n=f===0?2:3; let z=.53; for(let j=0;j<n;j++){ A.add('ph',rod([s*x,-4.46,z],[s*x,-4.47,z+.07],.02,phm,6)); z+=.085; } }); });
+  A.anchor('fem',[.52,-1.6,.02]); A.anchor('pat',[-.44,-2.6,.16]); A.anchor('tf',[.41,-3.4,.02]); A.anchor('tar',[-.42,-4.35,.05]); A.anchor('mt',[.44,-4.43,.37]);
+  A.note('The adult human skeleton has 206 bones: 80 in the axial skeleton (skull, vertebral column, sternum, ribs) and 126 in the appendicular skeleton (girdles and limbs). Each limb has 30 bones.');
+ }};
+
+/* ----- I PUC Ch 18: human brain ----- */
+const wrink=(g,a,f,ridge)=>{ const p=g.attributes.position, v=new T.Vector3(); for(let i=0;i<p.count;i++){ v.fromBufferAttribute(p,i); const n=v.clone().normalize(); const d=ridge?a*Math.sin(v.y*f):a*Math.sin(v.x*f)*Math.sin(v.y*f*1.3+1)*Math.sin(v.z*f*.9+2); v.addScaledVector(n,d); p.setXYZ(i,v.x,v.y,v.z); } g.computeVertexNormals(); return g; };
+MODELS['brain']={zoom:.82, t:'Nervous system: brain', pack:'systems', emoji:'🧠', ch:'I PUC Ch 18 · Neural Control and Coordination', slice:{n:[-1,0,0],on:true}, view:[1,.25,.4],
+ build(A){ seed=181;
+  A.part('cer','Cerebrum','The major part of the human brain. A deep cleft divides it into left and right cerebral hemispheres. Its outer layer, the cerebral cortex, is folded grey matter (neuron cell bodies) with motor, sensory and association areas; the inner white matter is made of myelinated fibres.','Which part of the brain is divided into left and right hemispheres by a deep cleft?');
+  const cm=A.mat('cer','#f0b8b0'); [-1,1].forEach(s=>{ const g=wrink(sph(1,72,54),.045,10); g.scale(.68,.95,1.45); A.add('cer',at(new T.Mesh(g,cm),s*.72,.6,.1)); }); A.anchor('cer',[-.05,1.25,.55]);
+  A.part('cc','Corpus callosum','A tract of nerve fibres that connects the left and right cerebral hemispheres.','Which tract of nerve fibres connects the two cerebral hemispheres?');
+  A.add('cc',new T.Mesh(tube([V(0,.3,.95),V(0,.6,.55),V(0,.68,-.1),V(0,.58,-.6),V(0,.3,-.85)],.11,40,false,10),A.mat('cc','#f7f2e4'))); A.anchor('cc',[0,.7,-.05]);
+  A.part('tha','Thalamus','The cerebrum wraps around it. It is a major coordinating centre for sensory and motor signalling.','Which part is the major coordinating centre for sensory and motor signalling?');
+  const tm=A.mat('tha','#c9a3ff'); [-1,1].forEach(s=>A.add('tha',at(new T.Mesh(ell(.2,.18,.3),tm),s*.1,.18,-.12))); A.anchor('tha',[-.05,.2,-.12]);
+  A.part('hyp','Hypothalamus','Lies at the base of the thalamus. It has centres that control body temperature and the urge for eating and drinking, and its neurosecretory cells secrete hypothalamic hormones.','Which part of the brain controls body temperature and the urge for eating and drinking?');
+  A.add('hyp',at(new T.Mesh(ell(.13,.11,.17),A.mat('hyp','#ff9a8b')),0,-.1,.22)); A.anchor('hyp',[-.04,-.08,.25]);
+  A.part('pit','Pituitary gland','Hangs from the hypothalamus by a stalk, in a bony cavity called the sella turcica. The hypothalamus regulates its secretions.','Which gland hangs from the hypothalamus by a stalk?');
+  const ptm=A.mat('pit','#e0a93a'); A.add('pit',rod([0,-.18,.3],[0,-.4,.36],.03,ptm,6)); A.add('pit',at(new T.Mesh(ell(.12,.09,.11),ptm),0,-.48,.37)); A.anchor('pit',[-.04,-.48,.37]);
+  A.part('pin','Pineal gland','On the dorsal side of the forebrain. It secretes melatonin, which regulates the 24-hour (diurnal) rhythm of the body.','Which gland on the dorsal side of the forebrain secretes melatonin?');
+  A.add('pin',rot(at(new T.Mesh(new T.ConeGeometry(.06,.14,10),A.mat('pin','#7a5cc7')),0,.22,-.5),-1.9,0,0)); A.proxy('pin',[0,.22,-.5],.12); A.anchor('pin',[-.03,.22,-.5]);
+  A.part('mb','Midbrain','Lies between the thalamus/hypothalamus of the forebrain and the pons of the hindbrain. A canal called the cerebral aqueduct passes through it.','Which part of the brain lies between the hypothalamus and the pons?');
+  A.add('mb',rot(at(new T.Mesh(cyl(.2,.22,.42,20),A.mat('mb','#e8b48a')),0,-.15,-.28),-.35,0,0)); A.anchor('mb',[-.05,-.2,-.25]);
+  A.part('cq','Corpora quadrigemina','Four round swellings (lobes) on the dorsal side of the midbrain.','What are the four round swellings on the dorsal side of the midbrain called?');
+  const qm=A.mat('cq','#f2c94c'); [[-1,.02],[1,.02],[-1,-.13],[1,-.13]].forEach(([s,y])=>A.add('cq',at(new T.Mesh(sph(.065,12,10),qm),s*.08,y,-.5+y*.4))); A.anchor('cq',[-.05,-.05,-.54]);
+  A.part('pons','Pons','Part of the hindbrain made of fibre tracts that interconnect different regions of the brain.','Which part of the hindbrain is made of fibre tracts that interconnect regions of the brain?');
+  A.add('pons',at(new T.Mesh(ell(.3,.26,.26),A.mat('pons','#d98a6a')),0,-.52,-.12)); A.anchor('pons',[-.05,-.52,-.05]);
+  A.part('cbl','Cerebellum','Part of the hindbrain with a very convoluted surface, which gives extra space for many more neurons.','Which part of the hindbrain has a very convoluted surface to hold more neurons?');
+  { const g=wrink(sph(1,72,48),.035,28,true); g.scale(.95,.45,.55); A.add('cbl',at(new T.Mesh(g,A.mat('cbl','#e8a39a')),0,-.55,-1.0)); } A.anchor('cbl',[-.05,-.5,-1.15]);
+  A.part('med','Medulla oblongata','Part of the hindbrain connected to the spinal cord. It has centres that control respiration, cardiovascular reflexes and gastric secretions.','Which part of the brain controls respiration and cardiovascular reflexes?');
+  A.add('med',rot(at(new T.Mesh(cyl(.21,.15,.6,18),A.mat('med','#c97a5a')),0,-.95,-.3),.15,0,0)); A.anchor('med',[-.05,-.95,-.3]);
+  A.part('sc','Spinal cord','Continues from the medulla oblongata. With the brain it forms the central nervous system (CNS).','With the brain, which structure forms the central nervous system?');
+  A.add('sc',new T.Mesh(tube([V(0,-1.22,-.34),V(0,-1.8,-.4),V(0,-2.5,-.44)],.13,20,false,12),A.mat('sc','#f2d0b8'))); A.anchor('sc',[-.05,-2.0,-.42]);
+  A.part('men','Cranial meninges','The brain is protected by the skull and covered by three cranial meninges: the outer dura mater, the very thin middle arachnoid, and the inner pia mater, which touches the brain tissue.','What are the three protective layers covering the brain called?',{shell:true});
+  A.add('men',at(new T.Mesh(ell(1.5,1.3,1.72),A.mat('men','#bfe3ec',{opacity:.08})),0,.3,.0)); A.anchor('men',[-.05,1.62,-.5]);
+  A.note('The right half is sliced away so you can see the midline. Forebrain: cerebrum, thalamus, hypothalamus. Hindbrain: pons, cerebellum, medulla. Midbrain, pons and medulla together form the brain stem.');
+ }};
+
+/* ----- I PUC Ch 19: endocrine system ----- */
+MODELS['endocrine']={zoom:.8, t:'Endocrine system', pack:'systems', emoji:'🧪', ch:'I PUC Ch 19 · Chemical Coordination and Integration', view:[.35,.12,1],
+ build(A){ seed=191; outline(A,false); const g=(k,col)=>A.mat(k,col), put=(k,m,geo,p)=>A.add(k,at(new T.Mesh(geo,m),...p));
+  A.part('hyp','Hypothalamus','The basal part of the diencephalon (forebrain). Its neurosecretory cells make releasing and inhibiting hormones that regulate the pituitary.','Which part of the brain makes hormones that regulate the pituitary?');
+  put('hyp',g('hyp','#ff9a8b'),sph(.075,14,10),[0,3.86,.04]); A.proxy('hyp',[0,3.86,.04],.12);
+  A.part('pit','Pituitary gland','Sits in a bony cavity called the sella turcica, attached to the hypothalamus by a stalk. The adenohypophysis secretes GH, PRL, TSH, ACTH, LH and FSH; the neurohypophysis stores and releases oxytocin and vasopressin made by the hypothalamus.','Which gland sits in the sella turcica and is attached to the hypothalamus by a stalk?');
+  { const m=g('pit','#e0a93a'); A.add('pit',rod([0,3.82,.07],[0,3.72,.11],.018,m,6)); put('pit',m,ell(.07,.055,.065),[0,3.68,.12]); A.proxy('pit',[0,3.68,.12],.11); }
+  A.part('pin','Pineal gland','On the dorsal side of the forebrain. It secretes melatonin, which regulates the 24-hour (diurnal) rhythm of the body.','Which gland on the dorsal side of the forebrain secretes melatonin?');
+  put('pin',g('pin','#7a5cc7'),sph(.05,12,8),[0,3.97,-.2]); A.proxy('pin',[0,3.97,-.2],.11);
+  A.part('thy','Thyroid gland','Two lobes on either side of the trachea, joined by a thin flap of connective tissue called the isthmus. It secretes thyroxine (T4), triiodothyronine (T3) and thyrocalcitonin (TCT), which regulates blood calcium.','Which gland has two lobes joined by an isthmus on either side of the trachea?');
+  { const m=g('thy','#d6455a'); [-1,1].forEach(s=>put('thy',m,ell(.08,.15,.06),[s*.11,3.0,.18])); A.add('thy',rod([-.08,2.95,.22],[.08,2.95,.22],.03,m,6)); }
+  A.part('par','Parathyroid glands','Four glands on the back of the thyroid, one pair in each lobe. Parathyroid hormone (PTH) increases the Ca²⁺ level in the blood.','Which glands secrete a hormone that increases blood calcium?');
+  { const m=g('par','#f2c94c'); [[-1,3.07],[1,3.07],[-1,2.93],[1,2.93]].forEach(([s,y])=>{ put('par',m,sph(.032,10,8),[s*.12,y,.11]); A.proxy('par',[s*.12,y,.11],.07); }); } A.anchor('par',[.12,3.07,.11]);
+  A.part('thm','Thymus','A lobular gland between the lungs, behind the sternum on the ventral side of the aorta. Its thymosins help T-lymphocytes to differentiate, so it plays a major role in developing the immune system. It degenerates in old age.','Which gland behind the sternum helps T-lymphocytes to differentiate?');
+  { const m=g('thm','#f0a3b5'); [-1,1].forEach(s=>put('thm',m,ell(.12,.25,.07),[s*.09,2.35,.38])); }
+  A.part('hrt','Heart (ANF)','The atrial wall of the heart secretes a peptide hormone, atrial natriuretic factor (ANF), which decreases blood pressure.','Which hormone from the atrial wall of the heart decreases blood pressure?');
+  A.add('hrt',rot(at(new T.Mesh(ell(.27,.34,.24),g('hrt','#c0504d')),.12,1.82,.15),0,0,.4));
+  A.part('adr','Adrenal glands','One pair, at the anterior part of each kidney. The adrenal medulla secretes adrenaline and noradrenaline (emergency, fight-or-flight hormones); the adrenal cortex secretes corticoids such as cortisol and aldosterone.','Which glands secrete the emergency (fight or flight) hormones?');
+  A.part('kid','Kidney (erythropoietin)','Juxtaglomerular cells of the kidney make the peptide hormone erythropoietin, which stimulates the formation of RBCs (erythropoiesis).','Which kidney hormone stimulates the formation of RBCs?');
+  { const am=g('adr','#e0a93a'), km=g('kid','#9b3b3b'); [-1,1].forEach(s=>{ put('kid',km,ell(.17,.3,.13),[s*.45,.62,-.3]); A.add('adr',rot(at(new T.Mesh(new T.ConeGeometry(.12,.16,5),am),s*.43,.98,-.3),0,0,-s*.25)); }); } A.anchor('adr',[-.43,1.0,-.3]); A.anchor('kid',[.45,.5,-.3]);
+  A.part('pan','Pancreas','A composite gland: it is both an exocrine and an endocrine gland.','Which gland is both exocrine and endocrine?');
+  A.part('isl','Islets of Langerhans','The endocrine part of the pancreas: about 1 to 2 million islets, only 1–2% of the pancreatic tissue. α-cells secrete glucagon and β-cells secrete insulin.','Which clusters of cells in the pancreas secrete insulin and glucagon?');
+  { const pts=[V(-.15,.75,.05),V(.15,.8,.02),V(.45,.88,-.03),V(.62,.95,-.08)], m=g('pan','#f0c36a'); A.add('pan',new T.Mesh(tube(pts,.075,30,false,10),m)); put('pan',m,sph(.11,14,10),[-.17,.73,.06]);
+    const im=g('isl','#fff7c8'), cv=new T.CatmullRomCurve3(pts); for(let i=0;i<7;i++){ const q=cv.getPointAt(.08+i*.13); put('isl',im,sph(.028,8,6),[q.x,q.y+.05,q.z+.05]); A.proxy('isl',[q.x,q.y+.05,q.z+.05],.06); } }
+  A.anchor('pan',[.45,.88,-.03]); A.anchor('isl',[.15,.85,.07]);
+  A.part('ova','Ovaries (female)','A pair in the female abdomen. They make estrogen (from growing follicles) and progesterone (from the corpus luteum).','Which glands secrete estrogen and progesterone?');
+  { const m=g('ova','#f2c9a0'); [-1,1].forEach(s=>put('ova',m,ell(.11,.07,.07),[s*.42,-.35,.05])); } A.anchor('ova',[-.42,-.35,.05]);
+  A.part('tes','Testes (male)','A pair in the scrotal sac of males. Their Leydig (interstitial) cells make androgens, mainly testosterone.','Which glands make testosterone?');
+  { const m=g('tes','#f3c1b5'); [-1,1].forEach(s=>put('tes',m,ell(.1,.14,.09),[s*.13,-1.12,.25])); } A.anchor('tes',[.13,-1.12,.25]);
+  A.note('Endocrine glands have no ducts: they release hormones straight into the blood. The body is see-through so you can find each gland.');
+ }};
+
+/* ----- I PUC Ch 16: excretory (urinary) system ----- */
+MODELS['urinary']={zoom:.78, t:'Excretory system', pack:'systems', emoji:'💧', ch:'I PUC Ch 16 · Excretory Products and their Elimination', view:[.25,.12,1],
+ build(A){ seed=161; const K=V(-1.0,1.0,-.1), a=.45, b=.78, Cp=V(-.72,1.0,0);
+  A.part('kid','Kidneys','Reddish-brown, bean-shaped organs between the levels of the last thoracic and third lumbar vertebrae, close to the dorsal inner wall of the abdominal cavity. Each is 10–12 cm long, 5–7 cm wide, 2–3 cm thick, weighs 120–170 g and has nearly one million nephrons.','Which bean-shaped organs lie between the last thoracic and third lumbar vertebrae?');
+  const km=A.mat('kid','#9b3b3b'); A.add('kid',at(new T.Mesh(ell(a,b,.32),km),1.0,1.0,-.1)); { const hb=new T.SphereGeometry(1,40,30,PI,PI); hb.scale(a,b,.32); A.add('kid',at(new T.Mesh(hb,km),K.x,K.y,K.z)); }
+  A.anchor('kid',[1.25,1.4,.1]);
+  A.part('hil','Hilum','A notch at the centre of the inner concave surface of the kidney, through which the ureter, blood vessels and nerves enter.','Through which notch do the ureter, blood vessels and nerves enter the kidney?');
+  A.add('hil',at(new T.Mesh(ell(.1,.2,.16),A.mat('hil','#4a1c1c')),.6,1.0,-.05)); A.anchor('hil',[.56,1.0,.05]);
+  const z0=K.z+.002, flat=(pts,m,dz=0)=>{ const sh=new T.Shape(pts.map(p=>new T.Vector2(p[0],p[1]))); const me=new T.Mesh(new T.ShapeGeometry(sh),m); me.position.z=z0+dz; return me; };
+  A.part('cap','Renal capsule','The tough outer layer of the kidney.','What is the tough outer layer of the kidney called?');
+  { const r=new T.Mesh(new T.TorusGeometry(1,.035,8,64),A.mat('cap','#d9a08a')); r.scale.set(a,b,1); at(r,K.x,K.y,z0); A.add('cap',r); } A.anchor('cap',[K.x-a,K.y+.25,z0]);
+  A.part('cor','Cortex','The outer zone inside the kidney. The Malpighian corpuscles, PCT and DCT of the nephrons lie in the cortex.','In which outer zone of the kidney do the Malpighian corpuscles lie?');
+  { const d=new T.Mesh(new T.CircleGeometry(1,64),A.mat('cor','#b9534a')); d.scale.set(a*.97,b*.97,1); at(d,K.x,K.y,z0); A.add('cor',d); } A.anchor('cor',[K.x-.05,K.y+b*.86,z0]);
+  A.part('med','Medullary pyramids','The inner zone, the medulla, is divided into a few conical masses called medullary pyramids, which project into the calyces.','What are the conical masses of the renal medulla called?');
+  A.part('cob','Columns of Bertini','Extensions of the cortex between the medullary pyramids (renal columns).','What are the extensions of cortex between the medullary pyramids called?');
+  A.part('pel','Renal pelvis & calyces','A broad funnel-shaped space inner to the hilum, with projections called calyces.','What is the broad funnel-shaped space inside the hilum called?');
+  const mm=A.mat('med','#6e2433'), bm=A.mat('cob','#c9675c'), pm=A.mat('pel','#f2d8a0'), angs=[110,145,180,215,250].map(d=>d*PI/180);
+  angs.forEach((t,i)=>{ const ap=[Cp.x+Math.cos(t)*.15,Cp.y+Math.sin(t)*.22], bs=[K.x+Math.cos(t)*a*.76,K.y+Math.sin(t)*b*.76], dx=bs[0]-ap[0], dy=bs[1]-ap[1], L=Math.hypot(dx,dy), px=-dy/L*.11, py=dx/L*.11;
+    A.add('med',flat([ap,[bs[0]+px,bs[1]+py],[bs[0]-px,bs[1]-py]],mm,.004)); A.add('pel',at(new T.Mesh(new T.CircleGeometry(.055,16),pm),ap[0],ap[1],z0+.006));
+    A.add('pel',flat([[Cp.x,Cp.y+.02],[ap[0],ap[1]+.025],[ap[0],ap[1]-.025],[Cp.x,Cp.y-.02]],pm,.005));
+    if(i<angs.length-1){ const tm=(t+angs[i+1])/2, c1=[Cp.x+Math.cos(tm)*.2,Cp.y+Math.sin(tm)*.3], c2=[K.x+Math.cos(tm)*a*.9,K.y+Math.sin(tm)*b*.9]; A.add('cob',flat([[c1[0]-.02,c1[1]],[c2[0]-.03,c2[1]],[c2[0]+.03,c2[1]],[c1[0]+.02,c1[1]]].map(p=>p),bm,.003)); } });
+  { const d=new T.Mesh(new T.CircleGeometry(1,32),pm); d.scale.set(.13,.2,1); at(d,Cp.x,Cp.y,z0+.007); A.add('pel',d); }
+  const mid=(angs[1]+angs[2])/2; A.anchor('med',[Cp.x+Math.cos(angs[2])*.32,Cp.y,z0+.01]); A.anchor('cob',[Cp.x+Math.cos(mid)*.4,Cp.y+Math.sin(mid)*.55,z0+.01]); A.anchor('pel',[Cp.x,Cp.y,z0+.01]);
+  A.part('adr','Adrenal glands','Endocrine glands that sit on the top (anterior part) of each kidney.','Which endocrine glands sit on top of each kidney?');
+  { const m=A.mat('adr','#e0a93a'); [-1,1].forEach(s=>A.add('adr',rot(at(new T.Mesh(new T.ConeGeometry(.24,.3,5),m),s*.95,1.9,-.12),0,0,-s*.2))); } A.anchor('adr',[.95,1.95,-.1]);
+  A.part('ao','Dorsal aorta','The main artery running down the back of the abdomen. It gives off a renal artery to each kidney.','From which main artery do the renal arteries arise?');
+  A.add('ao',new T.Mesh(tube([V(.2,2.7,-.38),V(.2,1.0,-.38),V(.22,-1.3,-.36),V(.4,-1.7,-.3)],.12,30,false,12),A.mat('ao','#d8434f'))); A.anchor('ao',[.2,2.3,-.3]);
+  A.part('ivc','Inferior vena cava','The large vein that receives the renal veins and takes blood back to the heart.','Which large vein receives blood from the renal veins?');
+  A.add('ivc',new T.Mesh(tube([V(-.2,2.7,-.36),V(-.2,1.0,-.36),V(-.22,-1.3,-.34),V(-.4,-1.7,-.3)],.13,30,false,12),A.mat('ivc','#3f55b8'))); A.anchor('ivc',[-.2,2.3,-.28]);
+  A.part('ra','Renal arteries','Bring blood from the dorsal aorta into each kidney for filtering.','Which vessels bring blood from the aorta into the kidneys?');
+  { const m=A.mat('ra','#e04b57'); A.add('ra',new T.Mesh(tube([V(.2,1.1,-.36),V(.4,1.1,-.2),V(.6,1.08,-.08)],.05,16,false,8),m)); A.add('ra',new T.Mesh(tube([V(.2,1.1,-.36),V(-.2,1.12,-.15),V(-.56,1.08,-.08)],.05,20,false,8),m)); } A.anchor('ra',[.4,1.1,-.2]);
+  A.part('rv','Renal veins','Carry filtered blood from each kidney to the inferior vena cava.','Which vessels carry blood from the kidneys to the inferior vena cava?');
+  { const m=A.mat('rv','#4f6ad8'); A.add('rv',new T.Mesh(tube([V(-.56,.92,-.08),V(-.4,.92,-.2),V(-.2,.94,-.34)],.055,16,false,8),m)); A.add('rv',new T.Mesh(tube([V(.6,.92,-.08),V(.2,.9,-.12),V(-.2,.94,-.34)],.055,20,false,8),m)); } A.anchor('rv',[-.4,.9,-.2]);
+  A.part('ure','Ureters','One from each kidney. They carry urine to the urinary bladder.','Which tubes carry urine from the kidneys to the urinary bladder?');
+  { const m=A.mat('ure','#f3d27a'); [-1,1].forEach(s=>A.add('ure',new T.Mesh(tube([V(s*.6,.82,-.2),V(s*.55,.0,-.16),V(s*.48,-1.2,-.12),V(s*.32,-1.85,-.05)],.045,40,false,8),m))); } A.anchor('ure',[.55,-.2,-.1]);
+  A.part('bla','Urinary bladder','Stores urine until the CNS gives a voluntary signal for its release (micturition).','Where is urine stored until micturition?');
+  A.add('bla',at(new T.Mesh(ell(.6,.52,.5),A.mat('bla','#f2d57a',{opacity:.6})),0,-2.15,.1)); A.anchor('bla',[-.4,-2.0,.3]);
+  A.part('uth','Urethra','Carries urine out of the body: the smooth muscles of the bladder contract and the urethral sphincter relaxes.','Through which tube is urine released from the bladder?');
+  A.add('uth',new T.Mesh(tube([V(0,-2.6,.12),V(0,-3.0,.14),V(0,-3.35,.16)],.05,12,false,8),A.mat('uth','#f7e27a'))); A.anchor('uth',[0,-3.1,.15]);
+  A.note('The kidney on the left of the screen is cut open to show the cortex, medullary pyramids, columns of Bertini and renal pelvis. An adult passes 1 to 1.5 litres of urine a day.');
+ }};
+
+/* ----- I PUC Ch 15: circulatory system (double circulation, animated) ----- */
+MODELS['circulation']={zoom:.8, t:'Circulatory system', pack:'systems', emoji:'🩸', ch:'I PUC Ch 15 · Body Fluids and Circulation', view:[.3,.12,1],
+ build(A){ seed=151; outline(A,true); const P=a=>a.map(p=>V(...p)), ves=(k,pts,r,m)=>A.add(k,new T.Mesh(tube(P(pts),r,Math.max(12,pts.length*10),false,8),m));
+  A.part('rh','Right atrium & ventricle','The right side of the heart receives deoxygenated blood from the body through the venae cavae and pumps it into the pulmonary artery.','Which side of the heart pumps deoxygenated blood to the lungs?');
+  A.add('rh',at(new T.Mesh(ell(.25,.32,.24),A.mat('rh','#5468cf')),-.04,1.82,.24));
+  A.part('lh','Left atrium & ventricle','The left side of the heart receives oxygenated blood from the lungs through the pulmonary veins and pumps it into the aorta.','Which side of the heart pumps oxygenated blood into the aorta?');
+  A.add('lh',at(new T.Mesh(ell(.26,.34,.24),A.mat('lh','#cf4a55')),.3,1.8,.14)); A.anchor('rh',[-.2,1.75,.4]); A.anchor('lh',[.45,1.7,.3]);
+  A.part('cor','Coronary vessels','A special system of blood vessels that carries blood to and from the heart muscle (the coronary system).','Which vessels supply blood to the heart muscle itself?');
+  { const m=A.mat('cor','#ff6b6b'); ves('cor',[[.12,2.05,.4],[.22,1.85,.38],[.26,1.6,.28]],.02,m); ves('cor',[[.0,2.02,.44],[-.18,1.82,.44],[-.16,1.56,.32]],.02,m); } A.anchor('cor',[.22,1.85,.39]);
+  A.part('pa','Pulmonary artery','Carries deoxygenated blood from the right ventricle to the lungs.','Which artery carries deoxygenated blood to the lungs?');
+  { const m=A.mat('pa','#4f6ad8'); ves('pa',[[0,2.06,.3],[.02,2.35,.22],[.4,2.38,.05],[.72,2.28,-.02]],.06,m); ves('pa',[[.02,2.35,.22],[-.4,2.38,.05],[-.72,2.28,-.02]],.06,m); } A.anchor('pa',[.4,2.38,.06]);
+  A.part('lung','Lungs','In the lung capillaries blood gives up CO₂ and picks up O₂.','In which organs does blood pick up oxygen?');
+  { const m=A.mat('lung','#f6a5b4',{opacity:.3}); [-1,1].forEach(s=>A.add('lung',at(new T.Mesh(ell(.42,.7,.32),m),s*.78,2.1,-.05))); } A.anchor('lung',[-.95,2.5,-.05]);
+  A.part('pv','Pulmonary veins','Bring oxygenated blood from the lungs into the left atrium. Right ventricle → lungs → left atrium is the pulmonary circulation.','Which veins bring oxygenated blood into the left atrium?');
+  { const m=A.mat('pv','#e2737b'); ves('pv',[[.75,1.92,-.08],[.4,1.95,-.05],[.28,1.98,.04]],.05,m); ves('pv',[[-.75,1.92,-.08],[-.3,1.94,-.1],[.15,1.96,-.05],[.28,1.98,.04]],.05,m); } A.anchor('pv',[-.35,1.94,-.1]);
+  A.part('ao','Aorta & arteries','Oxygenated blood leaving the left ventricle through the aorta is carried by arteries, arterioles and capillaries to all the tissues (systemic circulation).','Which large artery carries oxygenated blood from the left ventricle to the body?');
+  const aoP=[[.3,2.05,.18],[.2,2.55,.12],[.05,2.7,-.05],[0,2.55,-.25],[.1,2.0,-.3],[.12,.5,-.25],[.12,-.45,-.15]];
+  { const m=A.mat('ao','#d8434f'); ves('ao',aoP,.09,m); [-1,1].forEach(s=>ves('ao',[[.12,-.45,-.15],[s*.38,-1.2,-.02],[s*.45,-2.6,0],[s*.45,-4.0,0]],.05,m)); ves('ao',[[.08,2.68,-.02],[.1,3.1,.05],[.1,3.75,.1]],.05,m); ves('ao',[[.12,.6,-.25],[.08,.3,.05],[.02,.05,.22]],.04,m); } A.anchor('ao',[.12,1.2,-.27]);
+  A.part('vc','Veins & venae cavae','Deoxygenated blood from the tissues is collected by venules, veins and the superior and inferior venae cavae and emptied into the right atrium.','Which large veins empty deoxygenated blood into the right atrium?');
+  { const m=A.mat('vc','#3f55b8'); ves('vc',[[-.1,3.75,.1],[-.12,3.1,.05],[-.12,2.55,.08],[-.1,2.1,.2]],.07,m); [-1,1].forEach(s=>ves('vc',[[s*.36,-4.0,-.08],[s*.34,-2.6,-.08],[s*.3,-1.2,-.1],[-.12,-.45,-.12]],.055,m)); ves('vc',[[-.12,-.45,-.12],[-.15,.6,-.15],[-.15,1.2,-.05],[-.1,1.62,.18]],.1,m); ves('vc',[[-.35,1.12,0],[-.25,1.18,-.05],[-.15,1.2,-.05]],.045,m); } A.anchor('vc',[-.15,.4,-.15]);
+  A.part('cap','Capillaries','Very thin vessels in every tissue. Here nutrients, O₂ and other substances pass to the cells, and CO₂ and wastes are picked up.','In which thin vessels does exchange with the tissue cells take place?');
+  { const m=A.mat('cap','#b05ad8'); [[0,3.98,.05],[.82,2.05,-.05],[-.82,2.05,-.05],[.42,-4.15,0],[-.42,-4.15,0],[.03,.05,.33]].forEach(p=>{ A.add('cap',at(new T.Mesh(new T.TorusKnotGeometry(.09,.012,60,6,2,3),m),...p)); A.proxy('cap',p,.13); }); } A.anchor('cap',[0,3.98,.05]);
+  A.part('int','Intestine','Blood leaving the intestine carries absorbed food to the liver.','From which organ does the hepatic portal vein carry blood?');
+  { const pts=[]; for(let i=0;i<=40;i++){ const u=i/40; pts.push(V(.42*Math.sin(u*PI*5),.25-u*.7,.25+.06*Math.cos(u*PI*9))); } A.add('int',new T.Mesh(tube(pts,.055,200,false,8),A.mat('int','#f0b27a'))); } A.anchor('int',[.42,-.1,.25]);
+  A.part('hpv','Hepatic portal vein','Carries blood from the intestine to the liver before it is delivered to the systemic circulation (hepatic portal system).','Which vein carries blood from the intestine to the liver?');
+  ves('hpv',[[-.05,.1,.3],[-.2,.45,.3],[-.38,.85,.25]],.045,A.mat('hpv','#9b6ad8')); A.anchor('hpv',[-.2,.45,.3]);
+  A.part('liv','Liver','Receives blood from the intestine through the hepatic portal vein; the blood then goes to the inferior vena cava.','Which organ receives blood from the hepatic portal vein?');
+  A.add('liv',rot(at(new T.Mesh(ell(.55,.3,.35),A.mat('liv','#8b3a3a',{opacity:.85})),-.45,.98,.15),0,0,.15)); A.anchor('liv',[-.75,1.0,.2]);
+  // flowing blood cells (decoration)
+  const red=A.mat('_rbc','#ff3b3b'), blue=A.mat('_dbc','#3b6bff'), paths=[], RV=[-.03,1.75,.3], LV=[.33,1.75,.18];
+  const add=(pts,split,pul)=>{ const c=new T.CatmullRomCurve3(P(pts)), L=c.getLength(), n=Math.max(6,Math.round(L/.32)); let acc=0; const cum=[0]; for(let i=1;i<pts.length;i++){ acc+=V(...pts[i]).distanceTo(V(...pts[i-1])); cum.push(acc); }
+    const sp=cum[split]/acc, dots=[]; for(let i=0;i<n;i++){ const m=new T.Mesh(sph(.045,8,6),red); A.deco(m); dots.push(m); } paths.push({c,L,n,sp,pul,dots}); };
+  add([RV,[0,2.06,.3],[.02,2.35,.22],[.4,2.38,.05],[.72,2.28,-.02],[.88,2.05,-.05],[.75,1.92,-.08],[.4,1.95,-.05],[.28,1.98,.04],LV],5,1);
+  add([RV,[0,2.06,.3],[.02,2.35,.22],[-.4,2.38,.05],[-.72,2.28,-.02],[-.88,2.05,-.05],[-.75,1.92,-.08],[-.3,1.94,-.1],[.15,1.96,-.05],[.28,1.98,.04],LV],5,1);
+  add([LV,[.3,2.05,.18],[.2,2.55,.12],[.08,2.68,-.02],[.1,3.1,.05],[.1,3.75,.1],[0,3.98,.05],[-.1,3.75,.1],[-.12,3.1,.05],[-.12,2.55,.08],[-.1,2.1,.2],RV],6,0);
+  [-1,1].forEach(s=>add([LV,...aoP.slice(0,6).slice(0),[.12,-.45,-.15],[s*.38,-1.2,-.02],[s*.45,-2.6,0],[s*.45,-4.0,0],[s*.42,-4.15,0],[s*.36,-4.0,-.08],[s*.34,-2.6,-.08],[s*.3,-1.2,-.1],[-.12,-.45,-.12],[-.15,.6,-.15],[-.15,1.2,-.05],[-.1,1.62,.18],RV],11,0));
+  add([LV,...aoP.slice(0,5),[.12,.6,-.25],[.08,.3,.05],[.02,.05,.22],[-.05,.1,.3],[-.2,.45,.3],[-.38,.85,.25],[-.35,1.12,0],[-.15,1.2,-.05],[-.1,1.62,.18],RV],8,0);
+  A.anim(t=>paths.forEach(p=>p.dots.forEach((d,i)=>{ const u=(i/p.n+t*.45/p.L)%1; d.position.copy(p.c.getPointAt(u)); const ox=p.pul?u>=p.sp:u<p.sp; d.material=ox?red:blue; })));
+  A.note('Watch the blood flow: red is oxygenated, blue is deoxygenated. Blood passes through the heart twice in one full round (double circulation): pulmonary circulation to the lungs and systemic circulation to the body.');
+ }};
+
+/* ----- Digestive system (older NCERT XI chapter) ----- */
+MODELS['digestive']={zoom:.8, t:'Digestive system', pack:'systems', emoji:'🍽️', ch:'Digestion and Absorption · older NCERT XI chapter (not in the current syllabus)', view:[.3,.1,1],
+ build(A){ seed=163; outline(A,false); const P=a=>a.map(p=>V(...p)), ves=(k,pts,r,m,seg)=>A.add(k,new T.Mesh(tube(P(pts),r,seg||pts.length*12,false,10),m));
+  A.part('tee','Teeth','An adult has 32 permanent teeth of four types: incisors, canines, premolars and molars (heterodont). Each sits in a socket of the jaw bone (thecodont), and two sets grow in a lifetime, milk and permanent (diphyodont). Dental formula: 2123/2123.','How many permanent teeth does an adult human have?');
+  { const m=A.mat('tee','#fbf8ee'); [3.63,3.5].forEach(y=>{ for(let i=0;i<16;i++){ const a=-1.45+i*(2.9/15); const tt=new T.Mesh(new T.BoxGeometry(.035,.06,.05),m); tt.position.set(Math.sin(a)*.24,y,.26+Math.cos(a)*.2); tt.rotation.y=a; A.add('tee',tt); } }); A.proxy('tee',[0,3.57,.46],.12); } A.anchor('tee',[0,3.63,.46]);
+  A.part('ton','Tongue','A freely movable muscular organ attached to the floor of the oral cavity by the frenulum. Its papillae bear taste buds.','Which muscular organ is attached to the floor of the mouth by the frenulum?');
+  A.add('ton',at(new T.Mesh(ell(.16,.05,.22),A.mat('ton','#e86f86')),0,3.54,.28)); A.anchor('ton',[0,3.56,.36]);
+  A.part('sal','Salivary glands','Three pairs: parotids (cheek), sub-maxillary/sub-mandibular (lower jaw) and sub-linguals (below the tongue). Saliva contains salivary amylase, which starts the digestion of starch.','Which three pairs of glands pour saliva into the buccal cavity?');
+  { const m=A.mat('sal','#f0c36a'); [-1,1].forEach(s=>{ A.add('sal',at(new T.Mesh(ell(.09,.15,.07),m),s*.42,3.7,.1)); A.add('sal',at(new T.Mesh(ell(.08,.055,.07),m),s*.25,3.38,.24)); A.add('sal',at(new T.Mesh(ell(.07,.035,.045),m),s*.1,3.47,.36)); }); } A.anchor('sal',[-.42,3.72,.12]);
+  A.part('pha','Pharynx','A short passage common to food and air. The oesophagus and the trachea open into it; the epiglottis stops food from entering the glottis.','Which short passage is common to food and air?');
+  ves('pha',[[0,3.56,.22],[0,3.58,.04],[0,3.36,-.02],[0,3.2,-.05]],.075,A.mat('pha','#e39b8a')); A.anchor('pha',[0,3.45,-.02]);
+  A.part('oes','Oesophagus','A thin, long tube that passes through the neck, thorax and diaphragm to the stomach. The gastro-oesophageal sphincter regulates its opening into the stomach.','Which tube passes through the neck, thorax and diaphragm to the stomach?');
+  ves('oes',[[0,3.2,-.05],[0,2.6,-.15],[.02,2.0,-.2],[.1,1.55,-.1],[.2,1.38,0]],.055,A.mat('oes','#e8a090'),60); A.anchor('oes',[0,2.5,-.15]);
+  A.part('sto','Stomach','A J-shaped bag in the upper left part of the abdominal cavity with four parts: cardiac, fundic, body and pyloric. The pyloric sphincter guards its opening into the duodenum.','Which J-shaped organ lies in the upper left part of the abdomen?');
+  { const m=A.mat('sto','#e77b8c'), c=new T.CatmullRomCurve3(P([[.2,1.38,0],[.42,1.48,.02],[.62,1.36,.08],[.66,1.1,.14],[.5,.86,.2],[.22,.78,.22],[.05,.8,.22]])), R=[.09,.2,.26,.28,.24,.15,.08];
+    for(let i=0;i<=28;i++){ const u=i/28, f=u*6, j=Math.min(5,Math.floor(f)), r=R[j]+(R[j+1]-R[j])*(f-j); A.add('sto',at(new T.Mesh(sph(r,18,14),m),...c.getPointAt(u).toArray())); } A.add('sto',at(new T.Mesh(sph(.19,18,14),m),.44,1.58,.02)); } A.anchor('sto',[.72,1.15,.2]);
+  A.part('liv','Liver','The largest gland of the body, about 1.2–1.5 kg in an adult, just below the diaphragm, with two lobes. Its hepatic cells secrete bile.','Which is the largest gland of the human body?');
+  { const m=A.mat('liv','#8b3a3a',{opacity:.8}); A.add('liv',rot(at(new T.Mesh(ell(.6,.36,.42),m),-.35,1.34,.1),0,0,.25)); A.add('liv',rot(at(new T.Mesh(ell(.38,.15,.28),m),.22,1.62,.18),0,0,-.2)); } A.anchor('liv',[-.75,1.45,.15]);
+  A.part('gb','Gall bladder','A thin muscular sac that stores and concentrates bile. Its cystic duct joins the hepatic duct to form the common bile duct.','Where is bile stored and concentrated?');
+  A.add('gb',rot(at(new T.Mesh(ell(.075,.13,.075),A.mat('gb','#4caf50')),-.3,1.0,.45),0,0,.5)); A.anchor('gb',[-.33,.95,.48]);
+  A.part('hpd','Hepato-pancreatic duct','The common bile duct and the pancreatic duct open together into the duodenum as the hepato-pancreatic duct, guarded by the sphincter of Oddi.','Which duct, guarded by the sphincter of Oddi, opens into the duodenum?');
+  { const m=A.mat('hpd','#7fbf3f'); ves('hpd',[[-.28,.92,.45],[-.2,.84,.38],[-.12,.72,.31],[-.1,.66,.29]],.022,m); ves('hpd',[[-.45,1.08,.3],[-.32,.95,.36],[-.2,.84,.38]],.02,m); } A.anchor('hpd',[-.16,.78,.35]);
+  A.part('duo','Duodenum','The C-shaped first part of the small intestine.','Which C-shaped part is the first part of the small intestine?');
+  ves('duo',[[.05,.8,.22],[-.12,.78,.26],[-.22,.62,.28],[-.2,.42,.28],[0,.35,.25],[.2,.4,.2],[.28,.48,.15]],.07,A.mat('duo','#f0a070'),80); A.anchor('duo',[-.24,.55,.3]);
+  A.part('pan','Pancreas','An elongated gland between the limbs of the U-shaped duodenum. Its exocrine part secretes alkaline pancreatic juice with enzymes; its endocrine part secretes insulin and glucagon.','Which gland lies between the limbs of the duodenum?');
+  { const m=A.mat('pan','#f0c36a'); ves('pan',[[-.1,.58,.17],[.15,.62,.12],[.4,.7,.05],[.58,.78,0]],.06,m); A.add('pan',at(new T.Mesh(sph(.09,14,10),m),-.1,.56,.18)); } A.anchor('pan',[.45,.72,.04]);
+  const snake=(y0,y1,x0,x1,rows)=>{ const pts=[]; for(let r=0;r<rows;r++){ const y=y0+(y1-y0)*r/(rows-1); for(let k=0;k<=6;k++){ const u=k/6, x=r%2?x1+(x0-x1)*u:x0+(x1-x0)*u; pts.push(V(x,y+.025*Math.sin(k*2.1+r),.24+.07*Math.sin(k*1.7+r*2))); } } return pts; };
+  A.part('jej','Jejunum','The long, coiled middle portion of the small intestine.','What is the long coiled middle portion of the small intestine called?');
+  { const pts=[V(.28,.48,.15),...snake(.18,-.12,.45,-.05,4)]; A.add('jej',new T.Mesh(tube(pts,.045,260,false,8),A.mat('jej','#f6b48a'))); } A.anchor('jej',[.4,.06,.28]);
+  A.part('ile','Ileum','The highly coiled last part of the small intestine. Its finger-like villi increase the surface for absorption. It opens into the large intestine.','Which highly coiled part of the small intestine opens into the large intestine?');
+  { const pts=[...snake(-.22,-.6,.35,-.4,4),V(-.5,-.6,.28),V(-.56,-.6,.3)]; A.add('ile',new T.Mesh(tube(pts,.045,260,false,8),A.mat('ile','#eea27a'))); } A.anchor('ile',[0,-.42,.3]);
+  A.part('cae','Caecum','A small blind sac of the large intestine that hosts some symbiotic micro-organisms.','Which blind sac hosts symbiotic micro-organisms?');
+  A.add('cae',at(new T.Mesh(sph(.12,14,10),A.mat('cae','#c98a5a')),-.6,-.66,.3)); A.anchor('cae',[-.7,-.66,.3]);
+  A.part('app','Vermiform appendix','A narrow, finger-like tubular projection from the caecum. It is a vestigial organ.','Which vestigial organ arises from the caecum?');
+  ves('app',[[-.6,-.76,.32],[-.57,-.88,.35],[-.5,-.97,.33]],.025,A.mat('app','#b07a4a')); A.anchor('app',[-.52,-.95,.34]);
+  A.part('col','Colon','Has ascending, transverse and descending parts. The large intestine absorbs some water, minerals and certain drugs, and its mucus helps the waste pass easily.','Which part of the large intestine has ascending, transverse and descending parts?');
+  ves('col',[[-.6,-.58,.3],[-.66,-.1,.32],[-.62,.3,.38],[-.35,.33,.46],[0,.28,.49],[.38,.33,.46],[.62,.32,.38],[.67,-.1,.32],[.62,-.56,.3],[.4,-.8,.24],[.12,-.88,.14]],.1,A.mat('col','#c98a5a'),160); A.anchor('col',[0,.28,.55]);
+  A.part('rec','Rectum & anus','The descending colon opens into the rectum, where faeces are stored until they are passed out through the anus (defaecation).','Where are faeces stored before defaecation?');
+  { const m=A.mat('rec','#a8704a'); ves('rec',[[.12,-.88,.14],[.02,-1.0,.02],[0,-1.25,-.04]],.09,m); A.add('rec',rot(at(new T.Mesh(new T.TorusGeometry(.07,.025,8,20),m),0,-1.3,-.05),PI/2,0,0)); } A.anchor('rec',[0,-1.15,-.02]);
+  A.note('Path of food: mouth → pharynx → oesophagus → stomach → duodenum → jejunum → ileum → caecum → colon → rectum → anus. (This chapter is in the older NCERT edition; it is not in the current I PUC syllabus.)');
+ }};
+
+window.PACKS=[['cell','🧫 Cell in 3D','I PUC Ch 8 & 10'],['plant','🌱 Plant anatomy in 3D','I PUC Ch 6'],['systems','🧍 Human body systems in 3D','I PUC Ch 14–19'],['body','🫀 Organs & tissues in 3D','I PUC Ch 15–18'],['dna','🧬 DNA in 3D','II PUC Ch 5'],['repro','🌸 Reproduction in 3D','II PUC Ch 1 & 2'],['micro','🦠 Microbes & Immunity in 3D','I PUC Ch 2, 8 · II PUC Ch 5, 7'],['eco','🌍 Ecology in 3D','II PUC Ch 12']];
 })();
