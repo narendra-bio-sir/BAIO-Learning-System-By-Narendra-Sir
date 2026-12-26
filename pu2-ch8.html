@@ -944,6 +944,7 @@ html .clg-deck-switch button.active{background:#0f7b6c;border-color:#0f7b6c;colo
 <script>/* keep the page hidden for a moment until the chapter skin has built it, so refresh does not flash a half-built page */(function(){var d=document.documentElement;d.classList.add("hs-wait");setTimeout(function(){d.classList.remove("hs-wait")},2500);})();</script>
 <script src="mm-zoom.js?v=2"></script>
 <script src="baio-theme.js?v=10"></script>
+<link rel="stylesheet" href="chapter-ui/pu2-extras.css?v=1">
 </head>
 <body>
 <div id="pageLoadOverlay" style="position:fixed; inset:0; z-index:99999; background:#0B1B14;"></div>
@@ -1426,6 +1427,8 @@ document.addEventListener('DOMContentLoaded', function(){
     <button class="tab-btn" data-tab="badges">Milestones</button>
     <button class="tab-btn" data-tab="progress">Progress</button>
     <button class="tab-btn active" data-tab="study">Study Mode</button>
+    <button class="tab-btn" data-tab="colournotes">🎨 Colour Notes</button>
+    <button class="tab-btn" data-tab="oneshot">One-Shot Revision</button>
     <button class="tab-btn" data-tab="podcast">Audio Podcast</button>
     <button class="tab-btn" data-tab="studytips">Study Tips</button>
     <button class="tab-btn" data-tab="pacing">Pacing</button>
@@ -1492,6 +1495,10 @@ document.addEventListener('DOMContentLoaded', function(){
   </div>
 
   <!-- ===================== CONCEPT CLARITY ===================== -->
+  <!-- ===================== COLOUR NOTES + ONE-SHOT REVISION (chapter-ui/pu2-extras.js) ===================== -->
+  <div class="panel" id="panel-colournotes"><div id="pu2xCn"></div></div>
+  <div class="panel" id="panel-oneshot"><div class="premium-lock-overlay" id="premLock_oneshot"></div><div id="pu2xOs"></div></div>
+
   <div class="panel" id="panel-concept">
     <div class="topic-nav-wrap">
       <button class="tab-scroll-btn" id="conceptTopicNavScrollLeft">&#8249;</button>
@@ -3930,10 +3937,10 @@ const RAZORPAY_PREMIUM_LINK = 'https://rzp.io/rzp/AmIiixI';
 const PU2_BUNDLE_PRICE_RUPEES = 33150;
 const PU2_BUNDLE_RAZORPAY_LINK = 'https://rzp.io/rzp/AEFNemg9';
 const PREMIUM_UNLOCK_LOOKUP = {};
-const PREMIUM_LOCKED_TABS = ['mindmap', 'classppt', 'quiz', 'adv', 'kcet', 'writeit', 'papergen', 'boardimp', 'podcast'];
+const PREMIUM_LOCKED_TABS = ['mindmap', 'classppt', 'oneshot', 'quiz', 'adv', 'kcet', 'writeit', 'papergen', 'boardimp', 'podcast'];
 /* Board Important bought on its own (board-important.html) unlocks just the Board Important tab */
 (function(){ try{ var s = JSON.parse(localStorage.getItem('baio_boardimp_unlock') || '{}') || {}; if(s['*'] || s['pu2-ch8'] || s['pu2-all']){ var i = PREMIUM_LOCKED_TABS.indexOf('boardimp'); if(i > -1) PREMIUM_LOCKED_TABS.splice(i, 1); } }catch(e){} })();
-const PREMIUM_TAB_LABELS = {mindmap:'Mind Map', classppt:'Class Presentation', quiz:'MCQ Quiz', adv:'NEET Practice', kcet:'KCET Practice', writeit:'Answer Practice', papergen:'Paper Generator', boardimp:'Board Important', podcast:'Audio Podcast'};
+const PREMIUM_TAB_LABELS = {mindmap:'Mind Map', classppt:'Class Presentation', oneshot:'One-Shot Revision', quiz:'MCQ Quiz', adv:'NEET Practice', kcet:'KCET Practice', writeit:'Answer Practice', papergen:'Paper Generator', boardimp:'Board Important', podcast:'Audio Podcast'};
 
 const PDF_FILES = {
   "10_Typed_Notes.pdf": {"label": "Narendra Sir's Typed Notes.pdf", "b64": "https://narendra-bio-sir.github.io/BAIO-Media/pu2-ch8-assets/pdf-Typed_Notes.pdf"},
@@ -5496,7 +5503,7 @@ renderLangSwitcher();
 /* ---- Category dropdown for mobile ---- */
 (function(){
   var CATEGORIES = [
-    {id:'learn', label:'Learn', icon:'📖', tabs:['study','concept','podcast','studytips','boardimp','diagrams']},
+    {id:'learn', label:'Learn', icon:'📖', tabs:['study','colournotes','oneshot','concept','podcast','studytips','boardimp','diagrams']},
     {id:'practice', label:'Practice', icon:'✍️', tabs:['flash','quiz','writeit','revision']},
     {id:'test', label:'Test Prep', icon:'🎯', tabs:['adv','kcet','dpue','papergen']},
     {id:'explore', label:'Explore', icon:'🔍', tabs:['tree','compare','mindmap','classppt','glossary']},
@@ -6375,5 +6382,15 @@ window.chapterHardRefresh = chapterHardRefresh;
 <script>/* BAIO Store links open a tab directly: page.html#boardimp opens Board Important (locked tabs show the unlock prompt) */
 (function(){var t=(location.hash||'').slice(1);if(t!=='boardimp')return;function go(){try{if(typeof window.switchTab==='function')window.switchTab(t);else{var b=document.querySelector('.tab-btn[data-tab="'+t+'"]');if(b)b.click();}var el=document.getElementById('panel-'+t)||document.getElementById('content');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});}catch(e){}}if(document.readyState==='complete')setTimeout(go,350);else window.addEventListener('load',function(){setTimeout(go,350);});})();</script>
 <script src="dpue-mcq/dpue-mcq.js?v=5"></script>
+<script>
+/* Colour Notes (free to read, ₹100 PDF download) + One-Shot Revision: chapter-ui/pu2-extras.js; data in pu2-extras/ (scripts/pu2-extras/) */
+const COLOUR_NOTES_PAGES = 8;
+const CN_UNLOCK_KEY = 'pu2ch8_colour_notes_unlock';
+const CN_CONTENT_KEY = 'PU2-CH8-COLOURNOTES';
+const CN_PRICE_RUPEES = 100;
+const CN_RAZORPAY_LINK = 'upi://pay?pa=paytm.s4qa42a@pty&pn=Narendra%20Sir&am=100&cu=INR&tn=PU-II%20Ch%208%20Colour%20Notes';
+window.PU2X_CFG = {id:'pu2-ch8', base:'', key:'pu2ch8', v:1, cn:{pages:COLOUR_NOTES_PAGES, unlockKey:CN_UNLOCK_KEY, contentKey:CN_CONTENT_KEY, price:CN_PRICE_RUPEES, upi:CN_RAZORPAY_LINK, v:1}};
+</script>
+<script src="chapter-ui/pu2-extras.js?v=1"></script>
 </body>
 </html>
