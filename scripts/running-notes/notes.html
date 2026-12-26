@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- BAIO Running Notes: handwritten-style notebook pages (1080x1350, 4:5).
+     notes.html?c=<id> lays out data/<id>.js and splits it into pages by itself; render.js screenshots each .page.
+     Block types (in RN.blocks):
+       ['h', text]                 highlighter section heading
+       ['sub', text]               boxed sub-heading
+       ['li', text, neet]          bullet (neet = 1 adds a NEET imp tag)
+       ['li2', text, neet]         second-level bullet
+       ['p', text]                 plain line
+       ['center', text]            centred highlighted line (e.g. a scheme)
+       ['table', [heads], [[cells]...], [col widths %]]
+       ['flow', [steps]]           boxed steps joined by arrows
+       ['box', title, text]        dashed "Sir's challenge" box
+     Inline marks: {red term}  ==highlight==  **bold**, plus <sup>/<sub>. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=block">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:'Patrick Hand',cursive;color:#2A2A33}
+.page{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 auto 20px;
+  background-color:#FBFAF3;
+  background-image:linear-gradient(#DCE3EA 1.5px,transparent 1.5px);background-size:100% 46px;background-position:0 30px}
+.page .margin{position:absolute;left:96px;top:0;bottom:0;width:3px;background:#5FA66B}
+.page .hole{position:absolute;left:30px;width:36px;height:36px;border-radius:50%;background:#EDEDEA;box-shadow:inset 0 2px 4px rgba(0,0,0,.28),0 1px 0 #fff}
+.tagl{position:absolute;left:118px;top:28px;background:#D9EFC4;border-radius:12px 22px 14px 20px;padding:10px 20px;font:400 26px 'Kalam',cursive;color:#2A3A22;transform:rotate(-.6deg)}
+.tagr{position:absolute;right:46px;top:26px;background:#FFF27A;border-radius:18px 12px 20px 14px;padding:10px 20px;font:700 27px 'Kalam',cursive;color:#2A2A10;transform:rotate(.8deg)}
+.logo{position:absolute;left:118px;top:96px;width:70px;height:70px;border-radius:18px;background:linear-gradient(150deg,#FFE27A,#FFB52E);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#24125E;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.logo b{font:900 22px/1 Poppins,Arial,sans-serif;letter-spacing:.02em}
+.logo small{font:800 7px/1.15 Poppins,Arial,sans-serif;letter-spacing:.08em;margin-top:3px;text-align:center}
+.foot{position:absolute;left:128px;right:150px;bottom:34px;display:flex;justify-content:space-between;font:400 23px 'Kalam',cursive;color:#8A8A92}
+.leaf{position:absolute;width:150px;height:150px}
+.leaf.l{left:-28px;bottom:-26px;transform:rotate(-12deg)}
+.leaf.r{right:-40px;bottom:-56px;transform:rotate(200deg) scale(.85)}
+.body{position:absolute;left:128px;right:48px;top:190px;bottom:96px}
+.page.first .body{top:176px}
+/* blocks */
+.ttl{margin:4px auto 10px;text-align:center}
+.ttl .big{display:inline-block;background:#E4F59A;border-radius:28px 40px 22px 36px;padding:14px 34px 18px;font:700 82px/1.12 'Kalam',cursive;color:#151515;transform:rotate(-.8deg);box-shadow:0 0 0 0 transparent}
+.ttl .tl{display:inline-block;margin-top:14px;background:#FAD6E0;padding:2px 14px;font:400 27px 'Kalam',cursive;color:#333}
+.h{display:inline-block;margin:14px 0 8px -10px;background:#E4F59A;border-radius:24px 40px 26px 34px;padding:6px 26px 4px 22px;font:700 37px/1.25 'Kalam',cursive;letter-spacing:.06em;text-transform:uppercase;color:#151515;transform:rotate(-.5deg)}
+.h::after{content:"";display:inline-block;width:26px;height:26px;margin-left:12px;vertical-align:2px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path d='M4 8 L22 3 M3 15 L24 15 M4 22 L22 27' stroke='%23333' stroke-width='3' stroke-linecap='round' fill='none'/></svg>") no-repeat center/contain}
+.sub{display:inline-block;margin:10px 0 6px;border:2.5px solid #5FA66B;border-radius:22px;padding:2px 18px;background:#F4FBEF;font:700 31px/1.3 'Kalam',cursive;color:#1E1E1E}
+.li,.li2,.p{position:relative;font-size:31px;line-height:46px;padding-left:36px;margin:0 0 2px}
+.li::before{content:"";position:absolute;left:4px;top:17px;width:13px;height:13px;border-radius:50%;background:#1E1E1E}
+.li2{padding-left:72px}.li2::before{content:"";position:absolute;left:42px;top:17px;width:11px;height:11px;border-radius:50%;border:2.5px solid #333}
+.p{padding-left:4px}
+.center{text-align:center;font:400 32px/46px 'Kalam',cursive;margin:4px 0}
+.red{color:#C62B2B}
+mark{background:#FFF27A;color:inherit;padding:0 3px}
+b{font-weight:400;-webkit-text-stroke:.7px currentColor}
+sup,sub{font-size:.62em;line-height:0}
+.neet{display:inline-block;background:#E8492F;color:#fff;border-radius:8px;padding:0 12px;font:700 23px/36px 'Kalam',cursive;margin-left:10px;vertical-align:2px;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+table{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:28px;line-height:1.25;background:#FFFEF9}
+th{background:#E4F59A;font:700 29px 'Kalam',cursive;padding:6px 10px;border:2.5px solid #1E1E1E}
+td{border:2px solid #1E1E1E;padding:6px 12px;vertical-align:top}
+.flow{display:flex;flex-direction:column;align-items:center;margin:8px 0 10px}
+.flow div{border:2.5px solid #2A2A2A;border-radius:14px;padding:4px 18px;font-size:29px;line-height:1.3;background:#FFFEF9;text-align:center;max-width:860px}
+.flow i{font-style:normal;color:#C62B2B;font-size:28px;line-height:30px}
+.box{margin:16px 0 0;border:2.5px dashed #E07A6A;border-radius:16px;background:#FFF6F2;padding:10px 22px 14px}
+.box h4{font:700 32px 'Kalam',cursive;color:#C62B2B;font-weight:400}
+.box div{font-size:30px;line-height:42px}
+</style></head><body>
+<div id="out"></div>
+<script>
+(function(){
+  var id = new URLSearchParams(location.search).get('c') || 'pu2-ch5';
+  var s = document.createElement('script'); s.src = 'data/' + id + '.js'; s.onload = build; document.head.appendChild(s);
+  function md(t){
+    return String(t)
+      .replace(/==(.+?)==/g, '<mark>$1</mark>')
+      .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+      .replace(/\{(.+?)\}/g, '<span class="red">$1</span>');
+  }
+  var LEAF = '<svg viewBox="0 0 100 100"><path d="M8 92 C 10 40, 45 8, 94 6 C 92 55, 60 90, 8 92 Z" fill="#6DB84A" stroke="#3F7F2A" stroke-width="2.5"/><path d="M8 92 L 80 20 M30 70 L 30 52 M30 70 L 48 70 M48 52 L 48 36 M48 52 L 64 52 M64 36 L 64 24 M64 36 L 76 36" stroke="#3F7F2A" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
+  function newPage(R, first){
+    var p = document.createElement('div'); p.className = 'page' + (first ? ' first' : '');
+    var holes = [250, 520, 790, 1060].map(function(y){ return '<i class="hole" style="top:' + y + 'px"></i>'; }).join('');
+    p.innerHTML = '<i class="margin"></i>' + holes +
+      '<div class="tagl">' + R.title + '</div><div class="tagr">Running Notes</div>' +
+      '<div class="logo"><b>BAIO</b><small>LEARNING<br>SYSTEM</small></div>' +
+      '<div class="leaf l">' + LEAF + '</div><div class="leaf r">' + LEAF + '</div>' +
+      '<div class="foot"><span>BAIO · Narendra Sir &nbsp;|&nbsp; ' + R.cls + ' Biology · Ch ' + R.chapter + '</span><span class="pn"></span></div>' +
+      '<div class="body"></div>';
+    document.getElementById('out').appendChild(p); return p.querySelector('.body');
+  }
+  function block(b){
+    var t = b[0], e;
+    if (t === 'title') { e = document.createElement('div'); e.className = 'ttl'; e.innerHTML = '<div class="big">' + b[1] + '</div><br><span class="tl">' + b[2] + '</span>'; return e; }
+    if (t === 'table') {
+      e = document.createElement('table');
+      var w = b[3] || [];
+      e.innerHTML = '<tr>' + b[1].map(function(h, i){ return '<th' + (w[i] ? ' style="width:' + w[i] + '%"' : '') + '>' + md(h) + '</th>'; }).join('') + '</tr>' +
+        b[2].map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + md(c) + '</td>'; }).join('') + '</tr>'; }).join('');
+      return e;
+    }
+    if (t === 'flow') { e = document.createElement('div'); e.className = 'flow'; e.innerHTML = b[1].map(function(x){ return '<div>' + md(x) + '</div>'; }).join('<i>↓</i>'); return e; }
+    if (t === 'box') { e = document.createElement('div'); e.className = 'box'; e.innerHTML = '<h4>' + b[1] + '</h4><div>' + md(b[2]) + '</div>'; return e; }
+    e = document.createElement('div'); e.className = t;
+    e.innerHTML = md(b[1]) + (b[2] ? '<span class="neet">★ NEET imp</span>' : '');
+    if (t === 'h' || t === 'sub') { var w2 = document.createElement('div'); w2.appendChild(e); w2.className = 'hw'; return w2; }
+    return e;
+  }
+  function build(){
+    var R = window.RN, body = newPage(R, true), pages = [body];
+    R.blocks.forEach(function(b){
+      var e = block(b); body.appendChild(e);
+      if (body.scrollHeight > body.clientHeight + 1) {
+        body.removeChild(e);
+        /* never leave a heading alone at the foot of a page */
+        var carry = [];
+        while (body.lastElementChild && body.lastElementChild.className === 'hw') carry.unshift(body.removeChild(body.lastElementChild));
+        body = newPage(R, false); pages.push(body);
+        carry.forEach(function(c){ body.appendChild(c); }); body.appendChild(e);
+        if (body.scrollHeight > body.clientHeight + 1) console.log('BLOCK TOO TALL for one page: ' + (b[1] + '').slice(0, 60));
+      }
+    });
+    var ps = document.querySelectorAll('.page');
+    ps.forEach(function(p, i){ p.querySelector('.pn').textContent = (i + 1) + '/' + ps.length; });
+    document.title = 'ready ' + ps.length;
+  }
+})();
+</script>
+</body></html>
