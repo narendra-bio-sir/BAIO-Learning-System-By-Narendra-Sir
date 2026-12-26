@@ -199,11 +199,11 @@ footer{margin:18px 0 30px;text-align:center;font-size:12px;color:var(--dim)}
   /* I PUC Biology chapters (NCERT 2024-25 order) */
   var CH = { 1:'The Living World', 2:'Biological Classification', 3:'Plant Kingdom', 5:'Morphology of Flowering Plants', 6:'Anatomy of Flowering Plants', 8:'Cell: The Unit of Life', 9:'Biomolecules', 10:'Cell Cycle and Cell Division', 11:'Photosynthesis in Higher Plants', 12:'Respiration in Plants', 13:'Plant Growth and Development', 18:'Neural Control and Coordination', 19:'Chemical Coordination and Integration' };
   var APP = { 5:1, 6:1, 8:1, 9:1, 10:1, 11:1, 12:1, 13:1, 18:1, 19:1 };   /* I PUC chapter apps that are live */
-  var REV = { '8-0':'pu1-ch8-revision-class.html', '13-1':'revision-class.html?d=pu1-ch13-p1', '13-2':'revision-class.html?d=pu1-ch13-p2' };   /* 1-hour revision class decks by chapter-part (also in Home > My Classes > I PUC and revision-class.html) */
+  var REV = { '8-0':'pu1-ch8-revision-class.html', '13-0':'revision-class.html?d=pu1-ch13' };   /* 1-hour revision class decks by chapter-part (also in Home > My Classes > I PUC and revision-class.html) */
   /* Schedule (Section Sharp). c: [[chapter, part]] (part 0 = whole chapter, 1/2 = first/second half); h: holiday; t: test; p: preparatory exam */
   var S = {
     '2026-12-24':{ c:[[8,0]] }, '2026-12-25':{ h:'Christmas' },
-    '2026-12-26':{ c:[[13,1]] }, '2026-12-29':{ c:[[13,2]] }, '2026-12-30':{ c:[[3,1]] }, '2026-12-31':{ c:[[3,2]] },
+    '2026-12-29':{ c:[[13,0]] }, '2026-12-30':{ c:[[3,1]] }, '2026-12-31':{ c:[[3,2]] },
     '2027-01-02':{ c:[[9,1]] }, '2027-01-04':{ t:'NEET / JEE / KCET test' }, '2027-01-06':{ c:[[9,2]] }, '2027-01-07':{ h:'Ellu Amavasye' },
     '2027-01-09':{ c:[[11,1]] }, '2027-01-11':{ t:'NEET / JEE / KCET test' }, '2027-01-12':{ c:[[11,2]] }, '2027-01-13':{ c:[[12,1]] }, '2027-01-14':{ c:[[12,2]] }, '2027-01-15':{ h:'Makara Sankranti' },
     '2027-01-16':{ c:[[19,0]] }, '2027-01-18':{ t:'NEET / JEE / KCET test' }, '2027-01-20':{ c:[[5,0]] }, '2027-01-21':{ c:[[10,0]] },
@@ -227,7 +227,7 @@ footer{margin:18px 0 30px;text-align:center;font-size:12px;color:var(--dim)}
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
 
   function partTag(p){ return p === 0 ? '<span class="pt f">Full chapter</span>' : '<span class="pt">Part ' + p + ' of 2</span>'; }
-  var TEST = { '8-0':'exam-corner.html#session-test-cell', '13-1':'class-test.html?t=pu1-ch13-p1', '13-2':'class-test.html?t=pu1-ch13-p2', '3-1':'class-test.html?t=pu1-ch3-p1', '3-2':'class-test.html?t=pu1-ch3-p2', '9-1':'class-test.html?t=pu1-ch9-p1', '9-2':'class-test.html?t=pu1-ch9-p2', '11-1':'class-test.html?t=pu1-ch11-p1', '11-2':'class-test.html?t=pu1-ch11-p2', '12-1':'class-test.html?t=pu1-ch12-p1', '12-2':'class-test.html?t=pu1-ch12-p2', '19-0':'class-test.html?t=pu1-ch19', '5-0':'class-test.html?t=pu1-ch5', '10-0':'class-test.html?t=pu1-ch10', '2-0':'class-test.html?t=pu1-ch2', '6-0':'class-test.html?t=pu1-ch6', '18-0':'class-test.html?t=pu1-ch18-ch1', '1-0':'class-test.html?t=pu1-ch18-ch1' };   /* 30-minute revision test after the class (paper, key and solutions open only when Sir releases them) */
+  var TEST = { '8-0':'exam-corner.html#session-test-cell', '13-0':'class-test.html?t=pu1-ch13', '3-1':'class-test.html?t=pu1-ch3-p1', '3-2':'class-test.html?t=pu1-ch3-p2', '9-1':'class-test.html?t=pu1-ch9-p1', '9-2':'class-test.html?t=pu1-ch9-p2', '11-1':'class-test.html?t=pu1-ch11-p1', '11-2':'class-test.html?t=pu1-ch11-p2', '12-1':'class-test.html?t=pu1-ch12-p1', '12-2':'class-test.html?t=pu1-ch12-p2', '19-0':'class-test.html?t=pu1-ch19', '5-0':'class-test.html?t=pu1-ch5', '10-0':'class-test.html?t=pu1-ch10', '2-0':'class-test.html?t=pu1-ch2', '6-0':'class-test.html?t=pu1-ch6', '18-0':'class-test.html?t=pu1-ch18-ch1', '1-0':'class-test.html?t=pu1-ch18-ch1' };   /* 30-minute revision test after the class (paper, key and solutions open only when Sir releases them) */
   function links(n, short, p){
     var rv = REV[n + '-' + (p || 0)], ts = TEST[n + '-' + (p || 0)];
     return (rv ? '<a href="' + rv + '">⏱ ' + (short ? 'Revision class' : '1-hour revision class') + '</a>' : '') + (ts ? '<a href="' + ts + '">📝 ' + (short ? 'Test' : '30-min revision test') + '</a>' : '') + '<a href="special-edition.html?ch=pu1-ch' + n + '">✍️ ' + (short ? 'Notes' : 'Special Edition') + '</a>' + (APP[n] ? '<a href="pu1-ch' + n + '.html">📖 ' + (short ? 'App' : 'Chapter app') + '</a>' : '') + '<a href="pyq.html#pu1-ch' + n + '">🎯 ' + (short ? 'PYQs' : 'NEET / KCET PYQs') + '</a>';
