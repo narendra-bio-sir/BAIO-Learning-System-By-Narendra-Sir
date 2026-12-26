@@ -43,6 +43,8 @@ import glob as _glob
 for _name, _files in PACKS:
     if _name == 'extras':
         _files += ['diagram-worksheets.html', 'diagram-worksheets/sheets.js'] + sorted(_glob.glob('diagram-worksheets/img/*.jpg'))
+    if _name == 'pu2':   # One-Shot Revision data + NCERT figures (loaded by chapter-ui/pu2-extras.js; Colour Notes pages stay online-only like I PUC)
+        _files += sorted(_glob.glob('pu2-extras/pu2-ch*.json')) + sorted(_glob.glob('pu2-extras/pu2-ch*/fig-*.jpg'))
 
 REF_RE = re.compile(r'''(?:src|href|data-src|poster)\s*=\s*["']([^"'#]+)["']''', re.I)
 CSS_URL_RE = re.compile(r'''url\(\s*["']?([^"')]+)["']?\s*\)''', re.I)
