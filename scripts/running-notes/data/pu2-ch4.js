@@ -18,7 +18,7 @@ window.RN = { id: 'pu2-ch4', cls: 'II PUC', chapter: 4, title: 'Principles of In
 ['table', ['Character', 'Contrasting traits'], [
   ['Stem height', '==Tall==/dwarf'],
   ['Flower colour', '==Violet==/white'],
-  ['Flower position', '==Axial==/terminal'],
+  ['Flower position <span class="neet">★ NEET imp</span>', '==Axial==/terminal'],
   ['Pod shape', '==Inflated==/constricted'],
   ['Pod colour', '==Green==/yellow'],
   ['Seed shape', '==Round==/wrinkled'],
