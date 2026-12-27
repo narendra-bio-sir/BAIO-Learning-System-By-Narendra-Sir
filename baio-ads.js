@@ -7,6 +7,8 @@
        data-after / data-before : CSS selector of the element to place the card after / before
        data-ch                  : chapter id (pu1-ch4) on a chapter page
        data-result="1"          : also show one ad on the quiz / test report card (chapter pages)
+       data-feature="scorer"    : show only the Exam Scorer e-book ad (Exam Centre)
+       data-cls-from="#clsSw"   : take the class from this switch ([data-c][aria-selected="true"]) and follow it
    Chapter pages get this file from neet-tricks/nt-link.js, so they need no tag of their own.
 
    To add or change an ad, edit ADS below. Prices come from store/store-data.js. */
@@ -20,6 +22,8 @@
   var AFTER = me.getAttribute('data-after') || '';
   var BEFORE = me.getAttribute('data-before') || '';
   var RESULT = me.getAttribute('data-result') === '1';
+  var FEATURE = me.getAttribute('data-feature') || '';
+  var CLS_FROM = me.getAttribute('data-cls-from') || '';
   var HIDE_DAYS = 3;
   var HERE = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
 
@@ -139,7 +143,8 @@
       + ' style="--bt:' + t[0] + ';--bi:' + t[1] + ';--btl:' + t[2] + ';--bil:' + t[3] + '">'
       + '<div class="bad-top"><span class="bad-lb">' + esc(a.label) + '</span>'
       + '<button type="button" class="bad-x" data-bad-x="' + esc(a.id) + '" aria-label="Hide this ad"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
-      + '<div class="bad-mid"><span class="bad-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (IC[a.ic] || IC.star) + '</svg></span>'
+      + '<div class="bad-mid">' + (a.img ? '<img class="bad-cv" src="' + esc(url(a.img)) + '" alt="" width="56" height="79" loading="lazy">'
+        : '<span class="bad-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (IC[a.ic] || IC.star) + '</svg></span>')
       + '<span class="bad-tx"><b>' + esc(a.title) + '</b><span>' + esc(a.sub) + '</span></span></div>'
       + (a.points ? '<ul class="bad-pts">' + a.points.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '')
       + '<div class="bad-bot">' + price + '<a class="bad-go" href="' + esc(url(a.href)) + '">' + esc(a.cta) + '</a></div></aside>';
@@ -155,6 +160,7 @@
       + '.bad-x:hover,.bad-x:focus-visible{color:#FFFFFF;background:rgba(255,255,255,.08)}'
       + '.bad-mid{display:flex;align-items:center;gap:12px}'
       + '.bad-ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--bt);color:var(--bi);display:grid;place-items:center}'
+      + '.bad-cv{flex:none;width:56px;height:79px;object-fit:cover;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.35)}'
       + '.bad-tx{display:flex;flex-direction:column;gap:2px;min-width:0}.bad-tx b{font-size:15px;font-weight:700;line-height:1.3}.bad-tx span{font-size:12px;line-height:1.45;color:#C9C3EA}'
       + '.bad-pts{margin:0;padding:10px 12px;list-style:none;border-radius:14px;background:rgba(255,255,255,.05);display:flex;flex-direction:column;gap:6px}'
       + '.bad-pts li{position:relative;padding-left:22px;font-size:12px;line-height:1.45;color:#D6D1F2}'
@@ -212,6 +218,40 @@
     if(AFTER) anchor.parentNode.insertBefore(el, anchor.nextSibling); else anchor.parentNode.insertBefore(el, anchor);
   }
 
+  /* ---------- feature ads: one product only, for pages about that product ---------- */
+  var FEATURES = {
+    scorer: function(cls){
+      var n = cls === 'pu1' ? 'I PUC' : 'II PUC';
+      return {id: 'scorer-' + cls, tone: 'orange', ic: 'book', img: 'prep-books-assets/' + cls + '/cover.jpg', label: 'BAIO Store · e-book for the exam',
+        title: n + ' Biology Exam Scorer', sub: 'Chapter notes, board blueprint, timed papers with worked solutions and every important NCERT diagram',
+        points: ['Colour PDF for your phone and a print edition', 'Sent to you on WhatsApp'],
+        price: 50, cta: 'Get the e-book', href: 'biology-prep-books.html#' + cls};
+    }
+  };
+  function switchCls(){
+    var b = CLS_FROM && document.querySelector(CLS_FROM + ' [data-c][aria-selected="true"]');
+    var c = b && b.getAttribute('data-c');
+    return c === 'pu1' || c === 'pu2' ? c : CLS;
+  }
+  function placeFeature(tries){
+    var anchor = AFTER ? document.querySelector(AFTER) : BEFORE ? document.querySelector(BEFORE) : null;
+    if(!anchor){ if((tries || 0) < 10) setTimeout(function(){ placeFeature((tries || 0) + 1); }, 400); return; }
+    var old = document.querySelector('.bad-page');
+    var a = FEATURES[FEATURE](switchCls());
+    if(old && old.getAttribute('data-bad') === a.id) return;
+    if(old) old.remove();
+    if(hidden()[a.id]) return;
+    css();
+    var box = document.createElement('div'); box.innerHTML = card(a, 'page');
+    var el = box.firstChild;
+    if(AFTER) anchor.parentNode.insertBefore(el, anchor.nextSibling); else anchor.parentNode.insertBefore(el, anchor);
+  }
+  function feature(){
+    placeFeature();
+    var sw = CLS_FROM && document.querySelector(CLS_FROM);
+    if(sw && window.MutationObserver) new MutationObserver(function(){ placeFeature(); }).observe(sw, {attributes: true, subtree: true, attributeFilter: ['aria-selected']});
+  }
+
   /* ---------- report-card ad: matched to the chapter and the score ---------- */
   function resultAd(D, pct){
     var c = D.ch[CH]; if(!c) return null;
@@ -253,6 +293,7 @@
     if(RESULT && CH) wrapResult(D);
   }
   function ready(){
+    if(FEATURES[FEATURE]) return feature();
     if(window.STORE_DATA) return start();
     var s = document.createElement('script');
     s.src = url('store/store-data.js?v=4');

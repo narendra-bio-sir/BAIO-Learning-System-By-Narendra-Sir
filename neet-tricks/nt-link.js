@@ -158,7 +158,7 @@
   var id = me && me.getAttribute('data-ch');
   if(!id || document.querySelector('script[src*="baio-ads.js"]')) return;
   var s = document.createElement('script');
-  try{ s.src = new URL('../baio-ads.js?v=1', me.src).href; }catch(e){ return; }
+  try{ s.src = new URL('../baio-ads.js?v=2', me.src).href; }catch(e){ return; }
   s.setAttribute('data-ch', id); s.setAttribute('data-after', '#hsQuick'); s.setAttribute('data-result', '1');
   document.head.appendChild(s);
 })();
