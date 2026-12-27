@@ -350,6 +350,7 @@ function render(){
   chips();
   const fit = x => (cat === 'all' || x.cat === cat) && (!only || !x.c || x.c === only);
   const ds = B.filter(fit);
+  const ob = $('#ownerBooks'); if(ob) ob.hidden = !(cat === 'all' || cat === 'book'); /* owner e-books only under All and E-Books */
   $('#deals').innerHTML = ds.length ? '<div class="sec"><h2>🔥 Best value bundles</h2><span>one payment · one code</span></div><div class="deals">' + ds.map(deal).join('') + '</div>' : '';
   if(cat === 'notes'){ $('#list').innerHTML = notesView(); return; }
   const cats = cat === 'all' ? ORDER : [cat];
@@ -365,10 +366,17 @@ function render(){
   });
   $('#list').innerHTML = h || '<div class="empty">Nothing here for this class yet.</div>';
 }
+/* after picking a category, show its items just under the sticky filter bar */
+function toList(){
+  const f = $('#fbar'), ob = $('#ownerBooks');
+  const tg = (ob && !ob.hidden && ob.offsetHeight) ? ob : ($('#deals').offsetHeight ? $('#deals') : $('#list'));
+  const y = tg.getBoundingClientRect().top + scrollY - f.offsetHeight - 6;
+  scrollTo({top: Math.max(0, y), behavior: 'smooth'});
+}
 function pick(c){ cat = c; history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat); render(); }
 document.addEventListener('click', e => {
-  const t = e.target.closest('.tile[data-c]'); if(t){ pick(t.dataset.c === cat ? 'all' : t.dataset.c); $('#fbar').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
-  const c = e.target.closest('#cats [data-c], .npromo[data-c]'); if(c){ pick(c.dataset.c); if(c.classList.contains('npromo')) $('#fbar').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+  const t = e.target.closest('.tile[data-c]'); if(t){ pick(t.dataset.c === cat ? 'all' : t.dataset.c); toList(); return; }
+  const c = e.target.closest('#cats [data-c], .npromo[data-c]'); if(c){ pick(c.dataset.c); toList(); return; }
   const nv = e.target.closest('[data-nv]'); if(nv){ const q = nv.dataset.nv.split('|'); notePreview(q[0], q[1]); return; }
   const k = e.target.closest('[data-k]'); if(k){ only = k.dataset.k; render(); return; }
   const o = e.target.closest('[data-open]'); if(o){ location.href = o.dataset.open; return; }
