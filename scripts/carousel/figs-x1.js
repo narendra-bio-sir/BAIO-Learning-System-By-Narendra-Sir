@@ -253,4 +253,152 @@
     g += t(540, 275, 'Chondrichthyes', { a: 'middle', fs: 17, fw: 700, c: C.b }) + t(540, 300, 'Osteichthyes', { a: 'middle', fs: 17, fw: 700, c: C.b });
     g += t(805, 275, 'Amphibia · Reptilia', { a: 'middle', fs: 17, fw: 700, c: C.r }) + t(805, 300, 'Aves · Mammalia', { a: 'middle', fs: 17, fw: 700, c: C.r });
     return g; })());
+
+  /* ---------- Ch 5 Morphology of Flowering Plants ---------- */
+  F['c5-roots'] = svg(320, (function(){
+    var g = '', soil = box(0, 60, 940, 220, '#F3E7D3', 'none', 12), R = '#8A5A12';
+    g += soil;
+    /* tap */
+    g += p('M150 40 L150 60', C.g, 6) + p('M150 60 C152 130 148 200 150 265', R, 6);
+    [[90, 1], [125, -1], [160, 1], [195, -1]].forEach(function(q){ var y = q[0]; g += p('M150 ' + y + ' q' + (40 * q[1]) + ' 10 ' + (70 * q[1]) + ' 40', R, 3) + p('M150 ' + (y + 15) + ' q' + (-30 * q[1]) + ' 10 ' + (-55 * q[1]) + ' 32', R, 2.5); });
+    g += t(150, 305, 'TAP root (mustard)', { a: 'middle', fs: 18, fw: 800, c: C.ink }) + t(150, 30, 'from the radicle', { a: 'middle', fs: 15, fw: 700, c: C.dim });
+    /* fibrous */
+    g += p('M470 40 L470 62', C.g, 6);
+    for(var i = 0; i < 9; i++){ var dx = (i - 4) * 22; g += p('M470 64 C' + (470 + dx * 0.5) + ' 120 ' + (470 + dx * 1.2) + ' 180 ' + (470 + dx * 1.6) + ' ' + (230 + (i % 2) * 20), R, 3); }
+    g += t(470, 305, 'FIBROUS roots (wheat)', { a: 'middle', fs: 18, fw: 800, c: C.ink }) + t(470, 30, 'from the base of the stem', { a: 'middle', fs: 15, fw: 700, c: C.dim });
+    /* adventitious (banyan prop) */
+    g += p('M700 60 L700 20 M700 20 L880 20', R, 9);
+    [740, 790, 840].forEach(function(x){ g += p('M' + x + ' 20 L' + x + ' 150', R, 4) + p('M' + x + ' 150 l-14 22 M' + x + ' 150 l12 24', R, 2.5); });
+    g += p('M700 60 C700 120 690 170 700 220', R, 7);
+    g += t(790, 305, 'ADVENTITIOUS (banyan)', { a: 'middle', fs: 18, fw: 800, c: C.ink }) + t(790, 200, 'not from the radicle;', { a: 'middle', fs: 15, fw: 700, c: C.dim }) + t(790, 222, 'also grass, Monstera', { a: 'middle', fs: 15, fw: 700, c: C.dim });
+    return g; })());
+
+  F['c5-roottip'] = svg(305, (function(){
+    var g = p('M40 110 L700 110 C790 110 850 130 880 150 C850 170 790 190 700 190 L40 190 Z', '#8A5A12', 3, '#F7E6C4');
+    g += p('M760 112 C830 115 870 135 880 150 C870 165 830 185 760 188 C780 170 785 130 760 112 Z', '#8A5A12', 2, '#E2B877');
+    var Z = [[40, 300, 'Region of maturation', 'root hairs form here', C.g], [300, 500, 'Region of elongation', 'growth in length', C.b], [500, 700, 'Meristematic region', 'cells divide', C.r]];
+    Z.forEach(function(z){ g += ln(z[1], 104, z[1], 196, '#8A84A8', 2, false, '6 5') + t((z[0] + z[1]) / 2, 272, z[2], { a: 'middle', fs: 17, fw: 800, c: z[4] }) + t((z[0] + z[1]) / 2, 294, z[3], { a: 'middle', fs: 14, fw: 600, c: C.dim }); });
+    for(var i = 0; i < 12; i++){ var x = 60 + i * 20; g += p('M' + x + ' 110 q-4 -30 6 -56', '#8A5A12', 1.8) + p('M' + (x + 8) + ' 190 q-4 30 6 56', '#8A5A12', 1.8); }
+    for(var k = 0; k < 10; k++) for(var j = 0; j < 3; j++) g += c(515 + k * 18, 130 + j * 20, 5, '#F9D3DA', C.r, 1);
+    g += lab(830, 150, 830, 60, 'Root cap', { fs: 18 }) + t(830, 90, 'protects the apex', { fs: 14, fw: 600, c: C.dim, a: 'middle' });
+    return g; })());
+
+  F['c5-leaf'] = svg(330, (function(){
+    var g = p('M80 320 L80 20', '#3E7B2C', 8);
+    g += p('M84 230 C120 228 140 222 160 210', '#3E7B2C', 4) + e(98, 236, 12, 8, '#7CC06E', '#3E7B2C', 2);
+    g += p('M160 210 C190 120 300 60 420 50 C380 150 280 220 160 210 Z', '#3E7B2C', 3, '#9AD47F') + p('M160 210 Q300 130 420 50', '#2E6B22', 2.5);
+    [[210, 175, 250, 120], [250, 150, 290, 92], [300, 120, 330, 72], [230, 165, 300, 190], [280, 135, 350, 150]].forEach(function(q){ g += ln(q[0], q[1], q[2], q[3], '#2E6B22', 1.5); });
+    g += p('M84 238 q-20 12 -26 34', '#3E7B2C', 3, '#9AD47F') + p('M90 244 q14 18 34 22', '#3E7B2C', 3, '#9AD47F');
+    g += c(92, 216, 7, '#E0B43A', '#8A6200', 2);
+    g += lab(330, 100, 470, 60, 'Lamina (leaf blade)', { fs: 18 }) + lab(280, 140, 470, 120, 'Midrib + veins', { fs: 18 }) + lab(130, 222, 470, 180, 'Petiole', { fs: 18 });
+    g += lab(92, 216, 120, 290, 'Axillary bud', { fs: 16 }) + lab(110, 262, 470, 240, 'Stipules', { fs: 18 }) + lab(84, 238, 470, 300, 'Leaf base', { fs: 18 });
+    g += box(680, 20, 250, 300, '#F6F3FF', '#D9D2F2', 16, 2) + t(805, 50, 'Venation', { a: 'middle', fs: 19, fw: 800, c: C.v });
+    g += e(745, 150, 45, 75, '#9AD47F', '#3E7B2C', 2) + ln(745, 78, 745, 222, '#2E6B22', 2);
+    for(var i = 0; i < 4; i++) g += ln(745, 105 + i * 28, 718, 92 + i * 28, '#2E6B22', 1.2) + ln(745, 112 + i * 28, 772, 98 + i * 28, '#2E6B22', 1.2) + ln(728, 100 + i * 28, 724, 118 + i * 28, '#2E6B22', 1);
+    g += e(865, 150, 22, 85, '#9AD47F', '#3E7B2C', 2);
+    [-12, -6, 0, 6, 12].forEach(function(d){ g += p('M865 66 Q' + (865 + d * 1.6) + ' 150 865 234', '#2E6B22', 1.2); });
+    g += t(745, 255, 'Reticulate', { a: 'middle', fs: 15, fw: 800 }) + t(745, 275, 'dicots', { a: 'middle', fs: 14, fw: 600, c: C.dim }) + t(865, 255, 'Parallel', { a: 'middle', fs: 15, fw: 800 }) + t(865, 275, 'monocots', { a: 'middle', fs: 14, fw: 600, c: C.dim });
+    return g; })());
+
+  F['c5-compound'] = svg(300, (function(){
+    function lf(x, y, rot, s){ return e(x, y, 30 * s, 11 * s, '#9AD47F', '#3E7B2C', 2, rot); }
+    var g = t(230, 26, 'PINNATE (neem)', { a: 'middle', fs: 20, fw: 800, c: C.g }) + p('M230 290 L230 50', '#3E7B2C', 4);
+    for(var i = 0; i < 6; i++){ var y = 70 + i * 36; g += lf(196, y, -20, 1) + lf(264, y, 20, 1); }
+    g += lab(232, 200, 330, 230, 'Rachis', { fs: 17 }) + t(230, 296, 'leaflets on a common axis', { a: 'middle', fs: 14, fw: 600, c: C.dim });
+    g += t(700, 26, 'PALMATE (silk cotton)', { a: 'middle', fs: 20, fw: 800, c: C.v }) + p('M700 290 L700 170', '#3E7B2C', 4);
+    [-80, -40, 0, 40, 80].forEach(function(d){ var r = (d - 90) * Math.PI / 180; g += e(700 + Math.cos(r) * 70, 170 + Math.sin(r) * 70, 58, 15, '#9AD47F', '#3E7B2C', 2, d - 90); });
+    g += lab(700, 170, 800, 240, 'tip of petiole', { fs: 17 }) + t(700, 296, 'leaflets from one point', { a: 'middle', fs: 14, fw: 600, c: C.dim });
+    return g; })());
+
+  F['c5-phyllo'] = svg(290, (function(){
+    function lf(x, y, rot){ return e(x, y, 34, 12, '#9AD47F', '#3E7B2C', 2, rot); }
+    var g = '';
+    [[150, 'ALTERNATE', '1 leaf per node', 'china rose, mustard, sunflower'], [470, 'OPPOSITE', '2 leaves per node', 'Calotropis, guava'], [790, 'WHORLED', '3+ leaves per node', 'Alstonia']].forEach(function(q, k){
+      var x = q[0]; g += p('M' + x + ' 250 L' + x + ' 40', '#3E7B2C', 5);
+      for(var i = 0; i < 4; i++){ var y = 70 + i * 50;
+        if(k === 0) g += i % 2 ? lf(x - 34, y, 20) : lf(x + 34, y, -20);
+        if(k === 1) g += lf(x - 34, y, 20) + lf(x + 34, y, -20);
+        if(k === 2 && i < 3){ y = 75 + i * 65; g += lf(x - 34, y, 20) + lf(x + 34, y, -20) + e(x, y + 6, 12, 26, '#B8E3A6', '#3E7B2C', 2); }
+        g += c(x, k === 2 ? 75 + Math.min(i, 2) * 65 : y, 4, '#2E6B22'); }
+      g += t(x, 272, q[1], { a: 'middle', fs: 19, fw: 800, c: C.ink }) + t(x, 22, q[2], { a: 'middle', fs: 15, fw: 700, c: C.dim }) + t(x, 290, q[3], { a: 'middle', fs: 13, fw: 600, c: C.dim }); });
+    return g; })());
+
+  F['c5-inflo'] = svg(320, (function(){
+    function fl(x, y, n, col){ return c(x, y, 17, col + '33', col, 2.5) + t(x, y + 6, n, { a: 'middle', fs: 15, fw: 800, c: col }); }
+    var g = t(230, 26, 'RACEMOSE', { a: 'middle', fs: 21, fw: 800, c: C.g }) + p('M230 300 L230 50', '#3E7B2C', 4) + ar(230, 60, 230, 34, C.g, 3);
+    [[1, 270], [2, 225], [3, 180], [4, 135], [5, 90]].forEach(function(q, i){ var s = i % 2 ? 1 : -1; g += ln(230, q[1], 230 + s * 50, q[1] - 14, '#3E7B2C', 2.5) + fl(230 + s * 68, q[1] - 18, q[0], C.g); });
+    g += t(380, 140, 'axis keeps growing', { fs: 15, fw: 700, c: C.g }) + t(380, 165, 'oldest flower at base', { fs: 15, fw: 700, c: C.dim }) + t(380, 190, '= acropetal', { fs: 16, fw: 800, c: C.ink });
+    g += t(700, 26, 'CYMOSE', { a: 'middle', fs: 21, fw: 800, c: C.r }) + p('M700 300 L700 80', '#3E7B2C', 4) + fl(700, 62, 1, C.r);
+    g += p('M700 170 L640 120', '#3E7B2C', 3) + fl(628, 106, 2, C.r) + p('M700 170 L760 120', '#3E7B2C', 3) + fl(772, 106, 2, C.r);
+    g += p('M640 120 L600 190', '#3E7B2C', 2) + fl(594, 206, 3, C.r) + p('M760 120 L800 190', '#3E7B2C', 2) + fl(806, 206, 3, C.r);
+    g += t(860, 270, 'axis ends in a flower', { a: 'end', fs: 15, fw: 700, c: C.r }) + t(860, 294, '= basipetal', { a: 'end', fs: 16, fw: 800, c: C.ink });
+    return g; })());
+
+  F['c5-gyny'] = svg(300, (function(){
+    var g = '';
+    [[150, 'HYPOGYNOUS', 'ovary SUPERIOR', 'mustard, china rose, brinjal'], [470, 'PERIGYNOUS', 'ovary HALF INFERIOR', 'plum, rose, peach'], [790, 'EPIGYNOUS', 'ovary INFERIOR', 'guava, cucumber, sunflower ray florets']].forEach(function(q, k){
+      var x = q[0], th = '#3E7B2C';
+      g += p('M' + x + ' 250 L' + x + ' 200', th, 6);
+      if(k === 0){ g += p('M' + (x - 60) + ' 200 Q' + x + ' 185 ' + (x + 60) + ' 200 Z', th, 3, '#CDEBC4') + e(x, 150, 28, 38, '#FFE3A8', '#B07A00', 3) + ln(x, 112, x, 70, '#B07A00', 3) + e(x, 66, 12, 6, '#FFE3A8', '#B07A00', 2);
+        g += p('M' + (x - 55) + ' 198 q-30 -40 -20 -90', C.v, 3) + p('M' + (x + 55) + ' 198 q30 -40 20 -90', C.v, 3); }
+      if(k === 1){ g += p('M' + (x - 80) + ' 120 Q' + (x - 70) + ' 205 ' + x + ' 205 Q' + (x + 70) + ' 205 ' + (x + 80) + ' 120', th, 4, '#CDEBC4') + e(x, 168, 26, 32, '#FFE3A8', '#B07A00', 3) + ln(x, 136, x, 80, '#B07A00', 3) + e(x, 76, 12, 6, '#FFE3A8', '#B07A00', 2);
+        g += p('M' + (x - 80) + ' 120 q-20 -40 -5 -80', C.v, 3) + p('M' + (x + 80) + ' 120 q20 -40 5 -80', C.v, 3); }
+      if(k === 2){ g += p('M' + (x - 40) + ' 140 Q' + (x - 45) + ' 205 ' + x + ' 205 Q' + (x + 45) + ' 205 ' + (x + 40) + ' 140 Z', th, 4, '#CDEBC4') + e(x, 168, 26, 28, '#FFE3A8', '#B07A00', 3) + ln(x, 140, x, 80, '#B07A00', 3) + e(x, 76, 12, 6, '#FFE3A8', '#B07A00', 2);
+        g += p('M' + (x - 40) + ' 140 q-30 -40 -15 -90', C.v, 3) + p('M' + (x + 40) + ' 140 q30 -40 15 -90', C.v, 3); }
+      g += t(x, 22, q[1], { a: 'middle', fs: 19, fw: 800, c: C.ink }) + t(x, 272, q[2], { a: 'middle', fs: 16, fw: 800, c: '#B07A00' }) + t(x, 294, q[3], { a: 'middle', fs: 13, fw: 600, c: C.dim }); });
+    return g; })());
+
+  F['c5-aest'] = svg(270, (function(){
+    var g = '';
+    function pet(cx, cy, a, over){ var r = a * Math.PI / 180, x = cx + Math.cos(r) * 52, y = cy + Math.sin(r) * 52; return e(x, y, 30, 12, over ? '#EFE9FF' : '#fff', C.v, 3, a + 90); }
+    [[118, 'Valvate', 'just touch', 'Calotropis'], [353, 'Twisted', 'each overlaps the next', 'china rose, cotton'], [588, 'Imbricate', 'overlap, no order', 'Cassia, gulmohur'], [823, 'Vexillary', 'standard > wings > keel', 'pea, bean']].forEach(function(q, k){
+      var cx = q[0], cy = 115;
+      if(k === 0) for(var i = 0; i < 5; i++){ var a = -90 + i * 72, r = a * Math.PI / 180; g += p('M' + (cx + Math.cos(r - 0.6) * 60) + ' ' + (cy + Math.sin(r - 0.6) * 60) + ' A60 60 0 0 1 ' + (cx + Math.cos(r + 0.6) * 60) + ' ' + (cy + Math.sin(r + 0.6) * 60), C.v, 5); }
+      if(k === 1) for(var j = 0; j < 5; j++){ var a2 = -90 + j * 72, r2 = a2 * Math.PI / 180; g += p('M' + (cx + Math.cos(r2 - 0.75) * 52) + ' ' + (cy + Math.sin(r2 - 0.75) * 52) + ' A62 62 0 0 1 ' + (cx + Math.cos(r2 + 0.75) * 66) + ' ' + (cy + Math.sin(r2 + 0.75) * 66), C.v, 5); }
+      if(k === 2){ var ins = [0, 0, 1, 0, 1]; for(var m = 0; m < 5; m++){ var a3 = -90 + m * 72, r3 = a3 * Math.PI / 180, R1 = ins[m] ? 50 : 64; g += p('M' + (cx + Math.cos(r3 - 0.72) * R1) + ' ' + (cy + Math.sin(r3 - 0.72) * R1) + ' A' + R1 + ' ' + R1 + ' 0 0 1 ' + (cx + Math.cos(r3 + 0.72) * R1) + ' ' + (cy + Math.sin(r3 + 0.72) * R1), C.v, 5); } }
+      if(k === 3){ g += p('M' + (cx - 72) + ' ' + (cy - 20) + ' A75 75 0 0 1 ' + (cx + 72) + ' ' + (cy - 20), C.o, 6) + t(cx, cy - 66, 'standard', { a: 'middle', fs: 13, fw: 700, c: C.o });
+        g += p('M' + (cx - 58) + ' ' + (cy - 36) + ' A62 62 0 0 0 ' + (cx - 30) + ' ' + (cy + 52), C.b, 5) + p('M' + (cx + 58) + ' ' + (cy - 36) + ' A62 62 0 0 1 ' + (cx + 30) + ' ' + (cy + 52), C.b, 5);
+        g += p('M' + (cx - 40) + ' ' + (cy + 30) + ' Q' + cx + ' ' + (cy + 62) + ' ' + (cx + 40) + ' ' + (cy + 30), C.r, 5) + t(cx, cy + 6, 'wings', { a: 'middle', fs: 13, fw: 700, c: C.b }) + t(cx, cy + 32, 'keel', { a: 'middle', fs: 13, fw: 700, c: C.r }); }
+      g += t(cx, 220, q[1], { a: 'middle', fs: 19, fw: 800, c: C.ink }) + t(cx, 243, q[2], { a: 'middle', fs: 13, fw: 600, c: C.dim }) + t(cx, 264, q[3], { a: 'middle', fs: 14, fw: 700, it: 0, c: C.v }); });
+    return g; })());
+
+  F['c5-placenta'] = svg(280, (function(){
+    var g = '', O = '#B07A00', ov = function(x, y){ return c(x, y, 7, '#FFE3A8', O, 2); };
+    [[94, 'Marginal', 'pea'], [282, 'Axile', 'china rose, tomato, lemon'], [470, 'Parietal', 'mustard, Argemone'], [658, 'Free central', 'Dianthus, Primrose'], [846, 'Basal', 'sunflower, marigold']].forEach(function(q, k){
+      var x = q[0], y = 110;
+      if(k === 0){ g += e(x, y, 34, 75, '#FFF6E0', O, 3) + ln(x + 30, y - 60, x + 30, y + 60, O, 3); for(var i = 0; i < 5; i++) g += ov(x + 16, y - 50 + i * 25); }
+      else { g += c(x, y, 66, '#FFF6E0', O, 3);
+        if(k === 1){ g += ln(x - 66, y, x + 66, y, O, 3) + ln(x, y - 66, x, y + 66, O, 3) + c(x, y, 10, O); [[-18, -18], [18, -18], [-18, 18], [18, 18], [-34, -10], [34, 10], [10, -34], [-10, 34]].forEach(function(d){ g += ov(x + d[0], y + d[1]); }); }
+        if(k === 2){ g += ln(x - 66, y, x + 66, y, O, 2, false, '6 4'); [[-50, -36], [-36, -50], [50, 36], [36, 50], [-50, 36], [50, -36]].forEach(function(d){ g += ov(x + d[0] * 0.95, y + d[1] * 0.95); }); }
+        if(k === 3){ g += box(x - 8, y - 40, 16, 80, O, 'none', 6); [[-20, -30], [20, -30], [-20, 0], [20, 0], [-20, 30], [20, 30]].forEach(function(d){ g += ov(x + d[0], y + d[1]); }); }
+        if(k === 4){ g += ln(x, y + 66, x, y + 20, O, 3) + e(x, y, 18, 24, '#FFE3A8', O, 3); } }
+      g += t(x, 220, q[1], { a: 'middle', fs: 18, fw: 800, c: C.ink }) + tm(x, 252, q[2].replace(', ', ',|'), { fs: 13, fw: 600, c: C.dim }); });
+    return g; })());
+
+  F['c5-seed'] = svg(320, (function(){
+    var g = t(220, 24, 'Dicot seed (bean / gram)', { a: 'middle', fs: 19, fw: 800, c: C.g });
+    g += e(220, 160, 170, 115, '#F3E2C4', '#8A5A12', 4) + e(220, 160, 155, 100, '#FFF3DC', '#8A5A12', 2) + p('M220 62 L220 258', '#8A5A12', 2, null, false, '6 5');
+    g += p('M180 130 C200 120 230 120 250 132 L240 150 C225 142 200 142 190 150 Z', C.g, 2, '#B8E3A6') + p('M240 140 l40 -14 l-6 14 Z', C.g, 2, '#7CC06E');
+    g += lab(120, 200, 40, 300, 'Cotyledon', { fs: 16 }) + lab(275, 132, 360, 52, 'Plumule', { fs: 16 }) + lab(185, 145, 30, 60, 'Radicle', { fs: 16 });
+    g += lab(345, 232, 300, 300, 'Seed coat', { fs: 15 });
+    g += t(700, 24, 'Monocot seed (maize, V.S.)', { a: 'middle', fs: 19, fw: 800, c: C.o });
+    g += p('M640 50 C720 40 800 90 810 170 C815 240 760 290 690 290 C640 290 600 260 595 200 C590 130 600 60 640 50 Z', '#8A5A12', 4, '#FFF0B8');
+    g += p('M640 50 C720 40 800 90 810 170 C815 240 760 290 690 290', '#C99A06', 6);
+    g += p('M600 170 C620 160 650 165 660 190 C665 225 640 265 610 260 C596 240 594 200 600 170 Z', C.g, 2.5, '#CDEBC4');
+    g += e(625, 185, 9, 18, '#B8E3A6', C.g, 2) + e(622, 238, 9, 16, '#E9CFA0', '#8A5A12', 2);
+    g += lab(740, 120, 826, 70, 'Endosperm', { fs: 15 }) + lab(805, 150, 826, 135, 'Aleurone', { fs: 15 }) + lab(650, 210, 826, 215, 'Scutellum', { fs: 15 });
+    g += lab(625, 172, 560, 90, 'Coleoptile', { fs: 15, a: 'end' }) + lab(622, 250, 560, 300, 'Coleorhiza', { fs: 15, a: 'end' });
+    return g; })());
+
+  F['c5-floral'] = svg(330, (function(){
+    var cx = 230, cy = 175, g = c(cx, 22, 7, C.ink) + t(cx + 16, 28, 'mother axis', { fs: 14, fw: 700, c: C.dim });
+    for(var i = 0; i < 5; i++){ var a = (-90 + i * 72) * Math.PI / 180, b = (-54 + i * 72) * Math.PI / 180;
+      g += p('M' + (cx + Math.cos(a - 0.3) * 130) + ' ' + (cy + Math.sin(a - 0.3) * 130) + ' A130 130 0 0 1 ' + (cx + Math.cos(a + 0.3) * 130) + ' ' + (cy + Math.sin(a + 0.3) * 130) + ' Q' + (cx + Math.cos(a) * 112) + ' ' + (cy + Math.sin(a) * 112) + ' ' + (cx + Math.cos(a - 0.3) * 130) + ' ' + (cy + Math.sin(a - 0.3) * 130), C.g, 3, '#CDEBC4');
+      g += p('M' + (cx + Math.cos(b - 0.5) * 98) + ' ' + (cy + Math.sin(b - 0.5) * 98) + ' A98 98 0 0 1 ' + (cx + Math.cos(b + 0.5) * 98) + ' ' + (cy + Math.sin(b + 0.5) * 98), C.v, 6);
+      g += e(cx + Math.cos(b) * 70, cy + Math.sin(b) * 70, 11, 16, '#FFE3A8', '#B07A00', 2.5, b * 180 / Math.PI + 90) + ln(cx + Math.cos(b) * 82, cy + Math.sin(b) * 82, cx + Math.cos(b) * 96, cy + Math.sin(b) * 96, '#B07A00', 2); }
+    g += e(cx, cy, 30, 40, '#FFF6E0', C.r, 3, -30) + ln(cx - 20, cy - 34, cx + 20, cy + 34, C.r, 2) + c(cx - 10, cy + 6, 5, '#FFE3A8', C.r, 1.5) + c(cx + 10, cy - 6, 5, '#FFE3A8', C.r, 1.5);
+    g += t(470, 60, 'Solanaceae floral diagram', { fs: 20, fw: 800, c: C.ink });
+    [['Calyx', '5 united sepals, persistent, valvate', C.g], ['Corolla', '5 united petals, valvate', C.v], ['Androecium', '5 stamens, epipetalous', '#B07A00'], ['Gynoecium', '2 carpels, syncarpous, superior, axile', C.r]].forEach(function(q, k){
+      var y = 105 + k * 52; g += c(482, y - 6, 9, q[2]) + t(500, y, q[0], { fs: 18, fw: 800, c: q[2] }) + t(500, y + 22, q[1], { fs: 14, fw: 600, c: C.dim }); });
+    return g + t(470, 320, 'Bicarpellary ovary placed obliquely', { fs: 15, fw: 700, c: C.r }); })());
 })();
