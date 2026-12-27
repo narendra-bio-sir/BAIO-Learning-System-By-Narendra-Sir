@@ -1261,16 +1261,19 @@ body{background:var(--bh-bg);}
 :root:not([data-theme="light"]) .bh-opt .ic{background:var(--tc-i);}
 :root:not([data-theme="light"]) .bh-opt .ar{color:#CDBEFF;}
 button.bh-tile{border:0;text-align:left;font:inherit;cursor:pointer;width:100%;}
-/* small in-app ad in the empty top-right corner of a Study tile (Exam Centre: Exam Scorer e-book) */
+/* small in-app ads in the empty top-right corner of the Study tiles: My Classes = NEET Tricks bundle,
+   Game Zone = Mind Maps, Flash Cards = Flash Cards, Exam Centre = Exam Scorer e-book. Hidden once bought. */
 .bh-tw{position:relative;display:grid;}
 .bh-tw>.bh-tile{height:100%;}
 .bh-tad{position:absolute;top:10px;right:12px;z-index:1;display:block;padding:5px;border-radius:14px;text-decoration:none !important;background:rgba(255,255,255,.55);box-shadow:0 4px 12px rgba(60,40,140,.18);}
+.bh-tad .cv{display:grid;place-items:center;width:40px;height:56px;border-radius:7px;font-size:22px;font-style:normal;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 3px 8px rgba(0,0,0,.3);}
+.bh-tad[hidden]{display:none;}
 .bh-tad img{display:block;width:40px;height:56px;object-fit:cover;border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,.3);}
 .bh-tad em{position:absolute;bottom:2px;left:-12px;font-style:normal;font-size:10.5px;font-weight:800;line-height:1;padding:4px 6px;border-radius:99px;background:#FCD34D;color:#2A1F00;box-shadow:0 2px 6px rgba(0,0,0,.25);}
 :root:not([data-theme="light"]) .bh-tad{background:rgba(255,255,255,.08);box-shadow:0 4px 14px rgba(0,0,0,.35);}
 :root:not([data-theme="light"]) .bh-tad img{filter:brightness(.9);}
-@media(prefers-reduced-motion:no-preference){.bh-tad img{animation:bhTadBob 3.2s ease-in-out infinite;}@keyframes bhTadBob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(3deg) translateY(-2px)}}}
-@media(max-width:370px){.bh-tad{right:8px;padding:4px;}.bh-tad img{width:34px;height:48px;}}
+@media(prefers-reduced-motion:no-preference){.bh-tad img,.bh-tad .cv{animation:bhTadBob 3.2s ease-in-out infinite;}.bh-grid .bh-tw:nth-child(2) .cv{animation-delay:-.8s}.bh-grid .bh-tw:nth-child(3) .cv{animation-delay:-1.6s}@keyframes bhTadBob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(3deg) translateY(-2px)}}}
+@media(max-width:370px){.bh-tad{right:8px;padding:4px;}.bh-tad img,.bh-tad .cv{width:34px;height:48px;}.bh-tad .cv{font-size:19px;}}
 .bh-sheet{position:fixed;inset:0;z-index:2147482000;background:rgba(12,6,40,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
 .bh-sheet.open{opacity:1;pointer-events:auto;}
 .bh-sbox{width:100%;max-width:560px;max-height:82vh;background:var(--bh-bg);color:var(--bh-ink);border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));font-family:'Poppins','Inter',sans-serif;transform:translateY(30px);transition:transform .25s;display:flex;flex-direction:column;}
@@ -1803,16 +1806,25 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
 
     <div class="bh-sec"><h2>Study</h2><a href="#bhTools" data-allfeat aria-haspopup="dialog">See all</a></div>
     <div class="bh-grid">
-      <button type="button" class="bh-tile bh-y" id="bhMyClass" aria-haspopup="dialog"><div class="ic">🎓</div><b>My Classes</b><span>I PUC · II PUC</span></button>
-      <a class="bh-tile bh-pk" href="games.html"><div class="ic">🧩</div><b>Game Zone</b><span>Learn by playing</span></a>
-      <a class="bh-tile bh-g" href="flashcards.html"><div class="ic">🧠</div><b>Flash Cards</b><span>Quick recall</span></a>
+      <div class="bh-tw">
+        <button type="button" class="bh-tile bh-y" id="bhMyClass" aria-haspopup="dialog"><div class="ic">🎓</div><b>My Classes</b><span>I PUC · II PUC</span></button>
+        <a class="bh-tad" id="bhNtAd" href="store.html#nt" hidden aria-label="Ad: All NEET Tricks bundle"><span class="cv" style="--c1:#FFE0CC;--c2:#FF9A5C">🎯</span><em>₹799</em></a>
+      </div>
+      <div class="bh-tw">
+        <a class="bh-tile bh-pk" href="games.html"><div class="ic">🧩</div><b>Game Zone</b><span>Learn by playing</span></a>
+        <a class="bh-tad" id="bhMmAd" href="store.html#mm" hidden aria-label="Ad: Mind Maps from ₹49 a chapter"><span class="cv" style="--c1:#D6F5EC;--c2:#5FCFAE">🗺️</span><em>₹49</em></a>
+      </div>
+      <div class="bh-tw">
+        <a class="bh-tile bh-g" href="flashcards.html"><div class="ic">🧠</div><b>Flash Cards</b><span>Quick recall</span></a>
+        <a class="bh-tad" id="bhFcAd" href="store.html#fc" hidden aria-label="Ad: Flash Cards from ₹50 a chapter"><span class="cv" style="--c1:#D3E8FF;--c2:#7DB8FF">🧠</span><em>₹50</em></a>
+      </div>
       <div class="bh-tw">
         <button type="button" class="bh-tile bh-v" id="bhMockTests" aria-haspopup="dialog"><div class="ic">📝</div><b>Exam Centre</b><span>Annual exam · new tests</span></button>
         <a class="bh-tad" id="bhScorerAd" href="biology-prep-books.html#pu2" aria-label="Ad: II PUC Biology Exam Scorer e-book, ₹50"><img src="prep-books-assets/pu2/cover.jpg" alt="" width="40" height="56" loading="lazy"><em>₹50</em></a>
       </div>
     </div>
     <script>
-    /* Exam Centre tile ad: the Exam Scorer e-book for the student's class */
+    /* Study tile ads. Exam Centre: the Exam Scorer e-book for the student's class */
     (function(){
       var a = document.getElementById('bhScorerAd'); if(!a) return;
       function sync(){
@@ -1821,6 +1833,23 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
         a.querySelector('img').src = 'prep-books-assets/' + c + '/cover.jpg';
         a.setAttribute('aria-label', 'Ad: ' + (c === 'pu1' ? 'I PUC' : 'II PUC') + ' Biology Exam Scorer e-book, ₹50');
       }
+      /* the other three tiles: prices from the Store's own list, hidden once the student owns it */
+      var D = null, AD = [
+        {el: 'bhNtAd', key: 'baio_neettricks_unlock', price: function(c){ return D && D.ntB && D.ntB[c + '-all'] || (c === 'pu1' ? 549 : 799); },
+          label: function(c, p){ return 'Ad: All ' + (c === 'pu1' ? 'PU-I' : 'PU-II') + ' NEET Tricks, ₹' + p; }},
+        {el: 'bhMmAd', key: 'baio_mindmap_unlock', price: function(){ return D && D.mmPrice || 49; }, label: function(c, p){ return 'Ad: Mind Maps from ₹' + p + ' a chapter'; }},
+        {el: 'bhFcAd', key: 'baio_flashcards_unlock', price: function(){ return D && D.fcPrice || 50; }, label: function(c, p){ return 'Ad: Flash Cards from ₹' + p + ' a chapter'; }}
+      ];
+      function owns(k, c){ try{ var s = JSON.parse(localStorage.getItem(k) || '{}') || {}; return !!(s['*'] || s[c + '-all'] || s.all); }catch(e){ return false; } }
+      function tiles(){
+        var c = 'pu2'; try{ var z = JSON.parse(localStorage.getItem('baio_zone') || 'null'); if(z && z.cls == 1) c = 'pu1'; }catch(e){}
+        AD.forEach(function(d){ var e = document.getElementById(d.el); if(!e) return; var p = d.price(c);
+          e.querySelector('em').textContent = '₹' + p; e.setAttribute('aria-label', d.label(c, p)); e.hidden = owns(d.key, c); });
+      }
+      var sync0 = sync; sync = function(){ sync0(); tiles(); };
+      function loadPrices(){ if(window.STORE_DATA){ D = window.STORE_DATA; tiles(); return; }
+        var s = document.createElement('script'); s.src = 'store/store-data.js?v=4'; s.onload = function(){ D = window.STORE_DATA || null; tiles(); }; document.head.appendChild(s); }
+      tiles(); if('requestIdleCallback' in window) requestIdleCallback(loadPrices, {timeout: 3000}); else setTimeout(loadPrices, 1500);
       sync(); window.bhScorerSync = sync; a.addEventListener('click', sync);
       window.addEventListener('storage', function(e){ if(e.key === 'baio_zone') sync(); });
       document.addEventListener('visibilitychange', function(){ if(!document.hidden) sync(); });
