@@ -45,3 +45,5 @@ NOTES = {
        {'h': 'Summary', 'c': 'p', 'b': ['Same chemicals in all organisms', 'Proteins, nucleic acids, polysaccharides: the only macromolecules', 'Lipids in membranes']}],
  119: [{'h': 'Revise', 'c': 'b', 'ck': ['4 levels of protein structure', 'Enzyme classes and co-factors', 'Effect of temperature, pH, substrate']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2020-b70': 108})

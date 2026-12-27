@@ -55,3 +55,5 @@ NOTES = {
  151: [{'h': 'Summary', 'c': 't', 'b': ['Light reaction: grana; ATP, NADPH, O₂', 'Calvin cycle: stroma; RuBisCO', 'C₄: Kranz anatomy, PEPcase, no photorespiration']}],
  152: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Figure 11.10 limiting factors', 'Why RuBisCO acts as carboxylase in C₄', 'Cyclic vs non-cyclic photophosphorylation']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2018-b170': 139, 'n2020-b6': 147, 'n2020-b7': 139})

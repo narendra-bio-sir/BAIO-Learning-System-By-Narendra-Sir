@@ -42,3 +42,5 @@ NOTES = {
  179: [{'h': 'Revise', 'c': 'b', 'ck': ['One use of each PGR', 'Who discovered each PGR', 'Arithmetic vs geometric growth']}],
  180: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Which PGR for: rooting, ripening, bolting, stomatal closure, delayed senescence']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2020-b19': 170, 'n2017-b136': 176})

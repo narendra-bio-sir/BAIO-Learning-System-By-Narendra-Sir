@@ -30,3 +30,5 @@ NOTES = {
        {'h': 'Summary', 'c': 'p', 'b': ['Alveoli: site of exchange', 'O₂ as oxyhaemoglobin; CO₂ mostly as bicarbonate', 'Medulla and pons regulate breathing']}],
  192: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Define vital capacity and its significance', 'Factors affecting oxyhaemoglobin formation', 'pO₂ and pCO₂ at alveoli vs tissues']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2018-b149': 191, 'a2015r-b113': 191, 'n2018-b160': 191, 'n2019-b167': 191})

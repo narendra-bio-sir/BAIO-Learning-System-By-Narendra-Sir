@@ -49,3 +49,5 @@ NOTES = {
  70: [{'h': 'Summary', 'c': 't', 'b': ['Root, stem, leaf, inflorescence, flower, fruit, seed', 'Semi-technical description with floral formula and diagram']},
       {'h': 'Exercises: focus', 'c': 'b', 'ck': ['Define aestivation, placentation, superior ovary, perigynous', 'Draw L.S. of monocot and dicot seed', 'Solanaceae floral formula']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2017-b113': 59, 'n2017-b129': 58, 'n2018-b104': 58})

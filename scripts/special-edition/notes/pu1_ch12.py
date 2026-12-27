@@ -35,3 +35,5 @@ NOTES = {
  164: [{'h': 'Summary', 'c': 't', 'tb': [['Glycolysis', 'cytoplasm; net 2 ATP, 2 NADH'], ['Krebs cycle', 'matrix'], ['ETS', 'inner mitochondrial membrane'], ['Fermentation', 'anaerobic; incomplete']]}],
  165: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Aerobic vs anaerobic respiration', 'Why respiratory pathway is amphibolic', 'RQ of fats']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2019-b146': 163, 'n2017-b151': 159})

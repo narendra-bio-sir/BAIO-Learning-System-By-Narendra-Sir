@@ -28,3 +28,5 @@ NOTES = {
  237: [{'h': 'Summary', 'c': 't', 'b': ['Neuron: structural and functional unit', 'Impulse: Na⁺ in (depolarisation), K⁺ out (repolarisation)', 'Synapse: electrical or chemical']}],
  238: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Draw neuron and synapse', 'Myelinated vs non-myelinated axon', 'Functions of forebrain, midbrain, hindbrain parts']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2018-b112': 232})

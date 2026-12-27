@@ -27,3 +27,5 @@ NOTES = {
       {'h': 'Summary', 'c': 'o', 'b': ['Three tissue systems: epidermal, ground, vascular', 'Dicots vs monocots: root, stem, leaf anatomy']}],
  78: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Differences: dicot vs monocot root, stem, leaf', 'Identify a section from given features', 'Casparian strips, bulliform cells, conjunctive tissue']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2019o-b106': 71})

@@ -7,6 +7,8 @@ const id = process.argv[2] || 'pu2-ch3';
   const srv = await require(path.join(__dirname, '..', 'pu1-ch12', 'serve.js'))();
   const b = await chromium.launch(); const p = await b.newPage();
   await p.goto(srv.url + '/special-edition.html?ch=' + id); await p.waitForSelector('.pg');
+  // the build prints the paid copy itself: mark it as owned so the print note for unpaid readers stays out
+  await p.evaluate(() => { document.documentElement.classList.add('se-paid'); document.documentElement.classList.remove('se-veil', 'se-hide'); });
   await p.evaluate(async () => {   // print every PYQ with its full question, options and explanation
     document.querySelectorAll('.pq details').forEach(d => { d.open = true; });
     const im = [...document.querySelectorAll('.pq img')]; im.forEach(i => { i.loading = 'eager'; });

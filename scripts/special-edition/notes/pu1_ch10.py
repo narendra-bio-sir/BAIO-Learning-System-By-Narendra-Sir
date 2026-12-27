@@ -33,3 +33,5 @@ NOTES = {
  129: [{'h': 'Summary', 'c': 't', 'tb': [['Mitosis', 'equational; 2 diploid cells'], ['Meiosis', 'reductional; 4 haploid cells']]}],
  130: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Prophase I stages', 'Mitosis vs meiosis', 'Ploidy and DNA content (C) at each phase']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2017-b168': 123})

@@ -52,3 +52,5 @@ NOTES = {
  53: [{'h': 'Chordate classes', 'c': 't', 'b': ['Pisces, Amphibia, Reptilia: cold-blooded', 'Aves, Mammalia: warm-blooded']}],
  54: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Coelom types with examples', 'Chordate vs non-chordate', 'Match animal with class']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2017-b135': 51})

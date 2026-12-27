@@ -25,3 +25,5 @@ NOTES = {
       {'h': 'Uses', 'c': 'p', 'b': ['Eat insects, protect crops', 'Keep ecological balance (food chain link)', 'Muscular legs eaten in some countries']},
       {'h': 'Summary', 'c': 'o', 'b': ['Frog: amphibian, ureotelic, 3-chambered heart, external fertilisation']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2019-b104': 79, 'n2020-b39': 79, 'n2020-b57': 79, 'n2019o-b162': 79, 'a2015r-b137': 79})

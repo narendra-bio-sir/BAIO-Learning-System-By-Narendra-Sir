@@ -52,3 +52,5 @@ NOTES = {
  40: [{'h': 'Board favourites', 'c': 'p', 'b': ['5M: Seminiferous tubule / sperm diagram', '5M: Spermatogenesis vs oogenesis', '5M: Menstrual cycle phases', '3M: Placental hormones']},
       {'h': 'Exercise hints', 'c': 'o', 'b': ['1 ovum per month; twins from 2 ova = fraternal', 'Identical twins: one zygote splits']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2020-b37': 34})

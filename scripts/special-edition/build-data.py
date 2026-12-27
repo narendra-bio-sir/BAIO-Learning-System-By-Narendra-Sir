@@ -8,17 +8,17 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 sys.path.insert(0, os.path.join(HERE, 'notes'))
 MEDIA = 'https://narendra-bio-sir.github.io/BAIO-Media/special-edition/'
 CHAPTERS = [   # v = PDF version, bump it when the chapter's PDF is regenerated
-  (1, 'Sexual Reproduction in Flowering Plants', 2), (2, 'Human Reproduction', 2), (3, 'Reproductive Health', 4),
-  (4, 'Principles of Inheritance and Variation', 2), (5, 'Molecular Basis of Inheritance', 2), (6, 'Evolution', 2),
-  (7, 'Human Health and Disease', 2), (8, 'Microbes in Human Welfare', 2), (9, 'Biotechnology: Principles and Processes', 2),
-  (10, 'Biotechnology and its Applications', 2), (11, 'Organisms and Populations', 2), (12, 'Ecosystem', 2), (13, 'Biodiversity and Conservation', 2)]
+  (1, 'Sexual Reproduction in Flowering Plants', 3), (2, 'Human Reproduction', 3), (3, 'Reproductive Health', 5),
+  (4, 'Principles of Inheritance and Variation', 3), (5, 'Molecular Basis of Inheritance', 3), (6, 'Evolution', 3),
+  (7, 'Human Health and Disease', 3), (8, 'Microbes in Human Welfare', 3), (9, 'Biotechnology: Principles and Processes', 3),
+  (10, 'Biotechnology and its Applications', 3), (11, 'Organisms and Populations', 3), (12, 'Ecosystem', 3), (13, 'Biodiversity and Conservation', 3)]
 CHAPTERS_PU1 = [
-  (1, 'The Living World', 2), (2, 'Biological Classification', 2), (3, 'Plant Kingdom', 2), (4, 'Animal Kingdom', 2),
-  (5, 'Morphology of Flowering Plants', 2), (6, 'Anatomy of Flowering Plants', 2), (7, 'Structural Organisation in Animals', 2),
-  (8, 'Cell: The Unit of Life', 2), (9, 'Biomolecules', 2), (10, 'Cell Cycle and Cell Division', 2), (11, 'Photosynthesis in Higher Plants', 2),
-  (12, 'Respiration in Plants', 2), (13, 'Plant Growth and Development', 2), (14, 'Breathing and Exchange of Gases', 2),
-  (15, 'Body Fluids and Circulation', 2), (16, 'Excretory Products and their Elimination', 2), (17, 'Locomotion and Movement', 2),
-  (18, 'Neural Control and Coordination', 2), (19, 'Chemical Coordination and Integration', 2)]
+  (1, 'The Living World', 3), (2, 'Biological Classification', 3), (3, 'Plant Kingdom', 3), (4, 'Animal Kingdom', 3),
+  (5, 'Morphology of Flowering Plants', 3), (6, 'Anatomy of Flowering Plants', 3), (7, 'Structural Organisation in Animals', 3),
+  (8, 'Cell: The Unit of Life', 3), (9, 'Biomolecules', 3), (10, 'Cell Cycle and Cell Division', 3), (11, 'Photosynthesis in Higher Plants', 3),
+  (12, 'Respiration in Plants', 3), (13, 'Plant Growth and Development', 3), (14, 'Breathing and Exchange of Gases', 3),
+  (15, 'Body Fluids and Circulation', 3), (16, 'Excretory Products and their Elimination', 3), (17, 'Locomotion and Movement', 3),
+  (18, 'Neural Control and Coordination', 3), (19, 'Chemical Coordination and Integration', 3)]
 # II PUC Physics, Chemistry and Maths: (chapter, title, NCERT file, PDF version). Notes in notes/pu2_<sub>_ch<N>.py,
 # auto parts from pcm.py. No PYQ bank for PCM yet: these chapters carry formula boxes and quick checks instead.
 PCM = {
@@ -38,7 +38,7 @@ SUBNAME = {'bio': 'Biology', 'phy': 'Physics', 'che': 'Chemistry', 'mat': 'Maths
 # The app's NEET / KCET question bank: every PYQ line gets its answer, options and explanation.
 import subprocess
 BANK = {q['id']: q for q in json.loads(subprocess.check_output(['node', '-e', """
-global.window={}; for (const f of ['pyq-neet.js','pyq-kcet.js']) require('%s/pyq/'+f);
+global.window={}; for (const f of ['pyq-neet.js','pyq-neet-old.js','pyq-kcet.js']) require('%s/pyq/'+f);
 console.log(JSON.stringify(window.PYQ.filter(x=>/^pu[12]-ch/.test(x.ch)).map(x=>({id:x.id,ch:x.ch,ex:x.ex,y:x.y,pl:x.pl,q:x.q,o:x.o,a:x.a,x:x.x,img:x.img||''}))))""" % ROOT]))}
 def plain(h): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>|&nbsp;', ' ', h)).strip()
 def stem(h):
@@ -48,7 +48,7 @@ def answered(lab, topic, q):
     """[label, question line, answer, full question] for one PYQ line."""
     ans = ' / '.join(q['o'][i] for i in q['a'] if i < len(q['o']))
     if topic.startswith('Ans: '): topic = stem(q['q'])
-    return [lab, topic, ans, {'q': q['q'], 'o': q['o'], 'a': q['a'], 'x': q['x'], 'img': q['img']}]
+    return [lab, topic, ans, {'q': q['q'], 'o': q['o'], 'a': q['a'], 'x': q.get('x', ''), 'img': q.get('img', '')}]
 CH3_IDS = {'Vasectomy: which statement is wrong': 'n2016b-48'}   # where word overlap picks the wrong NEET 2016 paper
 def match_ch3(phrase, lab, topic):
     """The legacy Ch 3 file names PYQs by label and topic only: find the bank question they describe."""
@@ -77,8 +77,18 @@ def legacy_ch3():
     sec = ['Introduction · 3.1 Problems and strategies', '3.1 RCH programmes · Amniocentesis', '3.1 Improved RH · 3.2 Population and birth control',
            '3.2 Natural, barrier methods · IUDs', '3.2 IUDs · Pills · Injectables · Emergency', '3.2 Sterilisation · 3.3 MTP',
            '3.4 Sexually transmitted infections', '3.5 Infertility · ART', 'Summary', 'Exercises']
-    return [{'pg': 41 + i, 'pi': i + 1, 'sec': sec[i], 'mark': [[cue(t), c] for t, c in p['hl']],
-             'pyq': [answered(q[1], q[2], match_ch3(*q)) for q in p['pyq']], 'notes': [n for n in p['notes'] if not n.get('legend')]} for i, p in enumerate(P)]
+    pages = [{'pg': 41 + i, 'pi': i + 1, 'sec': sec[i], 'mark': [[cue(t), c] for t, c in p['hl']],
+              'pyq': [answered(q[1], q[2], match_ch3(*q)) for q in p['pyq']], 'notes': [n for n in p['notes'] if not n.get('legend')]} for i, p in enumerate(P)]
+    # PYQs added to the bank after this file was written (NEET 2015 re-exam, 2017-2020): placed on their best-matching
+    # page by auto/pu2-ch3.json, never on the Summary or Exercises pages.
+    have = {plain(x[3]['q']) for pg in pages for x in pg['pyq']}
+    by = {pg['pg']: pg for pg in pages if pg['pg'] <= 48}
+    for q in json.load(open(os.path.join(HERE, 'auto', 'pu2-ch3.json')))['pyq']:
+        b = BANK[q['id']]
+        if plain(b['q']) in have: continue
+        pg = next((r for r in q['rank'] if r in by), 48)
+        by[pg]['pyq'].append(answered(q['lab'], q['topic'], b))
+    return pages
 # Words the PDF text joins or splits wrongly
 FIX = {'Primaryproduction': 'Primary production', 'labiamajora': 'labia majora', 'Theplacenta': 'The placenta', 'PestResistant': 'Pest Resistant',
        'TandemRepeats': 'Tandem Repeats', 'diseasecausing': 'disease-causing', 'mucosaassociated': 'mucosa-associated', '5srRNA': '5S rRNA',

@@ -42,3 +42,5 @@ NOTES = {
  35: [{'h': 'Summary', 'c': 't', 'tb': [['Algae', 'thalloid, aquatic'], ['Bryophytes', 'gametophyte dominant; need water'], ['Pteridophytes', 'sporophyte dominant; vascular'], ['Gymnosperms', 'naked seeds'], ['Angiosperms', 'seeds in fruits']]}],
  36: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Ploidy of protonema, endosperm, leaf cells', 'Where meiosis occurs in each group', 'Table 3.1 algae comparison']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2017-b148': 27, 'n2020-b44': 28, 'n2020-b77': 31})
