@@ -2,7 +2,8 @@
 
 usage: python3 scripts/non-ncert/make-figs.py <pages-dir> <font>
 <pages-dir> holds 300 dpi PNG renders of the NCERT pages, named <book file>-<page>.png (e.g. lebo102-4-04.png,
-from pdftoppm -r 300). The NCERT PDFs and renders are not kept in the repo. <font> is a Bookman-like font for the
+rendered at 300 dpi with the PDF's "Watermark" layer emptied, so the crops carry no watermark, and placed
+on the full media-box page). The NCERT PDFs and renders are not kept in the repo. <font> is a Bookman-like font for the
 A-D letters. Writes:
   pyq-assets/ncert-hl/*.webp   figure crops with the answer's label highlighted (yellow fill, red outline), shown in
                                the NCERT check notes (scripts/non-ncert/figs.txt says which question uses which)
