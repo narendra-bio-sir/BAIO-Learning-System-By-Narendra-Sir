@@ -28,6 +28,11 @@ body{font-family:Inter,system-ui,sans-serif}
 .chs button{flex:0 0 172px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:3px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:10px 12px;font:600 13px/1.35 Inter,sans-serif;cursor:pointer;text-align:left}  /* same width, text from the top in every chip */
 .chs button b{display:block;font:800 11px/1.2 Inter;letter-spacing:.06em;color:var(--dim)}
 .chs button.on{background:var(--navy);border-color:var(--navy);color:#fff}.chs button.on b{color:#FFD86B}
+.pts{display:flex;gap:6px;margin-top:8px}  /* Part 1 / Part 2 switch for chapters split in two */
+.pts[hidden]{display:none}
+.pts button{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--panel);color:var(--ink);font:700 13px/1.3 Inter,sans-serif;cursor:pointer}
+.pts button small{display:block;font:600 11px Inter;color:var(--dim)}
+.pts button.on{background:var(--navy);border-color:var(--navy);color:#fff}.pts button.on small{color:#FFD86B}
 .ttl{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:6px}
 .ttl h2{margin:0;font:700 17px/1.3 'Space Grotesk',sans-serif}
 .ttl span{flex:none;margin-top:1px;padding:3px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);font:700 12px Inter;color:var(--dim);font-variant-numeric:tabular-nums}
@@ -88,6 +93,7 @@ html.rs-hide .tr,html.rs-hide .ftr{filter:blur(28px)}
   </section>
   <div class="cls" id="cls" role="tablist" aria-label="Class"><button type="button" data-p="1" role="tab">I PUC</button><button type="button" data-p="2" role="tab">II PUC</button></div>
   <nav class="chs" id="chs" aria-label="Chapters"></nav>
+  <div class="pts" id="pts" role="tablist" aria-label="Part" hidden></div>
   <div class="ttl"><h2 id="ct"></h2><span id="cn"></span></div>
   <div class="vw">
     <div class="tr" id="tr" tabindex="0" aria-label="Slides"></div>
@@ -128,7 +134,7 @@ html.rs-hide .tr,html.rs-hide .ftr{filter:blur(28px)}
       ['Biotechnology and its Applications',11],['Organisms and Populations',14],['Ecosystem',10],['Biodiversity and Conservation',13]],
     1: [['The Living World',11],['Biological Classification',12],['Plant Kingdom',12],['Animal Kingdom',13],['Morphology of Flowering Plants',12],
       ['Anatomy of Flowering Plants',11],['Structural Organisation in Animals',11],['Cell: The Unit of Life',11],['Biomolecules',13],['Cell Cycle and Cell Division',11],
-      ['Photosynthesis in Higher Plants',12],['Respiration in Plants',11],['Plant Growth and Development',11],['Breathing and Exchange of Gases',11],['Body Fluids and Circulation',12],
+      ['Photosynthesis in Higher Plants',12,[['Part 1','Light reaction',12],['Part 2','Dark reaction',12]]],['Respiration in Plants',11],['Plant Growth and Development',11],['Breathing and Exchange of Gases',11],['Body Fluids and Circulation',12],
       ['Excretory Products and their Elimination',13],['Locomotion and Movement',12],['Neural Control and Coordination',11],['Chemical Coordination and Integration',12]]
   };
   function store(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){} return null; }
@@ -138,10 +144,13 @@ html.rs-hide .tr,html.rs-hide .ftr{filter:blur(28px)}
   var pu = q.get('pu') === '1' ? 1 : (q.get('pu') === '2' || q.get('ch')) ? 2 : +store('baio_rs_cls') || 0;
   if(!pu){ pu = 2; try{ var sp = JSON.parse(localStorage.getItem('baio_student') || 'null'), y = sp && String(sp.year || '').toUpperCase().replace(/\s+/g, '');
     if(y && !/II|PU-?2|PUC-?2|2ND|12/.test(y) && /I|PU-?1|PUC-?1|1ST|11/.test(y)) pu = 1; }catch(e){} }
-  var CH = ALL[pu];
+  var CH = ALL[pu], part = Math.max(0, (parseInt(q.get('part'), 10) || 1) - 1);
+  /* a chapter entry may list parts [label, topic, count]; their slides live in pu<P>-ch<C>-p<N>/ */
+  function parts(c){ return CH[(c || cur) - 1][2]; }
+  function cnt(c){ var P = parts(c); return P ? P[Math.min(part, P.length - 1)][2] : CH[(c || cur) - 1][1]; }
   function chKey(p){ return p === 1 ? 'baio_rs_ch1' : 'baio_rs_ch'; }
   var cur = Math.min(CH.length, Math.max(1, parseInt(q.get('ch'), 10) || +store(chKey(pu)) || 1));
-  function qs(c){ return '?' + (pu === 1 ? 'pu=1&' : '') + 'ch=' + c; }
+  function qs(c){ return '?' + (pu === 1 ? 'pu=1&' : '') + 'ch=' + c + (parts(c) && part ? '&part=' + (part + 1) : ''); }
   var tr = $('tr'), idx = 0;
 
   function chips(){
@@ -152,17 +161,21 @@ html.rs-hide .tr,html.rs-hide .ftr{filter:blur(28px)}
   $('cls').addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b || +b.getAttribute('data-p') === pu) return;
     pu = +b.getAttribute('data-p'); CH = ALL[pu]; store('baio_rs_cls', pu); chips();
-    show(Math.min(CH.length, +store(chKey(pu)) || 1), true);
+    part = 0; show(Math.min(CH.length, +store(chKey(pu)) || 1), true);
   });
-  $('chs').addEventListener('click', function(e){ var b = e.target.closest('button'); if(b) show(+b.getAttribute('data-c'), true); });
+  $('chs').addEventListener('click', function(e){ var b = e.target.closest('button'); if(b){ part = 0; show(+b.getAttribute('data-c'), true); } });
+  $('pts').addEventListener('click', function(e){ var b = e.target.closest('button'); if(b && +b.getAttribute('data-n') !== part){ part = +b.getAttribute('data-n'); show(cur, true); } });
 
-  function src(c, n){ return MEDIA + 'pu' + pu + '-ch' + c + '/' + (n < 10 ? '0' : '') + n + '.jpg'; }
+  function src(c, n){ return MEDIA + 'pu' + pu + '-ch' + c + (parts(c) ? '-p' + (Math.min(part, parts(c).length - 1) + 1) : '') + '/' + (n < 10 ? '0' : '') + n + '.jpg'; }
   function show(c, push){
-    cur = c; idx = 0; var n = CH[c - 1][1];
+    cur = c; idx = 0; var n = cnt(c), P = parts(c);
+    if(P) part = Math.min(part, P.length - 1);
+    $('pts').hidden = !P;
+    $('pts').innerHTML = P ? P.map(function(x, i){ return '<button type="button" role="tab" data-n="' + i + '" class="' + (i === part ? 'on' : '') + '" aria-selected="' + (i === part) + '">' + x[0] + '<small>' + x[1] + '</small></button>'; }).join('') : '';
     store(chKey(pu), c); store('baio_rs_cls', pu);
     if(push) history.replaceState(history.state, '', qs(c));
     [].forEach.call($('chs').children, function(b, i){ b.classList.toggle('on', i === c - 1); if(i === c - 1 && push !== 0) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
-    $('ct').textContent = (pu === 1 ? 'I PUC' : 'II PUC') + ' · Chapter ' + c + ': ' + CH[c - 1][0];
+    $('ct').textContent = (pu === 1 ? 'I PUC' : 'II PUC') + ' · Chapter ' + c + ': ' + CH[c - 1][0] + (P ? ' · ' + P[part][0] : '');
     var h = ''; for(var k = 1; k <= n; k++) h += '<img src="' + src(c, k) + '" alt="Chapter ' + c + ' slide ' + k + ' of ' + n + '"' + (k > 2 ? ' loading="lazy"' : '') + ' width="1080" height="1350">';
     tr.innerHTML = h; tr.scrollLeft = 0;
     tr.querySelector('img').onerror = function(){ tr.innerHTML = '<div class="err">These slides need the internet. Connect and try again.</div>'; };
@@ -170,12 +183,12 @@ html.rs-hide .tr,html.rs-hide .ftr{filter:blur(28px)}
     upd();
   }
   function upd(){
-    var n = CH[cur - 1][1];
+    var n = cnt();
     $('cn').textContent = (idx + 1) + ' / ' + n;
     [].forEach.call($('dots').children, function(d, i){ d.classList.toggle('on', i === idx); });
     $('pv').disabled = idx === 0; $('nx').disabled = idx === n - 1;
   }
-  function go(i){ var n = CH[cur - 1][1]; i = Math.max(0, Math.min(n - 1, i)); tr.scrollTo({ left: i * tr.clientWidth, behavior: 'smooth' }); }
+  function go(i){ var n = cnt(); i = Math.max(0, Math.min(n - 1, i)); tr.scrollTo({ left: i * tr.clientWidth, behavior: 'smooth' }); }
   tr.addEventListener('scroll', function(){ var i = Math.round(tr.scrollLeft / tr.clientWidth); if(i !== idx){ idx = i; upd(); } }, { passive: true });
   $('pv').onclick = function(){ go(idx - 1); }; $('nx').onclick = function(){ go(idx + 1); };
   $('dots').addEventListener('click', function(e){ var i = [].indexOf.call($('dots').children, e.target); if(i >= 0) go(i); });
@@ -183,19 +196,19 @@ html.rs-hide .tr,html.rs-hide .ftr{filter:blur(28px)}
   /* full screen viewer: swipe through the whole chapter, phone Back closes it */
   var fs = $('fs'), ftr = $('ftr'), fi = 0, fsOn = false;
   function fsBuild(){
-    var n = CH[cur - 1][1], h = '';
+    var n = cnt(), h = '';
     for(var k = 1; k <= n; k++) h += '<img src="' + src(cur, k) + '" alt="Chapter ' + cur + ' slide ' + k + ' of ' + n + '" loading="lazy" decoding="async">';
     ftr.innerHTML = h;
   }
   function fsUpd(){
-    var n = CH[cur - 1][1], last = fi === n - 1 && cur < CH.length;
-    $('fc').textContent = 'Chapter ' + cur + ' · ' + (fi + 1) + ' / ' + n;
+    var n = cnt(), P = parts(), nextPart = P && part < P.length - 1, last = fi === n - 1 && (nextPart || cur < CH.length);
+    $('fc').textContent = 'Chapter ' + cur + (P ? ' · ' + P[part][0] : '') + ' · ' + (fi + 1) + ' / ' + n;
     $('fp').disabled = fi === 0; $('fn').disabled = fi === n - 1;
     fs.classList.toggle('end', last);
-    if(last) $('fnext').textContent = 'Next: Chapter ' + (cur + 1) + ' ›';
+    if(last) $('fnext').textContent = nextPart ? 'Next: ' + P[part + 1][0] + ' ›' : 'Next: Chapter ' + (cur + 1) + ' ›';
   }
   function fsJump(i){ fi = i; ftr.scrollLeft = i * ftr.clientWidth; fsUpd(); }
-  function fsGo(i){ var n = CH[cur - 1][1]; i = Math.max(0, Math.min(n - 1, i)); ftr.scrollTo({ left: i * ftr.clientWidth, behavior: 'smooth' }); }
+  function fsGo(i){ var n = cnt(); i = Math.max(0, Math.min(n - 1, i)); ftr.scrollTo({ left: i * ftr.clientWidth, behavior: 'smooth' }); }
   function fsOpen(i){
     if(fsOn) return; fsOn = true;
     fsBuild(); fs.classList.add('on'); document.body.style.overflow = 'hidden'; fsJump(i);
@@ -229,12 +242,12 @@ html.rs-hide .tr,html.rs-hide .ftr{filter:blur(28px)}
   });
   $('fx').onclick = function(){ fsClose(); };
   $('fp').onclick = function(){ fsGo(fi - 1); }; $('fn').onclick = function(){ fsGo(fi + 1); };
-  $('fnext').onclick = function(){ show(cur + 1, true); fsBuild(); fsJump(0); };
+  $('fnext').onclick = function(){ var P = parts(); if(P && part < P.length - 1){ part++; show(cur, true); } else { part = 0; show(cur + 1, true); } fsBuild(); fsJump(0); };
   $('open').onclick = function(){ fsOpen(idx); };
   tr.addEventListener('click', function(e){ if(e.target.tagName === 'IMG') fsOpen(idx); });
 
   $('share').onclick = function(){
-    var url = location.origin + location.pathname + qs(cur), t = (pu === 1 ? 'I PUC' : 'II PUC') + ' Chapter ' + cur + ' revision slides · ' + CH[cur - 1][0];
+    var url = location.origin + location.pathname + qs(cur), t = (pu === 1 ? 'I PUC' : 'II PUC') + ' Chapter ' + cur + ' revision slides · ' + CH[cur - 1][0] + (parts() ? ' · ' + parts()[part][0] : '');
     if(navigator.share) navigator.share({ title: t, text: t + ' by Narendra Sir (BAIO)', url: url }).catch(function(){});
     else location.href = 'https://wa.me/?text=' + encodeURIComponent(t + ' by Narendra Sir (BAIO): ' + url);
   };
@@ -278,8 +291,9 @@ html.rs-hide .tr,html.rs-hide .ftr{filter:blur(28px)}
   /* slide counts written by scripts/carousel/render.js */
   fetch(MEDIA + 'index.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if(!j) return; var ch = false;
-    [1, 2].forEach(function(p){ ALL[p].forEach(function(c, i){ var n = j['pu' + p + '-ch' + (i + 1)]; if(n && n !== c[1]){ c[1] = n; if(p === pu) ch = true; } }); });
-    if(ch){ var keep = idx; show(cur, 0); if(keep) go(keep); if(fsOn){ fsBuild(); fsJump(Math.min(fi, CH[cur - 1][1] - 1)); } }
+    [1, 2].forEach(function(p){ ALL[p].forEach(function(c, i){ var k = 'pu' + p + '-ch' + (i + 1), n = j[k]; if(n && n !== c[1]){ c[1] = n; if(p === pu) ch = true; }
+      (c[2] || []).forEach(function(x, m){ var v = j[k + '-p' + (m + 1)]; if(v && v !== x[2]){ x[2] = v; if(p === pu) ch = true; } }); }); });
+    if(ch){ var keep = idx; show(cur, 0); if(keep) go(keep); if(fsOn){ fsBuild(); fsJump(Math.min(fi, cnt() - 1)); } }
   }).catch(function(){});
 })();
 </script>
