@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- BAIO "Paper by paper" pictures (NEET and KCET, light and dark), drawn from pyq/pyq-non-ncert.js.
+     Render: node scripts/non-ncert-banner/papers.js -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter Display','Inter',sans-serif;background:#888}
+.b{position:relative;overflow:hidden;width:1080px;height:1350px;padding:64px 64px 0;color:#0F2547;margin-bottom:40px;
+  --ink:#0F2547;--dim:#55688C;--card:#fff;--line:rgba(22,80,138,.12);--acc:#16508A;--hl:#F6C945;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;
+  background:radial-gradient(900px 600px at 100% -10%,rgba(246,201,69,.28),transparent 60%),
+    linear-gradient(rgba(22,80,138,.05) 2px,transparent 2px) 0 0/48px 48px,
+    linear-gradient(90deg,rgba(22,80,138,.05) 2px,transparent 2px) 0 0/48px 48px,
+    linear-gradient(168deg,#F6F9FE,#E4EDF9)}
+.b.d{--ink:#fff;--dim:#A9C2E6;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.1);--acc:#8CC4FF;--hl:#FFD54A;
+  --s1:#338ced;--s2:#ff7a3a;--s3:#14c9a4;--s4:#f5b20a;color:#fff;
+  background:radial-gradient(900px 600px at 100% -10%,rgba(255,213,74,.18),transparent 60%),
+    linear-gradient(rgba(160,200,255,.045) 2px,transparent 2px) 0 0/48px 48px,
+    linear-gradient(90deg,rgba(160,200,255,.045) 2px,transparent 2px) 0 0/48px 48px,
+    linear-gradient(160deg,#081A36,#0F2F5C 55%,#14467E)}
+.top{display:flex;align-items:center;gap:16px}
+.top img{width:60px;height:60px;border-radius:16px}
+.top b{display:block;font-size:26px}.top span{display:block;font-size:18px;color:var(--dim);font-weight:500}
+.top i{margin-left:auto;font-style:normal;font-weight:900;font-size:18px;letter-spacing:.08em;background:var(--hl);color:#0F2547;padding:8px 14px;border-radius:12px}
+h1{font-size:62px;font-weight:900;letter-spacing:-.02em;line-height:1.04;margin-top:30px}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{font-size:23px;color:var(--dim);font-weight:500;margin-top:10px}
+.leg{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:19px;font-weight:700}
+.leg span{display:flex;align-items:center;gap:8px}
+.leg span:before{content:"";width:18px;height:18px;border-radius:5px;background:var(--c)}
+.card{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:10px 26px 6px;box-shadow:0 14px 30px rgba(15,37,71,.08)}
+.d .card{box-shadow:none}
+.row{display:grid;grid-template-columns:176px 1fr 92px 196px;align-items:center;gap:16px;height:var(--rh);border-bottom:2px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.h{height:44px;font-size:15px;font-weight:800;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+.row.h .n{text-align:center}
+.p b{display:block;font-size:23px;font-weight:800;line-height:1.1}
+.p small{display:block;font-size:15px;color:var(--dim);font-weight:600;margin-top:2px}
+.bar{display:flex;gap:3px;height:24px}
+.bar span{display:block;height:100%;min-width:6px;background:var(--c)}
+.bar span:first-child{border-radius:7px 0 0 7px}.bar span:last-child{border-radius:0 7px 7px 0}.bar span:only-child{border-radius:7px}
+.pc{font-size:26px;font-weight:900;text-align:right;color:var(--acc)}
+.n{display:flex;justify-content:space-between;gap:6px}
+.n span{flex:1;text-align:center;font-size:20px;font-weight:800;border-radius:10px;padding:5px 0;line-height:1}
+.n span.z{opacity:.28;font-weight:600}
+.n span.on{background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink)}
+.row.t{background:color-mix(in srgb,var(--hl) 22%,transparent);margin:0 -26px;padding:0 26px;border-radius:0 0 26px 26px;height:calc(var(--rh) + 6px)}
+.foot{position:absolute;left:64px;right:64px;bottom:50px;display:flex;align-items:center;gap:20px;background:#0F2547;color:#fff;border-radius:24px;padding:20px 26px}
+.d .foot{background:#fff;color:#0F2547}
+.foot b{font-size:54px;font-weight:900;color:#FFD54A;line-height:1;white-space:nowrap}
+.d .foot b{color:#16508A}
+.foot span{font-size:22px;font-weight:600;line-height:1.35}
+.foot span em{font-style:normal;color:#FFD54A;font-weight:800}
+.d .foot span em{color:#16508A}
+</style></head><body>
+<div id="frames"></div>
+<script src="../../pyq/pyq-non-ncert.js"></script>
+<script>
+var P=window.NONNCERT_PAPERS, box=document.getElementById('frames');
+var hid=function(p){return p.fig+p.bio+p.sum+p.box}, del=function(p){return p.d+p.left};
+var pc=function(n,d){return Math.round(n*1000/d)/10};
+var sum=function(l){var a={pl:'All papers',tot:0,para:0,fig:0,bio:0,sum:0,box:0,b:0,d:0,left:0};l.forEach(function(p){for(var k in a)if(k!=='pl')a[k]+=p[k]});return a};
+['NEET','KCET'].forEach(function(ex){ ['light','dark'].forEach(function(pal){
+  var list=P.filter(function(p){return p.ex===ex}), T=sum(list), y0=list[0].y, y1=list[list.length-1].y;
+  var R=list.filter(function(p){return p.y>=2024}), RS=sum(R);
+  var el=document.createElement('div'); el.className='b'+(pal==='dark'?' d':''); el.id=ex.toLowerCase()+'-'+pal;
+  el.style.setProperty('--rh', Math.floor(785/(list.length+1))+'px');
+  var seg=function(p){return [['var(--s1)',p.para],['var(--s2)',hid(p)],['var(--s3)',p.b],['var(--s4)',del(p)]]};
+  var row=function(p,t){
+    var name=p.pl, small=p.tot.toLocaleString('en-IN')+' questions';
+    return '<div class="row'+(t?' t':'')+'"><div class="p"><b>'+name+'</b><small>'+small+'</small></div>'
+      +'<div class="bar">'+seg(p).filter(function(s){return s[1]}).map(function(s){return '<span style="--c:'+s[0]+';flex:'+s[1]+'"></span>'}).join('')+'</div>'
+      +'<div class="pc">'+pc(p.para,p.tot)+'%</div>'
+      +'<div class="n">'+[['var(--s2)',hid(p)],['var(--s3)',p.b],['var(--s4)',del(p)]].map(function(s){return '<span class="'+(s[1]?'on':'z')+'" style="--c:'+s[0]+'">'+s[1]+'</span>'}).join('')+'</div></div>';
+  };
+  el.innerHTML='<div class="top"><img src="../../icon-512.png" alt=""><div><b>BAIO Learning System</b><span>by Narendra Sir · Non-NCERT PYQs</span></div><i>'+ex+' BIOLOGY</i></div>'
+    +'<h1>Every '+ex+' paper, <em>'+y0+' to '+y1+'</em></h1>'
+    +'<p class="sub">Where each Biology question came from, checked against NCERT</p>'
+    +'<div class="leg"><span style="--c:var(--s1)">NCERT paragraphs</span><span style="--c:var(--s2)">Hidden in NCERT</span><span style="--c:var(--s3)">Beyond NCERT</span><span style="--c:var(--s4)">Deleted syllabus</span></div>'
+    +'<div class="card"><div class="row h"><div>Paper</div><div>Share of the paper</div><div style="text-align:right">NCERT</div><div class="n"><span>Hid.</span><span>Bey.</span><span>Del.</span></div></div>'
+    +list.map(function(p){return row(p)}).join('')+row(T,1)+'</div>'
+    +'<div class="foot"><b>'+pc(RS.para,RS.tot)+'%</b><span>of '+ex+' 2024 to 2026 questions come straight from <em>NCERT paragraphs</em>. Read every line, then the figure labels.</span></div>';
+  box.appendChild(el);
+}); });
+</script>
+</body></html>
