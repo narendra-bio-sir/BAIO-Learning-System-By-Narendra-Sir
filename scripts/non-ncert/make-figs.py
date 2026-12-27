@@ -13,14 +13,14 @@ Boxes are page pixels at 300 dpi (from tesseract TSV word boxes)."""
 from PIL import Image, ImageDraw, ImageFont
 import os, sys
 S=os.path.join(sys.argv[1],''); R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','pyq-assets','')
-def hl(img, boxes, off):
+PAD={'fig-6-10':(16,7),'fig-11-1':(16,8)}  # room around the label inside the highlight box (page px at 300 dpi); crowded figures get less
+def hl(img, boxes, off, pad=(26,18)):
+    PX,PY=pad
+    bx=lambda x0,y0,x1,y1: (max(0,x0-off[0]-PX),max(0,y0-off[1]-PY),min(img.width-1,x1-off[0]+PX),min(img.height-1,y1-off[1]+PY))
     ov=Image.new('RGBA',img.size,(0,0,0,0)); d=ImageDraw.Draw(ov)
-    for (x0,y0,x1,y1) in boxes:
-        b=(x0-off[0]-10,y0-off[1]-8,x1-off[0]+10,y1-off[1]+8)
-        d.rounded_rectangle(b,radius=14,fill=(255,226,0,105))
+    for b in boxes: d.rounded_rectangle(bx(*b),radius=20,fill=(255,226,0,105))
     img=Image.alpha_composite(img.convert('RGBA'),ov); d=ImageDraw.Draw(img)
-    for (x0,y0,x1,y1) in boxes:
-        d.rounded_rectangle((x0-off[0]-10,y0-off[1]-8,x1-off[0]+10,y1-off[1]+8),radius=14,outline=(220,38,38,255),width=6)
+    for b in boxes: d.rounded_rectangle(bx(*b),radius=20,outline=(220,38,38,255),width=7)
     return img.convert('RGB')
 def save(img,path,maxw=900):
     if img.width>maxw: img=img.resize((maxw,round(img.height*maxw/img.width)),Image.LANCZOS)
@@ -43,7 +43,7 @@ for n,(pg,crop,boxes) in F.items():
     im=Image.open(S+pg+'.png').convert('RGB')
     if n=='fig-2-10': ImageDraw.Draw(im).rectangle((2075,2590,2300,2840),fill='white')
     im=im.crop(crop)
-    save(hl(im,boxes,crop[:2]),R+'ncert-hl/'+n+'.webp',720 if im.height>1.6*im.width else 900)
+    save(hl(im,boxes,crop[:2],PAD.get(n[:8] if n.startswith('fig-11-1') else n,(26,18))),R+'ncert-hl/'+n+'.webp',720 if im.height>1.6*im.width else 900)
 # --- question figures ---
 font=ImageFont.truetype(sys.argv[2],44)
 # NEET 2013 Q1: NCERT Fig 15.4, labels A-D in place of artery/capillary/vein/pulmonary vein

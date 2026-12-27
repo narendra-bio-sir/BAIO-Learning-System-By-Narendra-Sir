@@ -190,6 +190,7 @@ html:not([data-theme="light"]) .q .tg span.kh{background:rgba(60,210,150,.18);co
 .cdb.on{outline:2px solid #8B5CF6;outline-offset:-2px}
 .cdb[aria-expanded="true"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 7l5-5 5 5' fill='none' stroke='%238A7FB8' stroke-width='2'/%3E%3C/svg%3E")}
 .cdb .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cic.yr{font:800 11px 'Space Grotesk',sans-serif;color:var(--nu-acc);letter-spacing:-.02em}
 .cic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;font-size:15px;line-height:1;background:color-mix(in srgb,var(--c,#8B5CF6) 16%,transparent)}
 .cdp{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;max-height:min(62vh,460px);overflow-y:auto;overscroll-behavior:contain;padding:6px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.28)}
 .cdp[hidden]{display:none}
@@ -415,7 +416,8 @@ html:not([data-theme="light"]) .apic a{color:#160F38}
     <div class="chips" id="exf" role="group" aria-label="Filter by exam"></div>
     <div class="chips" id="clf" role="group" aria-label="Filter by class"></div>
     <div class="chips" id="sbf" role="group" aria-label="Filter by subject"></div>
-    <div class="sels"><label>Year<select id="yrf" aria-label="Filter by year"></select></label><div class="cdd"><span class="cdl" id="chl">Chapter</span><button type="button" class="cdb" id="chb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="chl chb"></button></div><button type="button" class="fclr" id="fclr" hidden>Clear</button>
+    <div class="sels"><div class="cdd"><span class="cdl" id="yrl">Year</span><button type="button" class="cdb" id="yrb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="yrl yrb"></button></div><div class="cdd"><span class="cdl" id="chl">Chapter</span><button type="button" class="cdb" id="chb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="chl chb"></button></div><button type="button" class="fclr" id="fclr" hidden>Clear</button>
+      <div class="cdp" id="yrp" role="listbox" aria-label="Choose a year" tabindex="-1" hidden></div>
       <div class="cdp" id="chp" role="listbox" aria-label="Choose a chapter" tabindex="-1" hidden></div></div>
   </div>
   <div class="sc" id="sc"></div>
@@ -425,7 +427,7 @@ html:not([data-theme="light"]) .apic a{color:#160F38}
   <footer>Narendra Sir · Biology Educator · BAIO Learning System</footer>
 </div>
 <script src="games/common.js?v=4"></script>
-<script src="pyq/pyq-non-ncert.js?v=8"></script>
+<script src="pyq/pyq-non-ncert.js?v=9"></script>
 <script>
 GZ.nav();
 (function(){
@@ -568,7 +570,12 @@ function render(){
   const scq = Q.filter(q => pass(q, 'sb'));
   $('#sbf').innerHTML = '<button type="button" data-s="" aria-pressed="' + (!sb) + '">Both (' + scq.length + ')</button>' + ['bot', 'zoo'].map(v => '<button type="button" data-s="' + v + '" aria-pressed="' + (sb === v) + '">' + SB[v] + ' (' + scq.filter(q => subj(q) === v).length + ')</button>').join('');
   const yq = Q.filter(q => pass(q, 'yr')), ys = [...new Set(sec.map(q => q.y))].sort((a, b) => b - a);
-  $('#yrf').innerHTML = '<option value="">All years (' + yq.length + ')</option>' + ys.map(y => { const n = yq.filter(q => q.y === y).length; if(!n && String(y) !== yr) return ''; return '<option value="' + y + '"' + (String(y) === yr ? ' selected' : '') + (n ? '' : ' disabled') + '>' + y + ' (' + n + ')</option>'; }).join('');
+  const yopt = y => { const n = yq.filter(q => q.y === y).length; if(!n && String(y) !== yr) return ''; const pls = [...new Set(yq.filter(q => q.y === y).map(q => q.pl.replace(/\s*\d{4}/, '')))].sort((a, b) => (a[0] === 'K') - (b[0] === 'K') || a.localeCompare(b)).join(' · ');
+    return '<button type="button" class="cdo" role="option" data-v="' + y + '" aria-selected="' + (String(y) === yr) + '"' + (n ? '' : ' aria-disabled="true"') + ' tabindex="-1"><span class="cic yr" aria-hidden="true">' + String(y).slice(2) + '</span><span class="t">' + y + (pls ? '<small>' + esc(pls) + '</small>' : '') + '</span><span class="n">' + n + '</span></button>'; };
+  const ygrp = (lb, f) => { const g = ys.filter(f).map(yopt).join(''); return g ? '<div class="gh" role="presentation">' + lb + '</div>' + g : ''; };
+  $('#yrp').innerHTML = '<button type="button" class="cdo" role="option" data-v="" aria-selected="' + (!yr) + '" tabindex="-1"><span class="cic" aria-hidden="true">📅</span><span class="t">All years</span><span class="n">' + yq.length + '</span></button>'
+    + ygrp('After the 2023 syllabus cut', y => y >= 2023) + ygrp('Before 2023', y => y < 2023);
+  $('#yrb').innerHTML = yr ? '<span class="cic yr" aria-hidden="true">' + yr.slice(2) + '</span><span class="t">' + yr + ' (' + yq.filter(q => String(q.y) === yr).length + ')</span>' : '<span class="cic" aria-hidden="true">📅</span><span class="t">All years (' + yq.length + ')</span>';
   const cq = Q.filter(q => pass(q, 'cf')), cs = [...new Set(sec.map(q => q.ch))].sort((a, b) => chOrder(a) - chOrder(b));
   const ic = c => { const m = CH[c] || [c, '📘', '#8B5CF6']; return '<span class="cic" style="--c:' + m[2] + '" aria-hidden="true">' + m[1] + '</span>'; };
   const lbl = c => c in DELCLS ? 'Removed in 2023 · Class ' + DELCLS[c] : (c.startsWith('pu1') ? 'I' : 'II') + ' PUC · Ch ' + c.split('-ch')[1];
@@ -577,7 +584,7 @@ function render(){
   $('#chp').innerHTML = '<button type="button" class="cdo" role="option" data-v="" aria-selected="' + (!cf) + '" tabindex="-1"><span class="cic" aria-hidden="true">📚</span><span class="t">All chapters</span><span class="n">' + cq.length + '</span></button>'
     + grp('I PUC · NCERT Class XI', c => c.startsWith('pu1')) + grp('II PUC · NCERT Class XII', c => c.startsWith('pu2')) + grp('Chapters removed in 2023', c => c in DELCLS);
   $('#chb').innerHTML = cf ? ic(cf) + '<span class="t">' + esc((CH[cf] || [cf])[0]) + ' (' + cq.filter(q => q.ch === cf).length + ')</span>' : '<span class="cic" aria-hidden="true">📚</span><span class="t">All chapters (' + cq.length + ')</span>';
-  $('#yrf').classList.toggle('on', !!yr); $('#chb').classList.toggle('on', !!cf);
+  $('#yrb').classList.toggle('on', !!yr); $('#chb').classList.toggle('on', !!cf);
   $('#fclr').hidden = !(ex || cl || sb || yr || cf);
   const list = shown();
   score();
@@ -602,22 +609,25 @@ $('#abars').addEventListener('pointerover', e => { const r = e.target.closest('.
 $('#abars').addEventListener('focusin', e => { const r = e.target.closest('.arow'); if(r) pick(r.dataset.p); });
 $('#exf').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; ex = b.dataset.e; render(); });
 $('#sbf').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; sb = b.dataset.s; render(); });
-$('#yrf').addEventListener('change', e => { yr = e.target.value; render(); });
 $('#clf').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; cl = b.dataset.c; if(cl && cf && clsOf(cf) !== cl) cf = ''; render(); });
-/* chapter drop-down */
-const ddOpts = () => [...$('#chp').querySelectorAll('.cdo:not([aria-disabled="true"])')];
-function ddClose(focus){ if($('#chp').hidden) return; $('#chp').hidden = true; $('#chb').setAttribute('aria-expanded', 'false'); if(focus) $('#chb').focus(); }
-function ddOpen(){ $('#chp').hidden = false; $('#chb').setAttribute('aria-expanded', 'true'); const s = $('#chp').querySelector('[aria-selected="true"]') || ddOpts()[0]; if(s){ s.focus({preventScroll: true}); s.scrollIntoView({block: 'nearest'}); } }
-$('#chb').addEventListener('click', () => $('#chp').hidden ? ddOpen() : ddClose());
-$('#chb').addEventListener('keydown', e => { if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); ddOpen(); } });
-$('#chp').addEventListener('click', e => { const o = e.target.closest('.cdo'); if(!o || o.getAttribute('aria-disabled') === 'true') return; cf = o.dataset.v; ddClose(true); render(); });
-$('#chp').addEventListener('keydown', e => {
-  const os = ddOpts(), i = os.indexOf(document.activeElement);
-  if(e.key === 'Escape' || e.key === 'Tab'){ if(e.key === 'Escape') e.preventDefault(); ddClose(e.key === 'Escape'); return; }
-  const j = e.key === 'ArrowDown' ? Math.min(os.length - 1, i + 1) : e.key === 'ArrowUp' ? Math.max(0, i - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? os.length - 1 : -1;
-  if(j >= 0){ e.preventDefault(); os[j].focus(); }
-});
-document.addEventListener('click', e => { if(!e.target.closest('.cdd') && !e.target.closest('#chp')) ddClose(); });
+/* year and chapter drop-downs: a button and a list (role listbox) */
+const DD = {yr: ['#yrb', '#yrp', v => { yr = v; }], ch: ['#chb', '#chp', v => { cf = v; }]};
+const ddOpts = p => [...$(p).querySelectorAll('.cdo:not([aria-disabled="true"])')];
+function ddClose(focus, only){ for(const key in DD){ const [b, p] = DD[key]; if(only && only !== key || $(p).hidden) continue; $(p).hidden = true; $(b).setAttribute('aria-expanded', 'false'); if(focus) $(b).focus(); } }
+function ddOpen(key){ ddClose(); const [b, p] = DD[key]; $(p).hidden = false; $(b).setAttribute('aria-expanded', 'true'); const r = $(p).getBoundingClientRect(), top = $(b).getBoundingClientRect().top; if(r.bottom > innerHeight) window.scrollBy({top: Math.max(0, Math.min(r.bottom - innerHeight + 12, top - 70)), behavior: 'instant'}); const s = $(p).querySelector('[aria-selected="true"]') || ddOpts(p)[0]; if(s){ s.focus({preventScroll: true}); s.scrollIntoView({block: 'nearest'}); } }
+for(const key in DD){
+  const [b, p, set] = DD[key];
+  $(b).addEventListener('click', () => $(p).hidden ? ddOpen(key) : ddClose());
+  $(b).addEventListener('keydown', e => { if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); ddOpen(key); } });
+  $(p).addEventListener('click', e => { const o = e.target.closest('.cdo'); if(!o || o.getAttribute('aria-disabled') === 'true') return; set(o.dataset.v); ddClose(true, key); render(); });
+  $(p).addEventListener('keydown', e => {
+    const os = ddOpts(p), i = os.indexOf(document.activeElement);
+    if(e.key === 'Escape' || e.key === 'Tab'){ if(e.key === 'Escape') e.preventDefault(); ddClose(e.key === 'Escape', key); return; }
+    const j = e.key === 'ArrowDown' ? Math.min(os.length - 1, i + 1) : e.key === 'ArrowUp' ? Math.max(0, i - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? os.length - 1 : -1;
+    if(j >= 0){ e.preventDefault(); os[j].focus(); }
+  });
+}
+document.addEventListener('click', e => { if(!e.target.closest('.cdd') && !e.target.closest('.cdp')) ddClose(); });
 $('#fclr').addEventListener('click', () => { ex = ''; cl = ''; sb = ''; yr = ''; cf = ''; render(); });
 $('#sc').addEventListener('click', e => { if(e.target.id !== 'reset') return; const ids = new Set(shown().map(q => q.id)); for(const id of Object.keys(done)) if(ids.has(id)) delete done[id]; save(); render(); });
 $('#list').addEventListener('click', e => {

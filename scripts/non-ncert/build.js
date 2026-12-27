@@ -54,7 +54,7 @@ for (const line of fs.readFileSync(path.join(__dirname, 'figs.txt'), 'utf8').spl
   const e = out.find(x => x.id === id);
   if (!e || !pic || !cap) throw new Error('bad figs.txt line ' + line);
   if (!fs.existsSync(path.join(__dirname, '..', '..', 'pyq-assets', 'ncert-hl', pic + '.webp'))) throw new Error('missing picture ' + pic);
-  e.nf = 'pyq-assets/ncert-hl/' + pic + '.webp'; e.nfc = cap;
+  e.nf = 'pyq-assets/ncert-hl/' + pic + '.webp?v=2';  /* bump v when the pictures are re-made */ e.nfc = cap;
 }
 const ORD = {KCET: 0, NEET: 1};
 // Removed whole chapters go after the current ones, Class 11 before Class 12.
