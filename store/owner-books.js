@@ -14,22 +14,23 @@
      The PYQ Analysis PDFs are the 27 Dec 2026 editions (NEET 2017-2020 and the AIPMT 2015 re-exam added),
      uploaded by hand to Drive folder 1tum8l1k8BZMXDF9s4RiQsPkKC_kLaEsH; the old II PUC edition (941 Qs)
      is still in FOLDER but no longer listed.
+     p = Store price in rupees (shown on the row and in the folder line; keep in step with store.html).
      g = group heading. The Exam Scorer PDFs (13 Dec 2026 rebrand of the Unit Test Prep Book, same
      content) sit in a subfolder of FOLDER; the rest are directly in FOLDER. */
   var FILES = [
-    { c: 'pu2', g: 'Board Exam Scorer', t: 'II PUC', s: 'Colour · 145 pages', id: '1fgRgLmE3SHnNO-2RPDpzfIIYzT9G5KzC' },
-    { c: 'pu2', g: 'Board Exam Scorer', t: 'II PUC', s: 'Print (black & white) · 145 pages', id: '1pRFrwyhldxzMGwxCSp02zKFPTM8DAlKT' },
-    { c: 'pu1', g: 'Board Exam Scorer', t: 'I PUC', s: 'Colour · 182 pages', id: '1iSUHaOto8DvhyVA-1QUrrC2HcnKNyBXp' },
-    { c: 'pu1', g: 'Board Exam Scorer', t: 'I PUC', s: 'Print (black & white) · 182 pages', id: '1-ouDW-hCLrx-Q-Wk2v9Yy6tLf5zfOg-9' },
-    { c: 'pu2', g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Colour · 81 pages', id: '19Swq_v1X-fRzeJUgapbG7mzqhN5XNCUS' },
-    { c: 'pu2', g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Print (black & white) · 81 pages', id: '1x0pIctocyyAL2iNuKBxsalxGpkuruB8m' },
-    { c: 'pu1', g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Colour · 59 pages', id: '1NWH7qq6tNCctIflKz03pTuh3tU72f0aS' },
-    { c: 'pu1', g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Print (black & white) · 59 pages', id: '1C8K_AiD8mHfTBcxihumAXQcf9aXXnIeM' },
-    { c: 'pu1', g: 'NEET & KCET PYQ Analysis', t: 'I PUC · PYQ Analysis', s: 'NCERT topic-wise · Colour · 150 pages', id: '1V8Oos8RSm6qTtUSYjN26eSAW83RTHM91' },
-    { c: 'pu2', g: 'NEET & KCET PYQ Analysis', t: 'II PUC · PYQ Analysis', s: 'NCERT topic-wise · Colour · 158 pages', id: '1hS8JuFpE8OdsOyp3AokB8pHK6dUscnaA' },
-    { c: 'pu2', g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2026 board paper', s: 'Solutions · 7 pages', id: '1lYsn87bHQzUcw_9unYFrAmx8TBWDnoXd' },
-    { c: 'pu2', g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2025 board paper', s: 'Solutions · 7 pages', id: '1pPotxKNFQtAxp7Lo2dhx0JG-ZPu9JBwB' },
-    { c: 'pu2', g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2024 board paper', s: 'Solutions · 6 pages', id: '19AR6HMzCGiJt-y-fLAAscEimzUMWpXj_' }
+    { c: 'pu2', g: 'Board Exam Scorer', t: 'II PUC', s: 'Colour · 145 pages', p: 50, id: '1fgRgLmE3SHnNO-2RPDpzfIIYzT9G5KzC' },
+    { c: 'pu2', g: 'Board Exam Scorer', t: 'II PUC', s: 'Print (black & white) · 145 pages', p: 50, id: '1pRFrwyhldxzMGwxCSp02zKFPTM8DAlKT' },
+    { c: 'pu1', g: 'Board Exam Scorer', t: 'I PUC', s: 'Colour · 182 pages', p: 50, id: '1iSUHaOto8DvhyVA-1QUrrC2HcnKNyBXp' },
+    { c: 'pu1', g: 'Board Exam Scorer', t: 'I PUC', s: 'Print (black & white) · 182 pages', p: 50, id: '1-ouDW-hCLrx-Q-Wk2v9Yy6tLf5zfOg-9' },
+    { c: 'pu2', g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Colour · 81 pages', p: 50, id: '19Swq_v1X-fRzeJUgapbG7mzqhN5XNCUS' },
+    { c: 'pu2', g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Print (black & white) · 81 pages', p: 50, id: '1x0pIctocyyAL2iNuKBxsalxGpkuruB8m' },
+    { c: 'pu1', g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Colour · 59 pages', p: 25, id: '1NWH7qq6tNCctIflKz03pTuh3tU72f0aS' },
+    { c: 'pu1', g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Print (black & white) · 59 pages', p: 25, id: '1C8K_AiD8mHfTBcxihumAXQcf9aXXnIeM' },
+    { c: 'pu1', g: 'NEET & KCET PYQ Analysis', t: 'I PUC · PYQ Analysis', s: 'NCERT topic-wise · Colour · 150 pages', p: 100, id: '1V8Oos8RSm6qTtUSYjN26eSAW83RTHM91' },
+    { c: 'pu2', g: 'NEET & KCET PYQ Analysis', t: 'II PUC · PYQ Analysis', s: 'NCERT topic-wise · Colour · 158 pages', p: 100, id: '1hS8JuFpE8OdsOyp3AokB8pHK6dUscnaA' },
+    { c: 'pu2', g: 'Board PYQ Solutions', t: 'II PUC · March 2026 board paper', s: 'Solutions · 7 pages', p: 50, id: '1lYsn87bHQzUcw_9unYFrAmx8TBWDnoXd' },
+    { c: 'pu2', g: 'Board PYQ Solutions', t: 'II PUC · March 2025 board paper', s: 'Solutions · 7 pages', p: 50, id: '1pPotxKNFQtAxp7Lo2dhx0JG-ZPu9JBwB' },
+    { c: 'pu2', g: 'Board PYQ Solutions', t: 'II PUC · March 2024 board paper', s: 'Solutions · 6 pages', p: 50, id: '19AR6HMzCGiJt-y-fLAAscEimzUMWpXj_' }
   ];
   function isMaster(){
     try{
@@ -42,6 +43,7 @@
     }catch(e){}
     return false;
   }
+  function rs(f){ return f.p ? ' <span class="ob-p">₹' + f.p + '</span>' : ''; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function mount(){
     var box = document.getElementById('ownerBooks'); if(!box || !isMaster()) return;
@@ -52,15 +54,18 @@
     FILES.filter(function(f){ return !only || !f.c || f.c === only; }).forEach(function(f){ var g = f.g || 'Other'; if(!by[g]){ by[g] = []; groups.push(g); } by[g].push(f); });
     var html = groups.map(function(g){
       var rows = by[g].map(function(f){
-        if(!f.id) return '<div class="ob-row ob-miss"><span class="ob-ic">📕</span><span class="ob-t"><b>' + esc(f.t) + '</b><small>' + esc(f.s) + ' · not in Drive yet</small></span>' +
+        if(!f.id) return '<div class="ob-row ob-miss"><span class="ob-ic">📕</span><span class="ob-t"><b>' + esc(f.t) + rs(f) + '</b><small>' + esc(f.s) + ' · not in Drive yet</small></span>' +
           '<a class="ob-b" href="https://drive.google.com/drive/folders/' + FOLDER + '" target="_blank" rel="noopener">Upload</a></div>';
-        return '<div class="ob-row"><span class="ob-ic">📕</span><span class="ob-t"><b>' + esc(f.t) + '</b><small>' + esc(f.s) + '</small></span>' +
+        return '<div class="ob-row"><span class="ob-ic">📕</span><span class="ob-t"><b>' + esc(f.t) + rs(f) + '</b><small>' + esc(f.s) + '</small></span>' +
           '<a class="ob-b" href="https://drive.google.com/file/d/' + f.id + '/view" target="_blank" rel="noopener">Open</a>' +
           '<a class="ob-b ob-dl" href="https://drive.google.com/uc?export=download&amp;id=' + f.id + '" target="_blank" rel="noopener">⬇ PDF</a></div>';
       }).join('');
       var n = by[g].filter(function(f){ return f.id; }).length, m = by[g].length - n;
+      var ps = by[g].map(function(f){ return f.p; }).filter(Boolean), lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
+      var pr = !ps.length ? '' : lo === hi ? '₹' + lo + (by[g].length > 1 ? ' each' : '') :
+        ['pu1', 'pu2'].map(function(c){ var f = by[g].filter(function(x){ return x.c === c && x.p; })[0]; return f ? (c === 'pu1' ? 'I' : 'II') + ' PUC ₹' + f.p : ''; }).filter(Boolean).join(' · ');
       return '<details class="ob-f" data-g="' + esc(g) + '"' + (open[g] ? ' open' : '') + '><summary>' +
-        '<span class="ob-fi" aria-hidden="true"></span><span class="ob-fn"><b>' + esc(g) + '</b><small>' + [n ? n + (n === 1 ? ' book' : ' books') : '', m ? m + ' to upload' : ''].filter(Boolean).join(' · ') + '</small></span>' +
+        '<span class="ob-fi" aria-hidden="true"></span><span class="ob-fn"><b>' + esc(g) + '</b><small>' + [n ? n + (n === 1 ? ' book' : ' books') : '', pr, m ? m + ' to upload' : ''].filter(Boolean).join(' · ') + '</small></span>' +
         '<span class="ob-ch" aria-hidden="true"></span></summary><div class="ob-fb">' + rows + '</div></details>';
     }).join('');
     box.innerHTML = '<div class="ob"><div class="ob-h"><b>🔐 My E-Books · owner only</b><small>Shown because this phone is unlocked with the master code. The files are in your private Google Drive, so the links work only when you are signed in to your own Google account.</small></div>' +
@@ -91,6 +96,7 @@
     '.ob-ic{font-size:22px}.ob-t{flex:1;min-width:0}.ob-t b{display:block;font-size:13.5px;color:var(--ink,#1E1B4B)}.ob-t small{display:block;font-size:11.5px;color:var(--muted,#6B6890)}' +
     '.ob-b{flex:none;padding:7px 11px;border-radius:999px;border:1px solid #6C4CE0;color:#6C4CE0!important;font-size:12px;font-weight:700;text-decoration:none}' +
     '.ob-dl{background:#6C4CE0;color:#fff!important}' +
+    '.ob-p{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:99px;font-size:11.5px;font-weight:800;vertical-align:1px;background:#16A34A;color:#fff;white-space:nowrap}' +
     '.ob-miss{border-style:dashed;opacity:.85}.ob-miss small{color:#D97706!important}' +
     /* dark themes: lighter purple so the chevron, Open button and folder edge stand out */
     ':root:not([data-theme="light"]) .ob-b:not(.ob-dl){border-color:var(--p3,#B39BFF);color:var(--p3,#B39BFF)!important}' +
