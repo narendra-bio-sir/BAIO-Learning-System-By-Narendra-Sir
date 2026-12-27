@@ -7,7 +7,7 @@ window.RN = { id: 'pu1-ch6', cls: 'I PUC', chapter: 6, title: 'Anatomy of Flower
 ['li', 'Study of the ==internal structure== of plants = {anatomy}.', 1],
 ['li', 'Cells → tissues → organs; organs differ in internal structure.'],
 ['li', 'Monocots and dicots are ==anatomically different==; structures show adaptations to environment.'],
-['li', 'Tissues: ==meristematic (apical, lateral, intercalary)== and ==permanent (simple, complex)==.'],
+['li', 'Tissues: ==meristematic (apical, lateral, intercalary)== and ==permanent (simple, complex)==.', 1],
 
 ['h', 'Three tissue systems'],
 ['table', ['System', 'Made of'], [

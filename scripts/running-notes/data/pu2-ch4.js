@@ -72,7 +72,7 @@ window.RN = { id: 'pu2-ch4', cls: 'II PUC', chapter: 4, title: 'Principles of In
 ['li', 'F1 ==resembles both parents==.'],
 ['li', 'Gene {I} with ==three alleles: I<sup>A</sup>, I<sup>B</sup>, i==; controls sugar polymers on the RBC membrane.', 1],
 ['li', 'I<sup>A</sup>, I<sup>B</sup> make slightly different sugars; {i} makes ==no sugar==.'],
-['li', 'I<sup>A</sup> and I<sup>B</sup> are completely dominant over i; together I<sup>A</sup>I<sup>B</sup> are ==co-dominant==.'],
+['li', 'I<sup>A</sup> and I<sup>B</sup> are completely dominant over i; together I<sup>A</sup>I<sup>B</sup> are ==co-dominant==.', 1],
 ['table', ['Genotype', 'Blood group'], [
   ['I<sup>A</sup>I<sup>A</sup>, I<sup>A</sup>i', 'A'],
   ['I<sup>B</sup>I<sup>B</sup>, I<sup>B</sup>i', 'B'],
@@ -82,7 +82,7 @@ window.RN = { id: 'pu2-ch4', cls: 'II PUC', chapter: 4, title: 'Principles of In
 ['li', 'ABO also shows {multiple alleles}: more than two alleles for one character; seen only in ==population studies==.', 1],
 
 ['h', 'One gene, more than one effect'],
-['li', '{Starch synthesis in pea}: alleles B and b.'],
+['li', '{Starch synthesis in pea}: alleles B and b.', 1],
 ['table', ['Genotype', 'Starch grains / seed'], [
   ['BB', 'large grains, ==round== seeds'],
   ['Bb', '==intermediate== grains, round seeds'],
@@ -108,7 +108,7 @@ window.RN = { id: 'pu2-ch4', cls: 'II PUC', chapter: 4, title: 'Principles of In
 ['li', '{Walter Sutton and Theodore Boveri}: chromosome behaviour ==parallels gene behaviour==.', 1],
 ['li', 'Two alleles lie on ==homologous sites of homologous chromosomes==.'],
 ['li', 'Sutton united chromosomal segregation with Mendel\'s principles = ==chromosomal theory of inheritance==.'],
-['li', 'Experimental verification: {Thomas Hunt Morgan} and colleagues.'],
+['li', 'Experimental verification: {Thomas Hunt Morgan} and colleagues.', 1],
 ['sub', 'Why Drosophila melanogaster?'],
 ['li', 'Grown on simple synthetic medium; life cycle about ==two weeks==.'],
 ['li', 'Large progeny from one mating; sexes easily distinguished; many hereditary variations seen with low power microscopes.'],
@@ -177,7 +177,7 @@ window.RN = { id: 'pu2-ch4', cls: 'II PUC', chapter: 4, title: 'Principles of In
 ['li', 'Control crosses are not possible in humans → study of ==family history==.'],
 ['li', 'Analysis of a trait in several generations of a family = {pedigree analysis}.', 1],
 ['li', 'Traces inheritance of a trait, abnormality or disease; standard symbols used.'],
-['li', 'Pedigree tells if a trait is ==dominant or recessive==, autosomal or sex-linked.'],
+['li', 'Pedigree tells if a trait is ==dominant or recessive==, autosomal or sex-linked.', 1],
 ['li', 'Autosomal dominant e.g. ==myotonic dystrophy==; autosomal recessive e.g. ==sickle-cell anaemia==.'],
 
 ['h', 'Mendelian disorders'],

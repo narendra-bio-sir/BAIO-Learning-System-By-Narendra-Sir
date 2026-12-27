@@ -59,7 +59,7 @@ window.RN = { id: 'pu1-ch12', cls: 'I PUC', chapter: 12, title: 'Respiration in 
 ['li', 'Enzymes: ==pyruvic acid decarboxylase== and ==alcohol dehydrogenase==.', 1],
 ['li', 'Some bacteria: pyruvic acid → ==lactic acid==.'],
 ['li', 'Muscles in exercise (O<sub>2</sub> low): pyruvic acid → lactic acid by ==lactate dehydrogenase==.', 1],
-['li', 'Reducing agent ==NADH + H<sup>+</sup>== is reoxidised to NAD<sup>+</sup>.'],
+['li', 'Reducing agent ==NADH + H<sup>+</sup>== is reoxidised to NAD<sup>+</sup>.', 1],
 ['li', 'Releases ==less than 7%== of glucose energy; ==hazardous== (acid or alcohol).', 1],
 ['li', 'Yeasts ==poison themselves at about 13% alcohol==.', 1],
 

@@ -73,7 +73,7 @@ window.RN = { id: 'pu2-ch11', cls: 'II PUC', chapter: 11, title: 'Organisms and 
 ['li', '{Interspecific interactions}: between populations of ==two different species==.'],
 ['table', ['Species A', 'Species B', 'Interaction'], [
   ['+', '+', '{Mutualism}'],
-  ['−', '−', '{Competition}'],
+  ['−', '−', '{Competition} <span class="neet">★ NEET imp</span>'],
   ['+', '−', '{Predation}'],
   ['+', '−', '{Parasitism}'],
   ['+', '0', '{Commensalism}'],

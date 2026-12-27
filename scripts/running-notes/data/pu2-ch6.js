@@ -59,7 +59,7 @@ window.RN = { id: 'pu2-ch6', cls: 'II PUC', chapter: 6, title: 'Evolution', bloc
 ['h', 'Comparative anatomy: homology'],
 ['li', 'Forelimbs of ==whales, bats, cheetah, human== have the same bones: humerus, radius, ulna, carpals, metacarpals, phalanges.', 1],
 ['li', 'Same structure, different functions = {homologous}; from {divergent evolution}.', 1],
-['li', 'Homology indicates ==common ancestry==.'],
+['li', 'Homology indicates ==common ancestry==.', 1],
 ['li', 'Other examples: vertebrate ==hearts or brains==.'],
 ['li', 'Plants: ==thorn of Bougainvillea and tendril of Cucurbita==.', 1],
 
@@ -77,7 +77,7 @@ window.RN = { id: 'pu2-ch6', cls: 'II PUC', chapter: 6, title: 'Evolution', bloc
 ['h', 'Industrial melanism (England)'],
 ['table', ['Year', 'More common moth'], [
   ['{1850s} (before industrialisation)', '==white-winged=='],
-  ['{1920} (after industrialisation)', '==dark-winged (melanised)==']], [55, 45]],
+  ['{1920} (after industrialisation)', '==dark-winged (melanised)== <span class="neet">★ NEET imp</span>']], [55, 45]],
 ['li', 'Predators spot a moth against a ==contrasting background==.'],
 ['li', 'Before: trees covered with almost white {lichen} → white moths camouflaged.'],
 ['li', 'After: smoke and soot darkened trunks → ==dark moths== survived.', 1],
@@ -130,8 +130,8 @@ window.RN = { id: 'pu2-ch6', cls: 'II PUC', chapter: 6, title: 'Evolution', bloc
 
 ['h', 'Types of natural selection'],
 ['table', ['Type', 'More individuals acquire'], [
-  ['{Stabilising}', '==mean== character value'],
-  ['{Directional}', 'value ==other than the mean=='],
+  ['{Stabilising}', '==mean== character value <span class="neet">★ NEET imp</span>'],
+  ['{Directional}', 'value ==other than the mean== <span class="neet">★ NEET imp</span>'],
   ['{Disruptive}', '==peripheral values at both ends==']], [35, 65]],
 ['li', 'Pre-existing advantageous mutations, when selected → new phenotypes → ==speciation== over few generations.'],
 

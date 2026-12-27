@@ -104,7 +104,7 @@ window.RN = { id: 'pu2-ch7', cls: 'II PUC', chapter: 7, title: 'Human Health and
 ['h', 'Active and passive immunity'],
 ['table', ['Active', 'Passive'], [
   ['host makes its own antibodies', '==ready-made antibodies== given'],
-  ['==slow==, takes time', 'immediate'],
+  ['==slow==, takes time <span class="neet">★ NEET imp</span>', 'immediate'],
   ['immunisation, natural infection', '==colostrum (IgA)==, placenta to foetus']], [50, 50]],
 ['li', 'Colostrum: yellowish fluid of early lactation with abundant ==IgA==.', 1],
 
@@ -126,7 +126,7 @@ window.RN = { id: 'pu2-ch7', cls: 'II PUC', chapter: 7, title: 'Human Health and
 
 ['h', 'Auto-immunity'],
 ['li', 'Higher vertebrates distinguish foreign molecules and organisms from self.'],
-['li', 'Due to genetic and unknown reasons the body ==attacks self-cells== = {auto-immune disease}.'],
+['li', 'Due to genetic and unknown reasons the body ==attacks self-cells== = {auto-immune disease}.', 1],
 ['li', 'Example: ==rheumatoid arthritis==.', 1],
 
 ['h', 'Immune system in the body'],

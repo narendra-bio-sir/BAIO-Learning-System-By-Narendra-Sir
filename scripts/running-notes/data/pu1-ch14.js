@@ -44,7 +44,7 @@ window.RN = { id: 'pu1-ch14', cls: 'I PUC', chapter: 14, title: 'Breathing and E
 ['li', 'Two stages: ==inspiration== and ==expiration==.'],
 ['li', 'Inspiration when ==intra-pulmonary pressure < atmospheric== (negative pressure).', 1],
 ['li', 'Expiration when ==intra-pulmonary pressure > atmospheric==.'],
-['li', 'Muscles: ==diaphragm== + ==external and internal intercostals==.'],
+['li', 'Muscles: ==diaphragm== + ==external and internal intercostals==.', 1],
 ['table', ['Inspiration', 'Expiration'], [
   ['==diaphragm contracts== → volume up in ==antero-posterior== axis', '==diaphragm relaxes=='],
   ['==external intercostals contract==: lift ribs and sternum → ==dorso-ventral== axis', 'intercostals relax; sternum returns'],

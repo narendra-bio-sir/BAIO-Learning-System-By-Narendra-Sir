@@ -107,7 +107,7 @@ window.RN = { id: 'pu2-ch3', cls: 'II PUC', chapter: 3, title: 'Reproductive Hea
 
 ['h', 'Sexually Transmitted Infections'],
 ['li', 'Also called {venereal diseases (VD)} or {reproductive tract infections (RTI)}.', 1],
-['li', 'Examples: ==gonorrhoea, syphilis, genital herpes, chlamydiasis, genital warts, trichomoniasis, hepatitis-B, HIV==.'],
+['li', 'Examples: ==gonorrhoea, syphilis, genital herpes, chlamydiasis, genital warts, trichomoniasis, hepatitis-B, HIV==.', 1],
 ['li', 'Hepatitis-B and HIV also spread by sharing needles, surgical instruments, blood transfusion, ==infected mother to foetus==.'],
 ['li', 'Except ==hepatitis-B, genital herpes and HIV==, others are completely curable if detected early.', 1],
 ['li', 'Early symptoms: itching, fluid discharge, slight pain, swellings in the genital region.'],
