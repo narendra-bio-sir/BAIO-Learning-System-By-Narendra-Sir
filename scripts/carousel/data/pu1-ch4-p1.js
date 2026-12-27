@@ -10,26 +10,26 @@ window.CAROUSELS['pu1-ch4-p1'] = {
             '**Open** circulation: blood bathes cells directly · **Closed**: blood in vessels (arteries, veins, capillaries)'],
       boxes: [['samjho', 'Cells ka **jhund** (sponge) → **team** (tissue) → **department** (organ) → poori **company** (organ system).']] },
 
-    { h: 'Symmetry', k: 'Asymmetrical, radial, bilateral', fig: 'c4-sym',
+    { h: 'Symmetry', k: 'Asymmetrical, radial, bilateral', fig: 'nc:4.1',
       pts: ['**Sponges**: mostly **asymmetrical**, no plane gives equal halves'],
       boxes: [['trap', '**Echinoderms**: adults are **radial** but larvae are **bilateral**. The symmetry depends on the stage.']] },
 
-    { h: 'Germ Layers', k: 'Diploblastic vs triploblastic', fig: 'c4-layers',
+    { h: 'Germ Layers', k: 'Diploblastic vs triploblastic', fig: 'nc:4.2',
       pts: ['Diploblastic: **ectoderm + endoderm**, with undifferentiated **mesoglea** between (coelenterates)',
             'Triploblastic: a third layer, **mesoderm** (platyhelminthes to chordates)'],
       boxes: [['trap', '**Mesoglea is not mesoderm.** It is an undifferentiated layer, so coelenterates stay diploblastic.']] },
 
-    { h: 'Coelom', k: 'Body cavity between body wall and gut', fig: 'c4-coelom',
+    { h: 'Coelom', k: 'Body cavity between body wall and gut', fig: 'nc:4.3',
       pts: ['**Coelomates**: annelids, molluscs, arthropods, echinoderms, hemichordates, chordates',
             '**Metameric segmentation** (metamerism): serial repetition of organs, e.g., **earthworm** · **Notochord**: mesodermal dorsal rod in embryos of chordates'],
       boxes: [['yaad', '**A-P-C**: **A**coelomate = **P**latyhelminthes, **P**seudo = **A**schelminthes, then **C**oelom from annelids onward.']] },
 
-    { h: 'Porifera', k: 'Sponges: water canal system', fig: 'c4-sponge',
+    { h: 'Porifera', k: 'Sponges: water canal system', fig: 'nc:4.5',
       pts: ['Mostly marine, **cellular level**; **intracellular** digestion; skeleton of **spicules or spongin fibres**',
             '**Hermaphrodite**; internal fertilisation; indirect development · Sycon, **Spongilla** (fresh water), **Euspongia** (bath sponge)'],
       boxes: [['trap', 'Water goes **in through ostia** and **out through the osculum**. Students often swap the two.']] },
 
-    { h: 'Coelenterata (Cnidaria)', k: 'Stinging cnidoblasts', fig: 'c4-polyp',
+    { h: 'Coelenterata (Cnidaria)', k: 'Stinging cnidoblasts', fig: 'nc:4.6-4.7',
       pts: ['**Cnidoblasts** (nematocysts) for anchorage, defence, prey capture; **tissue level**, diploblastic; mouth on **hypostome**',
             'Physalia (**Portuguese man-of-war**), Adamsia (**sea anemone**), Pennatula (**sea-pen**), Gorgonia (**sea-fan**), Meandrina (**brain coral**)'],
       boxes: [['samjho', 'Polyp ek jagah **chipka** rehta hai, medusa **chhatri** ki tarah tairta hai. **Obelia** dono roop leta hai: yahi **metagenesis** hai.']] },

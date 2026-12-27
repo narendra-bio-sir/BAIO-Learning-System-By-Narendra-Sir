@@ -11,11 +11,11 @@ window.CAROUSELS['pu1-ch5-p2'] = {
             '**Actinomorphic** (radial): mustard, datura, chilli · **Zygomorphic** (one plane): pea, gulmohur, bean, Cassia · **Asymmetric**: canna'],
       boxes: [['trap', 'Trimerous, tetramerous, pentamerous = parts in multiples of **3, 4, 5**. Bracts present = **bracteate**.']] },
 
-    { h: 'Position of the Ovary', k: 'Parts placed relative to the ovary', fig: 'c5-gyny',
+    { h: 'Position of the Ovary', k: 'Parts placed relative to the ovary', fig: 'nc:5.9',
       boxes: [['samjho', 'Ovary ko **chhat** maan lo: baaki parts uske **neeche** hain toh hypogynous (superior), **barabar** toh perigynous, aur ovary **zameen ke andar** dabi ho toh epigynous (inferior).'],
               ['trap', '**Rose** is **perigynous** (half inferior), but **china rose** is **hypogynous** (superior).']] },
 
-    { h: 'Aestivation', k: 'Sepals or petals in the bud', fig: 'c5-aest',
+    { h: 'Aestivation', k: 'Sepals or petals in the bud', fig: 'nc:5.11',
       pts: ['**Vexillary (papilionaceous)**: standard overlaps 2 wings, which overlap 2 keel petals'],
       boxes: [['trap', '**Twisted**: china rose, **lady\u2019s finger**, cotton · **Imbricate**: **Cassia**, gulmohur · **Valvate**: **Calotropis**.']] },
 
@@ -31,7 +31,7 @@ window.CAROUSELS['pu1-ch5-p2'] = {
             'After fertilisation: **ovules → seeds**, **ovary → fruit**'],
       boxes: [['trap', '**Rose** is apocarpous (free carpels), but **tomato** and **mustard** are syncarpous.']] },
 
-    { h: 'Placentation', k: 'Arrangement of ovules in the ovary', fig: 'c5-placenta',
+    { h: 'Placentation', k: 'Arrangement of ovules in the ovary', fig: 'nc:5.12',
       pts: ['**Parietal**: ovules on the wall; one chamber becomes two by a **false septum** (mustard)',
             '**Free central**: ovules on a central axis, **no septa** · **Basal**: **single ovule** at the base'],
       boxes: [['trap', '**Axile** needs a **multilocular** ovary: china rose, tomato, **lemon**. Marginal = two rows on the **ventral suture** (pea).']] },
@@ -42,7 +42,7 @@ window.CAROUSELS['pu1-ch5-p2'] = {
             '**Drupe**: mango, coconut; from a **monocarpellary superior** ovary; **one-seeded**'],
       boxes: [['samjho', 'Aam khaate waqt teen layer: **chhilka** (epicarp), **gooda** (mesocarp), aur **guthli** ka kadak khol (endocarp).']] },
 
-    { h: 'The Seed', k: 'Seed coat + embryo', fig: 'c5-seed',
+    { h: 'The Seed', k: 'Seed coat + embryo', fig: 'nc:5.14-5.15',
       pts: ['**Hilum**: scar where the seed was attached · **micropyle**: small pore above it',
             '**Endospermic**: castor, maize · **Non-endospermous**: bean, gram, pea; orchids are non-endospermic monocots'],
       boxes: [['trap', '**Aleurone layer** is **proteinous**. **Scutellum** = the single shield-shaped cotyledon. Coleoptile covers the **plumule**, coleorhiza the **radicle**.']] },
@@ -54,7 +54,7 @@ window.CAROUSELS['pu1-ch5-p2'] = {
             'NCERT Fig 5.16: **mustard** (Brassicaceae) ⊕ ⚥ K2+2 C4 A2+4 G(2)'],
       boxes: [['trap', 'Mustard: K2+2 C4 **A2+4** (2 + 4 stamens; filament lengths vary) and **G(2)**: two **fused** carpels, superior ovary.']] },
 
-    { h: 'Solanaceae', k: '“Potato family”', fig: 'c5-floral',
+    { h: 'Solanaceae', k: '“Potato family”', fig: 'nc:5.17',
       pts: ['Herbs, shrubs, rarely small trees; leaves **alternate, simple, exstipulate**, reticulate; **underground stem in potato**',
             'Fruit: **berry or capsule**; seeds many, **endospermous**'],
       boxes: [['trap', 'Solanaceae: **calyx persistent**, both calyx and corolla **valvate**, **epipetalous** stamens, **axile** placentation, swollen placenta.']] },

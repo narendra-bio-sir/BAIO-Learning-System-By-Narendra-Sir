@@ -12,7 +12,7 @@ window.CAROUSELS['pu1-ch11-p2'] = {
             'Primary CO₂ acceptor in C3 = **RuBP** (5-carbon ketose sugar)'],
       boxes: [['trap', 'Scientists first hunted for a **2-carbon** acceptor for years; the real acceptor was the **5-carbon RuBP**.']] },
 
-    { h: 'Calvin Cycle', k: 'C3 cycle · 3 stages', fig: 'ps-calvin',
+    { h: 'Calvin Cycle', k: 'C3 cycle · 3 stages', fig: 'nc:11.8',
       pts: ['**Carboxylation**: CO₂ + **RuBP** → 2 × **3-PGA** by **RuBisCO**, the most crucial step',
             'Occurs in **all** photosynthetic plants, C3 and C4'],
       boxes: [['samjho', 'Calvin cycle ek **chakki** jaisi hai: RuBP CO₂ pakadta hai, sugar banti hai, aur RuBP **wapas ban jaata hai** taaki cycle chalti rahe.']] },
@@ -28,7 +28,7 @@ window.CAROUSELS['pu1-ch11-p2'] = {
             'They tolerate **higher temperatures**, respond to **high light**, lack **photorespiration** and give **more biomass**'],
       boxes: [['trap', 'A bundle sheath around the vascular bundles helps you **identify a C4 plant** under the microscope.']] },
 
-    { h: 'C4 Pathway', k: 'Hatch and Slack pathway', fig: 'ps-c4',
+    { h: 'C4 Pathway', k: 'Hatch and Slack pathway', fig: 'nc:11.9',
       pts: ['Mesophyll: **PEP (3C)** + CO₂ → **OAA (4C)** by **PEPcase**; then malic or aspartic acid moves to the bundle sheath',
             'Bundle sheath: the C4 acid releases **CO₂** for the **Calvin cycle**; the **3C molecule** returns to make PEP'],
       boxes: [['samjho', 'Mesophyll ek **CO₂ pump** hai: bundle sheath mein CO₂ badha deta hai, taaki RuBisCO **O₂ se na jude**.']] },
@@ -51,7 +51,7 @@ window.CAROUSELS['pu1-ch11-p2'] = {
               ['Temperature optimum', '20–25 °C', '30–40 °C']],
       boxes: [['yaad', 'C4 = **2 cells, 2 carboxylations** (PEPcase in mesophyll, RuBisCO in bundle sheath). C3 = everything in the **mesophyll**.']] },
 
-    { h: 'Factors Affecting Photosynthesis', k: 'Blackman’s law (1905) · light', fig: 'ps-light',
+    { h: 'Factors Affecting Photosynthesis', k: 'Blackman’s law (1905) · light', fig: 'nc:11.10',
       pts: ['**Law of limiting factors**: the rate is set by the factor **nearest to its minimal value**',
             '**Light**: linear at low light; saturation at **10% of full sunlight**, so light is rarely limiting except in shade or dense forests'],
       boxes: [['samjho', 'Jo factor **sabse kam** hai, wahi “bottleneck” hai: wahi rate decide karega. Yahi Blackman ka law hai.']] },

@@ -35,6 +35,10 @@ i.h{font-style:normal;background:linear-gradient(transparent 55%,#FFE27A 55%);pa
 .ct{display:flex;flex-direction:column;gap:22px}
 .card{background:#fff;border-radius:26px;box-shadow:0 8px 28px rgba(59,30,143,.10);border:2px solid #EEE7FF;padding:14px}
 .card svg{display:block;width:100%;height:auto}
+/* NCERT figure (fig: 'nc:5.2' -> ncert/fig-5-2.webp, made by ncert-figs.py) */
+.card.nc{padding:12px 14px 10px}
+.card.nc img{display:block;margin:0 auto;max-width:100%;max-height:var(--fh,560px);object-fit:contain}
+.card.nc figcaption{margin-top:8px;text-align:center;font:700 19px/1.2 Inter,sans-serif;color:#5B2EE0;letter-spacing:.02em}
 ul.pts{list-style:none;display:flex;flex-direction:column;gap:12px}
 ul.pts li{position:relative;padding-left:40px;font:500 28.5px/1.36 Poppins}
 ul.pts li::before{content:"";position:absolute;left:6px;top:13px;width:16px;height:16px;border-radius:5px;background:var(--y);transform:rotate(45deg);box-shadow:0 0 0 3px #FFF1B8}
@@ -143,9 +147,11 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
       '<img class="abs sir" src="sir.webp" alt="" style="height:680px;bottom:96px;right:0">' +
       '<div class="abs end-ft"><span>' + S.foot + '</span><span class="pg">' + pg + '</span></div>';
   } else {
+    var ncName = function(f){ var n = f.slice(3).split('-'); return n.length > 1 ? 'NCERT Figures ' + n.join(' and ') : 'NCERT Figure ' + n[0]; };
     h = '<div class="abs hd">' + LOGO + '<div class="tt"><b>' + C.title + '</b><small>' + C.sub + '</small></div><span class="by">' + C.by + '</span></div>' +
       '<div class="abs body"><div class="ttl"><span class="num">' + String(n - 1).padStart(2, '0') + '</span><div><h2>' + S.h + '</h2><small>' + S.k + '</small></div></div><div class="ct">';
-    if(S.fig) h += '<div class="card">' + (typeof S.fig === 'string' ? window.FIGS[S.fig] : window.FIGS.build(S.fig, rt)) + '</div>';
+    if(typeof S.fig === 'string' && S.fig.indexOf('nc:') === 0) h += '<figure class="card nc" style="margin:0" data-fh="' + (S.fh || 560) + '"><img src="ncert/fig-' + S.fig.slice(3).replace(/\./g, '-') + '.webp" alt="' + ncName(S.fig) + '"><figcaption>' + ncName(S.fig) + (S.fcap ? ' · ' + S.fcap : '') + '</figcaption></figure>';
+    else if(S.fig) h += '<div class="card">' + (typeof S.fig === 'string' ? window.FIGS[S.fig] : window.FIGS.build(S.fig, rt)) + '</div>';
     if(S.rows) h += '<div class="rows">' + S.rows.map(function(r){ return '<div class="row" style="--c:' + (r[2] || '#5B2EE0') + '"><span class="pl">' + r[0] + '</span><p>' + rt(r[1]) + '</p></div>'; }).join('') + '</div>';
     if(S.table) h += '<table class="' + (S.table[0].length >= 6 ? 'w6' : S.table[0].length >= 5 ? 'w5' : '') + '"><tr>' + S.table[0].map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr>' +
       S.table.slice(1).map(function(r){ return '<tr>' + r.map(function(x, i){ return '<td class="' + (i === 0 ? 'k' : i === r.length - 1 ? 'a' : '') + '">' + rt(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
@@ -158,12 +164,18 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
   document.body.insertAdjacentHTML('beforeend', h);
   /* grow the content to fill the slide (up to 1.4x) so the text reads well on a phone */
   var bd = document.querySelector('.body'), ct = document.querySelector('.ct');
-  if(ct) document.fonts.ready.then(function(){
+  /* wait for fonts and NCERT figure images, so their real size is known before fitting */
+  if(ct) Promise.all([document.fonts.ready].concat([].map.call(ct.querySelectorAll('img'), function(i){ return i.decode ? i.decode().catch(function(){}) : 0; }))).then(function(){
     function fits(){ var r = bd.getBoundingClientRect(), over = false;
       ct.querySelectorAll('*').forEach(function(e){ if(e.closest("svg")) return; if(e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow === 'visible' && e.children.length === 0) over = true; if(e.getBoundingClientRect().right > r.right + 2) over = true; });
       return !over && ct.getBoundingClientRect().bottom <= r.bottom - 4; }
-    for(var z = 1.6; z > 1; z -= 0.02){ ct.style.zoom = z.toFixed(2); if(fits()) return; }
+    /* an NCERT figure keeps its on-screen height while the text grows; if nothing fits, the figure shrinks */
+    var fig = ct.querySelector('.card.nc'), base = fig ? +fig.dataset.fh : 0;
+    function setFh(v){ if(fig) fig.style.setProperty('--fh', Math.round(v) + 'px'); }
+    for(var z = 1.6; z > 1; z -= 0.02){ ct.style.zoom = z.toFixed(2); setFh(base / z); if(fits()) { document.body.dataset.fit = '1'; return; } }
     ct.style.zoom = 1;
+    for(var v = base; fig && v >= 240; v -= 10){ setFh(v); if(fits()) break; }
+    document.body.dataset.fit = '1';
   });
 })();
 </script>

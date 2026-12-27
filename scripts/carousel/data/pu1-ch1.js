@@ -27,7 +27,7 @@ window.CAROUSELS['pu1-ch1'] = {
       pts: ['The **earliest classifications** were based on the **uses** of organisms: food, clothing, shelter'],
       boxes: [['trap', '**Systematics** (Latin __systema__ = systematic arrangement) also studies **evolutionary relationships**. Linnaeus’ book: **Systema Naturae**.']] },
 
-    { h: 'Taxonomic Hierarchy', k: 'NCERT Figure 1.1', fig: 'c1-ladder',
+    { h: 'Taxonomic Hierarchy', k: 'NCERT Figure 1.1', fig: 'nc:1.1',
       pts: ['Each step is a **rank or category**; each unit is a **taxon**',
             '**Species** is the **lowest** category for all organisms; **kingdom** the highest'],
       boxes: [['yaad', '**K**ing **P**hilip **C**ame **O**ver **F**or **G**ood **S**oup = Kingdom, Phylum, Class, Order, Family, Genus, Species.']] },
