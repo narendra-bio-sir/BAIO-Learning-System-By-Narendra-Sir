@@ -5,7 +5,7 @@ window.CAROUSELS['pu1-ch4-p2'] = {
     { type: 'cover', a: 'ANIMAL<br>KINGDOM', b: 'CHORDATES', pill: 'PART 2 · CHORDATA',
       list: ['Chordate features', 'Protochordates', 'Vertebrate classification', 'Fishes & amphibians', 'Reptiles, birds, mammals'] },
 
-    { h: 'Phylum Chordata', k: 'Three basic features', fig: 'c4-chordate',
+    { h: 'Phylum Chordata', k: 'Three basic features', fig: 'nc:4.16',
       pts: ['**Notochord**, **dorsal hollow nerve cord**, paired **pharyngeal gill slits**; plus a **post-anal tail** and **closed** circulation'],
       boxes: [['samjho', 'Chordate pehchaano **3 cheezon** se: peeth par **rod** (notochord), uske upar **khokhli nerve cord**, aur gale mein **gill slits**.']] },
 

@@ -32,6 +32,12 @@ h1 em{font-style:normal;color:var(--acc)}
 .d .card{box-shadow:none}
 .row{display:grid;grid-template-columns:176px 1fr 92px 196px;align-items:center;gap:16px;height:var(--rh);border-bottom:2px solid var(--line)}
 .row:last-child{border-bottom:0}
+/* many papers (NEET has 18): one-line rows */
+.cmp .row{grid-template-columns:236px 1fr 92px 196px}
+.cmp .p{white-space:nowrap}
+.cmp .p b{display:inline;font-size:20px}
+.cmp .p small{display:inline;font-size:13px;margin-left:6px}
+.cmp .pc{font-size:23px}.cmp .n span{font-size:18px;padding:4px 0}
 .row.h{height:44px;font-size:15px;font-weight:800;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
 .row.h .n{text-align:center}
 .p b{display:block;font-size:23px;font-weight:800;line-height:1.1}
@@ -63,11 +69,11 @@ var sum=function(l){var a={pl:'All papers',tot:0,para:0,fig:0,bio:0,sum:0,box:0,
 ['NEET','KCET'].forEach(function(ex){ ['light','dark'].forEach(function(pal){
   var list=P.filter(function(p){return p.ex===ex}), T=sum(list), y0=list[0].y, y1=list[list.length-1].y;
   var R=list.filter(function(p){return p.y>=2024}), RS=sum(R);
-  var el=document.createElement('div'); el.className='b'+(pal==='dark'?' d':''); el.id=ex.toLowerCase()+'-'+pal;
+  var el=document.createElement('div'); el.className='b'+(pal==='dark'?' d':'')+(list.length>14?' cmp':''); el.id=ex.toLowerCase()+'-'+pal;
   el.style.setProperty('--rh', Math.floor(785/(list.length+1))+'px');
   var seg=function(p){return [['var(--s1)',p.para],['var(--s2)',hid(p)],['var(--s3)',p.b],['var(--s4)',del(p)]]};
   var row=function(p,t){
-    var name=p.pl, small=p.tot.toLocaleString('en-IN')+' questions';
+    var cmp=list.length>14, name=cmp?p.pl.replace(/ \((.+)\)$/,' $1'):p.pl, small=p.tot.toLocaleString('en-IN')+(cmp&&!t?' Q':' questions');
     return '<div class="row'+(t?' t':'')+'"><div class="p"><b>'+name+'</b><small>'+small+'</small></div>'
       +'<div class="bar">'+seg(p).filter(function(s){return s[1]}).map(function(s){return '<span style="--c:'+s[0]+';flex:'+s[1]+'"></span>'}).join('')+'</div>'
       +'<div class="pc">'+pc(p.para,p.tot)+'%</div>'

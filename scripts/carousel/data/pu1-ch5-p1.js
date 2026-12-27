@@ -5,12 +5,12 @@ window.CAROUSELS['pu1-ch5-p1'] = {
     { type: 'cover', a: 'PLANT<br>MORPHOLOGY', b: 'ROOT TO INFLORESCENCE', pill: 'PART 1',
       list: ['Root systems & regions', 'The stem', 'Leaf parts & venation', 'Compound leaves, phyllotaxy', 'Racemose vs cymose'] },
 
-    { h: 'Root Systems', k: 'Tap, fibrous, adventitious', fig: 'c5-roots',
+    { h: 'Root Systems', k: 'Tap, fibrous, adventitious', fig: 'nc:5.2',
       pts: ['Dicots: radicle → **primary root** + laterals = **tap root** · Monocots: primary root short-lived, replaced by **fibrous** roots',
             'Functions: absorb water and minerals, **anchorage**, store food, make **plant growth regulators**'],
       boxes: [['trap', '**Adventitious** roots arise from any part **other than the radicle**: grass, **Monstera**, banyan.']] },
 
-    { h: 'Regions of the Root', k: 'From the tip upward', fig: 'c5-roottip',
+    { h: 'Regions of the Root', k: 'From the tip upward', fig: 'nc:5.3',
       pts: ['**Root cap**: thimble-like, protects the tender apex',
             '**Elongation** zone gives growth in length; **maturation** zone makes **root hairs**'],
       boxes: [['samjho', 'Root ka tip ek **helmet** (root cap) pehenta hai, uske peeche **factory** (meristem) hai jo cells banati hai, phir cells **lambe** hote hain, phir **pakte** hain.']] },
@@ -20,21 +20,21 @@ window.CAROUSELS['pu1-ch5-p1'] = {
       pts: ['Green when young, later often **woody and dark brown**; some stems store food, support, protect, or propagate vegetatively'],
       boxes: [['trap', 'Root comes from the **radicle**, stem from the **plumule**. Only the stem has **nodes and internodes**.']] },
 
-    { h: 'The Leaf', k: 'Lateral, flattened, borne at a node', fig: 'c5-leaf',
+    { h: 'The Leaf', k: 'Lateral, flattened, borne at a node', fig: 'nc:5.4',
       pts: ['Leaf base, **petiole**, **lamina**; arranged in **acropetal** order from the shoot apical meristem',
             'Monocots: leaf base forms a **sheath** · some legumes: swollen leaf base = **pulvinus**'],
       boxes: [['trap', '**Reticulate** venation = dicots; **parallel** = most monocots. Long, thin petioles let leaves **flutter**, cooling them.']] },
 
-    { h: 'Simple vs Compound', k: 'Do the incisions reach the midrib?', fig: 'c5-compound',
+    { h: 'Simple vs Compound', k: 'Do the incisions reach the midrib?', fig: 'nc:5.5',
       pts: ['**Simple**: lamina entire, or incisions do **not touch the midrib**',
             '**Compound**: incisions reach the midrib, forming **leaflets**'],
       boxes: [['trap', 'A bud sits in the axil of the **petiole**, but **never in the axil of a leaflet**. That is how you tell a leaflet from a leaf.']] },
 
-    { h: 'Phyllotaxy', k: 'Arrangement of leaves on the stem', fig: 'c5-phyllo',
+    { h: 'Phyllotaxy', k: 'Arrangement of leaves on the stem', fig: 'nc:5.6',
       boxes: [['yaad', '**1-2-3**: one leaf = **alternate** (china rose), two = **opposite** (guava, Calotropis), three or more = **whorled** (Alstonia).'],
               ['trap', '**Calotropis** is opposite phyllotaxy, but its petals show **valvate** aestivation. Same plant, two questions.']] },
 
-    { h: 'Inflorescence', k: 'Arrangement of flowers on the floral axis', fig: 'c5-inflo',
+    { h: 'Inflorescence', k: 'Arrangement of flowers on the floral axis', fig: 'nc:5.7-5.8',
       pts: ['A flower is a **modified shoot**: the shoot apical meristem becomes a **floral meristem**; internodes do not elongate'],
       boxes: [['samjho', '**Racemose**: axis badhta rehta hai, naye phool **upar** aate hain. **Cymose**: axis ek phool par **ruk** jaata hai, naye phool **neeche** aate hain.']] },
 

@@ -19,7 +19,7 @@ window.CAROUSELS['pu1-ch2'] = {
       boxes: [['samjho', 'Fungi aur plants dono ki wall hai, par fungi mein **chitin**, plants mein **cellulose**. Isliye fungi ko **alag kingdom** mila.'],
               ['trap', 'Protista brought together **Chlamydomonas, Chlorella** (with walls) and **Paramoecium, Amoeba** (without walls): the **criteria** changed.']] },
 
-    { h: 'Kingdom Monera', k: 'Bacteria of different shapes', fig: 'c2-shapes',
+    { h: 'Kingdom Monera', k: 'Bacteria of different shapes', fig: 'nc:2.1',
       pts: ['Bacteria are the **sole members** and the **most abundant** micro-organisms: soil, hot springs, deserts, snow, deep oceans',
             'Simple structure but the **most extensive metabolic diversity**: photosynthetic or chemosynthetic autotrophs, but the **vast majority are heterotrophs**'],
       boxes: [['yaad', 'Shapes: **Coccus** (sphere), **Bacillus** (rod), **Vibrium** (comma), **Spirillum** (spiral).']] },
@@ -30,7 +30,7 @@ window.CAROUSELS['pu1-ch2'] = {
             'Methanogens make **methane (biogas)** from the dung of cows and buffaloes'],
       boxes: [['samjho', 'Jahan koi zinda nahi reh sakta (namak, garam paani, daldal), wahan bhi **archaebacteria** mast rehte hain: unki **wall alag** hai.']] },
 
-    { h: 'Eubacteria', k: '“True bacteria”', fig: 'c2-nostoc',
+    { h: 'Eubacteria', k: '“True bacteria”', fig: 'nc:2.2',
       pts: ['**Cyanobacteria** (blue-green algae) have **chlorophyll a**; colonies in a gelatinous sheath; form **blooms** in polluted water',
             '**Chemosynthetic** bacteria oxidise nitrates, nitrites, ammonia; recycle N, P, Fe, S',
             '**Heterotrophic** bacteria: most abundant, mostly **decomposers**; curd, antibiotics, N₂ fixation in legumes; diseases: cholera, typhoid, tetanus, citrus canker'],
@@ -49,7 +49,7 @@ window.CAROUSELS['pu1-ch2'] = {
       pts: ['Protozoans are believed to be **primitive relatives of animals**'],
       boxes: [['samjho', 'Protozoa ko **chalne ke tareeke** se yaad karo: pseudopodia, flagella, cilia, aur sporozoans ka spore-like stage.']] },
 
-    { h: 'Kingdom Fungi', k: 'Hyphae, mycelium, sexual cycle', fig: 'c2-hyphae',
+    { h: 'Kingdom Fungi', k: 'Hyphae, mycelium, sexual cycle', fig: 'nc:2.5',
       pts: ['Filamentous (except **yeast**, unicellular); network of hyphae = **mycelium**; walls of **chitin** and polysaccharides',
             'Mostly **saprophytes**; some **parasites**; symbionts as **lichens** (with algae) and **mycorrhiza** (with roots)'],
       boxes: [['trap', 'In **ascomycetes and basidiomycetes** a **dikaryon** (n + n, two nuclei per cell) comes between plasmogamy and karyogamy.']] },
@@ -67,7 +67,7 @@ window.CAROUSELS['pu1-ch2'] = {
                   ['Animalia', '#D2691E', ['Multicellular, **no cell wall**', '**Holozoic**: food by ingestion; stores **glycogen** or fat', 'Definite growth; most move; sex by copulation']]] },
       boxes: [['trap', 'Some plants are **partially heterotrophic**: insectivorous **Bladderwort** and **Venus fly trap**, and the parasite **Cuscuta**.']] },
 
-    { h: 'Viruses', k: 'Not in any kingdom', fig: 'c2-virus',
+    { h: 'Viruses', k: 'Not in any kingdom', fig: 'nc:2.6',
       pts: ['**Ivanowsky (1892)**: tobacco mosaic agent passes bacteria-proof filters · **Beijerinck (1898)**: “virus”, __Contagium vivum fluidum__ · **Stanley (1935)**: viruses can be **crystallised**',
             'Capsid of **capsomeres** (helical or polyhedral); diseases: mumps, small pox, herpes, influenza, **AIDS**'],
       boxes: [['trap', 'A virus has **RNA or DNA, never both**. Plant viruses: **ss RNA**; bacteriophages: usually **ds DNA**.']] },

@@ -32,7 +32,7 @@ window.CAROUSELS['pu1-ch3'] = {
               ['Examples', 'Volvox, Spirogyra, Chara', 'Laminaria, Sargassum, Fucus', 'Porphyra, Gelidium, Gracilaria']],
       boxes: [['trap', 'Green algae store food in **pyrenoids** (protein + starch). Red algae have **no flagella**; floridean starch is like **amylopectin and glycogen**.']] },
 
-    { h: 'Brown & Red Algae', k: 'Phaeophyceae and Rhodophyceae', fig: 'c3-kelp',
+    { h: 'Brown & Red Algae', k: 'Phaeophyceae and Rhodophyceae', fig: 'nc:3.1',
       pts: ['**Brown**: mostly marine; Ectocarpus to **kelps up to 100 m**; colour from **fucoxanthin**; gametes **pear-shaped** with two lateral flagella',
             '**Red**: **r-phycoerythrin**; mostly marine, near the surface and at **great depths**; sexual reproduction **oogamous** with complex post-fertilisation development'],
       boxes: [['samjho', 'Kelp ka body ek **ped** jaisa dikhta hai: **holdfast** jad jaisa, **stipe** tana jaisa, **frond** patti jaisa. Par yeh **true** root, stem, leaf nahi hain.']] },
@@ -42,7 +42,7 @@ window.CAROUSELS['pu1-ch3'] = {
             'Main plant body is the haploid **gametophyte**; **multicellular** sex organs'],
       boxes: [['trap', 'The zygote does **not** undergo meiosis at once: it forms a **sporophyte** that stays **attached** to the gametophyte and depends on it.']] },
 
-    { h: 'Liverworts & Mosses', k: 'Two groups of bryophytes', fig: 'c3-livmoss',
+    { h: 'Liverworts & Mosses', k: 'Two groups of bryophytes', fig: 'nc:3.2',
       pts: ['**Liverworts**: thalloid, dorsiventral (Marchantia); asexual by **gemmae** in **gemma cups**',
             '**Mosses**: gametophyte in two stages, **protonema** (from spore) then **leafy stage**; more elaborate sporophyte (Funaria, Polytrichum, Sphagnum)'],
       boxes: [['trap', '**Sphagnum** gives **peat** (fuel, packing material: holds water). Mosses with lichens are the **first to colonise rocks**; moss mats stop **soil erosion**.']] },
@@ -53,7 +53,7 @@ window.CAROUSELS['pu1-ch3'] = {
             'Spores → small free-living gametophyte, the **prothallus**; water needed for fertilisation'],
       boxes: [['trap', '**Selaginella and Salvinia** are **heterosporous**: the female gametophyte is retained and the embryo forms inside it = **precursor to the seed habit**.']] },
 
-    { h: 'Gymnosperms', k: 'gymnos = naked, sperma = seeds', fig: 'c3-gymno',
+    { h: 'Gymnosperms', k: 'gymnos = naked, sperma = seeds', fig: 'nc:3.4',
       pts: ['**Sequoia** (giant redwood) is one of the tallest trees; roots: **mycorrhiza** (Pinus), **coralloid roots** with N₂-fixing cyanobacteria (Cycas)',
             'Needle leaves, **thick cuticle** and **sunken stomata** reduce water loss'],
       boxes: [['trap', 'Male and female cones on the **same tree** in **Pinus**; on **different trees** in **Cycas**.']] },

@@ -6,7 +6,7 @@ window.CAROUSELS['pu1-ch11-p1'] = {
     { type: 'cover', a: 'PHOTOSYNTHESIS', b: 'IN HIGHER PLANTS', pill: 'PART 1 · LIGHT REACTION',
       list: ['Early experiments', 'Chloroplast & pigments', 'LHC, PS I & PS II', 'Z scheme & water splitting', 'Photophosphorylation & chemiosmosis'] },
 
-    { h: 'Early Experiments – I', k: 'Priestley · Ingenhousz', fig: 'ps-priestley',
+    { h: 'Early Experiments – I', k: 'Priestley · Ingenhousz', fig: 'nc:11.1',
       pts: ['**Joseph Priestley (1770)**: a candle or a mouse in a bell jar “damages” the air; with a **mint plant**, the candle burns and the mouse lives. Plants **restore** to the air what animals and candles remove',
             '**Jan Ingenhousz**: **sunlight** is essential; bubbles (O₂) form only around the **green parts**'],
       boxes: [['samjho', 'Mouse aur candle air ko “kharab” karte hain, plant use **wapas theek** karta hai. Aur yeh kaam sirf **dhoop** mein, sirf **hare hisse** karte hain.']] },
@@ -17,24 +17,24 @@ window.CAROUSELS['pu1-ch11-p1'] = {
              ['van Niel', 'purple and green bacteria: **O₂ comes from H₂O**, not CO₂. **2H₂A + CO₂ → 2A + CH₂O + H₂O**', '#D8344F']],
       boxes: [['samjho', 'Bacteria wahin jama hue jahan **O₂ sabse zyada** ban rahi thi: **blue aur red light** mein. Yahi pehla action spectrum tha!']] },
 
-    { h: 'Where Does It Happen?', k: 'Chloroplast: division of labour', fig: 'ps-chloro',
+    { h: 'Where Does It Happen?', k: 'Chloroplast: division of labour', fig: 'nc:11.2',
       pts: ['Chloroplasts line up along the walls of **mesophyll cells** to get the **optimum light**',
             '**Membranes (grana)**: trap light, make **ATP + NADPH** = light reaction',
             '**Stroma**: enzymes make **sugar → starch** = dark (carbon) reaction'],
       boxes: [['trap', '“Dark reaction” does **not** mean it happens in darkness. It is **not directly light-driven** but needs the **ATP and NADPH** of the light reaction.']] },
 
-    { h: 'Photosynthetic Pigments', k: 'Absorption vs action spectrum', fig: 'ps-spectra',
+    { h: 'Photosynthetic Pigments', k: 'Absorption vs action spectrum', fig: 'nc:11.3',
       pts: ['Most photosynthesis happens in the **blue and red** regions, where **chlorophyll a** absorbs most: the **chief pigment**',
             '**Accessory pigments** (chl b, xanthophylls, carotenoids) absorb more wavelengths and pass the energy to chl a'],
       boxes: [['trap', 'Accessory pigments also **protect chlorophyll a from photo-oxidation**. The two curves overlap a lot, but **not one-to-one**.']] },
 
-    { h: 'Light Reaction', k: 'LHC, PS I and PS II', fig: 'ps-lhc',
+    { h: 'Light Reaction', k: 'LHC, PS I and PS II', fig: 'nc:11.4',
       pts: ['Light reaction = light absorption, **water splitting**, **O₂ release**, and making **ATP + NADPH**',
             '**PS I**: reaction centre **P700** · **PS II**: reaction centre **P680** (absorption peaks in nm)'],
       boxes: [['trap', 'PS I and PS II are named in the **order of discovery**, not the order they work. **PS II works first**.'],
               ['samjho', 'Antenna ek **dish** jaisa hai: saare pigments light pakad ke energy **ek chlorophyll a** (reaction centre) ko dete hain.']] },
 
-    { h: 'Z Scheme', k: 'Non-cyclic electron flow', fig: 'ps-z',
+    { h: 'Z Scheme', k: 'Non-cyclic electron flow', fig: 'nc:11.5',
       pts: ['**PS II** (680 nm) excites e⁻ → acceptor → **electron transport system** (cytochromes, downhill) → **PS I**',
             '**PS I** (700 nm) excites e⁻ again → acceptor → **NADP⁺ → NADPH + H⁺**'],
       boxes: [['samjho', 'Electrons **do baar upar** jaate hain (PS II aur PS I par light se) aur **do baar neeche**. Redox scale par yeh **Z** ki shape banata hai.']] },
@@ -45,7 +45,7 @@ window.CAROUSELS['pu1-ch11-p1'] = {
             'So **H⁺ and O₂** are released into the **lumen**'],
       boxes: [['trap', 'The **O₂** of photosynthesis comes from **water**, not CO₂, and water splitting is linked to **PS II**, not PS I.']] },
 
-    { h: 'Photophosphorylation', k: 'Cyclic vs non-cyclic', fig: 'ps-cyclic',
+    { h: 'Photophosphorylation', k: 'Cyclic vs non-cyclic', fig: 'nc:11.6',
       table: [['Feature', 'Non-cyclic', 'Cyclic'],
               ['Photosystems', 'PS II + PS I', '**PS I only**'],
               ['Products', 'ATP + NADPH', '**ATP only**'],
@@ -53,7 +53,7 @@ window.CAROUSELS['pu1-ch11-p1'] = {
               ['Also when', '–', 'light **beyond 680 nm**']] ,
       boxes: [['trap', 'Stroma lamellae **lack PS II and NADP reductase**, so the electron cycles back to PS I: no NADPH.']] },
 
-    { h: 'Chemiosmotic Hypothesis', k: 'How is ATP made?', fig: 'ps-chemi',
+    { h: 'Chemiosmotic Hypothesis', k: 'How is ATP made?', fig: 'nc:11.7',
       pts: ['H⁺ pile up in the **lumen**: from water splitting (inner side), from the **H carrier** that moves H⁺ in from the stroma, and as **NADP reductase** uses up stromal H⁺',
             'H⁺ flow back through **CF₀** (channel in the membrane); **CF₁** (head facing the stroma) changes shape and makes **ATP**'],
       boxes: [['samjho', 'Socho ek **dam (baandh)**: lumen mein H⁺ bhare hain. CF₀ ke channel se bahar nikalte hain to **ATP banta hai**, jaise paani se turbine chalti hai.']] },

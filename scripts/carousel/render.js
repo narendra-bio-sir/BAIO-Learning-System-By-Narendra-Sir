@@ -17,6 +17,7 @@ const IDS = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSyn
     for (; n <= total; n++) {
       await pg.goto(srv.url + 'scripts/carousel/carousel.html?c=' + id + '&s=' + n, { waitUntil: 'load' });
       await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(250);
+      await pg.waitForFunction(() => !document.querySelector('.ct') || document.body.dataset.fit === '1', null, { timeout: 8000 }).catch(() => console.log(id, 'slide', n, 'fit timed out'));
       const r = await pg.evaluate(() => { const b = document.querySelector('.body'), C = Object.values(window.CAROUSELS)[0];
         return { total: C.slides.length, over: b ? Math.round(b.lastElementChild.getBoundingClientRect().bottom - b.getBoundingClientRect().bottom) : 0 }; });
       total = r.total; if (r.over > 0) console.log(id, 'slide', n, 'runs', r.over, 'px past the footer');
