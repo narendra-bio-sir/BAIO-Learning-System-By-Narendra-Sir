@@ -133,7 +133,7 @@ window.RN = { id: 'pu1-ch4', cls: 'I PUC', chapter: 4, title: 'Animal Kingdom', 
 ['li', 'Also ==post anal tail== and ==closed circulatory system==.'],
 ['table', ['Chordates', 'Non-chordates'], [
   ['notochord present', 'absent'],
-  ['CNS ==dorsal, hollow, single==', 'CNS ==ventral, solid, double=='],
+  ['CNS ==dorsal, hollow, single==', 'CNS ==ventral, solid, double== <span class="neet">★ NEET imp</span>'],
   ['pharynx with gill slits', 'gill slits absent'],
   ['heart ==ventral==', 'heart ==dorsal== (if present)'],
   ['post-anal tail present', 'absent']], [50, 50]],

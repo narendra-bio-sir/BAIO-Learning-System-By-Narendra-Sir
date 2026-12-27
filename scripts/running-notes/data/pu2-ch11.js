@@ -77,7 +77,7 @@ window.RN = { id: 'pu2-ch11', cls: 'II PUC', chapter: 11, title: 'Organisms and 
   ['+', '−', '{Predation}'],
   ['+', '−', '{Parasitism}'],
   ['+', '0', '{Commensalism}'],
-  ['−', '0', '{Amensalism}']], [25, 25, 50]],
+  ['−', '0', '{Amensalism} <span class="neet">★ NEET imp</span>']], [25, 25, 50]],
 ['li', 'Predation, parasitism and commensalism: interacting species ==live closely together==.', 1],
 
 ['h', 'Predation'],

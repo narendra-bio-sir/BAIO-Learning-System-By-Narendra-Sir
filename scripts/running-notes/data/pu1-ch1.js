@@ -92,7 +92,7 @@ window.RN = { id: 'pu1-ch1', cls: 'I PUC', chapter: 1, title: 'The Living World'
 ['h', 'Table 1.1: organisms and their categories'],
 ['table', ['', 'Man', 'Housefly', 'Mango', 'Wheat'], [
   ['Genus', 'Homo', 'Musca', 'Mangifera', 'Triticum'],
-  ['Family', '==Hominidae==', '==Muscidae==', '==Anacardiaceae==', '==Poaceae=='],
+  ['Family', '==Hominidae==', '==Muscidae== <span class="neet">★ NEET imp</span>', '==Anacardiaceae== <span class="neet">★ NEET imp</span>', '==Poaceae=='],
   ['Order', '==Primata==', '==Diptera==', '==Sapindales==', '==Poales=='],
   ['Class', 'Mammalia', 'Insecta', 'Dicotyledonae', 'Monocotyledonae'],
   ['Phylum / Division', 'Chordata', 'Arthropoda', 'Angiospermae', 'Angiospermae']], [22, 18, 18, 22, 20]],

@@ -50,7 +50,7 @@ window.RN = { id: 'pu1-ch15', cls: 'I PUC', chapter: 15, title: 'Body Fluids and
 ['table', ['Group', 'Antigens', 'Antibodies', 'Can receive from'], [
   ['{A}', 'A', 'anti-B', 'A, O'],
   ['{B}', 'B', 'anti-A', 'B, O'],
-  ['{AB}', 'A, B', '==nil==', '==AB, A, B, O=='],
+  ['{AB} <span class="neet">★ NEET imp</span>', 'A, B', '==nil==', '==AB, A, B, O=='],
   ['{O}', '==nil==', 'anti-A, B', 'O']], [16, 22, 28, 34]],
 ['li', 'Mismatch causes ==clumping (destruction of RBC)==.'],
 ['li', '==O== = ==universal donor==; ==AB== = ==universal recipient==.', 1],

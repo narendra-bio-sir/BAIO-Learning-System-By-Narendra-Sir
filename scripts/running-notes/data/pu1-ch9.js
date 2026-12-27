@@ -9,7 +9,7 @@ window.RN = { id: 'pu1-ch9', cls: 'I PUC', chapter: 9, title: 'Biomolecules', bl
 ['table', ['Element', 'Earth\'s crust (%)', 'Human body (%)'], [
   ['{Hydrogen}', '0.14', '==9.5=='],
   ['{Carbon}', '0.03', '==18.5=='],
-  ['{Oxygen}', '46.6', '==65.0=='],
+  ['{Oxygen} <span class="neet">★ NEET imp</span>', '46.6', '==65.0=='],
   ['{Nitrogen}', 'very little', '3.3'],
   ['{Silicon}', '==27.7==', 'negligible']], [34, 33, 33]],
 
@@ -68,8 +68,8 @@ window.RN = { id: 'pu1-ch9', cls: 'I PUC', chapter: 9, title: 'Biomolecules', bl
   ['{Alkaloids}', '==morphine, codeine=='],
   ['{Terpenoides}', 'monoterpenes, diterpenes'],
   ['{Essential oils}', '==lemon grass oil=='],
-  ['{Toxins}', '==abrin, ricin=='],
-  ['{Lectins}', '==concanavalin A=='],
+  ['{Toxins}', '==abrin, ricin== <span class="neet">★ NEET imp</span>'],
+  ['{Lectins}', '==concanavalin A== <span class="neet">★ NEET imp</span>'],
   ['{Drugs}', '==vinblastin, curcumin=='],
   ['{Polymeric substances}', 'rubber, gums, cellulose']], [40, 60]],
 
@@ -104,7 +104,7 @@ window.RN = { id: 'pu1-ch9', cls: 'I PUC', chapter: 9, title: 'Biomolecules', bl
   ['{Insulin}', 'hormone'],
   ['{Antibody}', 'fights infectious agents'],
   ['{Receptor}', 'sensory reception (smell, taste, hormone)'],
-  ['{GLUT-4}', '==glucose transport into cells==']], [30, 70]],
+  ['{GLUT-4} <span class="neet">★ NEET imp</span>', '==glucose transport into cells==']], [30, 70]],
 ['li', '==Collagen== = most abundant protein in the ==animal world==.', 1],
 ['li', '==RuBisCO== = most abundant protein in the ==whole biosphere==.', 1],
 

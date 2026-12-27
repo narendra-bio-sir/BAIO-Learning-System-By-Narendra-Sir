@@ -79,7 +79,7 @@ window.RN = { id: 'pu1-ch14', cls: 'I PUC', chapter: 14, title: 'Breathing and E
 ['li', 'Pressure of one gas in a mixture = ==partial pressure== (pO<sub>2</sub>, pCO<sub>2</sub>).', 1],
 ['table', ['Site (mm Hg)', 'pO<sub>2</sub>', 'pCO<sub>2</sub>'], [
   ['{Atmospheric air}', '159', '0.3'],
-  ['{Alveoli}', '==104==', '==40=='],
+  ['{Alveoli} <span class="neet">★ NEET imp</span>', '==104==', '==40=='],
   ['{Deoxygenated blood}', '40', '45'],
   ['{Oxygenated blood}', '95', '40'],
   ['{Tissues}', '40', '45']], [40, 30, 30]],
