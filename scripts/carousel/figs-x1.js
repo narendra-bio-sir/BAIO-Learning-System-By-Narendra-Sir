@@ -164,4 +164,93 @@
     [120, 155, 190].forEach(function(y){ g += c(690, y, 10, '#F2D78A', '#8A6200', 2.5) + ln(700, y, 703, y, '#8A6200', 2); });
     g += lab(758, 180, 800, 180, 'ovary wall', { fs: 17 }) + lab(690, 155, 800, 130, 'ovules inside', { fs: 17 }) + t(700, 296, 'seeds enclosed in fruits', { a: 'middle', fs: 15, fw: 700, c: C.dim });
     return g; })());
+
+  /* ---------- Ch 4 Animal Kingdom ---------- */
+  F['c4-org'] = svg(268, (function(){
+    var g = '', L = [['Cellular', 'loose cell aggregates', 'Sponges', C.o], ['Tissue', 'cells → tissues', 'Coelenterates', C.b], ['Organ', 'tissues → organs', 'Platyhelminthes', C.g], ['Organ system', 'organs → systems', 'Annelids to chordates', C.v]];
+    L.forEach(function(q, i){ var x = 10 + i * 232, y = 150 - i * 40, h = 84 + i * 40;
+      g += box(x, y, 212, h, q[3] + '22', q[3], 14, 2.5) + t(x + 106, y + 32, q[0], { a: 'middle', fs: 21, fw: 800, c: q[3] }) + t(x + 106, y + 56, q[1], { a: 'middle', fs: 15, fw: 600, c: C.dim });
+      g += t(x + 106, 260, q[2], { a: 'middle', fs: 16, fw: 800, c: C.ink }); });
+    return g + ar(20, 30, 300, 30, C.v, 3) + t(310, 36, 'more complex', { fs: 17, fw: 700, c: C.v }); })());
+
+  F['c4-sym'] = svg(300, (function(){
+    var g = t(230, 26, 'RADIAL', { a: 'middle', fs: 22, fw: 800, c: C.b }) + t(230, 50, 'any plane through the central axis', { a: 'middle', fs: 15, fw: 600, c: C.dim });
+    for(var i = 0; i < 5; i++){ var a = i * Math.PI / 5; g += e(230 + Math.cos(a) * 0, 170, 22, 100, '#E8F0FF', C.b, 2, i * 72); }
+    g += c(230, 170, 26, '#fff', C.b, 3);
+    [0, 45, 90, 135].forEach(function(d){ var r = d * Math.PI / 180; g += ln(230 - Math.cos(r) * 120, 170 - Math.sin(r) * 120, 230 + Math.cos(r) * 120, 170 + Math.sin(r) * 120, C.r, 2, false, '7 5'); });
+    g += t(230, 296, 'coelenterates, ctenophores, echinoderms (adult)', { a: 'middle', fs: 14, fw: 700, c: C.ink });
+    g += t(700, 26, 'BILATERAL', { a: 'middle', fs: 22, fw: 800, c: C.g }) + t(700, 50, 'only ONE plane gives left = right', { a: 'middle', fs: 15, fw: 600, c: C.dim });
+    g += p('M700 72 C760 80 770 140 750 200 C740 240 720 270 700 280 C680 270 660 240 650 200 C630 140 640 80 700 72 Z', C.g, 3, '#E6F5EF');
+    for(var j = 0; j < 6; j++) g += ln(652 + (j === 0 ? 6 : 0), 105 + j * 28, 748 - (j === 0 ? 6 : 0), 105 + j * 28, C.g, 1.2);
+    g += c(682, 92, 5, C.ink) + c(718, 92, 5, C.ink) + ln(700, 60, 700, 292, C.r, 3, false, '9 6');
+    return g + t(700, 296, 'annelids, arthropods, chordates', { a: 'middle', fs: 14, fw: 700, c: C.ink }); })());
+
+  F['c4-layers'] = svg(290, (function(){
+    function ring(cx, tri){ var g = c(cx, 145, 115, '#BFE3FF', C.b, 3);
+      if(tri) g += c(cx, 145, 88, '#F9D3DA', C.r, 3); else g += c(cx, 145, 88, '#F3F1F8', '#B5AECB', 2, '5 4');
+      g += c(cx, 145, 62, '#D8F1C8', C.g, 3) + c(cx, 145, 36, '#fff', '#B5AECB', 2); return g; }
+    var g = ring(200, 0) + t(200, 284, 'DIPLOBLASTIC (coelenterates)', { a: 'middle', fs: 17, fw: 800, c: C.b });
+    g += lab(200, 34, 360, 30, 'Ectoderm', { fs: 17, c: C.b }) + lab(275, 120, 360, 110, 'Mesoglea', { fs: 17, c: C.dim }) + lab(250, 160, 360, 175, 'Endoderm', { fs: 17, c: C.g });
+    g += ring(690, 1) + t(690, 284, 'TRIPLOBLASTIC (flatworms → chordates)', { a: 'middle', fs: 17, fw: 800, c: C.r });
+    g += lab(690, 34, 850, 30, 'Ectoderm', { fs: 17, c: C.b }) + lab(765, 120, 850, 110, 'Mesoderm', { fs: 17, c: C.r }) + lab(740, 160, 850, 175, 'Endoderm', { fs: 17, c: C.g });
+    return g; })());
+
+  F['c4-coelom'] = svg(320, (function(){
+    var g = '';
+    [[0, 'COELOMATE', 'cavity lined by mesoderm', 'annelids → chordates', C.g], [1, 'PSEUDOCOELOMATE', 'mesoderm in scattered pouches', 'aschelminthes', C.o], [2, 'ACOELOMATE', 'no body cavity', 'platyhelminthes', C.b]].forEach(function(q){
+      var cx = 155 + q[0] * 315, cy = 150, k = q[0];
+      g += c(cx, cy, 105, '#BFE3FF', C.b, 3);
+      if(k === 0) g += c(cx, cy, 90, '#F9D3DA', C.r, 3) + c(cx, cy, 70, '#FFF8DC', '#E0B43A', 2) + c(cx, cy, 44, '#F9D3DA', C.r, 3);
+      if(k === 1) g += c(cx, cy, 90, '#FFF8DC', '#E0B43A', 2) + c(cx, cy, 44, '#F9D3DA', C.r, 3) + [[-60, -40], [55, -50], [62, 40], [-50, 55]].map(function(d){ return e(cx + d[0], cy + d[1], 14, 9, '#F9D3DA', C.r, 2); }).join('');
+      if(k === 2) g += c(cx, cy, 90, '#F9D3DA', C.r, 3);
+      g += c(cx, cy, 30, '#D8F1C8', C.g, 3) + c(cx, cy, 14, '#fff', '#8A84A8', 1.5);
+      g += t(cx, 284, q[1], { a: 'middle', fs: 19, fw: 800, c: q[4] }) + t(cx, 306, q[3], { a: 'middle', fs: 15, fw: 700, c: C.dim }); });
+    g += t(470, 18, '', {});
+    return g; })());
+
+  F['c4-sponge'] = svg(330, (function(){
+    var g = p('M300 320 L270 120 C265 70 300 40 340 40 L420 40 C460 40 495 70 490 120 L460 320 Z', '#C87B2C', 4, '#F7D9A8');
+    g += p('M325 300 L305 125 C303 95 325 80 350 80 L410 80 C435 80 457 95 455 125 L435 300 Z', '#C87B2C', 2, '#FFF6E0');
+    g += box(260, 315, 240, 14, '#8C7355', 'none', 4);
+    [[285, 160], [290, 230], [295, 280], [475, 160], [470, 230], [465, 280]].forEach(function(q){ var dx = q[0] < 380 ? 1 : -1; g += c(q[0], q[1], 7, '#fff', '#C87B2C', 2) + ar(q[0] - dx * 55, q[1], q[0] - dx * 10, q[1], C.b, 3); });
+    g += ar(380, 220, 380, 60, C.b, 4) + ar(380, 45, 380, 0, C.b, 4);
+    g += lab(230, 160, 120, 140, 'Ostia', { fs: 19, a: 'end' }) + t(120, 165, '(water in)', { a: 'end', fs: 15, fw: 600, c: C.b });
+    g += lab(400, 200, 560, 210, 'Spongocoel', { fs: 19 }) + t(560, 240, 'lined by choanocytes', { fs: 15, fw: 600, c: C.dim });
+    g += lab(420, 42, 560, 50, 'Osculum (water out)', { fs: 19 });
+    g += t(560, 290, 'food · respiration · waste removal', { fs: 16, fw: 700, c: '#8A5A12' });
+    return g; })());
+
+  F['c4-polyp'] = svg(306, (function(){
+    var g = t(220, 26, 'POLYP: sessile, cylindrical', { a: 'middle', fs: 20, fw: 800, c: C.b });
+    g += p('M180 270 L185 120 L255 120 L260 270 Z', C.b, 3, '#E8F0FF') + box(160, 268, 120, 14, '#8C7355', 'none', 4);
+    for(var i = 0; i < 6; i++){ var x = 188 + i * 13; g += p('M' + x + ' 120 Q' + (x - 30 + i * 12) + ' 70 ' + (x - 40 + i * 16) + ' 50', C.b, 3); }
+    g += e(220, 120, 22, 6, '#fff', C.b, 2) + t(220, 296, 'Hydra, Adamsia', { a: 'middle', fs: 15, fw: 700, c: C.ink });
+    g += t(700, 26, 'MEDUSA: umbrella, free-swimming', { a: 'middle', fs: 20, fw: 800, c: C.v });
+    g += p('M590 150 C590 70 810 70 810 150 C770 140 630 140 590 150 Z', C.v, 3, '#EFE9FF');
+    for(var j = 0; j < 7; j++){ var x2 = 600 + j * 33; g += p('M' + x2 + ' 148 q12 40 -4 80 q-10 25 6 50', C.v, 2.5); }
+    g += p('M690 145 q-6 40 4 70 M710 145 q6 40 -4 70', C.v, 4) + t(700, 296, 'Aurelia (jelly fish)', { a: 'middle', fs: 15, fw: 700, c: C.ink });
+    g += ar(330, 150, 560, 150, C.g, 3) + t(445, 138, 'asexually', { a: 'middle', fs: 15, fw: 700, c: C.g });
+    g += p('M560 190 Q445 240 330 190', C.r, 3, null, true) + t(445, 245, 'sexually', { a: 'middle', fs: 15, fw: 700, c: C.r });
+    return g + t(445, 110, 'Obelia: metagenesis', { a: 'middle', fs: 16, fw: 800, c: C.ink }); })());
+
+  F['c4-chordate'] = svg(270, (function(){
+    var g = p('M70 140 C70 90 140 70 260 72 L700 80 C780 82 860 110 900 140 C860 170 780 196 700 198 L260 206 C140 208 70 190 70 140 Z', C.dg, 3, '#EEF8E8');
+    g += p('M120 108 L760 112', C.b, 10) + p('M130 128 L740 132', C.o, 12);
+    g += p('M560 170 L700 165', '#8A84A8', 3) + ln(560, 170, 560, 200, C.r, 0);
+    for(var i = 0; i < 5; i++){ var x = 180 + i * 26; g += p('M' + x + ' 150 l0 32', C.r, 4); }
+    g += ln(700, 80, 700, 198, C.ink, 2, false, '6 5') + c(560, 170, 6, C.ink);
+    g += lab(400, 108, 400, 30, '<tspan fill="#2C6BD6">Dorsal hollow nerve cord</tspan>', { fs: 18 }) + lab(600, 131, 640, 50, '<tspan fill="#D2691E">Notochord</tspan>', { fs: 18 });
+    g += lab(232, 182, 200, 250, '<tspan fill="#D8344F">Pharyngeal gill slits</tspan>', { fs: 18 }) + lab(560, 170, 470, 250, 'Anus', { fs: 18 }) + lab(800, 160, 760, 250, 'Post-anal tail', { fs: 18 });
+    return g; })());
+
+  F['c4-vert'] = svg(330, (function(){
+    var g = node(370, 10, 200, 52, 'Vertebrata', { stroke: C.v, c: C.v });
+    g += node(120, 95, 230, 62, 'Agnatha', { stroke: C.o, c: C.o, sub: 'no jaws' }) + node(590, 95, 250, 62, 'Gnathostomata', { stroke: C.g, c: C.g, sub: 'jaws' });
+    g += ar(440, 62, 240, 93) + ar(500, 62, 710, 93);
+    g += node(100, 200, 270, 60, 'Cyclostomata', { stroke: C.o, c: C.o, sub: 'lamprey, hagfish' }) + ar(235, 157, 235, 198);
+    g += node(430, 190, 220, 56, 'Pisces (fins)', { stroke: C.b, c: C.b, fs: 19 }) + node(690, 190, 230, 56, 'Tetrapoda (limbs)', { stroke: C.r, c: C.r, fs: 19 });
+    g += ar(690, 157, 545, 188) + ar(730, 157, 800, 188);
+    g += t(540, 275, 'Chondrichthyes', { a: 'middle', fs: 17, fw: 700, c: C.b }) + t(540, 300, 'Osteichthyes', { a: 'middle', fs: 17, fw: 700, c: C.b });
+    g += t(805, 275, 'Amphibia · Reptilia', { a: 'middle', fs: 17, fw: 700, c: C.r }) + t(805, 300, 'Aves · Mammalia', { a: 'middle', fs: 17, fw: 700, c: C.r });
+    return g; })());
 })();
