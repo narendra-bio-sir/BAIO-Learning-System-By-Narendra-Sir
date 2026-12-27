@@ -88,7 +88,7 @@
       t(315, 322, 'Wavelength (nm)', { a: 'middle', fs: 19, fw: 700 }) +
       ln(330, 40, 370, 40, '#0F8A76', 4) + t(378, 47, 'Chlorophyll a absorbs', { fs: 17, fw: 700, c: '#0F8A76' }) +
       ln(330, 70, 370, 70, '#D2691E', 4, null, '9 7') + t(378, 77, 'Action spectrum', { fs: 17, fw: 700, c: '#D2691E' }) +
-      t(120, 70, 'blue', { fs: 18, fw: 800, c: '#3D4FE0' }) + t(495, 92, 'red', { fs: 18, fw: 800, c: '#E02424' });
+      t(138, 46, 'blue', { fs: 18, fw: 800, c: '#3D4FE0' }) + t(462, 125, 'red', { a: 'end', fs: 18, fw: 800, c: '#E02424' });
     g += t(770, 26, 'Paper chromatography', { a: 'middle', fs: 18, fw: 800 }) + box(640, 38, 100, 285, '#FBF6EC', '#D8CCB4', 8);
     [['Carotenoids', 'yellow to yellow-orange', '#F4A300', 78], ['Xanthophylls', 'yellow', '#F2D41F', 138], ['Chlorophyll a', 'bright / blue green', '#1F9E89', 205], ['Chlorophyll b', 'yellow green', '#9BBF30', 268]].forEach(function(p){
       g += box(652, p[3] - 12, 76, 22, p[2], 'none', 10) + t(752, p[3] + 1, p[0], { fs: 18, fw: 800 }) + t(752, p[3] + 23, p[1], { fs: 15, fw: 500, c: '#5E567E' }); });
@@ -103,10 +103,10 @@
     g += dot(cx, cy, 36, '#1E6B42') + t(cx, cy + 7, 'P', { a: 'middle', fs: 22, fw: 800, c: '#fff' });
     g += light(cx - 200, cy - 150, 'Photon');
     g += box(640, 40, 250, 64, '#EFE9FF', '#8E5CF7') + t(765, 80, 'Primary acceptor', { a: 'middle', fs: 21, fw: 800, c: '#3B1E8F' });
-    g += pth('M' + (cx + 30) + ' ' + (cy - 22) + ' Q560 120 636 80', '#3B1E8F', 3, 'ah') + t(560, 150, 'e⁻', { fs: 22, fw: 800, c: '#3B1E8F' });
+    g += pth('M' + (cx + 30) + ' ' + (cy - 22) + ' Q560 120 636 80', '#3B1E8F', 3, 'ah') + t(598, 62, 'e⁻', { fs: 22, fw: 800, c: '#3B1E8F' });
     g += t(cx, cy + 75, 'Reaction centre: one chlorophyll a', { a: 'middle', fs: 20, fw: 800, c: '#1E6B42' });
     g += t(640, 220, 'Antenna (LHC):', { fs: 20, fw: 800 }) + t(640, 248, 'hundreds of pigment', { fs: 19, fw: 500 }) + t(640, 272, 'molecules on proteins', { fs: 19, fw: 500 }) + t(640, 296, 'pass energy to the centre', { fs: 19, fw: 500 });
-    F['ps-lhc'] = svg(300, g);
+    F['ps-lhc'] = svg(312, g);
   })();
 
   (function(){
@@ -148,7 +148,7 @@
     g += t(655, 32, 'NADP⁺ + H⁺ → NADPH', { a: 'middle', fs: 17, fw: 800, c: '#1E6B42' });
     g += pth('M180 150 L262 158', '#2C6BD6', 3, 'ahb') + pth('M355 158 L437 150', '#2C6BD6', 3, 'ahb') + pth('M550 112 L588 92', '#2C6BD6', 3, 'ahb') + t(395, 120, 'e⁻', { fs: 20, fw: 800, c: '#2C6BD6' });
     g += ln(222, 60, 222, 250, '#D8344F', 3, 'ahr', '8 6') + t(222, 50, 'H⁺', { a: 'middle', fs: 20, fw: 800, c: '#D8344F' });
-    g += box(790, 110, 64, 110, '#6B3FA0', '#4A2A75', 10) + t(822, 172, 'CF₀', { a: 'middle', fs: 17, fw: 800, c: '#fff' });
+    g += box(790, 110, 64, 110, '#6B3FA0', '#4A2A75', 10) + t(782, 178, 'CF₀', { a: 'end', fs: 18, fw: 800, c: '#4A2A75' });
     g += '<circle cx="822" cy="65" r="48" fill="#A37BE0" stroke="#6B3FA0" stroke-width="3"/>' + t(822, 73, 'CF₁', { a: 'middle', fs: 22, fw: 800, c: '#fff' });
     g += ln(822, 330, 822, 122, '#D8344F', 4, 'ahr') + t(822, 352, 'H⁺ flow out', { a: 'middle', fs: 18, fw: 800, c: '#D8344F' });
     g += t(902, 26, 'ADP+Pi', { a: 'middle', fs: 15, fw: 700 }) + t(895, 122, 'ATP', { a: 'middle', fs: 21, fw: 900, c: '#D2691E' }) + ln(898, 34, 898, 96, '#D2691E', 2.5, 'ah');
@@ -164,7 +164,7 @@
     t(210, 140, 'Light + H₂O →', { a: 'middle', fs: 22, fw: 700 }) + t(210, 176, 'ATP + NADPH + O₂', { a: 'middle', fs: 23, fw: 800, c: '#D2691E' }) +
     box(540, 20, 380, 200, '#FFF6D6', '#C99A06', 22) + t(730, 62, 'BIOSYNTHETIC PHASE', { a: 'middle', fs: 24, fw: 800, c: '#8A6200' }) + t(730, 92, '(stroma) “dark reaction”', { a: 'middle', fs: 18, fw: 500, c: '#5E567E' }) +
     t(730, 140, 'CO₂ + ATP + NADPH →', { a: 'middle', fs: 22, fw: 700 }) + t(730, 176, 'Sugars', { a: 'middle', fs: 24, fw: 800, c: '#1E6B42' }) +
-    ln(405, 100, 532, 100, '#1E1442', 5, 'ah') + t(468, 88, 'ATP', { a: 'middle', fs: 19, fw: 800, c: '#D8344F' }) + ln(405, 150, 532, 150, '#1E1442', 5, 'ah') + t(468, 138, 'NADPH', { a: 'middle', fs: 19, fw: 800, c: '#D8344F' }) +
+    ln(405, 100, 532, 100, '#1E1442', 5, 'ah') + t(468, 88, 'ATP', { a: 'middle', fs: 19, fw: 800, c: '#D8344F' }) + ln(405, 150, 532, 150, '#1E1442', 5, 'ah') + t(460, 138, 'NADPH', { a: 'middle', fs: 19, fw: 800, c: '#D8344F' }) +
     t(468, 200, 'O₂ diffuses out', { a: 'middle', fs: 16, fw: 600, c: '#5E567E' }));
 
   (function(){
@@ -229,7 +229,7 @@
     ln(90, 250, 900, 250, '#1E1442', 3, 'ah') + ln(90, 250, 90, 25, '#1E1442', 3, 'ah') + t(55, 140, 'Rate of photosynthesis', { a: 'middle', fs: 17, fw: 700, r: -90 }) +
     pth('M90 250 L300 105 Q360 66 480 62 L760 60', '#0F8A76', 5) + pth('M760 60 Q820 62 870 120', '#D8344F', 5, null, null, '10 7') +
     ln(320, 250, 320, 92, '#8E8AA8', 2, null, '7 6') + t(320, 280, 'saturation at ≈10% of full sunlight', { a: 'middle', fs: 17, fw: 700, c: '#5E567E' }) +
-    t(150, 150, 'light is', { fs: 18, fw: 800, c: '#D2691E' }) + t(150, 173, 'limiting', { fs: 18, fw: 800, c: '#D2691E' }) +
+    t(104, 112, 'light is', { fs: 18, fw: 800, c: '#D2691E' }) + t(104, 135, 'limiting', { fs: 18, fw: 800, c: '#D2691E' }) +
     t(560, 40, 'other factors limit the rate', { a: 'middle', fs: 18, fw: 800, c: '#0F8A76' }) +
     t(905, 160, 'very high light:', { a: 'end', fs: 16, fw: 800, c: '#D8344F' }) + t(905, 182, 'chlorophyll breaks down', { a: 'end', fs: 16, fw: 600, c: '#D8344F' }) +
     t(870, 280, 'Light intensity', { a: 'end', fs: 18, fw: 700 }));

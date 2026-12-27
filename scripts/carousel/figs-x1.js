@@ -1,7 +1,7 @@
 /* Drawn diagrams for the I PUC carousels (new two-box style). Labels follow NCERT Class XI (2026-27 reprint).
    Names are '<chapter>-<what>', e.g. FIGS['c1-name']. Uses the helpers in figs-kit.js. */
 (function(){
-  var F = window.FIGS, K = F.K, C = K.C, t = K.t, tm = K.tm, box = K.box, node = K.node, ln = K.ln, ar = K.ar, p = K.p, c = K.c, e = K.e, lab = K.lab, svg = K.svg;
+  var F = window.FIGS, K = F.K, C = K.C, t = K.t, tm = K.tm, box = K.box, node = K.node, ln = K.ln, ar = K.ar, p = K.p, c = K.c, e = K.e, lab = K.lab, hl = K.hl, vl = K.vl, svg = K.svg;
   /* seeded random: rnd(seed) returns a generator, so a figure looks the same on every render */
   var rnd = function(seed){ var s = seed * 7919 % 233280; return function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; };
 
@@ -37,7 +37,7 @@
     g += ar(700, 400, 700, 40, C.r, 5) + t(722, 70, 'Going UP:', { fs: 20, fw: 800, c: C.r }) + t(722, 98, 'common characters', { fs: 19, fw: 600 }) + t(722, 122, '<tspan font-weight="800" fill="#D8344F">decrease</tspan>', { fs: 19 }) +
       t(722, 170, 'harder to find', { fs: 19, fw: 600 }) + t(722, 194, 'relationships', { fs: 19, fw: 600 }) +
       t(722, 300, 'Going DOWN:', { fs: 20, fw: 800, c: C.g }) + t(722, 328, 'members share', { fs: 19, fw: 600 }) + t(722, 352, '<tspan font-weight="800" fill="#0F8A76">more</tspan> characters', { fs: 19, fw: 600 }) +
-      t(60, 410, 'lowest category', { fs: 16, fw: 700, c: C.dim }) + t(668, 30, 'highest', { fs: 16, fw: 700, c: C.dim, a: 'end' });
+      t(284, 396, 'lowest', { fs: 16, fw: 700, c: C.dim }) + t(390, 72, 'highest', { fs: 16, fw: 700, c: C.dim, a: 'end' });
     return svg(430, g); })();
 
   F['c1-genus'] = (function(){
@@ -74,7 +74,7 @@
   F['c2-nostoc'] = svg(220, (function(){
     var g = box(20, 40, 900, 120, '#EAF7E4', '#9CCB8E', 60, 2) + t(470, 30, 'gelatinous sheath', { a: 'middle', fs: 16, fw: 700, c: C.dim });
     for(var i = 0; i < 17; i++){ var x = 60 + i * 49, het = i === 5 || i === 12; g += c(x, 100, 22, het ? '#F2E6B8' : '#4C9A44', het ? '#B08A2E' : '#2E6B2A', het ? 4 : 2); }
-    g += lab(305, 100, 340, 200, 'Heterocyst: fixes N₂', { c: '#8A6200' }) + lab(160, 112, 60, 200, 'vegetative cell', { fs: 17 });
+    g += vl(305, 112, 200, 'Heterocyst: fixes N₂', { fs: 19, c: '#8A6200' }) + vl(109, 112, 200, 'vegetative cell', { fs: 17 });
     return g + t(900, 205, 'Nostoc', { a: 'end', fs: 22, fw: 800, it: 1, c: C.dg }); })());
 
   F['c2-hyphae'] = svg(260, (function(){
@@ -88,7 +88,7 @@
     g += node(40, 170, 250, 70, 'Plasmogamy', { stroke: C.g, c: C.g, sub: 'fusion of protoplasms' }) + ar(294, 205, 340, 205) + node(344, 170, 250, 70, 'Karyogamy', { stroke: C.b, c: C.b, sub: 'fusion of two nuclei' }) + ar(598, 205, 644, 205) + node(648, 170, 250, 70, 'Meiosis', { stroke: C.r, c: C.r, sub: 'haploid spores' });
     return g; })());
 
-  F['c2-virus'] = svg(380, (function(){
+  F['c2-virus'] = svg(410, (function(){
     var g = '';
     /* TMV: helical rod */
     g += box(60, 60, 90, 290, '#E4F2DD', '#5DAA5F', 8);
@@ -104,16 +104,16 @@
     g += box(x - 40, 288, 80, 12, '#C9B8F2', C.v, 3, 2);
     [[-1, 1], [1, 1]].forEach(function(s){ g += p('M' + x + ' 300 l' + 70 * s[0] + ' 30 l' + 20 * s[0] + ' 40', C.v, 3) + p('M' + x + ' 300 l' + 35 * s[0] + ' 45 l' + 10 * s[0] + ' 30', C.v, 3); });
     g += lab(x + 52, 100, x + 110, 90, 'Head', { c: C.v }) + lab(x + 18, 170, x + 110, 165, 'Collar', { c: C.v }) + lab(x + 14, 230, x + 110, 230, 'Sheath', { c: C.v }) + lab(x + 76, 330, x + 120, 320, 'Tail fibres', { c: C.v });
-    g += t(x, 22, 'Bacteriophage', { a: 'middle', fs: 24, fw: 800, c: C.v }) + t(400, 360, 'ss RNA (plant virus)', { a: 'middle', fs: 17, fw: 700, c: C.dim }) + t(x, 372, 'usually ds DNA', { a: 'middle', fs: 17, fw: 700, c: C.dim });
+    g += t(x, 22, 'Bacteriophage', { a: 'middle', fs: 24, fw: 800, c: C.v }) + t(105, 400, 'ss RNA (plant virus)', { a: 'middle', fs: 17, fw: 700, c: C.dim }) + t(x, 400, 'usually ds DNA', { a: 'middle', fs: 17, fw: 700, c: C.dim });
     return g; })());
 
   /* ---------- Ch 3 Plant Kingdom ---------- */
   F['c3-gametes'] = svg(300, (function(){
     function gam(x, y, r, col, fl){ var g = c(x, y, r, col + '33', col, 3); if(fl) g += p('M' + (x - r * 0.6) + ' ' + (y - r * 0.8) + ' q-10 -22 4 -34', col, 2.5) + p('M' + (x + r * 0.6) + ' ' + (y - r * 0.8) + ' q10 -22 -4 -34', col, 2.5); return g; }
     var g = '';
-    [[0, 'ISOGAMY', 'same size, flagellated', 'Ulothrix', 22, 22, 1, 1], [1, 'ISOGAMY', 'same size, no flagella', 'Spirogyra', 22, 22, 0, 0], [2, 'ANISOGAMY', 'different sizes', 'Eudorina', 30, 15, 1, 1], [3, 'OOGAMY', 'large egg + small motile male', 'Volvox, Fucus', 44, 12, 0, 1]].forEach(function(q){
+    [[0, 'ISOGAMY', 'same size, flagellated', 'Ulothrix', 22, 22, 1, 1], [1, 'ISOGAMY', 'same size, no flagella', 'Spirogyra', 22, 22, 0, 0], [2, 'ANISOGAMY', 'different sizes', 'Eudorina', 30, 15, 1, 1], [3, 'OOGAMY', 'large egg +|small motile male', 'Volvox, Fucus', 44, 12, 0, 1]].forEach(function(q){
       var cx = 118 + q[0] * 235, col = [C.g, C.b, C.o, C.v][q[0]];
-      g += box(cx - 108, 20, 216, 270, '#fff', col, 18, 2.5) + t(cx, 56, q[1], { a: 'middle', fs: 21, fw: 800, c: col }) + tm(cx, 84, q[2], { fs: 15, fw: 600, c: C.dim });
+      g += box(cx - 108, 20, 216, 270, '#fff', col, 18, 2.5) + t(cx, 56, q[1], { a: 'middle', fs: 21, fw: 800, c: col }) + tm(cx, q[2].indexOf('|') > 0 ? 92 : 84, q[2], { fs: 15, fw: 600, c: C.dim });
       g += gam(cx - 45, 160, q[4], col, q[6]) + gam(cx + 45, 165, q[5], col, q[7]) + t(cx, 168, '+', { a: 'middle', fs: 30, fw: 800, c: C.ink });
       g += t(cx, 262, q[3], { a: 'middle', fs: 19, fw: 800, it: 1, c: C.ink }); });
     return g; })());
@@ -130,9 +130,9 @@
     var g = box(10, 10, 430, 400, '#EEF8E8', '#8FCB86', 20, 2) + t(225, 42, 'GAMETOPHYTE (n) · dominant, free-living', { a: 'middle', fs: 17, fw: 800, c: C.dg });
     g += box(480, 10, 450, 400, '#FFF6D6', '#E0B43A', 20, 2) + t(705, 42, 'SPOROPHYTE (2n) · on the gametophyte', { a: 'middle', fs: 17, fw: 800, c: '#8A6200' });
     g += node(40, 70, 370, 70, 'Thallus-like plant body', { stroke: C.dg, c: C.dg, sub: 'rhizoids; no true roots, stem, leaves' });
-    g += node(40, 175, 175, 80, 'Antheridium', { stroke: C.b, c: C.b, sub: 'biflagellate|antherozoids', fs: 19 }) + node(235, 175, 175, 80, 'Archegonium', { stroke: C.r, c: C.r, sub: 'flask-shaped,|one egg', fs: 19 });
+    g += node(40, 172, 175, 86, 'Antheridium', { stroke: C.b, c: C.b, sub: 'biflagellate|antherozoids', fs: 19 }) + node(235, 172, 175, 86, 'Archegonium', { stroke: C.r, c: C.r, sub: 'flask-shaped,|one egg', fs: 19 });
     g += node(120, 300, 210, 70, 'Zygote', { stroke: C.v, c: C.v, sub: 'NO meiosis at once' });
-    g += ar(127, 145, 127, 172) + ar(322, 145, 322, 172) + p('M127 258 Q140 290 170 298', C.b, 3, null, true) + p('M322 258 Q310 290 280 298', C.r, 3, null, true) + t(225, 288, 'water', { a: 'middle', fs: 16, fw: 700, c: C.b });
+    g += ar(127, 144, 127, 168) + ar(322, 144, 322, 168) + p('M127 258 Q140 290 170 298', C.b, 3, null, true) + p('M322 258 Q310 290 280 298', C.r, 3, null, true) + t(225, 288, 'water', { a: 'middle', fs: 16, fw: 700, c: C.b });
     g += ar(332, 335, 520, 335, C.ink, 4);
     g += node(520, 290, 380, 90, 'Multicellular sporophyte', { stroke: '#C99A06', c: '#8A6200', sub: 'foot · seta · capsule; fed by gametophyte' });
     g += node(560, 120, 300, 80, 'Meiosis → haploid spores', { stroke: C.r, c: C.r, fs: 19 }) + ar(710, 288, 710, 204);
@@ -145,19 +145,19 @@
     g += p('M220 150 L220 205', '#2E7D32', 2) + p('M130 160 L150 200 M310 160 L290 200', '#2E7D32', 1.5);
     [[150, 165], [290, 168]].forEach(function(q){ g += e(q[0], q[1], 18, 10, '#CDEBC4', '#1E6B42', 2.5) + c(q[0] - 5, q[1] - 2, 3, '#1E6B42') + c(q[0] + 5, q[1] - 2, 3, '#1E6B42') + c(q[0], q[1] + 3, 3, '#1E6B42'); });
     for(var i = 0; i < 14; i++) g += ln(70 + i * 22, 210, 64 + i * 22 + (i % 3) * 4, 250, '#8C7355', 1.8);
-    g += lab(150, 165, 60, 80, 'Gemma cup', { fs: 18 }) + lab(160, 240, 60, 290, 'Rhizoids', { fs: 18 }) + t(390, 300, 'thalloid, dorsiventral', { a: 'end', fs: 16, fw: 700, c: C.dim });
+    g += vl(150, 158, 66, 'Gemma cup', { fs: 18 }) + vl(158, 238, 300, 'Rhizoids', { fs: 18 }) + t(400, 300, 'thalloid, dorsiventral', { a: 'end', fs: 16, fw: 700, c: C.dim });
     g += t(720, 26, 'Moss: Funaria', { a: 'middle', fs: 21, fw: 800, c: C.dg });
     g += p('M700 290 L700 170', '#2E7D32', 5);
     for(var j = 0; j < 7; j++){ var y = 280 - j * 17, s = j % 2 ? 1 : -1; g += e(700 + s * 18, y, 20, 6, '#6DB560', '#2E7D32', 1.5, -30 * s); }
     g += p('M700 170 C702 120 712 90 720 70', '#B07A2A', 3) + e(726, 58, 10, 18, '#D7A24A', '#8A5A12', 2.5, 25) + p('M719 42 l6 -10 l6 10', '#8A5A12', 2);
     for(var k = 0; k < 8; k++) g += ln(690 + k * 3, 292, 680 + k * 5, 316, '#8C7355', 1.5);
-    g += lab(726, 58, 790, 60, 'Capsule', { fs: 18 }) + lab(712, 110, 790, 115, 'Seta', { fs: 18 }) + lab(718, 210, 790, 200, 'Leafy gametophyte', { fs: 18 }) + lab(692, 305, 790, 300, 'Rhizoids', { fs: 18 });
+    g += hl(728, 58, 772, 'Capsule', { fs: 18 }) + hl(708, 112, 772, 'Seta', { fs: 18 }) + hl(726, 229, 772, 'Leafy gametophyte', { fs: 15 }) + hl(694, 304, 772, 'Rhizoids', { fs: 18 });
     g += t(560, 140, 'sporophyte', { a: 'middle', fs: 16, fw: 700, c: '#8A5A12' }) + ln(600, 135, 712, 95, '#8A5A12', 1.5, false, '5 4');
     return g; })());
 
   F['c3-gymno'] = svg(300, (function(){
     var g = t(230, 26, 'Gymnosperm: ovules NAKED', { a: 'middle', fs: 21, fw: 800, c: '#8A6200' });
-    g += p('M230 280 C228 200 232 120 230 50', '#8A6200', 8);
+    g += p('M230 268 C228 200 232 120 230 50', '#8A6200', 8);
     for(var i = 0; i < 5; i++){ var y = 90 + i * 38; g += p('M230 ' + y + ' C190 ' + (y - 10) + ' 150 ' + (y - 4) + ' 130 ' + (y + 6), '#8A6200', 3) + p('M230 ' + y + ' C270 ' + (y - 10) + ' 310 ' + (y - 4) + ' 330 ' + (y + 6), '#8A6200', 3);
       g += c(165, y + 6, 9, '#F2D78A', '#8A6200', 2.5) + c(295, y + 6, 9, '#F2D78A', '#8A6200', 2.5); }
     g += lab(295, 166, 360, 140, 'exposed ovule', { fs: 17 }) + t(230, 296, 'megasporophyll with ovules (Cycas)', { a: 'middle', fs: 15, fw: 700, c: C.dim });
@@ -179,22 +179,21 @@
     var g = t(230, 26, 'RADIAL', { a: 'middle', fs: 22, fw: 800, c: C.b }) + t(230, 50, 'any plane through the central axis', { a: 'middle', fs: 15, fw: 600, c: C.dim });
     for(var i = 0; i < 5; i++){ var a = i * Math.PI / 5; g += e(230 + Math.cos(a) * 0, 170, 22, 100, '#E8F0FF', C.b, 2, i * 72); }
     g += c(230, 170, 26, '#fff', C.b, 3);
-    [0, 45, 90, 135].forEach(function(d){ var r = d * Math.PI / 180; g += ln(230 - Math.cos(r) * 120, 170 - Math.sin(r) * 120, 230 + Math.cos(r) * 120, 170 + Math.sin(r) * 120, C.r, 2, false, '7 5'); });
+    [0, 45, 90, 135].forEach(function(d){ var r = d * Math.PI / 180; g += ln(230 - Math.cos(r) * 108, 170 - Math.sin(r) * 108, 230 + Math.cos(r) * 108, 170 + Math.sin(r) * 108, C.r, 2, false, '7 5'); });
     g += t(230, 296, 'coelenterates, ctenophores, echinoderms (adult)', { a: 'middle', fs: 14, fw: 700, c: C.ink });
     g += t(700, 26, 'BILATERAL', { a: 'middle', fs: 22, fw: 800, c: C.g }) + t(700, 50, 'only ONE plane gives left = right', { a: 'middle', fs: 15, fw: 600, c: C.dim });
     g += p('M700 72 C760 80 770 140 750 200 C740 240 720 270 700 280 C680 270 660 240 650 200 C630 140 640 80 700 72 Z', C.g, 3, '#E6F5EF');
     for(var j = 0; j < 6; j++) g += ln(652 + (j === 0 ? 6 : 0), 105 + j * 28, 748 - (j === 0 ? 6 : 0), 105 + j * 28, C.g, 1.2);
-    g += c(682, 92, 5, C.ink) + c(718, 92, 5, C.ink) + ln(700, 60, 700, 292, C.r, 3, false, '9 6');
+    g += c(682, 92, 5, C.ink) + c(718, 92, 5, C.ink) + ln(700, 62, 700, 280, C.r, 3, false, '9 6');
     return g + t(700, 296, 'annelids, arthropods, chordates', { a: 'middle', fs: 14, fw: 700, c: C.ink }); })());
 
   F['c4-layers'] = svg(290, (function(){
     function ring(cx, tri){ var g = c(cx, 145, 115, '#BFE3FF', C.b, 3);
       if(tri) g += c(cx, 145, 88, '#F9D3DA', C.r, 3); else g += c(cx, 145, 88, '#F3F1F8', '#B5AECB', 2, '5 4');
       g += c(cx, 145, 62, '#D8F1C8', C.g, 3) + c(cx, 145, 36, '#fff', '#B5AECB', 2); return g; }
-    var g = ring(200, 0) + t(200, 284, 'DIPLOBLASTIC (coelenterates)', { a: 'middle', fs: 17, fw: 800, c: C.b });
-    g += lab(200, 34, 360, 30, 'Ectoderm', { fs: 17, c: C.b }) + lab(275, 120, 360, 110, 'Mesoglea', { fs: 17, c: C.dim }) + lab(250, 160, 360, 175, 'Endoderm', { fs: 17, c: C.g });
-    g += ring(690, 1) + t(690, 284, 'TRIPLOBLASTIC (flatworms → chordates)', { a: 'middle', fs: 17, fw: 800, c: C.r });
-    g += lab(690, 34, 850, 30, 'Ectoderm', { fs: 17, c: C.b }) + lab(765, 120, 850, 110, 'Mesoderm', { fs: 17, c: C.r }) + lab(740, 160, 850, 175, 'Endoderm', { fs: 17, c: C.g });
+    function labs(cx, mid, mc){ return hl(cx + 34, 50, cx + 150, 'Ectoderm', { fs: 17, c: C.b }) + hl(cx + 71, 120, cx + 150, mid, { fs: 17, c: mc }) + hl(cx + 39, 175, cx + 150, 'Endoderm', { fs: 17, c: C.g }); }
+    var g = ring(190, 0) + labs(190, 'Mesoglea', C.dim) + t(200, 284, 'DIPLOBLASTIC (coelenterates)', { a: 'middle', fs: 17, fw: 800, c: C.b });
+    g += ring(650, 1) + labs(650, 'Mesoderm', C.r) + t(680, 284, 'TRIPLOBLASTIC (flatworms → chordates)', { a: 'middle', fs: 17, fw: 800, c: C.r });
     return g; })());
 
   F['c4-coelom'] = svg(320, (function(){
@@ -216,7 +215,7 @@
     g += box(260, 315, 240, 14, '#8C7355', 'none', 4);
     [[285, 160], [290, 230], [295, 280], [475, 160], [470, 230], [465, 280]].forEach(function(q){ var dx = q[0] < 380 ? 1 : -1; g += c(q[0], q[1], 7, '#fff', '#C87B2C', 2) + ar(q[0] - dx * 55, q[1], q[0] - dx * 10, q[1], C.b, 3); });
     g += ar(380, 220, 380, 60, C.b, 4) + ar(380, 45, 380, 0, C.b, 4);
-    g += lab(230, 160, 120, 140, 'Ostia', { fs: 19, a: 'end' }) + t(120, 165, '(water in)', { a: 'end', fs: 15, fw: 600, c: C.b });
+    g += t(222, 166, 'Ostia', { a: 'end', fs: 19, fw: 700 }) + t(222, 188, '(water in)', { a: 'end', fs: 15, fw: 600, c: C.b });
     g += lab(400, 200, 560, 210, 'Spongocoel', { fs: 19 }) + t(560, 240, 'lined by choanocytes', { fs: 15, fw: 600, c: C.dim });
     g += lab(420, 42, 560, 50, 'Osculum (water out)', { fs: 19 });
     g += t(560, 290, 'food · respiration · waste removal', { fs: 16, fw: 700, c: '#8A5A12' });
@@ -241,17 +240,17 @@
     g += p('M560 170 L700 165', '#8A84A8', 3) + ln(560, 170, 560, 200, C.r, 0);
     for(var i = 0; i < 5; i++){ var x = 180 + i * 26; g += p('M' + x + ' 150 l0 32', C.r, 4); }
     g += ln(700, 80, 700, 198, C.ink, 2, false, '6 5') + c(560, 170, 6, C.ink);
-    g += lab(400, 108, 400, 30, '<tspan fill="#2C6BD6">Dorsal hollow nerve cord</tspan>', { fs: 18 }) + lab(600, 131, 640, 50, '<tspan fill="#D2691E">Notochord</tspan>', { fs: 18 });
-    g += lab(232, 182, 200, 250, '<tspan fill="#D8344F">Pharyngeal gill slits</tspan>', { fs: 18 }) + lab(560, 170, 470, 250, 'Anus', { fs: 18 }) + lab(800, 160, 760, 250, 'Post-anal tail', { fs: 18 });
+    g += vl(400, 108, 34, 'Dorsal hollow nerve cord', { fs: 18, c: C.b }) + vl(715, 132, 256, 'Notochord', { fs: 18, c: C.o });
+    g += vl(232, 182, 256, 'Pharyngeal gill slits', { fs: 18, c: C.r }) + vl(560, 170, 256, 'Anus', { fs: 18 }) + vl(845, 140, 256, 'Post-anal tail', { fs: 18 });
     return g; })());
 
   F['c4-vert'] = svg(330, (function(){
     var g = node(370, 10, 200, 52, 'Vertebrata', { stroke: C.v, c: C.v });
     g += node(120, 95, 230, 62, 'Agnatha', { stroke: C.o, c: C.o, sub: 'no jaws' }) + node(590, 95, 250, 62, 'Gnathostomata', { stroke: C.g, c: C.g, sub: 'jaws' });
-    g += ar(440, 62, 240, 93) + ar(500, 62, 710, 93);
-    g += node(100, 200, 270, 60, 'Cyclostomata', { stroke: C.o, c: C.o, sub: 'lamprey, hagfish' }) + ar(235, 157, 235, 198);
+    g += ar(440, 62, 250, 88) + ar(500, 62, 700, 88);
+    g += node(100, 200, 270, 60, 'Cyclostomata', { stroke: C.o, c: C.o, sub: 'lamprey, hagfish' }) + ar(235, 157, 235, 194);
     g += node(430, 190, 220, 56, 'Pisces (fins)', { stroke: C.b, c: C.b, fs: 19 }) + node(690, 190, 230, 56, 'Tetrapoda (limbs)', { stroke: C.r, c: C.r, fs: 19 });
-    g += ar(690, 157, 545, 188) + ar(730, 157, 800, 188);
+    g += ar(690, 157, 555, 184) + ar(730, 157, 795, 184);
     g += t(540, 275, 'Chondrichthyes', { a: 'middle', fs: 17, fw: 700, c: C.b }) + t(540, 300, 'Osteichthyes', { a: 'middle', fs: 17, fw: 700, c: C.b });
     g += t(805, 275, 'Amphibia · Reptilia', { a: 'middle', fs: 17, fw: 700, c: C.r }) + t(805, 300, 'Aves · Mammalia', { a: 'middle', fs: 17, fw: 700, c: C.r });
     return g; })());
@@ -282,18 +281,18 @@
     Z.forEach(function(z){ g += ln(z[1], 104, z[1], 196, '#8A84A8', 2, false, '6 5') + t((z[0] + z[1]) / 2, 272, z[2], { a: 'middle', fs: 17, fw: 800, c: z[4] }) + t((z[0] + z[1]) / 2, 294, z[3], { a: 'middle', fs: 14, fw: 600, c: C.dim }); });
     for(var i = 0; i < 12; i++){ var x = 60 + i * 20; g += p('M' + x + ' 110 q-4 -30 6 -56', '#8A5A12', 1.8) + p('M' + (x + 8) + ' 190 q-4 30 6 56', '#8A5A12', 1.8); }
     for(var k = 0; k < 10; k++) for(var j = 0; j < 3; j++) g += c(515 + k * 18, 130 + j * 20, 5, '#F9D3DA', C.r, 1);
-    g += lab(830, 150, 830, 60, 'Root cap', { fs: 18 }) + t(830, 90, 'protects the apex', { fs: 14, fw: 600, c: C.dim, a: 'middle' });
+    g += c(840, 150, 4, C.ink) + ln(840, 150, 840, 70, C.ink, 1.8) + t(840, 40, 'Root cap', { a: 'middle', fs: 18, fw: 700 }) + t(840, 60, 'protects the apex', { fs: 14, fw: 600, c: C.dim, a: 'middle' });
     return g; })());
 
   F['c5-leaf'] = svg(330, (function(){
-    var g = p('M80 320 L80 20', '#3E7B2C', 8);
-    g += p('M84 230 C120 228 140 222 160 210', '#3E7B2C', 4) + e(98, 236, 12, 8, '#7CC06E', '#3E7B2C', 2);
-    g += p('M160 210 C190 120 300 60 420 50 C380 150 280 220 160 210 Z', '#3E7B2C', 3, '#9AD47F') + p('M160 210 Q300 130 420 50', '#2E6B22', 2.5);
-    [[210, 175, 250, 120], [250, 150, 290, 92], [300, 120, 330, 72], [230, 165, 300, 190], [280, 135, 350, 150]].forEach(function(q){ g += ln(q[0], q[1], q[2], q[3], '#2E6B22', 1.5); });
-    g += p('M84 238 q-20 12 -26 34', '#3E7B2C', 3, '#9AD47F') + p('M90 244 q14 18 34 22', '#3E7B2C', 3, '#9AD47F');
-    g += c(92, 216, 7, '#E0B43A', '#8A6200', 2);
-    g += lab(330, 100, 470, 60, 'Lamina (leaf blade)', { fs: 18 }) + lab(280, 140, 470, 120, 'Midrib + veins', { fs: 18 }) + lab(130, 222, 470, 180, 'Petiole', { fs: 18 });
-    g += lab(92, 216, 120, 290, 'Axillary bud', { fs: 16 }) + lab(110, 262, 470, 240, 'Stipules', { fs: 18 }) + lab(84, 238, 470, 300, 'Leaf base', { fs: 18 });
+    var g = p('M150 320 L150 20', '#3E7B2C', 8);
+    g += p('M168 238 q12 22 36 26', '#3E7B2C', 3, '#9AD47F') + p('M162 240 q-2 24 14 38', '#3E7B2C', 3, '#9AD47F');
+    g += p('M172 230 C200 226 220 216 250 200', '#3E7B2C', 4) + e(164, 232, 12, 9, '#7CC06E', '#3E7B2C', 2);
+    g += p('M250 200 C280 110 380 60 460 50 C430 140 350 205 250 200 Z', '#3E7B2C', 3, '#9AD47F') + p('M250 200 Q370 130 460 50', '#2E6B22', 2.5);
+    [[308, 164, 322, 120], [362, 128, 374, 88], [413, 89, 420, 64], [308, 164, 336, 180], [362, 128, 390, 146], [413, 89, 432, 104]].forEach(function(q){ g += ln(q[0], q[1], q[2], q[3], '#2E6B22', 1.5); });
+    g += c(164, 208, 7, '#E0B43A', '#8A6200', 2);
+    g += hl(432, 66, 490, 'Lamina (leaf blade)', { fs: 17 }) + hl(362, 128, 490, 'Midrib + veins', { fs: 17 }) + hl(203, 222, 490, 'Petiole', { fs: 17 }) + hl(187, 258, 490, 'Stipules', { fs: 17 });
+    g += hl(164, 208, 128, 'Axillary bud', { fs: 16, a: 'end' }) + hl(160, 238, 128, 'Leaf base', { fs: 16, a: 'end' });
     g += box(680, 20, 250, 300, '#F6F3FF', '#D9D2F2', 16, 2) + t(805, 50, 'Venation', { a: 'middle', fs: 19, fw: 800, c: C.v });
     g += e(745, 150, 45, 75, '#9AD47F', '#3E7B2C', 2) + ln(745, 78, 745, 222, '#2E6B22', 2);
     for(var i = 0; i < 4; i++) g += ln(745, 105 + i * 28, 718, 92 + i * 28, '#2E6B22', 1.2) + ln(745, 112 + i * 28, 772, 98 + i * 28, '#2E6B22', 1.2) + ln(728, 100 + i * 28, 724, 118 + i * 28, '#2E6B22', 1);
@@ -304,15 +303,15 @@
 
   F['c5-compound'] = svg(300, (function(){
     function lf(x, y, rot, s){ return e(x, y, 30 * s, 11 * s, '#9AD47F', '#3E7B2C', 2, rot); }
-    var g = t(230, 26, 'PINNATE (neem)', { a: 'middle', fs: 20, fw: 800, c: C.g }) + p('M230 290 L230 50', '#3E7B2C', 4);
+    var g = t(230, 26, 'PINNATE (neem)', { a: 'middle', fs: 20, fw: 800, c: C.g }) + p('M230 270 L230 50', '#3E7B2C', 4);
     for(var i = 0; i < 6; i++){ var y = 70 + i * 36; g += lf(196, y, -20, 1) + lf(264, y, 20, 1); }
     g += lab(232, 200, 330, 230, 'Rachis', { fs: 17 }) + t(230, 296, 'leaflets on a common axis', { a: 'middle', fs: 14, fw: 600, c: C.dim });
-    g += t(700, 26, 'PALMATE (silk cotton)', { a: 'middle', fs: 20, fw: 800, c: C.v }) + p('M700 290 L700 170', '#3E7B2C', 4);
+    g += t(700, 26, 'PALMATE (silk cotton)', { a: 'middle', fs: 20, fw: 800, c: C.v }) + p('M700 270 L700 170', '#3E7B2C', 4);
     [-80, -40, 0, 40, 80].forEach(function(d){ var r = (d - 90) * Math.PI / 180; g += e(700 + Math.cos(r) * 70, 170 + Math.sin(r) * 70, 58, 15, '#9AD47F', '#3E7B2C', 2, d - 90); });
-    g += lab(700, 170, 800, 240, 'tip of petiole', { fs: 17 }) + t(700, 296, 'leaflets from one point', { a: 'middle', fs: 14, fw: 600, c: C.dim });
+    g += lab(700, 172, 790, 236, 'tip of petiole', { fs: 17 }) + t(700, 296, 'leaflets from one point', { a: 'middle', fs: 14, fw: 600, c: C.dim });
     return g; })());
 
-  F['c5-phyllo'] = svg(290, (function(){
+  F['c5-phyllo'] = svg(300, (function(){
     function lf(x, y, rot){ return e(x, y, 34, 12, '#9AD47F', '#3E7B2C', 2, rot); }
     var g = '';
     [[150, 'ALTERNATE', '1 leaf per node', 'china rose, mustard, sunflower'], [470, 'OPPOSITE', '2 leaves per node', 'Calotropis, guava'], [790, 'WHORLED', '3+ leaves per node', 'Alstonia']].forEach(function(q, k){
@@ -358,7 +357,7 @@
       if(k === 0) for(var i = 0; i < 5; i++){ var a = -90 + i * 72, r = a * Math.PI / 180; g += p('M' + (cx + Math.cos(r - 0.6) * 60) + ' ' + (cy + Math.sin(r - 0.6) * 60) + ' A60 60 0 0 1 ' + (cx + Math.cos(r + 0.6) * 60) + ' ' + (cy + Math.sin(r + 0.6) * 60), C.v, 5); }
       if(k === 1) for(var j = 0; j < 5; j++){ var a2 = -90 + j * 72, r2 = a2 * Math.PI / 180; g += p('M' + (cx + Math.cos(r2 - 0.75) * 52) + ' ' + (cy + Math.sin(r2 - 0.75) * 52) + ' A62 62 0 0 1 ' + (cx + Math.cos(r2 + 0.75) * 66) + ' ' + (cy + Math.sin(r2 + 0.75) * 66), C.v, 5); }
       if(k === 2){ var ins = [0, 0, 1, 0, 1]; for(var m = 0; m < 5; m++){ var a3 = -90 + m * 72, r3 = a3 * Math.PI / 180, R1 = ins[m] ? 50 : 64; g += p('M' + (cx + Math.cos(r3 - 0.72) * R1) + ' ' + (cy + Math.sin(r3 - 0.72) * R1) + ' A' + R1 + ' ' + R1 + ' 0 0 1 ' + (cx + Math.cos(r3 + 0.72) * R1) + ' ' + (cy + Math.sin(r3 + 0.72) * R1), C.v, 5); } }
-      if(k === 3){ g += p('M' + (cx - 72) + ' ' + (cy - 20) + ' A75 75 0 0 1 ' + (cx + 72) + ' ' + (cy - 20), C.o, 6) + t(cx, cy - 66, 'standard', { a: 'middle', fs: 13, fw: 700, c: C.o });
+      if(k === 3){ g += p('M' + (cx - 72) + ' ' + (cy - 20) + ' A75 75 0 0 1 ' + (cx + 72) + ' ' + (cy - 20), C.o, 6) + t(cx, cy - 84, 'standard', { a: 'middle', fs: 13, fw: 700, c: C.o });
         g += p('M' + (cx - 58) + ' ' + (cy - 36) + ' A62 62 0 0 0 ' + (cx - 30) + ' ' + (cy + 52), C.b, 5) + p('M' + (cx + 58) + ' ' + (cy - 36) + ' A62 62 0 0 1 ' + (cx + 30) + ' ' + (cy + 52), C.b, 5);
         g += p('M' + (cx - 40) + ' ' + (cy + 30) + ' Q' + cx + ' ' + (cy + 62) + ' ' + (cx + 40) + ' ' + (cy + 30), C.r, 5) + t(cx, cy + 6, 'wings', { a: 'middle', fs: 13, fw: 700, c: C.b }) + t(cx, cy + 32, 'keel', { a: 'middle', fs: 13, fw: 700, c: C.r }); }
       g += t(cx, 220, q[1], { a: 'middle', fs: 19, fw: 800, c: C.ink }) + t(cx, 243, q[2], { a: 'middle', fs: 13, fw: 600, c: C.dim }) + t(cx, 264, q[3], { a: 'middle', fs: 14, fw: 700, it: 0, c: C.v }); });
@@ -377,20 +376,18 @@
       g += t(x, 220, q[1], { a: 'middle', fs: 18, fw: 800, c: C.ink }) + tm(x, 252, q[2].replace(', ', ',|'), { fs: 13, fw: 600, c: C.dim }); });
     return g; })());
 
-  F['c5-seed'] = svg(320, (function(){
-    var g = t(220, 24, 'Dicot seed (bean / gram)', { a: 'middle', fs: 19, fw: 800, c: C.g });
+  F['c5-seed'] = svg(360, (function(){
+    var g = t(220, 24, 'Dicot seed (bean / gram)', { a: 'middle', fs: 19, fw: 800, c: C.g }) + t(700, 24, 'Monocot seed (maize, V.S.)', { a: 'middle', fs: 19, fw: 800, c: C.o }) + '<g transform="translate(0,30)">';
     g += e(220, 160, 170, 115, '#F3E2C4', '#8A5A12', 4) + e(220, 160, 155, 100, '#FFF3DC', '#8A5A12', 2) + p('M220 62 L220 258', '#8A5A12', 2, null, false, '6 5');
     g += p('M180 130 C200 120 230 120 250 132 L240 150 C225 142 200 142 190 150 Z', C.g, 2, '#B8E3A6') + p('M240 140 l40 -14 l-6 14 Z', C.g, 2, '#7CC06E');
-    g += lab(120, 200, 40, 300, 'Cotyledon', { fs: 16 }) + lab(275, 132, 360, 52, 'Plumule', { fs: 16 }) + lab(185, 145, 30, 60, 'Radicle', { fs: 16 });
-    g += lab(345, 232, 300, 300, 'Seed coat', { fs: 15 });
-    g += t(700, 24, 'Monocot seed (maize, V.S.)', { a: 'middle', fs: 19, fw: 800, c: C.o });
+    g += vl(186, 144, 26, 'Radicle', { fs: 16 }) + vl(272, 132, 26, 'Plumule', { fs: 16 }) + vl(120, 200, 318, 'Cotyledon', { fs: 16 }) + vl(330, 239, 318, 'Seed coat', { fs: 16 });
     g += p('M640 50 C720 40 800 90 810 170 C815 240 760 290 690 290 C640 290 600 260 595 200 C590 130 600 60 640 50 Z', '#8A5A12', 4, '#FFF0B8');
     g += p('M640 50 C720 40 800 90 810 170 C815 240 760 290 690 290', '#C99A06', 6);
     g += p('M600 170 C620 160 650 165 660 190 C665 225 640 265 610 260 C596 240 594 200 600 170 Z', C.g, 2.5, '#CDEBC4');
     g += e(625, 185, 9, 18, '#B8E3A6', C.g, 2) + e(622, 238, 9, 16, '#E9CFA0', '#8A5A12', 2);
-    g += lab(740, 120, 826, 70, 'Endosperm', { fs: 15 }) + lab(805, 150, 826, 135, 'Aleurone', { fs: 15 }) + lab(650, 210, 826, 215, 'Scutellum', { fs: 15 });
-    g += lab(625, 172, 560, 90, 'Coleoptile', { fs: 15, a: 'end' }) + lab(622, 250, 560, 300, 'Coleorhiza', { fs: 15, a: 'end' });
-    return g; })());
+    g += hl(730, 110, 830, 'Endosperm', { fs: 16 }) + hl(808, 170, 830, 'Aleurone', { fs: 16 }) + hl(652, 215, 830, 'Scutellum', { fs: 16 });
+    g += hl(625, 180, 572, 'Coleoptile', { fs: 16, a: 'end' }) + hl(622, 242, 572, 'Coleorhiza', { fs: 16, a: 'end' });
+    return g + '</g>'; })());
 
   F['c5-floral'] = svg(330, (function(){
     var cx = 230, cy = 175, g = c(cx, 22, 7, C.ink) + t(cx + 16, 28, 'mother axis', { fs: 14, fw: 700, c: C.dim });
@@ -416,7 +413,7 @@
     g += p('M680 95 L680 205 L700 205 L700 175 L692 150 L700 125 L700 95 Z', G, 3, '#7CC06E') + p('M720 95 L720 205 L700 205 L700 175 L708 150 L700 125 L700 95 Z', G, 3, '#7CC06E');
     g += p('M660 80 h20 v140 h-20 Z M720 80 h20 v140 h-20 Z', '#8A84A8', 2, '#E7F3E2');
     g += t(700, 280, 'Dumb-bell guard cells', { a: 'middle', fs: 18, fw: 800, c: C.ink }) + t(700, 25, 'grasses', { a: 'middle', fs: 15, fw: 700, c: C.dim });
-    g += lab(230, 150, 340, 120, 'Stomatal pore', { fs: 15 }) + lab(205, 120, 340, 70, 'Guard cell + chloroplasts', { fs: 15 }) + lab(670, 200, 590, 235, 'Subsidiary cell', { fs: 15, a: 'end' });
+    g += hl(256, 110, 340, 'Guard cell + chloroplasts', { fs: 15 }) + hl(231, 160, 340, 'Stomatal pore', { fs: 15 }) + lab(670, 200, 590, 235, 'Subsidiary cell', { fs: 15, a: 'end' });
     return g; })());
 
   F['c6-vb'] = svg(290, (function(){
@@ -432,12 +429,11 @@
     g += t(470, 262, 'CONJOINT CLOSED', { a: 'middle', fs: 19, fw: 800, c: C.ink }) + t(470, 284, 'no cambium: monocots', { a: 'middle', fs: 14, fw: 600, c: C.dim });
     /* conjoint open */
     g += e(790, 135, 80, 100, '#F6F3FF', '#B5AECB', 2) + e(790, 78, 55, 30, P + '33', P, 3) + box(735, 118, 110, 16, '#F2D78A', '#B07A00', 4, 2) + e(790, 175, 55, 40, X + '33', X, 3);
-    g += t(790, 84, 'phloem', { a: 'middle', fs: 15, fw: 700, c: P }) + t(790, 182, 'xylem', { a: 'middle', fs: 15, fw: 700, c: X }) + lab(845, 126, 932, 30, 'cambium', { fs: 15, c: '#8A6200', a: 'end' });
+    g += t(790, 84, 'phloem', { a: 'middle', fs: 15, fw: 700, c: P }) + t(790, 182, 'xylem', { a: 'middle', fs: 15, fw: 700, c: X }) + c(845, 126, 4, C.ink) + p('M845 126 L888 126 L888 40', C.ink, 1.8) + t(888, 30, 'cambium', { a: 'middle', fs: 15, fw: 700, c: '#8A6200' });
     g += t(790, 262, 'CONJOINT OPEN', { a: 'middle', fs: 19, fw: 800, c: C.ink }) + t(790, 284, 'cambium: dicot stems', { a: 'middle', fs: 14, fw: 600, c: C.dim });
     return g; })());
 
   /* straight leader: dot at (px,y), horizontal line to the label at lx (labels never cross) */
-  function hl(px, y, lx, s, o){ o = o || {}; var end = o.a === 'end'; return c(px, y, 4, C.ink) + ln(px, y, lx + (end ? 8 : -8), y, C.ink, 1.8) + t(lx, y + 6, s, { fs: o.fs || 16, fw: 700, c: o.c, a: end ? 'end' : null }); }
 
   F['c6-roots'] = svg(320, (function(){
     function root(cx, n, pith){ var g = c(cx, 150, 135, '#F4FBF0', C.g, 3) + c(cx, 150, 75, '#FFF6D6', '#C99A06', 3) + c(cx, 150, 68, '#fff', '#E0B43A', 2);

@@ -16,7 +16,7 @@
     /* labelled node: centre text in a box; title|sub lines; o = {fill, stroke, c, fs, sub} */
     node: function(x, y, w, h, title, o){ o = o || {}; var g = K.box(x, y, w, h, o.fill || '#fff', o.stroke || '#1E1442', o.r == null ? 14 : o.r, o.sw);
       var fs = o.fs || 21;
-      if(o.sub){ g += K.tm(x + w / 2, y + h / 2 - (o.subfs || 16) * 0.55, title, { fs: fs, fw: 800, c: o.c || '#1E1442' }) + K.tm(x + w / 2, y + h / 2 + fs * 0.75 + (String(title).split('|').length - 1) * fs * 0.6, o.sub, { fs: o.subfs || 16, fw: 600, c: o.subc || '#5E567E' }); }
+      if(o.sub){ var sfs = o.subfs || 16, sh = (String(o.sub).split('|').length - 1) * sfs * 0.61; g += K.tm(x + w / 2, y + h / 2 - sfs * 0.55 - sh, title, { fs: fs, fw: 800, c: o.c || '#1E1442' }) + K.tm(x + w / 2, y + h / 2 + fs * 0.75 + (String(title).split('|').length - 1) * fs * 0.6 + sh, o.sub, { fs: o.subfs || 16, fw: 600, c: o.subc || '#5E567E' }); }
       else g += K.tm(x + w / 2, y + h / 2 + fs * 0.36, title, { fs: fs, fw: 800, c: o.c || '#1E1442' });
       return g; },
     ln: function(x1, y1, x2, y2, c, w, arrow, dash){ c = c || '#1E1442'; return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + c + '" stroke-width="' + (w || 3) + '"' + (arrow ? ' marker-end="url(#' + (MK[c] || 'ah') + ')"' : '') + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round"/>'; },
@@ -29,6 +29,9 @@
     /* leader label: dot at (px,py), line to the label at (lx,ly); a = 'end' puts the label left of lx */
     lab: function(px, py, lx, ly, s, o){ o = o || {}; var end = o.a === 'end';
       return K.c(px, py, 4, '#1E1442') + K.p('M' + px + ' ' + py + ' L' + (lx + (end ? 8 : -8)) + ' ' + ly, '#1E1442', 1.8) + K.t(lx, ly + 7, s, { fs: o.fs || 20, fw: o.fw || 700, c: o.c, a: end ? 'end' : null }); },
+    /* straight leaders that never cross: hl = horizontal (label at lx on the same y; a:'end' puts it left of lx), vl = vertical (label centred at px, baseline ty above or below) */
+    hl: function(px, y, lx, s, o){ o = o || {}; var end = o.a === 'end'; return K.c(px, y, 4, '#1E1442') + K.ln(px, y, lx + (end ? 8 : -8), y, '#1E1442', 1.8) + K.t(lx, y + 6, s, { fs: o.fs || 16, fw: o.fw || 700, c: o.c, a: end ? 'end' : null }); },
+    vl: function(px, py, ty, s, o){ o = o || {}; var fs = o.fs || 16, y2 = ty > py ? ty - fs - 2 : ty + 8; return K.c(px, py, 4, '#1E1442') + K.ln(px, py, px, y2, '#1E1442', 1.8) + K.t(px, ty, s, { fs: fs, fw: o.fw || 700, c: o.c, a: 'middle' }); },
     /* graph axes from (x0,y0) bottom-left, width w, height h; xl/yl labels */
     axes: function(x0, y0, w, h, xl, yl){ return K.ar(x0, y0, x0 + w, y0) + K.ar(x0, y0, x0, y0 - h) + (xl ? K.t(x0 + w, y0 + 30, xl, { a: 'end', fs: 18, fw: 700 }) : '') + (yl ? K.t(x0 - 22, y0 - h / 2, yl, { a: 'middle', fs: 17, fw: 700, r: -90 }) : ''); },
     /* cycle of n labelled nodes round (cx,cy) radius r: items [title, sub, colour] */
