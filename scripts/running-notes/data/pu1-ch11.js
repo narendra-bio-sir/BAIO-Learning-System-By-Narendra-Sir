@@ -99,7 +99,7 @@ window.RN = { id: 'pu1-ch11', cls: 'I PUC', chapter: 11, title: 'Photosynthesis 
 ['li', 'Chemiosmosis needs ==membrane, proton pump, proton gradient, ATP synthase==.', 1],
 
 ['h', 'Where are ATP and NADPH used?'],
-['li', 'Light reaction products: ==ATP, NADPH, O<sub>2</sub>==; O<sub>2</sub> diffuses out.'],
+['li', 'Light reaction products: ==ATP, NADPH, O<sub>2</sub>==; O<sub>2</sub> diffuses out.', 1],
 ['li', 'ATP and NADPH drive the ==biosynthetic phase==.'],
 ['li', 'After light goes off, synthesis ==continues for some time, then stops==.'],
 ['li', 'Calvin used ==<sup>14</sup>C== in algae: first product = ==3-carbon acid, 3-phosphoglyceric acid (PGA)==.', 1],
@@ -171,7 +171,7 @@ window.RN = { id: 'pu1-ch11', cls: 'I PUC', chapter: 11, title: 'Photosynthesis 
 ['li', 'C<sub>4</sub> saturate at ==about 360 µL L<sup>−1</sup>==; C<sub>3</sub> only ==beyond 450 µL L<sup>−1</sup>==.', 1],
 ['li', 'Current CO<sub>2</sub> is ==limiting to C<sub>3</sub>== plants; ==tomatoes, bell pepper== grown in CO<sub>2</sub>-enriched greenhouses.', 1],
 ['li', 'Dark reactions (enzymatic) are ==temperature controlled==; light reactions much less.'],
-['li', 'Tropical plants have ==higher temperature optimum==.'],
+['li', 'Tropical plants have ==higher temperature optimum==.', 1],
 ['li', 'Water stress → ==stomata close== (less CO<sub>2</sub>) and ==leaves wilt==.', 1],
 
 ['h', 'Quick revision'],

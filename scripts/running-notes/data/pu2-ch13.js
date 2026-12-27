@@ -151,13 +151,13 @@ window.RN = { id: 'pu2-ch13', cls: 'II PUC', chapter: 13, title: 'Biodiversity a
 ['li', 'India: ==14 biosphere reserves, 90 national parks, 448 wildlife sanctuaries==.', 1],
 
 ['h', 'Sacred groves'],
-['li', 'Forest tracts venerated and given ==total protection== by tradition.'],
+['li', 'Forest tracts venerated and given ==total protection== by tradition.', 1],
 ['li', '==Khasi and Jaintia Hills (Meghalaya)==, ==Aravalli Hills (Rajasthan)==, ==Western Ghats of Karnataka and Maharashtra==, ==Sarguja, Chanda, Bastar (Madhya Pradesh)==.', 1],
 ['li', 'In Meghalaya: ==last refuges== for many rare and threatened plants.'],
 
 ['h', 'How to conserve: ex situ'],
 ['li', '{Ex situ} (off site): threatened species taken out and given ==special care==.', 1],
-['li', '==Zoological parks, botanical gardens, wildlife safari parks==.'],
+['li', '==Zoological parks, botanical gardens, wildlife safari parks==.', 1],
 ['li', 'Some animals ==extinct in the wild== survive in zoos.'],
 ['li', '==Cryopreservation== of gametes, ==in vitro fertilisation==, ==tissue culture== propagation.', 1],
 ['li', '==Seed banks== keep seeds of commercially important plants.'],

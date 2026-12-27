@@ -107,7 +107,7 @@ window.RN = { id: 'pu1-ch17', cls: 'I PUC', chapter: 17, title: 'Locomotion and 
 ['li', '==Sternum==: flat bone on ventral midline of thorax.'],
 ['li', '==12 pairs of ribs==; two articulation surfaces dorsally → ==bicephalic==.', 1],
 ['table', ['Ribs', 'Pairs', 'Ventral attachment'], [
-  ['{True}', '==1st–7th==', 'sternum by ==hyaline cartilage=='],
+  ['{True}', '==1st–7th== <span class="neet">★ NEET imp</span>', 'sternum by ==hyaline cartilage=='],
   ['{Vertebrochondral (false)}', '==8th, 9th, 10th==', 'join the ==7th rib== by hyaline cartilage'],
   ['{Floating}', '==11th, 12th==', '==not connected== ventrally']], [32, 22, 46]],
 ['li', 'Thoracic vertebrae + ribs + sternum = ==rib cage==.'],

@@ -43,7 +43,7 @@ window.RN = { id: 'pu1-ch2', cls: 'I PUC', chapter: 2, title: 'Biological Classi
 ['h', 'Archaebacteria'],
 ['li', 'Live in the ==most harsh habitats==.'],
 ['table', ['Type', 'Habitat'], [
-  ['{Halophiles}', '==extreme salty areas=='],
+  ['{Halophiles}', '==extreme salty areas== <span class="neet">★ NEET imp</span>'],
   ['{Thermoacidophiles}', '==hot springs=='],
   ['{Methanogens}', '==marshy areas==']], [45, 55]],
 ['li', 'Survive due to a ==different cell wall structure==.', 1],
@@ -116,11 +116,11 @@ window.RN = { id: 'pu1-ch2', cls: 'I PUC', chapter: 2, title: 'Biological Classi
 ['li', 'White spots on ==mustard leaves== = parasitic fungus; ==yeast== makes bread and beer.'],
 ['li', '==Puccinia== causes wheat rust; ==Penicillium== gives antibiotics.', 1],
 ['li', 'Prefer ==warm and humid== places.'],
-['li', 'Except unicellular ==yeasts==, fungi are ==filamentous==.'],
+['li', 'Except unicellular ==yeasts==, fungi are ==filamentous==.', 1],
 ['li', 'Thread-like {hyphae}; network of hyphae = ==mycelium==.', 1],
 ['li', 'Multinucleated continuous hyphae = ==coenocytic hyphae==; others have ==septae==.', 1],
 ['li', 'Cell wall: ==chitin and polysaccharides==.', 1],
-['li', 'Nutrition: ==saprophytes, parasites, symbionts== (lichens with algae, ==mycorrhiza== with roots).'],
+['li', 'Nutrition: ==saprophytes, parasites, symbionts== (lichens with algae, ==mycorrhiza== with roots).', 1],
 
 ['h', 'Reproduction in fungi'],
 ['li', 'Vegetative: ==fragmentation, fission, budding==.'],
@@ -142,11 +142,11 @@ window.RN = { id: 'pu1-ch2', cls: 'I PUC', chapter: 2, title: 'Biological Classi
 ['li', '==Rhizopus== = bread mould; ==Albugo== = parasite on mustard.'],
 ['li', 'Ascomycetes may be ==coprophilous== (grow on dung).'],
 ['li', '==Neurospora== used in ==biochemical and genetic work==.', 1],
-['li', '==Morels and truffles==: edible delicacies.'],
+['li', '==Morels and truffles==: edible delicacies.', 1],
 ['li', 'Basidiomycetes: ==mushrooms, bracket fungi, puffballs==; parasites ==rusts and smuts==.'],
 ['li', 'Basidiomycetes: ==sex organs absent==; plasmogamy by fusion of two ==somatic cells==.', 1],
 ['li', 'Deuteromycetes = ==imperfect fungi==: only asexual phase known; moved once sexual stage found.', 1],
-['li', 'Many deuteromycetes ==decompose litter and help mineral cycling==.'],
+['li', 'Many deuteromycetes ==decompose litter and help mineral cycling==.', 1],
 
 ['h', 'Kingdom Plantae and Animalia'],
 ['li', 'Plantae: all ==eukaryotic chlorophyll-containing== organisms.'],
@@ -167,7 +167,7 @@ window.RN = { id: 'pu1-ch2', cls: 'I PUC', chapter: 2, title: 'Biological Classi
   ['{M.W. Beijerinck (1898)}', 'named "virus"; =="Contagium vivum fluidum"== (infectious living fluid)'],
   ['{W.M. Stanley (1935)}', 'viruses can be ==crystallised==; crystals mostly ==proteins==']], [34, 66]],
 ['li', '==Obligate parasites==; genetic material ==RNA or DNA, never both==.', 1],
-['li', 'A virus is a ==nucleoprotein==; the genetic material is ==infectious==.'],
+['li', 'A virus is a ==nucleoprotein==; the genetic material is ==infectious==.', 1],
 
 ['h', 'Viruses (contd.)'],
 ['table', ['Infect', 'Genetic material'], [

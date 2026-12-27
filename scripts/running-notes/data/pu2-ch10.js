@@ -54,14 +54,14 @@ window.RN = { id: 'pu2-ch10', cls: 'II PUC', chapter: 10, title: 'Biotechnology 
 ['h', 'Bt cotton: cry genes'],
 ['li', 'Toxin coded by genes named ==cry==; most Bt toxins are ==insect-group specific==.'],
 ['table', ['Gene', 'Controls'], [
-  ['{cryIAc} and {cryIIAb}', '==cotton bollworms=='],
+  ['{cryIAc} and {cryIIAb}', '==cotton bollworms== <span class="neet">★ NEET imp</span>'],
   ['{cryIAb}', '==corn borer==']], [45, 55]],
 ['li', 'Choice of gene depends on the ==crop and the targeted pest==.'],
 
 ['h', 'Pest resistant plants: RNAi'],
 ['li', 'Nematode ==Meloidegyne incognitia== infects ==roots of tobacco== → great yield loss.', 1],
 ['li', 'Strategy based on {RNA interference (RNAi)}: present in all eukaryotes as ==cellular defense==.', 1],
-['li', 'Silencing of a specific mRNA by a ==complementary dsRNA== that binds and prevents translation.'],
+['li', 'Silencing of a specific mRNA by a ==complementary dsRNA== that binds and prevents translation.', 1],
 ['li', 'Source of dsRNA: viruses with ==RNA genomes== or {transposons} replicating via an RNA intermediate.'],
 ['flow', ['Nematode-specific genes put in host using ==Agrobacterium vectors==', 'Host makes ==sense and anti-sense RNA==', 'They pair → ==dsRNA==', 'RNAi silences the nematode\'s specific mRNA', 'Parasite cannot survive → plant protected']],
 
@@ -118,7 +118,7 @@ window.RN = { id: 'pu2-ch10', cls: 'II PUC', chapter: 10, title: 'Biotechnology 
 ['sub', 'Basmati rice'],
 ['li', 'India: about ==200,000 rice varieties==; ==27 documented varieties of Basmati==.', 1],
 ['li', '==1997==: an ==American company== got a patent on Basmati via the ==US Patent and Trademark Office==.', 1],
-['li', 'The "new" variety was derived from Indian farmers\' varieties: Indian Basmati ==crossed with semi-dwarf varieties==.'],
+['li', 'The "new" variety was derived from Indian farmers\' varieties: Indian Basmati ==crossed with semi-dwarf varieties==.', 1],
 ['li', 'Attempts to patent Indian traditional herbal medicines: ==turmeric, neem==.'],
 
 ['h', 'Biopiracy'],

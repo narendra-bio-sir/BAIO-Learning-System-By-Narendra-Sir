@@ -82,7 +82,7 @@ window.RN = { id: 'pu2-ch2', cls: 'II PUC', chapter: 2, title: 'Human Reproducti
 ['li', '{Secondary follicle}: more granulosa layers + a new {theca}.'],
 ['li', '{Tertiary follicle}: fluid filled cavity = ==antrum==; theca → theca interna + theca externa.', 1],
 ['li', 'In the tertiary follicle the primary oocyte completes ==meiosis I==: unequal → large {secondary oocyte} + tiny {first polar body}.', 1],
-['li', 'Tertiary → {Graafian follicle}; secondary oocyte forms a new membrane = ==zona pellucida==.'],
+['li', 'Tertiary → {Graafian follicle}; secondary oocyte forms a new membrane = ==zona pellucida==.', 1],
 ['li', 'Graafian follicle ruptures → secondary oocyte (ovum) released = {ovulation}.'],
 ['table', ['Spermatogenesis', 'Oogenesis'], [
   ['starts at puberty', 'starts in ==embryonic stage=='],
@@ -113,7 +113,7 @@ window.RN = { id: 'pu2-ch2', cls: 'II PUC', chapter: 2, title: 'Human Reproducti
 ['li', 'Ovum and sperms must reach the ampulla ==simultaneously== → not all copulations lead to pregnancy.'],
 ['li', 'Sperm contacts the {zona pellucida} → membrane changes ==block entry of additional sperms==.', 1],
 ['li', '{Acrosome} secretions help the sperm enter through zona pellucida and plasma membrane.'],
-['li', 'This induces ==meiosis II== of the secondary oocyte (unequal) → second polar body + haploid ovum ({ootid}).'],
+['li', 'This induces ==meiosis II== of the secondary oocyte (unequal) → second polar body + haploid ovum ({ootid}).', 1],
 ['li', 'Haploid nuclei fuse → diploid ==zygote==.'],
 
 ['h', 'Sex determination in humans'],

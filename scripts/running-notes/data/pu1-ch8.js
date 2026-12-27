@@ -29,7 +29,7 @@ window.RN = { id: 'pu1-ch8', cls: 'I PUC', chapter: 8, title: 'Cell: The Unit of
 ['li', 'Nucleus contains chromosomes with ==DNA==.'],
 ['li', 'Membrane-bound nucleus = ==eukaryotic==; without = ==prokaryotic==.', 1],
 ['li', '{Cytoplasm}: semi-fluid matrix, ==main arena of cellular activities==.'],
-['li', 'Eukaryotic organelles: ==ER, golgi complex, lysosomes, mitochondria, microbodies, vacuoles==.'],
+['li', 'Eukaryotic organelles: ==ER, golgi complex, lysosomes, mitochondria, microbodies, vacuoles==.', 1],
 ['li', '==Ribosomes== are non-membrane bound, in ==all cells==; also in chloroplasts, mitochondria, rough ER.', 1],
 ['li', 'Animal cells: non-membrane bound ==centrosome== helps in cell division.'],
 
@@ -48,7 +48,7 @@ window.RN = { id: 'pu1-ch8', cls: 'I PUC', chapter: 8, title: 'Cell: The Unit of
 ['li', 'Smaller and ==multiply more rapidly== than eukaryotic cells.'],
 ['li', 'Shapes: ==bacillus, coccus, vibrio, spirillum==.'],
 ['li', 'All have a cell wall ==except mycoplasma==.'],
-['li', 'No well-defined nucleus; genetic material ==naked==.'],
+['li', 'No well-defined nucleus; genetic material ==naked==.', 1],
 ['li', 'Small circular DNA outside genomic DNA = ==plasmids==; give unique traits like ==antibiotic resistance==.', 1],
 ['li', 'Plasmids used to monitor ==bacterial transformation== with foreign DNA.'],
 ['li', 'No organelles ==except ribosomes==; unique ==inclusions==.'],
@@ -68,7 +68,7 @@ window.RN = { id: 'pu1-ch8', cls: 'I PUC', chapter: 8, title: 'Cell: The Unit of
 ['li', '{Flagella}: filamentous extensions; three parts ==filament, hook, basal body==.', 1],
 ['li', 'Filament is the ==longest portion==.'],
 ['li', '{Pili}: elongated tubular structures of a special protein.'],
-['li', '{Fimbriae}: small bristle-like fibres; help ==attach to rocks and host tissues==.'],
+['li', '{Fimbriae}: small bristle-like fibres; help ==attach to rocks and host tissues==.', 1],
 ['li', 'Pili and fimbriae ==do not help in motility==.', 1],
 
 ['h', 'Prokaryotic ribosomes and inclusions'],
@@ -80,7 +80,7 @@ window.RN = { id: 'pu1-ch8', cls: 'I PUC', chapter: 8, title: 'Cell: The Unit of
 
 ['h', 'Eukaryotic cells'],
 ['li', 'All ==protists, plants, animals, fungi==.'],
-['li', 'Extensive ==compartmentalisation== by membrane-bound organelles; organised nucleus with ==nuclear envelope==.'],
+['li', 'Extensive ==compartmentalisation== by membrane-bound organelles; organised nucleus with ==nuclear envelope==.', 1],
 ['li', 'Genetic material in ==chromosomes==; complex locomotory and cytoskeletal structures.'],
 ['table', ['Plant cell', 'Animal cell'], [
   ['==cell wall, plastids, large central vacuole==', 'absent'],

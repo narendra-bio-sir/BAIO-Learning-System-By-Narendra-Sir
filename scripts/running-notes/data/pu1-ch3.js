@@ -23,7 +23,7 @@ window.RN = { id: 'pu1-ch3', cls: 'I PUC', chapter: 3, title: 'Plant Kingdom', b
 ['h', 'Algae'],
 ['li', '==Chlorophyll-bearing, simple, thalloid, autotrophic, largely aquatic==.', 1],
 ['li', 'Also on moist stones, soil, wood; with fungi (==lichen==) and animals (==on sloth bear==).'],
-['li', 'Forms: colonial ==Volvox==; filamentous ==Ulothrix, Spirogyra==; massive marine ==kelps==.'],
+['li', 'Forms: colonial ==Volvox==; filamentous ==Ulothrix, Spirogyra==; massive marine ==kelps==.', 1],
 ['li', 'Vegetative: ==fragmentation==. Asexual: spores, most commonly ==zoospores== (flagellated).'],
 ['table', ['Sexual type', 'Gametes', 'Example'], [
   ['{Isogamous}', 'similar in size; flagellated', '==Ulothrix=='],
@@ -64,7 +64,7 @@ window.RN = { id: 'pu1-ch3', cls: 'I PUC', chapter: 3, title: 'Plant Kingdom', b
 ['li', 'Mostly ==marine==, more in ==warmer areas==; near surface and at ==great depths==.'],
 ['li', 'Food: ==floridean starch== (similar to amylopectin and glycogen).', 1],
 ['li', 'Asexual: ==non-motile spores==; sexual: ==oogamous== with complex post-fertilisation development.'],
-['li', 'Examples: ==Polysiphonia, Porphyra, Gracilaria, Gelidium==.'],
+['li', 'Examples: ==Polysiphonia, Porphyra, Gracilaria, Gelidium==.', 1],
 
 ['h', 'Table 3.1: classes of algae'],
 ['table', ['', 'Chlorophyceae', 'Phaeophyceae', 'Rhodophyceae'], [
@@ -111,7 +111,7 @@ window.RN = { id: 'pu1-ch3', cls: 'I PUC', chapter: 3, title: 'Plant Kingdom', b
 ['li', 'Cool, damp, shady places; some in sandy soil.'],
 ['li', 'Main plant body = ==sporophyte== with ==true root, stem, leaves==.', 1],
 ['li', 'Leaves: small ==microphylls (Selaginella)== or large ==macrophylls (ferns)==.', 1],
-['li', 'Sporangia on leaf-like {sporophylls}; compact ==strobili/cones== in ==Selaginella, Equisetum==.'],
+['li', 'Sporangia on leaf-like {sporophylls}; compact ==strobili/cones== in ==Selaginella, Equisetum==.', 1],
 ['li', 'Spores → small, multicellular, free-living, photosynthetic gametophyte = ==prothallus==.', 1],
 ['li', 'Need ==water for fertilisation== → spread limited to narrow regions.'],
 
@@ -119,7 +119,7 @@ window.RN = { id: 'pu1-ch3', cls: 'I PUC', chapter: 3, title: 'Plant Kingdom', b
 ['li', 'Most pteridophytes: ==all spores similar== = ==homosporous==.'],
 ['li', '==Selaginella, Salvinia==: ==macro and micro spores== = ==heterosporous==.', 1],
 ['li', 'Megaspores → female, microspores → male gametophytes.'],
-['li', 'Female gametophyte ==retained on parent sporophyte==; zygote develops inside it.'],
+['li', 'Female gametophyte ==retained on parent sporophyte==; zygote develops inside it.', 1],
 ['li', 'This is a ==precursor to the seed habit== (important step in evolution).', 1],
 ['table', ['Class', 'Examples'], [
   ['{Psilopsida}', '==Psilotum=='],

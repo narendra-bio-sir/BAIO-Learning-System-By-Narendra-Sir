@@ -83,7 +83,7 @@ window.RN = { id: 'pu2-ch8', cls: 'II PUC', chapter: 8, title: 'Microbes in Huma
 ['li', 'Mixture of gases, ==predominantly methane==, produced by microbes; used as fuel.'],
 ['li', 'Bacteria growing anaerobically on cellulosic material make methane + CO<sub>2</sub> + H<sub>2</sub> = {methanogens}.', 1],
 ['li', 'Common example: ==Methanobacterium==.', 1],
-['li', 'Found in anaerobic sludge and in the ==rumen of cattle== (help digest cellulose).'],
+['li', 'Found in anaerobic sludge and in the ==rumen of cattle== (help digest cellulose).', 1],
 ['li', 'Cattle dung ({gobar}) rich in methanogens → {gobar gas}.'],
 ['sub', 'Biogas plant'],
 ['li', 'Concrete tank ==10–15 feet deep==; slurry of dung fed in.'],
@@ -107,7 +107,7 @@ window.RN = { id: 'pu2-ch8', cls: 'II PUC', chapter: 8, title: 'Microbes in Huma
 ['li', 'Bt sold as ==dried spores== in sachets; mixed with water and sprayed on brassicas and fruit trees.'],
 ['li', 'Larvae eat it → ==toxin released in the gut== → larvae killed; other insects unharmed.', 1],
 ['li', 'Bt toxin genes put into plants → ==Bt-cotton==.'],
-['li', '{Trichoderma}: free-living fungi common in ==root ecosystems==.'],
+['li', '{Trichoderma}: free-living fungi common in ==root ecosystems==.', 1],
 ['li', 'Baculoviruses of genus ==Nucleopolyhedrovirus==: species-specific, ==narrow spectrum== insecticides.', 1],
 ['li', 'No negative impact on plants, mammals, birds, fish or non-target insects → good for ==integrated pest management (IPM)==.', 1],
 

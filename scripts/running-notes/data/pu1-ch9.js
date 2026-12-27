@@ -76,7 +76,7 @@ window.RN = { id: 'pu1-ch9', cls: 'I PUC', chapter: 9, title: 'Biomolecules', bl
 ['h', 'Biomacromolecules'],
 ['li', 'Acid-soluble pool: molecular weight ==18 to about 800 Da==.'],
 ['li', 'Acid-insoluble fraction: ==proteins, nucleic acids, polysaccharides, lipids==.'],
-['li', 'Except lipids, these are ==≥ 10,000 Da== and polymeric.'],
+['li', 'Except lipids, these are ==≥ 10,000 Da== and polymeric.', 1],
 ['table', ['Micromolecules (biomolecules)', 'Macromolecules'], [
   ['molecular weight ==below 1000 Da==', 'in ==acid insoluble fraction=='],
   ['in acid-soluble pool', 'polymers (except lipids)']], [50, 50]],

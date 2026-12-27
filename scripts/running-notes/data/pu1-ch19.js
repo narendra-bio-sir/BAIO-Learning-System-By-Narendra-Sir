@@ -110,7 +110,7 @@ window.RN = { id: 'pu1-ch19', cls: 'I PUC', chapter: 19, title: 'Chemical Coordi
 ['table', ['Group', 'Main hormone', 'Role'], [
   ['{Glucocorticoids}', '==cortisol==', 'carbohydrate metabolism'],
   ['{Mineralocorticoids}', '==aldosterone==', 'water and electrolyte balance']], [32, 26, 42]],
-['li', 'Glucocorticoids: ==gluconeogenesis, lipolysis, proteolysis==; inhibit amino acid uptake.'],
+['li', 'Glucocorticoids: ==gluconeogenesis, lipolysis, proteolysis==; inhibit amino acid uptake.', 1],
 ['li', 'Cortisol: maintains heart and kidney functions; ==anti-inflammatory==, ==suppresses immunity==; stimulates ==RBC production==.', 1],
 ['li', 'Aldosterone: ==Na<sup>+</sup> and water reabsorption==, ==K<sup>+</sup> and phosphate excretion== at renal tubules.', 1],
 ['li', 'Small ==androgenic steroids==: axial, pubic and facial hair at puberty.'],
@@ -153,7 +153,7 @@ window.RN = { id: 'pu1-ch19', cls: 'I PUC', chapter: 19, title: 'Chemical Coordi
 
 ['h', 'Mechanism of hormone action'],
 ['li', 'Hormones bind specific ==hormone receptors== in ==target tissues only==.', 1],
-['li', '==Membrane-bound== receptors vs ==intracellular (mostly nuclear)== receptors.'],
+['li', '==Membrane-bound== receptors vs ==intracellular (mostly nuclear)== receptors.', 1],
 ['li', 'Binding forms ==hormone-receptor complex==; each receptor ==specific== to one hormone.'],
 ['table', ['Chemical nature', 'Examples'], [
   ['{Peptide, polypeptide, protein}', '==insulin, glucagon==, pituitary and hypothalamic hormones'],
