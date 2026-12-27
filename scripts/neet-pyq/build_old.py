@@ -13,7 +13,7 @@ usage: python3 scripts/neet-pyq/build_old.py"""
 import json, glob, os, re
 H = os.path.dirname(os.path.abspath(__file__))
 R = os.path.dirname(os.path.dirname(H))
-ORDER = ['a2014', 'a2015', 'a2015r', 'n2017', 'n2018', 'n2019', 'n2019o', 'n2020']
+ORDER = ['n2013', 'a2014', 'a2015', 'a2015r', 'n2016a', 'n2016b', 'n2017', 'n2018', 'n2019', 'n2019o', 'n2020']
 
 
 def ch_of(tag):
