@@ -231,6 +231,9 @@ body{font-family:Inter,sans-serif}
 .al b{color:var(--nu-acc)}
 .q.done .nc{display:block}
 .q .nc b{color:var(--ink)}
+.ncf{margin:10px 0 2px;text-align:center}
+.ncf img{display:block;width:100%;max-width:560px;max-height:78vh;object-fit:contain;margin:0 auto;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.ncf figcaption{margin-top:6px;font-size:12px;line-height:1.45;color:var(--ink-dim)}
 /* italics inside an option (species names) must not take the A-D badge style */
 .q .os button span i,.q .os button.ok span i,.q .os button.no span i{display:inline;width:auto;height:auto;flex:none;border-radius:0;background:none;color:inherit;font:inherit;font-style:italic}
 </style>
@@ -280,6 +283,7 @@ body{font-family:Inter,sans-serif}
     </details>
     <details><summary>🦖 Fig 6.10 decoded: therapsids and thecodonts</summary>
       <p>Fig 6.10 is the reptile family tree, with the geological periods down the side. The names are only in the figure.</p>
+      <figure class="ncf"><img src="pyq-assets/ncert-hl/fig-6-10.webp" alt="NCERT Fig 6.10 with therapsids, thecodonts, pelycosaurs, sauropsids and synapsids highlighted" loading="lazy"><figcaption>🖍️ NCERT Fig 6.10, Evolutionary history of vertebrates (II PUC Ch 6): Therapsids, Thecodonts, Pelycosaurs, Sauropsids, Synapsids (highlighted)</figcaption></figure>
       <div class="tree"><b>Early reptiles</b> (extinct, Carboniferous) split into two lines:
         <div><b>Synapsids</b> → pelycosaurs (extinct) → <mark>therapsids</mark> (extinct) → <b>mammals</b></div>
         <div><b>Sauropsids</b> → turtles · tuataras · lizards and snakes (split in the Jurassic) · <mark>thecodonts</mark> (extinct) → crocodiles, dinosaurs (extinct) and birds</div>
@@ -350,7 +354,7 @@ body{font-family:Inter,sans-serif}
   <footer>Narendra Sir · Biology Educator · BAIO Learning System</footer>
 </div>
 <script src="games/common.js?v=4"></script>
-<script src="pyq/pyq-non-ncert.js?v=4"></script>
+<script src="pyq/pyq-non-ncert.js?v=5"></script>
 <script>
 GZ.nav();
 (function(){
@@ -378,7 +382,7 @@ const chTag = c => (c.startsWith('pu1') ? 'I PUC' : 'II PUC') + ' Ch ' + c.split
 const lab = (q, i) => q.ol ? (q.ol === '1234' ? '(' + (i + 1) + ')' : q.ol[i]) : 'ABCD'[i];
 const INTRO = {
   b: '<p><b>Beyond NCERT</b> questions need a fact that is not in any NCERT edition: a name, a term, an example or a detail the textbook never gives.</p><p>Don\'t chase every such fact. Use these to see how far past NCERT the papers go, learn the ones that keep coming back, and keep NCERT as your main book.</p>',
-  h: '<p><b>Hidden in NCERT</b> questions look non-NCERT, but the answer is printed in the current NCERT book, in a place most students skip: a figure label, a unit-opening biography, a chapter summary or a box.</p><p>NEET 2025 asked "epiblast", a word that appears in no paragraph, only as a label in Fig 1.14(b). Read the analysis below, then try the questions.</p>',
+  h: '<p><b>Hidden in NCERT</b> questions look non-NCERT, but the answer is printed in the current NCERT book, in a place most students skip: a figure label, a unit-opening biography, a chapter summary or a box.</p><p>NEET 2025 asked "epiblast", a word that appears in no paragraph, only as a label in Fig 1.14(b). Read the analysis below, then try the questions. After you answer, the NCERT check shows the NCERT figure with the answer highlighted.</p>',
   d: '<p><b>Deleted syllabus</b> questions are on topics that were in the NCERT book before the 2023 syllabus cut and have been removed since: animal tissues, the cockroach and earthworm, the eye and ear, secondary growth, root, stem and leaf modifications, Fabaceae and Liliaceae, adaptations, succession and more.</p><p>Check your exam\'s current syllabus before studying these. Papers set before 2023 asked them freely, and some later papers still do.</p>'
 };
 const KT = {b: 'kb">Beyond NCERT', d: 'kd">Deleted in 2023', h: 'kh">Hidden in NCERT'};
@@ -442,7 +446,9 @@ function card(q){
     + (q.img ? '<figure><img src="' + q.img + '" alt="Diagram for ' + esc(q.pl) + ' question ' + q.qn + '" loading="lazy"></figure>' : '')
     + '<div class="os' + (short ? ' two' : '') + '">' + q.o.map((o, i) => btn(i, '<i>' + lab(q, i) + '</i><span>' + o + '</span>')).join('') + '</div>'
     + '<div class="ex"><b>' + (q.src === 'baio' ? 'BAIO answer' : 'Answer') + ': ' + (all4 ? 'any option (bonus)' : q.a.map(i => q.ol ? lab(q, i) : '(' + lab(q, i) + ')').join(' and ')) + '</b>' + (q.x ? ' — ' + q.x : '') + '</div>'
-    + '<div class="nc' + (q.k === 'b' ? '' : ' ' + q.k) + '"><b>' + ({b: '🧭', d: '✂️', h: '🔍'})[q.k] + ' NCERT check:</b> ' + esc(q.n) + '</div></div>';
+    + '<div class="nc' + (q.k === 'b' ? '' : ' ' + q.k) + '"><b>' + ({b: '🧭', d: '✂️', h: '🔍'})[q.k] + ' NCERT check:</b> ' + esc(q.n)
+    + (q.nf ? '<figure class="ncf"><img src="' + q.nf + '" alt="' + esc(q.nfc) + '" loading="lazy"><figcaption>🖍️ ' + esc(q.nfc) + ' (highlighted)</figcaption></figure>' : '')
+    + '</div></div>';
 }
 const shown = () => Q.filter(q => q.k === k && (!ex || q.ex === ex));
 function score(){
