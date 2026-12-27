@@ -182,6 +182,27 @@ html:not([data-theme="light"]) .q .tg span.kh{background:rgba(60,210,150,.18);co
 .sels label{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim)}
 .sels select{width:100%;min-width:0;min-height:40px;font:600 13px Inter,sans-serif;padding:8px 30px 8px 12px;border:0;border-radius:14px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238A7FB8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);box-shadow:0 4px 12px var(--nu-sh);-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
 .sels select.on{outline:2px solid #8B5CF6;outline-offset:-2px}
+.sels{position:relative}
+/* chapter drop-down: a button and a list with chapter icons */
+.cdd{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cdl{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim)}
+.cdb{display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:40px;font:600 13px Inter,sans-serif;padding:6px 30px 6px 8px;border:0;border-radius:14px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238A7FB8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);box-shadow:0 4px 12px var(--nu-sh);cursor:pointer;text-align:left}
+.cdb.on{outline:2px solid #8B5CF6;outline-offset:-2px}
+.cdb[aria-expanded="true"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 7l5-5 5 5' fill='none' stroke='%238A7FB8' stroke-width='2'/%3E%3C/svg%3E")}
+.cdb .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;font-size:15px;line-height:1;background:color-mix(in srgb,var(--c,#8B5CF6) 16%,transparent)}
+.cdp{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;max-height:min(62vh,460px);overflow-y:auto;overscroll-behavior:contain;padding:6px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.cdp[hidden]{display:none}
+.cdp .gh{position:sticky;top:-6px;z-index:1;margin:6px -6px 2px;padding:8px 14px 6px;font:700 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--nu-acc);background:var(--panel)}
+.cdp .gh:first-child{margin-top:-6px}
+.cdo{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:7px 10px;border:0;border-radius:12px;background:none;color:var(--ink);font:600 13.5px Inter,sans-serif;text-align:left;cursor:pointer}
+.cdo:hover,.cdo:focus-visible{background:var(--panel2);outline:none}
+.cdo[aria-selected="true"]{background:color-mix(in srgb,#8B5CF6 16%,transparent)}
+.cdo[aria-disabled="true"]{opacity:.45;cursor:default}
+.cdo .t{flex:1;min-width:0;line-height:1.3}
+.cdo .t small{display:block;font:600 11px Inter,sans-serif;color:var(--ink-dim)}
+.cdo .n{flex:0 0 auto;min-width:26px;padding:2px 8px;border-radius:99px;font:700 11.5px Inter,sans-serif;text-align:center;background:var(--panel2);color:var(--ink-dim)}
+.cdo[aria-selected="true"] .n{background:#8B5CF6;color:#fff}
 .fclr{align-self:flex-end;flex:0 0 auto;min-height:40px;font:700 12.5px Inter,sans-serif;padding:8px 12px;border:0;border-radius:14px;background:var(--panel2);color:var(--ink);cursor:pointer}
 .fclr[hidden]{display:none}
 .guide{margin-top:12px;display:flex;flex-direction:column;gap:10px}
@@ -392,8 +413,10 @@ html:not([data-theme="light"]) .apic a{color:#160F38}
   </div>
   <div class="filt" id="filt">
     <div class="chips" id="exf" role="group" aria-label="Filter by exam"></div>
+    <div class="chips" id="clf" role="group" aria-label="Filter by class"></div>
     <div class="chips" id="sbf" role="group" aria-label="Filter by subject"></div>
-    <div class="sels"><label>Year<select id="yrf" aria-label="Filter by year"></select></label><label>Chapter<select id="chf" aria-label="Filter by chapter"></select></label><button type="button" class="fclr" id="fclr" hidden>Clear</button></div>
+    <div class="sels"><label>Year<select id="yrf" aria-label="Filter by year"></select></label><div class="cdd"><span class="cdl" id="chl">Chapter</span><button type="button" class="cdb" id="chb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="chl chb"></button></div><button type="button" class="fclr" id="fclr" hidden>Clear</button>
+      <div class="cdp" id="chp" role="listbox" aria-label="Choose a chapter" tabindex="-1" hidden></div></div>
   </div>
   <div class="sc" id="sc"></div>
   <div id="list"></div>
@@ -439,7 +462,7 @@ const INTRO = {
 };
 const KT = {b: 'kb">Beyond NCERT', d: 'kd">Deleted in 2023', h: 'kh">Hidden in NCERT'};
 const WT = {fig: 'Figure label', tab: 'NCERT table', bio: 'Unit biography', sum: 'Summary', box: 'Box'};
-let k = 'b', ex = '', sb = '', yr = '', cf = '';
+let k = 'b', ex = '', cl = '', sb = '', yr = '', cf = '';
 const PP = window.NONNCERT_PAPERS || [];
 let ax = 'NEET', asel = '';
 const pc = (n, d) => d ? Math.round(n * 1000 / d) / 10 : 0;
@@ -510,8 +533,10 @@ function card(q){
 const ZOO = new Set(['pu1-ch4', 'pu1-ch7', 'pu1-ch9', 'pu1-ch14', 'pu1-ch15', 'pu1-ch16', 'pu1-ch17', 'pu1-ch18', 'pu1-ch19', 'pu2-ch2', 'pu2-ch3', 'pu2-ch6', 'pu2-ch7', 'pu2-ch9', 'pu2-ch10', 'del-dig']);
 const subj = q => ZOO.has(q.ch) ? 'zoo' : 'bot';
 const SB = {bot: '🌿 Botany', zoo: '🐾 Zoology'};
+const clsOf = c => c in DELCLS ? (DELCLS[c] === 11 ? 'pu1' : 'pu2') : c.slice(0, 3);
+const CL = {pu1: '📗 I PUC', pu2: '📘 II PUC'};
 /* every filter except the one named in skip, so each control can count what it would show */
-const pass = (q, skip) => q.k === k && (skip === 'ex' || !ex || q.ex === ex) && (skip === 'sb' || !sb || subj(q) === sb)
+const pass = (q, skip) => q.k === k && (skip === 'ex' || !ex || q.ex === ex) && (skip === 'cl' || !cl || clsOf(q.ch) === cl) && (skip === 'sb' || !sb || subj(q) === sb)
   && (skip === 'yr' || !yr || String(q.y) === yr) && (skip === 'cf' || !cf || q.ch === cf);
 const chOrder = c => c in DELCLS ? 300 + Object.keys(DELCLS).indexOf(c) : (c.startsWith('pu1') ? 0 : 100) + +c.split('-ch')[1];
 const shown = () => Q.filter(q => pass(q));
@@ -538,16 +563,22 @@ function render(){
   if(cf && !sec.some(q => q.ch === cf)) cf = '';
   const ec = Q.filter(q => pass(q, 'ex'));
   $('#exf').innerHTML = '<button type="button" data-e="" aria-pressed="' + (!ex) + '">All (' + ec.length + ')</button>' + exs.map(e => '<button type="button" data-e="' + e + '" aria-pressed="' + (ex === e) + '">' + e + ' (' + ec.filter(q => q.ex === e).length + ')</button>').join('');
+  const clq = Q.filter(q => pass(q, 'cl'));
+  $('#clf').innerHTML = '<button type="button" data-c="" aria-pressed="' + (!cl) + '">Both classes (' + clq.length + ')</button>' + ['pu1', 'pu2'].map(v => '<button type="button" data-c="' + v + '" aria-pressed="' + (cl === v) + '">' + CL[v] + ' (' + clq.filter(q => clsOf(q.ch) === v).length + ')</button>').join('');
   const scq = Q.filter(q => pass(q, 'sb'));
   $('#sbf').innerHTML = '<button type="button" data-s="" aria-pressed="' + (!sb) + '">Both (' + scq.length + ')</button>' + ['bot', 'zoo'].map(v => '<button type="button" data-s="' + v + '" aria-pressed="' + (sb === v) + '">' + SB[v] + ' (' + scq.filter(q => subj(q) === v).length + ')</button>').join('');
   const yq = Q.filter(q => pass(q, 'yr')), ys = [...new Set(sec.map(q => q.y))].sort((a, b) => b - a);
   $('#yrf').innerHTML = '<option value="">All years (' + yq.length + ')</option>' + ys.map(y => { const n = yq.filter(q => q.y === y).length; if(!n && String(y) !== yr) return ''; return '<option value="' + y + '"' + (String(y) === yr ? ' selected' : '') + (n ? '' : ' disabled') + '>' + y + ' (' + n + ')</option>'; }).join('');
   const cq = Q.filter(q => pass(q, 'cf')), cs = [...new Set(sec.map(q => q.ch))].sort((a, b) => chOrder(a) - chOrder(b));
-  const opt = c => { const n = cq.filter(q => q.ch === c).length; if(!n && c !== cf) return ''; return '<option value="' + c + '"' + (c === cf ? ' selected' : '') + (n ? '' : ' disabled') + '>' + esc((c in DELCLS ? '' : (c.startsWith('pu1') ? 'I' : 'II') + ' PUC Ch ' + c.split('-ch')[1] + ' · ') + (CH[c] || [c])[0]) + ' (' + n + ')</option>'; };
-  const grp = (lbl, f) => { const g = cs.filter(f).filter(c => c === cf || cq.some(q => q.ch === c)); return g.length ? '<optgroup label="' + lbl + '">' + g.map(opt).join('') + '</optgroup>' : ''; };
-  $('#chf').innerHTML = '<option value="">All chapters (' + cq.length + ')</option>' + grp('I PUC · NCERT Class XI', c => c.startsWith('pu1')) + grp('II PUC · NCERT Class XII', c => c.startsWith('pu2')) + grp('Chapters removed in 2023', c => c in DELCLS);
-  $('#yrf').classList.toggle('on', !!yr); $('#chf').classList.toggle('on', !!cf);
-  $('#fclr').hidden = !(ex || sb || yr || cf);
+  const ic = c => { const m = CH[c] || [c, '📘', '#8B5CF6']; return '<span class="cic" style="--c:' + m[2] + '" aria-hidden="true">' + m[1] + '</span>'; };
+  const lbl = c => c in DELCLS ? 'Removed in 2023 · Class ' + DELCLS[c] : (c.startsWith('pu1') ? 'I' : 'II') + ' PUC · Ch ' + c.split('-ch')[1];
+  const opt = c => { const n = cq.filter(q => q.ch === c).length; if(!n && c !== cf) return ''; return '<button type="button" class="cdo" role="option" data-v="' + c + '" aria-selected="' + (c === cf) + '"' + (n ? '' : ' aria-disabled="true"') + ' tabindex="-1">' + ic(c) + '<span class="t"><small>' + esc(lbl(c)) + '</small>' + esc((CH[c] || [c])[0]) + '</span><span class="n">' + n + '</span></button>'; };
+  const grp = (lb, f) => { const g = cs.filter(f).filter(c => c === cf || cq.some(q => q.ch === c)); return g.length ? '<div class="gh" role="presentation">' + lb + '</div>' + g.map(opt).join('') : ''; };
+  $('#chp').innerHTML = '<button type="button" class="cdo" role="option" data-v="" aria-selected="' + (!cf) + '" tabindex="-1"><span class="cic" aria-hidden="true">📚</span><span class="t">All chapters</span><span class="n">' + cq.length + '</span></button>'
+    + grp('I PUC · NCERT Class XI', c => c.startsWith('pu1')) + grp('II PUC · NCERT Class XII', c => c.startsWith('pu2')) + grp('Chapters removed in 2023', c => c in DELCLS);
+  $('#chb').innerHTML = cf ? ic(cf) + '<span class="t">' + esc((CH[cf] || [cf])[0]) + ' (' + cq.filter(q => q.ch === cf).length + ')</span>' : '<span class="cic" aria-hidden="true">📚</span><span class="t">All chapters (' + cq.length + ')</span>';
+  $('#yrf').classList.toggle('on', !!yr); $('#chb').classList.toggle('on', !!cf);
+  $('#fclr').hidden = !(ex || cl || sb || yr || cf);
   const list = shown();
   score();
   let h = '', last = '';
@@ -559,9 +590,9 @@ function render(){
     }
     h += card(q);
   }
-  $('#list').innerHTML = h || '<div class="empty">' + ((ex || sb || yr || cf) ? 'No questions match these filters. Tap Clear to see them all.' : 'No questions here yet.') + '</div>';
+  $('#list').innerHTML = h || '<div class="empty">' + ((ex || cl || sb || yr || cf) ? 'No questions match these filters. Tap Clear to see them all.' : 'No questions here yet.') + '</div>';
 }
-document.querySelector('.secs').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; k = b.dataset.k; ex = ''; sb = ''; yr = ''; cf = ''; history.replaceState(null, '', '#' + ({b: 'beyond', d: 'deleted', h: 'hidden', a: 'analysis'})[k]); render(); });
+document.querySelector('.secs').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; k = b.dataset.k; ex = ''; cl = ''; sb = ''; yr = ''; cf = ''; ddClose(); history.replaceState(null, '', '#' + ({b: 'beyond', d: 'deleted', h: 'hidden', a: 'analysis'})[k]); render(); });
 $('#anx').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; ax = b.dataset.e; asel = ''; anaRender(); });
 /* the picture follows the light / dark theme */
 new MutationObserver(() => { if(k === 'a') anaRender(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
@@ -572,8 +603,22 @@ $('#abars').addEventListener('focusin', e => { const r = e.target.closest('.arow
 $('#exf').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; ex = b.dataset.e; render(); });
 $('#sbf').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; sb = b.dataset.s; render(); });
 $('#yrf').addEventListener('change', e => { yr = e.target.value; render(); });
-$('#chf').addEventListener('change', e => { cf = e.target.value; render(); });
-$('#fclr').addEventListener('click', () => { ex = ''; sb = ''; yr = ''; cf = ''; render(); });
+$('#clf').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; cl = b.dataset.c; if(cl && cf && clsOf(cf) !== cl) cf = ''; render(); });
+/* chapter drop-down */
+const ddOpts = () => [...$('#chp').querySelectorAll('.cdo:not([aria-disabled="true"])')];
+function ddClose(focus){ if($('#chp').hidden) return; $('#chp').hidden = true; $('#chb').setAttribute('aria-expanded', 'false'); if(focus) $('#chb').focus(); }
+function ddOpen(){ $('#chp').hidden = false; $('#chb').setAttribute('aria-expanded', 'true'); const s = $('#chp').querySelector('[aria-selected="true"]') || ddOpts()[0]; if(s){ s.focus({preventScroll: true}); s.scrollIntoView({block: 'nearest'}); } }
+$('#chb').addEventListener('click', () => $('#chp').hidden ? ddOpen() : ddClose());
+$('#chb').addEventListener('keydown', e => { if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); ddOpen(); } });
+$('#chp').addEventListener('click', e => { const o = e.target.closest('.cdo'); if(!o || o.getAttribute('aria-disabled') === 'true') return; cf = o.dataset.v; ddClose(true); render(); });
+$('#chp').addEventListener('keydown', e => {
+  const os = ddOpts(), i = os.indexOf(document.activeElement);
+  if(e.key === 'Escape' || e.key === 'Tab'){ if(e.key === 'Escape') e.preventDefault(); ddClose(e.key === 'Escape'); return; }
+  const j = e.key === 'ArrowDown' ? Math.min(os.length - 1, i + 1) : e.key === 'ArrowUp' ? Math.max(0, i - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? os.length - 1 : -1;
+  if(j >= 0){ e.preventDefault(); os[j].focus(); }
+});
+document.addEventListener('click', e => { if(!e.target.closest('.cdd') && !e.target.closest('#chp')) ddClose(); });
+$('#fclr').addEventListener('click', () => { ex = ''; cl = ''; sb = ''; yr = ''; cf = ''; render(); });
 $('#sc').addEventListener('click', e => { if(e.target.id !== 'reset') return; const ids = new Set(shown().map(q => q.id)); for(const id of Object.keys(done)) if(ids.has(id)) delete done[id]; save(); render(); });
 $('#list').addEventListener('click', e => {
   const b = e.target.closest('.os button'); if(!b || b.disabled) return;
