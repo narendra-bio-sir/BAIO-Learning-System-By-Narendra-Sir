@@ -10,7 +10,7 @@
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..', '..');
 global.window = {};
-for (const f of ['pyq-kcet', 'pyq-kcet-papers', 'pyq-neet', 'pyq-neet-papers']) require(path.join(R, 'pyq', f + '.js'));
+for (const f of ['pyq-kcet', 'pyq-kcet-papers', 'pyq-neet', 'pyq-neet-papers', 'pyq-neet-old']) require(path.join(R, 'pyq', f + '.js'));
 const byId = {};
 for (const q of window.PYQ) if ((q.s || 'bio') === 'bio') byId[q.id] = q;
 const out = [];
@@ -42,7 +42,8 @@ out.sort((a, b) => (a.k < b.k ? -1 : a.k > b.k ? 1 : 0) || a.ch.localeCompare(b.
 // paragraph text, figure label, unit biography, summary, beyond NCERT and deleted. Questions the app leaves out
 // (topics dropped from the syllabus; for KCET also grace questions) count as deleted. dg = questions that show a
 // diagram or graph, or are answered from a figure label.
-const TOT = {'NEET 2013': 90, 'AIPMT 2014': 90, 'AIPMT 2015': 90, 'NEET-I 2016': 90, 'NEET-II 2016': 90, 'NEET 2021': 100, 'NEET 2022': 100,
+const TOT = {'NEET 2013': 90, 'AIPMT 2014': 90, 'AIPMT 2015': 90, 'NEET-I 2016': 90, 'NEET-II 2016': 90, 'AIPMT 2015 (Re-exam)': 90, 'NEET 2017': 90, 'NEET 2018': 90, 'NEET 2019': 90,
+  'NEET 2019 (Odisha)': 90, 'NEET 2020': 90, 'NEET 2021': 100, 'NEET 2022': 100,
   'NEET 2023': 100, 'NEET 2024': 100, 'NEET 2025': 90, 'NEET 2026': 90, 'RE-NEET 2026': 90};
 const KIND = {}; for (const e of out) KIND[e.id] = e.k + (e.w ? ':' + e.w : '');
 const DIAG = /\b(figure|fig\.|diagram|diagrams|graph|curve)\b/i;
