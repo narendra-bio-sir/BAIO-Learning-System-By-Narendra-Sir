@@ -175,6 +175,15 @@ html:not([data-theme="light"]) .q .tg span.kd{background:rgba(255,110,140,.18);c
 .q .tg span.kh{background:#DDF5EA;color:#0B6B4B}
 html:not([data-theme="light"]) .q .tg span.kh{background:rgba(60,210,150,.18);color:#7FE3B8}
 .secs button{font-size:12.5px;padding:10px 4px}
+/* subject, year and chapter filters */
+.filt{margin-top:4px}.filt[hidden]{display:none}
+.filt .chips + .chips{margin-top:8px}
+.sels{display:flex;gap:8px;margin-top:10px;align-items:center}
+.sels label{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim)}
+.sels select{width:100%;min-width:0;min-height:40px;font:600 13px Inter,sans-serif;padding:8px 30px 8px 12px;border:0;border-radius:14px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238A7FB8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);box-shadow:0 4px 12px var(--nu-sh);-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
+.sels select.on{outline:2px solid #8B5CF6;outline-offset:-2px}
+.fclr{align-self:flex-end;flex:0 0 auto;min-height:40px;font:700 12.5px Inter,sans-serif;padding:8px 12px;border:0;border-radius:14px;background:var(--panel2);color:var(--ink);cursor:pointer}
+.fclr[hidden]{display:none}
 .guide{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .gstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .gstat div{background:var(--panel);border-radius:18px;padding:10px;box-shadow:0 6px 16px var(--nu-sh);display:flex;flex-direction:column;gap:3px}
@@ -353,7 +362,11 @@ html:not([data-theme="light"]) .apic a{color:#160F38}
       <p class="gn">Question counts: NEET 2013 to 2016 and NEET 2025 onwards have 90 Biology questions; NEET 2021 to 2024 printed 100 (Section B had 15 per subject, of which 10 were answered). KCET has 60.</p>
     </div>
   </div>
-  <div class="chips" id="exf" role="group" aria-label="Filter by exam"></div>
+  <div class="filt" id="filt">
+    <div class="chips" id="exf" role="group" aria-label="Filter by exam"></div>
+    <div class="chips" id="sbf" role="group" aria-label="Filter by subject"></div>
+    <div class="sels"><label>Year<select id="yrf" aria-label="Filter by year"></select></label><label>Chapter<select id="chf" aria-label="Filter by chapter"></select></label><button type="button" class="fclr" id="fclr" hidden>Clear</button></div>
+  </div>
   <div class="sc" id="sc"></div>
   <div id="list"></div>
   <div class="soon" id="soon" hidden><b>Whole chapters removed in 2023</b> (Reproduction in Organisms, Transport in Plants, Mineral Nutrition, Digestion and Absorption, Strategies for Enhancement in Food Production and Environmental Issues) are listed at the end, from NEET 2017–2020, NEET 2019 (Odisha) and the AIPMT 2015 re-exam. The same chapters in the other papers are being typed and will be added here.</div>
@@ -398,7 +411,7 @@ const INTRO = {
 };
 const KT = {b: 'kb">Beyond NCERT', d: 'kd">Deleted in 2023', h: 'kh">Hidden in NCERT'};
 const WT = {fig: 'Figure label', bio: 'Unit biography', sum: 'Summary', box: 'Box'};
-let k = 'b', ex = '';
+let k = 'b', ex = '', sb = '', yr = '', cf = '';
 const PP = window.NONNCERT_PAPERS || [];
 let ax = 'NEET', asel = '';
 const pc = (n, d) => d ? Math.round(n * 1000 / d) / 10 : 0;
@@ -464,7 +477,15 @@ function card(q){
     + (q.nf ? '<figure class="ncf"><img src="' + q.nf + '" alt="' + esc(q.nfc) + '" loading="lazy"><figcaption>🖍️ ' + esc(q.nfc) + ' (highlighted)</figcaption></figure>' : '')
     + '</div></div>';
 }
-const shown = () => Q.filter(q => q.k === k && (!ex || q.ex === ex));
+/* Botany / Zoology split used by NEET coaching: Biomolecules and Biotechnology count as Zoology */
+const ZOO = new Set(['pu1-ch4', 'pu1-ch7', 'pu1-ch9', 'pu1-ch14', 'pu1-ch15', 'pu1-ch16', 'pu1-ch17', 'pu1-ch18', 'pu1-ch19', 'pu2-ch2', 'pu2-ch3', 'pu2-ch6', 'pu2-ch7', 'pu2-ch9', 'pu2-ch10', 'del-dig']);
+const subj = q => ZOO.has(q.ch) ? 'zoo' : 'bot';
+const SB = {bot: '🌿 Botany', zoo: '🐾 Zoology'};
+/* every filter except the one named in skip, so each control can count what it would show */
+const pass = (q, skip) => q.k === k && (skip === 'ex' || !ex || q.ex === ex) && (skip === 'sb' || !sb || subj(q) === sb)
+  && (skip === 'yr' || !yr || String(q.y) === yr) && (skip === 'cf' || !cf || q.ch === cf);
+const chOrder = c => c in DELCLS ? 300 + Object.keys(DELCLS).indexOf(c) : (c.startsWith('pu1') ? 0 : 100) + +c.split('-ch')[1];
+const shown = () => Q.filter(q => pass(q));
 function score(){
   const list = shown(), tried = list.filter(q => q.id in done), right = tried.filter(q => q.a.indexOf(done[q.id]) > -1 || q.a.length === 4);
   $('#sc').innerHTML = '<span>Tried <b>' + tried.length + '</b> of ' + list.length + ' · Correct <b>' + right.length + '</b></span>' + (tried.length ? '<button type="button" id="reset">Reset</button>' : '');
@@ -476,7 +497,7 @@ function render(){
   $('#ch').textContent = Q.filter(q => q.k === 'h').length + ' questions';
   $('#guide').hidden = k !== 'h';
   $('#ana').hidden = k !== 'a';
-  ['#intro', '#exf', '#sc', '#list'].forEach(s => { $(s).hidden = k === 'a'; });
+  ['#intro', '#filt', '#sc', '#list'].forEach(s => { $(s).hidden = k === 'a'; });
   $('#ca').textContent = PP.length + ' papers';
   if(k === 'a'){ $('#soon').hidden = true; anaRender(); return; }
   $('#intro').innerHTML = INTRO[k];
@@ -484,7 +505,20 @@ function render(){
   const sec = Q.filter(q => q.k === k);
   const exs = ['NEET', 'KCET'].filter(e => sec.some(q => q.ex === e));
   if(ex && exs.indexOf(ex) < 0) ex = '';
-  $('#exf').innerHTML = '<button type="button" data-e="" aria-pressed="' + (!ex) + '">All (' + sec.length + ')</button>' + exs.map(e => '<button type="button" data-e="' + e + '" aria-pressed="' + (ex === e) + '">' + e + ' (' + sec.filter(q => q.ex === e).length + ')</button>').join('');
+  if(yr && !sec.some(q => String(q.y) === yr)) yr = '';
+  if(cf && !sec.some(q => q.ch === cf)) cf = '';
+  const ec = Q.filter(q => pass(q, 'ex'));
+  $('#exf').innerHTML = '<button type="button" data-e="" aria-pressed="' + (!ex) + '">All (' + ec.length + ')</button>' + exs.map(e => '<button type="button" data-e="' + e + '" aria-pressed="' + (ex === e) + '">' + e + ' (' + ec.filter(q => q.ex === e).length + ')</button>').join('');
+  const scq = Q.filter(q => pass(q, 'sb'));
+  $('#sbf').innerHTML = '<button type="button" data-s="" aria-pressed="' + (!sb) + '">Both (' + scq.length + ')</button>' + ['bot', 'zoo'].map(v => '<button type="button" data-s="' + v + '" aria-pressed="' + (sb === v) + '">' + SB[v] + ' (' + scq.filter(q => subj(q) === v).length + ')</button>').join('');
+  const yq = Q.filter(q => pass(q, 'yr')), ys = [...new Set(sec.map(q => q.y))].sort((a, b) => b - a);
+  $('#yrf').innerHTML = '<option value="">All years (' + yq.length + ')</option>' + ys.map(y => { const n = yq.filter(q => q.y === y).length; if(!n && String(y) !== yr) return ''; return '<option value="' + y + '"' + (String(y) === yr ? ' selected' : '') + (n ? '' : ' disabled') + '>' + y + ' (' + n + ')</option>'; }).join('');
+  const cq = Q.filter(q => pass(q, 'cf')), cs = [...new Set(sec.map(q => q.ch))].sort((a, b) => chOrder(a) - chOrder(b));
+  const opt = c => { const n = cq.filter(q => q.ch === c).length; if(!n && c !== cf) return ''; return '<option value="' + c + '"' + (c === cf ? ' selected' : '') + (n ? '' : ' disabled') + '>' + esc((c in DELCLS ? '' : (c.startsWith('pu1') ? 'I' : 'II') + ' PUC Ch ' + c.split('-ch')[1] + ' · ') + (CH[c] || [c])[0]) + ' (' + n + ')</option>'; };
+  const grp = (lbl, f) => { const g = cs.filter(f).filter(c => c === cf || cq.some(q => q.ch === c)); return g.length ? '<optgroup label="' + lbl + '">' + g.map(opt).join('') + '</optgroup>' : ''; };
+  $('#chf').innerHTML = '<option value="">All chapters (' + cq.length + ')</option>' + grp('I PUC · NCERT Class XI', c => c.startsWith('pu1')) + grp('II PUC · NCERT Class XII', c => c.startsWith('pu2')) + grp('Chapters removed in 2023', c => c in DELCLS);
+  $('#yrf').classList.toggle('on', !!yr); $('#chf').classList.toggle('on', !!cf);
+  $('#fclr').hidden = !(ex || sb || yr || cf);
   const list = shown();
   score();
   let h = '', last = '';
@@ -496,9 +530,9 @@ function render(){
     }
     h += card(q);
   }
-  $('#list').innerHTML = h || '<div class="empty">No questions here yet.</div>';
+  $('#list').innerHTML = h || '<div class="empty">' + ((ex || sb || yr || cf) ? 'No questions match these filters. Tap Clear to see them all.' : 'No questions here yet.') + '</div>';
 }
-document.querySelector('.secs').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; k = b.dataset.k; ex = ''; history.replaceState(null, '', '#' + ({b: 'beyond', d: 'deleted', h: 'hidden', a: 'analysis'})[k]); render(); });
+document.querySelector('.secs').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; k = b.dataset.k; ex = ''; sb = ''; yr = ''; cf = ''; history.replaceState(null, '', '#' + ({b: 'beyond', d: 'deleted', h: 'hidden', a: 'analysis'})[k]); render(); });
 $('#anx').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; ax = b.dataset.e; asel = ''; anaRender(); });
 /* the picture follows the light / dark theme */
 new MutationObserver(() => { if(k === 'a') anaRender(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
@@ -507,7 +541,11 @@ $('#abars').addEventListener('click', e => { const r = e.target.closest('.arow')
 $('#abars').addEventListener('pointerover', e => { const r = e.target.closest('.arow'); if(r && e.pointerType === 'mouse') pick(r.dataset.p); });
 $('#abars').addEventListener('focusin', e => { const r = e.target.closest('.arow'); if(r) pick(r.dataset.p); });
 $('#exf').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; ex = b.dataset.e; render(); });
-$('#sc').addEventListener('click', e => { if(e.target.id !== 'reset') return; const ids = new Set(Q.filter(q => q.k === k && (!ex || q.ex === ex)).map(q => q.id)); for(const id of Object.keys(done)) if(ids.has(id)) delete done[id]; save(); render(); });
+$('#sbf').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; sb = b.dataset.s; render(); });
+$('#yrf').addEventListener('change', e => { yr = e.target.value; render(); });
+$('#chf').addEventListener('change', e => { cf = e.target.value; render(); });
+$('#fclr').addEventListener('click', () => { ex = ''; sb = ''; yr = ''; cf = ''; render(); });
+$('#sc').addEventListener('click', e => { if(e.target.id !== 'reset') return; const ids = new Set(shown().map(q => q.id)); for(const id of Object.keys(done)) if(ids.has(id)) delete done[id]; save(); render(); });
 $('#list').addEventListener('click', e => {
   const b = e.target.closest('.os button'); if(!b || b.disabled) return;
   const c = b.closest('.q'), q = Q.find(x => x.id === c.dataset.id); if(!q) return;
