@@ -436,41 +436,59 @@
     g += t(790, 262, 'CONJOINT OPEN', { a: 'middle', fs: 19, fw: 800, c: C.ink }) + t(790, 284, 'cambium: dicot stems', { a: 'middle', fs: 14, fw: 600, c: C.dim });
     return g; })());
 
+  /* straight leader: dot at (px,y), horizontal line to the label at lx (labels never cross) */
+  function hl(px, y, lx, s, o){ o = o || {}; var end = o.a === 'end'; return c(px, y, 4, C.ink) + ln(px, y, lx + (end ? 8 : -8), y, C.ink, 1.8) + t(lx, y + 6, s, { fs: o.fs || 16, fw: 700, c: o.c, a: end ? 'end' : null }); }
+
   F['c6-roots'] = svg(320, (function(){
-    function root(cx, n, pith){ var g = c(cx, 150, 135, '#F4FBF0', C.g, 3) + c(cx, 150, 75, '#FFF6D6', '#C99A06', 3) + c(cx, 150, 68, '#fff', '#E0B43A', 2, '4 3');
-      for(var i = 0; i < 18; i++){ var a = i * 20 * Math.PI / 180; g += ln(cx + Math.cos(a) * 135, 150 + Math.sin(a) * 135, cx + Math.cos(a) * 150, 150 + Math.sin(a) * 150, C.g, 2); }
-      for(var k = 0; k < n; k++){ var b = k * 2 * Math.PI / n, b2 = b + Math.PI / n; g += c(cx + Math.cos(b) * 48, 150 + Math.sin(b) * 48, n > 4 ? 9 : 14, C.r + '44', C.r, 2.5) + c(cx + Math.cos(b2) * 50, 150 + Math.sin(b2) * 50, n > 4 ? 7 : 11, C.b + '44', C.b, 2); }
-      if(pith) g += c(cx, 150, pith, '#EFE9FF', C.v, 2); return g; }
-    var g = root(220, 4, 12) + t(220, 312, 'DICOT root: 2–4 xylem patches, small pith', { a: 'middle', fs: 16, fw: 800, c: C.ink });
+    function root(cx, n, pith){ var g = c(cx, 150, 135, '#F4FBF0', C.g, 3) + c(cx, 150, 75, '#FFF6D6', '#C99A06', 3) + c(cx, 150, 68, '#fff', '#E0B43A', 2);
+      for(var i = 0; i < 18; i++){ var a = (i * 20 + 10) * Math.PI / 180; g += ln(cx + Math.cos(a) * 135, 150 + Math.sin(a) * 135, cx + Math.cos(a) * 150, 150 + Math.sin(a) * 150, C.g, 2); }
+      for(var k = 0; k < n; k++){ var b = k * 2 * Math.PI / n, b2 = b + Math.PI / n; g += c(cx + Math.cos(b) * 48, 150 + Math.sin(b) * 48, n > 4 ? 9 : 13, C.r + '44', C.r, 2.5) + c(cx + Math.cos(b2) * 48, 150 + Math.sin(b2) * 48, n > 4 ? 7 : 10, C.b + '44', C.b, 2); }
+      return g + c(cx, 150, pith, '#EFE9FF', C.v, 2); }
+    var g = root(220, 4, 14) + t(220, 312, 'DICOT root: 2–4 xylem patches, small pith', { a: 'middle', fs: 16, fw: 800, c: C.ink });
     g += root(700, 8, 30) + t(700, 312, 'MONOCOT root: >6 (polyarch), large pith', { a: 'middle', fs: 16, fw: 800, c: C.ink });
-    g += lab(295, 150, 420, 60, 'Endodermis', { fs: 15, c: '#8A6200' }) + lab(268, 150, 420, 100, 'Pericycle', { fs: 15 }) ;
-    g += lab(258, 150, 420, 140, '<tspan fill="#D8344F">Xylem</tspan>', { fs: 15 }) + lab(255, 185, 420, 180, '<tspan fill="#2C6BD6">Phloem</tspan>', { fs: 15 }) + lab(350, 120, 420, 230, 'Cortex', { fs: 15 });
+    var R = function(r, y){ return 220 + Math.sqrt(r * r - (y - 150) * (y - 150)); };
+    g += hl(R(105, 62), 62, 400, 'Cortex') + hl(R(75, 92), 92, 400, '<tspan fill="#8A6200">Endodermis</tspan>') + hl(R(68, 122), 122, 400, 'Pericycle');
+    g += hl(281, 150, 400, '<tspan fill="#D8344F">Xylem</tspan>') + hl(254 + 10, 184, 400, '<tspan fill="#2C6BD6">Phloem</tspan>') + hl(R(135, 250), 250, 400, 'Epiblema');
     return g; })());
 
   F['c6-stems'] = svg(320, (function(){
     function vb(x, y, s){ return e(x, y, 13 * s, 17 * s, '#fff', '#7A6E9E', 2) + e(x, y - 7 * s, 9 * s, 6 * s, C.b + '55', 'none') + e(x, y + 5 * s, 9 * s, 7 * s, C.r + '55', 'none'); }
     var g = c(220, 150, 135, '#F4FBF0', C.g, 3) + c(220, 150, 122, 'none', '#7CC06E', 7);
-    for(var i = 0; i < 12; i++){ var a = i * 30 * Math.PI / 180; g += '<g transform="rotate(' + (i * 30 + 90) + ' ' + (220 + Math.cos(a) * 82) + ' ' + (150 + Math.sin(a) * 82) + ')">' + vb(220 + Math.cos(a) * 82, 150 + Math.sin(a) * 82, 1.1) + '</g>'; }
+    for(var i = 0; i < 12; i++){ var a = i * 30 * Math.PI / 180, x = 220 + Math.cos(a) * 82, y = 150 + Math.sin(a) * 82; g += '<g transform="rotate(' + (i * 30 + 90) + ' ' + x + ' ' + y + ')">' + vb(x, y, 1.1) + '</g>'; }
     g += t(220, 312, 'DICOT stem: bundles in a RING', { a: 'middle', fs: 16, fw: 800, c: C.ink }) + t(220, 156, 'pith', { a: 'middle', fs: 15, fw: 700, c: C.dim });
     g += c(700, 150, 135, '#FFFBEA', C.g, 3) + c(700, 150, 124, 'none', '#C99A06', 6);
-    var r = rnd(7);
-    for(var k = 0; k < 34; k++){ var rr = Math.sqrt(r()) * 108, aa = r() * Math.PI * 2, s = 0.55 + (1 - rr / 108) * 0.6; g += vb(700 + Math.cos(aa) * rr, 150 + Math.sin(aa) * rr, s); }
+    /* scattered bundles: evenly spread, none overlapping; peripheral ones smaller (NCERT) */
+    var r = rnd(5), B = [], tries = 0;
+    while(B.length < 30 && tries < 6000){ tries++;
+      var rr = Math.sqrt(r()) * 100, aa = r() * Math.PI * 2, s = 0.6 + (1 - rr / 100) * 0.5, bx = 700 + Math.cos(aa) * rr, by = 150 + Math.sin(aa) * rr, ok = true;
+      for(var j = 0; j < B.length; j++){ var dx = bx - B[j][0], dy = by - B[j][1]; if(Math.sqrt(dx * dx + dy * dy) < 17 * (s + B[j][2]) + 8){ ok = false; break; } }
+      if(ok && rr + 17 * s < 112) B.push([bx, by, s]); }
+    B.forEach(function(b){ g += vb(b[0], b[1], b[2]); });
     g += t(700, 312, 'MONOCOT stem: SCATTERED bundles', { a: 'middle', fs: 16, fw: 800, c: C.ink });
-    g += lab(350, 150, 400, 40, 'collenchyma hypodermis', { fs: 14 }) + lab(788, 62, 932, 20, 'sclerenchyma hypodermis', { fs: 14, a: 'end' });
+    g += hl(220 + Math.sqrt(122 * 122 - 70 * 70), 80, 386, 'Collenchyma', { fs: 15 }) + t(386, 106, 'hypodermis', { fs: 15, fw: 700 });
+    g += hl(700 - Math.sqrt(124 * 124 - 80 * 80), 230, 540, 'Sclerenchyma', { fs: 15, a: 'end' }) + t(540, 256, 'hypodermis', { fs: 15, fw: 700, a: 'end' });
     return g; })());
 
   F['c6-leaf'] = svg(320, (function(){
-    var W = 600, g = box(30, 30, W, 10, '#FFE9A8', '#E0B43A', 2, 1.5);
+    var W = 600, g = box(30, 30, W, 10, '#FFE9A8', '#E0B43A', 2, 1.5), VX = 520, VY = 204;
     for(var i = 0; i < 15; i++) g += box(30 + i * 40, 40, 40, 26, '#F4FBF0', '#9CCB8E', 0, 1.5);
     for(var j = 0; j < 20; j++){ g += box(32 + j * 30, 68, 26, 80, '#BDE6AA', '#4F9A3E', 10, 1.5); for(var k = 0; k < 4; k++) g += c(45 + j * 30, 83 + k * 18, 3.2, '#2E7D32'); }
-    var r = rnd(3);
-    for(var m = 0; m < 22; m++) g += e(48 + r() * 565, 172 + r() * 62, 22, 14, '#D6F0C8', '#4F9A3E', 1.5, r() * 60);
-    g += c(330, 200, 36, '#F6F3FF', '#7A6E9E', 5) + e(330, 190, 22, 12, C.r + '66', 'none') + e(330, 214, 20, 9, C.b + '66', 'none');
-    for(var n = 0; n < 15; n++) g += box(30 + n * 40, 250, 40, 26, '#F4FBF0', '#9CCB8E', 0, 1.5);
-    g += p('M150 276 q15 -14 30 0 q-15 14 -30 0 Z', '#2E7D32', 2, '#7CC06E') + p('M470 276 q15 -14 30 0 q-15 14 -30 0 Z', '#2E7D32', 2, '#7CC06E');
+    /* spongy cells: even, jittered grid with air spaces; kept clear of the bundle and of the label lines */
+    var r = rnd(9);
+    for(var row = 0; row < 3; row++) for(var col = 0; col < 14; col++){
+      var x = 52 + col * 42 + (row % 2) * 21 + (r() - 0.5) * 8, y = 172 + row * 30 + (r() - 0.5) * 6;
+      if(x > 612) continue;
+      var dx = x - VX, dy = y - VY; if(Math.sqrt(dx * dx + dy * dy) < 62) continue;
+      if(x > VX && Math.abs(y - VY) < 18) continue;
+      g += e(x, y, 17, 11, '#D6F0C8', '#4F9A3E', 1.5, (r() - 0.5) * 50); }
+    g += c(VX, VY, 36, '#F6F3FF', '#7A6E9E', 5) + e(VX, VY - 10, 22, 12, C.r + '66', 'none') + e(VX, VY + 14, 20, 9, C.b + '66', 'none');
+    for(var n = 0; n < 15; n++) if(n !== 13) g += box(30 + n * 40, 250, 40, 26, '#F4FBF0', '#9CCB8E', 0, 1.5);
+    g += box(550, 250, 40, 26, '#F4FBF0', '#9CCB8E', 0, 1.5) + p('M555 276 q15 -16 30 0 q-15 16 -30 0 Z', '#2E7D32', 2, '#7CC06E');
+    g += p('M150 276 q15 -14 30 0 q-15 14 -30 0 Z', '#2E7D32', 2, '#7CC06E');
     g += box(30, 276, W, 10, '#FFE9A8', '#E0B43A', 2, 1.5);
-    g += lab(620, 35, 660, 28, 'Cuticle', { fs: 16 }) + lab(610, 53, 660, 62, 'Upper (adaxial) epidermis', { fs: 16 }) + lab(605, 108, 660, 110, '<tspan fill="#2E7D32">Palisade</tspan>: tall, vertical', { fs: 16 });
-    g += lab(590, 200, 660, 165, '<tspan fill="#2E7D32">Spongy</tspan>: loose, air spaces', { fs: 16 }) + lab(366, 200, 660, 210, '<tspan fill="#7A6E9E">Vascular bundle</tspan> + sheath', { fs: 16 });
-    g += lab(605, 263, 660, 250, 'Lower (abaxial) epidermis', { fs: 16 }) + lab(485, 276, 660, 295, '<tspan fill="#2E7D32">More stomata</tspan> below', { fs: 16 });
+    g += hl(624, 34, 660, 'Cuticle') + hl(612, 56, 660, 'Upper (adaxial) epidermis') + hl(606, 108, 660, '<tspan fill="#2E7D32">Palisade</tspan>: tall, vertical');
+    g += hl(588, 172, 660, '<tspan fill="#2E7D32">Spongy</tspan>: loose, air spaces') + hl(VX + 36, VY, 660, '<tspan fill="#7A6E9E">Vascular bundle</tspan> + sheath');
+    g += hl(612, 263, 660, 'Lower (abaxial) epidermis') + c(570, 276, 4, C.ink) + p('M570 276 L570 302 L652 302', C.ink, 1.8) + t(660, 308, '<tspan fill="#2E7D32">Stoma</tspan>: more on the lower side', { fs: 16, fw: 700 });
     return g; })());
 })();
+
