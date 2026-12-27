@@ -46,6 +46,8 @@ ul.pts li::before{content:"";position:absolute;left:6px;top:13px;width:16px;heig
 .box.tip .tg{background:var(--v2);color:#fff}
 .box.next{background:#FFF6D6;border:3px solid #FFD966}
 .box.next .tg{background:#24125E;color:var(--y)}
+.box.samjho,.box.yaad{background:#FFF8DC;border:3px dashed #E0B43A}
+.box.samjho .tg,.box.yaad .tg{background:#E0B43A;color:#24125E}
 /* table */
 table{width:100%;border-collapse:separate;border-spacing:0;border-radius:22px;overflow:hidden;box-shadow:0 8px 28px rgba(59,30,143,.10);background:#fff}
 th{background:#3B1E8F;color:var(--y);font:800 25px Poppins;text-align:left;padding:16px 20px}
@@ -98,6 +100,7 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 <script src="figs.js"></script>
 <script src="figs-gen.js"></script>
 <script src="figs2.js"></script>
+<script src="figs-ps.js"></script>
 <script>window.CAROUSELS = {}; document.write('<script src="data/' + new URLSearchParams(location.search).get('c').replace(/[^a-z0-9-]/g, '') + '.js"><\/script>');</script>
 <script>
 (function(){
@@ -141,7 +144,9 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
     if(S.table) h += '<table><tr>' + S.table[0].map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr>' +
       S.table.slice(1).map(function(r){ return '<tr>' + r.map(function(x, i){ return '<td class="' + (i === 0 ? 'k' : i === r.length - 1 ? 'a' : '') + '">' + rt(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
     if(S.pts) h += '<ul class="pts">' + S.pts.map(function(x){ return '<li>' + rt(x) + '</li>'; }).join('') + '</ul>';
-    if(S.box) h += '<div class="box ' + S.box[0] + '"><span class="tg">' + ({trap:'BOARD + NEET TRAP', tip:'💡 EASY WAY TO REMEMBER', next:'NEXT'})[S.box[0]] + '</span><div>' + rt(S.box[1]) + '</div></div>';
+    /* box: one [type, text]; boxes: several. samjho = the idea in simple Hinglish, yaad = a memory line */
+    (S.boxes || (S.box ? [S.box] : [])).forEach(function(bx){
+      h += '<div class="box ' + bx[0] + '"><span class="tg">' + ({trap:'BOARD + NEET TRAP', tip:'💡 EASY WAY TO REMEMBER', next:'NEXT', samjho:'SAMJHO', yaad:'YAAD RAKHO'})[bx[0]] + '</span><div>' + rt(bx[1]) + '</div></div>'; });
     h += '</div></div><div class="abs ft"><span class="l">' + C.foot + '</span><span class="r">Save for revision · Swipe → <span class="pg">' + pg + '</span></span></div>';
   }
   document.body.insertAdjacentHTML('beforeend', h);
