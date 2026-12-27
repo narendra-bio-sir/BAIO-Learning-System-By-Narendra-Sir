@@ -1261,7 +1261,7 @@ body{background:var(--bh-bg);}
 :root:not([data-theme="light"]) .bh-opt .ic{background:var(--tc-i);}
 :root:not([data-theme="light"]) .bh-opt .ar{color:#CDBEFF;}
 button.bh-tile{border:0;text-align:left;font:inherit;cursor:pointer;width:100%;}
-/* small in-app ads in the empty top-right corner of the Study tiles: My Classes = Model Papers Solutions e-book (₹25 / ₹50),
+/* small in-app ads in the empty top-right corner of the Study tiles: My Classes = Board Important (from ₹99),
    Game Zone = Mind Maps, Flash Cards = Flash Cards, Exam Centre = Exam Scorer e-book. Hidden once bought. */
 .bh-tw{position:relative;display:grid;}
 .bh-tw>.bh-tile{height:100%;}
@@ -1808,7 +1808,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     <div class="bh-grid">
       <div class="bh-tw">
         <button type="button" class="bh-tile bh-y" id="bhMyClass" aria-haspopup="dialog"><div class="ic">🎓</div><b>My Classes</b><span>I PUC · II PUC</span></button>
-        <a class="bh-tad" id="bhSolAd" href="model-paper-solutions.html#pu2" aria-label="Ad: II PUC Model Papers Worked Solutions e-book, ₹50"><img src="prep-books-assets/solutions/pu2/cover.jpg" alt="" width="40" height="56" loading="lazy"><em>₹50</em></a>
+        <a class="bh-tad" id="bhBiAd" href="store.html#bi" hidden aria-label="Ad: Board Important from ₹99 a chapter"><span class="cv" style="--c1:#FFE0E0;--c2:#FF8A8A">📌</span><em>₹99</em></a>
       </div>
       <div class="bh-tw">
         <a class="bh-tile bh-pk" href="games.html"><div class="ic">🧩</div><b>Game Zone</b><span>Learn by playing</span></a>
@@ -1835,16 +1835,13 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
       }
       /* the other three tiles: prices from the Store's own list, hidden once the student owns it */
       var D = null, AD = [
+        {el: 'bhBiAd', key: 'baio_boardimp_unlock', price: function(){ return D && D.biPrice || 99; }, label: function(c, p){ return 'Ad: Board Important from ₹' + p + ' a chapter'; }},
         {el: 'bhMmAd', key: 'baio_mindmap_unlock', price: function(){ return D && D.mmPrice || 49; }, label: function(c, p){ return 'Ad: Mind Maps from ₹' + p + ' a chapter'; }},
         {el: 'bhFcAd', key: 'baio_flashcards_unlock', price: function(){ return D && D.fcPrice || 50; }, label: function(c, p){ return 'Ad: Flash Cards from ₹' + p + ' a chapter'; }}
       ];
       function owns(k, c){ try{ var s = JSON.parse(localStorage.getItem(k) || '{}') || {}; return !!(s['*'] || s[c + '-all'] || s.all); }catch(e){ return false; } }
       function tiles(){
         var c = 'pu2'; try{ var z = JSON.parse(localStorage.getItem('baio_zone') || 'null'); if(z && z.cls == 1) c = 'pu1'; }catch(e){}
-        /* My Classes: the cheapest e-book, Model Papers Worked Solutions (I PUC ₹25, II PUC ₹50, as in the Store) */
-        var sol = document.getElementById('bhSolAd');
-        if(sol){ var sp = c === 'pu1' ? 25 : 50; sol.href = 'model-paper-solutions.html#' + c; sol.querySelector('img').src = 'prep-books-assets/solutions/' + c + '/cover.jpg';
-          sol.querySelector('em').textContent = '₹' + sp; sol.setAttribute('aria-label', 'Ad: ' + (c === 'pu1' ? 'I PUC' : 'II PUC') + ' Model Papers Worked Solutions e-book, ₹' + sp); }
         AD.forEach(function(d){ var e = document.getElementById(d.el); if(!e) return; var p = d.price(c);
           e.querySelector('em').textContent = '₹' + p; e.setAttribute('aria-label', d.label(c, p)); e.hidden = owns(d.key, c); });
       }
