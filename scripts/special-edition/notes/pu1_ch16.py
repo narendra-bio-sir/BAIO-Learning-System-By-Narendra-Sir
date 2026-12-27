@@ -33,3 +33,5 @@ NOTES = {
  215: [{'h': 'Revise', 'c': 'b', 'ck': ['GFR value and its regulation', 'Counter current mechanism', 'Match: ammonotelism, ureotelism, uricotelism']}],
  216: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Role of liver, lungs, skin in excretion', 'What is JGA?']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2019o-b174': 207})

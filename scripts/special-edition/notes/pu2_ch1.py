@@ -71,3 +71,5 @@ NOTES = {
  24: [{'h': 'Board favourites', 'c': 'p', 'b': ['2M: Geitonogamy vs xenogamy', '3M: Outbreeding devices', '5M: Microsporangium T.S. (diagram)', '5M: Embryo sac (diagram)', '5M: Double fertilisation']}],
  25: [{'h': 'Exercise hints', 'c': 'o', 'b': ['Apomixis → hybrid seed stays pure', 'Parthenocarpy: banana, seedless grapes, watermelon (growth hormones)', 'Tapetum role: nourishes developing pollen']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'a2015r-b128': 7, 'n2017-b177': 18, 'n2018-b173': 7, 'n2017-b95': 10, 'n2019o-b95': 10})

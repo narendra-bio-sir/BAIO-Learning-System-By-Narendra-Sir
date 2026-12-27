@@ -35,3 +35,5 @@ NOTES = {
        {'h': 'Summary', 'c': 'p', 'b': ['Blood: plasma + formed elements', 'ABO and Rh groups', '4-chambered heart; double circulation; ECG']}],
  204: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Components of plasma and formed elements', 'Why SAN is the pacemaker', 'Significance of AVN and AV bundle']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'a2015r-b152': 193, 'n2017-b165': 199})

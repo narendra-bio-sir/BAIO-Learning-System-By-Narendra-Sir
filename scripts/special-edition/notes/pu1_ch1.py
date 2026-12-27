@@ -25,3 +25,5 @@ NOTES = {
  9: [{'h': 'Summary', 'c': 't', 'b': ['Nomenclature + classification = taxonomy', 'Binomial name: genus + specific epithet', 'Seven obligate categories: kingdom to species']},
      {'h': 'Revise', 'c': 'b', 'ck': ['Rules of binomial nomenclature', 'Table 1.1 hierarchy of man, housefly, mango, wheat']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2017-b164': 7})

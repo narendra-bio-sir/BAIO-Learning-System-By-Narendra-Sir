@@ -37,3 +37,5 @@ NOTES = {
        {'h': 'Revise', 'c': 'b', 'ck': ['Fight-or-flight: adrenaline, noradrenaline', 'Calcium balance: PTH + TCT', 'Blood glucose: insulin vs glucagon']}],
  251: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Match hormone with target gland', 'Diseases: diabetes insipidus, Graves\' disease, dwarfism', 'Second messengers']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2018-b171': 246, 'n2019o-b92': 243})

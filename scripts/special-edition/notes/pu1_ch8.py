@@ -56,3 +56,5 @@ NOTES = {
        {'h': 'Summary', 'c': 'o', 'ck': ['Prokaryotes: no membrane-bound organelles; 70S ribosomes', 'Eukaryotes: endomembrane system, mitochondria, plastids, 80S ribosomes', 'Double membrane: nucleus, mitochondria, chloroplast']}],
  103: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Match: cristae, cisternae, thylakoids', 'Prokaryotic vs eukaryotic cell', 'Centromere position and chromosome types']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'a2015r-b150': 91, 'a2015r-b153': 98, 'a2015r-b139': 100, 'a2015r-b178': 101, 'n2018-b102': 101, 'n2018-b133': 95, 'n2019-b116': 97, 'n2019-b150': 96, 'n2019o-b116': 91, 'n2019o-b122': 96})

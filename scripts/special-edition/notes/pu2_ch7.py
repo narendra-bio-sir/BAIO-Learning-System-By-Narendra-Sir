@@ -63,3 +63,5 @@ NOTES = {
  147: [{'h': 'Pathogen table', 'c': 't', 'tb': [['Typhoid', 'Salmonella typhi'], ['Pneumonia', 'Streptococcus pneumoniae'], ['Common cold', 'Rhinovirus'], ['Malaria', 'Plasmodium'], ['Amoebiasis', 'Entamoeba histolytica'], ['Ascariasis', 'Ascaris'], ['Filariasis', 'Wuchereria'], ['Ringworm', 'Microsporum, Trichophyton']]}],
  148: [{'h': 'Board favourites', 'c': 'p', 'b': ['5M: Plasmodium life cycle', '3M: Innate immunity barriers', '3M: Active vs passive immunity', '3M: HIV replication', '2M: Benign vs malignant']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2018-b156': 143, 'n2019-b145': 143})

@@ -6,7 +6,7 @@ from digest import digest
 import os
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 PYQ = json.loads(subprocess.check_output(['node', '-e', """
-global.window={}; for (const f of ['pyq-neet.js','pyq-kcet.js']) require('%s/pyq/'+f);
+global.window={}; for (const f of ['pyq-neet.js','pyq-neet-old.js','pyq-kcet.js']) require('%s/pyq/'+f);
 console.log(JSON.stringify(window.PYQ.filter(x=>/^pu[12]-ch/.test(x.ch)).map(x=>({id:x.id,ch:x.ch,ex:x.ex,y:x.y,pl:x.pl,q:x.q,o:x.o,a:x.a}))))""" % ROOT]))
 STOP = set('which following these those their there with from that this have been were what does into also than more most only each other they then when where about between called known statement statements correct incorrect select option options choose given below match column true false both none above shown figure respectively given'.split())
 CAPS = ['Mendel', 'Darwin', 'Lamarck', 'Morgan', 'Watson', 'Crick', 'Griffith', 'Avery', 'MacLeod', 'McCarty', 'Hershey', 'Chase', 'Meselson', 'Stahl', 'Jacob', 'Monod', 'Hardy', 'Weinberg', 'Miller', 'Oparin', 'Haldane', 'Wallace', 'Malthus', 'Pasteur', 'Fleming', 'Chain', 'Florey', 'Cohen', 'Boyer', 'Alec', 'Jeffreys', 'Sutton', 'Boveri', 'Bateson', 'Punnett', 'Correns', 'de Vries', 'Tschermak', 'Sturtevant', 'Henking', 'Humboldt', 'Darwinian', 'Mendelian', 'Indian', 'India', 'Ti', 'E. coli', 'Bt', 'PCR', 'ELISA', 'DNA', 'RNA', 'mRNA', 'tRNA', 'rRNA', 'HIV', 'AIDS', 'ABO', 'HGP', 'VNTR', 'BOD', 'LAB', 'Rh', 'X', 'Y', 'XO', 'XY', 'ZW', 'ZZ', 'ART', 'IUCN', 'RNAi', 'GM', 'GEAC', 'ADA', 'STI', 'II', 'I']

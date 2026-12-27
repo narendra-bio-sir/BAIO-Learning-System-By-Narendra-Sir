@@ -73,3 +73,5 @@ NOTES = {
  77: [{'h': 'Ratios to remember', 'c': 't', 'tb': [['Monohybrid F₂', '3:1 and 1:2:1'], ['Test cross (Tt)', '1:1'], ['Incomplete dominance', '1:2:1'], ['Dihybrid F₂', '9:3:3:1'], ['Dihybrid test cross', '1:1:1:1']]}],
  78: [{'h': 'Board favourites', 'c': 'p', 'b': ['5M: Dihybrid cross with Punnett square', '3M: Incomplete vs co-dominance', '3M: Sex determination in honey bee', '3M: Down, Klinefelter, Turner']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'a2015r-b110': 61, 'a2015r-b134': 55, 'n2017-b128': 55, 'n2019-b157': 70, 'n2019o-b109': 61})

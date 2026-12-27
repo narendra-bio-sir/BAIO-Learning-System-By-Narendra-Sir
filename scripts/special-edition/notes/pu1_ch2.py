@@ -46,3 +46,5 @@ NOTES = {
       {'h': 'Lichens', 'c': 'o', 'b': ['Algae (<b>phycobiont</b>) + fungi (<b>mycobiont</b>)', 'Algae make food; fungi give shelter and water'], 'warn': 'Lichens do not grow in polluted areas → <b>pollution indicators</b>'}],
  22: [{'h': 'Exercises: focus', 'c': 'b', 'ck': ['Table 2.1 five kingdoms', 'Classes of fungi with examples', 'Viruses, viroids, prions, lichens']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'a2015r-b168': 12, 'n2019-b93': 17})

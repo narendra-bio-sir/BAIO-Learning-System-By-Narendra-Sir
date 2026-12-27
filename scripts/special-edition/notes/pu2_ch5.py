@@ -78,3 +78,5 @@ NOTES = {
  108: [{'h': 'Must-remember numbers', 'c': 't', 'tb': [['Pitch', '3.4 nm'], ['bp per turn', '10'], ['Human DNA length', '2.2 m'], ['Codons', '64 (61 + 3 stop)'], ['HGP', '1990–2003']]}],
  109: [{'h': 'Board favourites', 'c': 'p', 'b': ['5M: Lac operon (diagram)', '5M: Meselson–Stahl experiment', '3M: Hershey–Chase', '3M: Transcription unit', '3M: DNA fingerprinting steps']}],
 }
+# NEET 2015 re-exam and 2017-2020 PYQs: pages where word overlap picked the wrong page
+MOVE = dict(globals().get('MOVE', {}), **{'n2017-b158': 88, 'n2017-b178': 95, 'n2018-b126': 100, 'n2018-b92': 89, 'a2015r-b106': 84, 'n2019o-b115': 86, 'n2017-b127': 86, 'n2019o-b123': 94})
