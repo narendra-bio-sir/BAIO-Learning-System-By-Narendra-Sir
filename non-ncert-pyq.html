@@ -222,6 +222,10 @@ html:not([data-theme="light"]) .ana{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:
 .atip div{display:flex;align-items:center;gap:6px}
 .atip div em{font-style:normal;margin-left:auto;font-weight:700;white-space:nowrap;padding-left:8px}
 .atbl{margin-top:12px}
+.apic{margin:8px 0 10px}
+.apic img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.apic a{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:999px;background:var(--nu-acc);color:#fff;font:700 13px Inter,sans-serif;text-decoration:none}
+html:not([data-theme="light"]) .apic a{color:#160F38}
 .atbl summary{cursor:pointer;font:700 13px Inter,sans-serif;color:var(--nu-acc);padding:6px 0}
 .tw{overflow-x:auto;margin-top:6px}
 .tw table{border-collapse:collapse;font-size:12px;min-width:640px;width:100%;color:var(--ink)}
@@ -333,7 +337,7 @@ html:not([data-theme="light"]) .ana{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:
       <ul class="alg" aria-label="Legend"><li><i class="s1"></i>NCERT paragraphs</li><li><i class="s2"></i>Hidden in NCERT (figure label, biography)</li><li><i class="s3"></i>Beyond NCERT</li><li><i class="s4"></i>Deleted or dropped topic</li></ul>
       <div class="abars" id="abars"></div>
       <div class="atip" id="atip" role="status" aria-live="polite" hidden></div>
-      <details class="atbl"><summary>Table view: every paper</summary><div class="tw" id="atbl"></div></details>
+      <details class="atbl"><summary>Table view: every paper</summary><figure class="apic"><img id="apic" alt="" loading="lazy" width="1080" height="1350"><a id="apicdl" download>Save picture</a></figure><div class="tw" id="atbl"></div></details>
     </div>
     <div class="acard" id="awhat"></div>
     <div class="acard">
@@ -419,6 +423,9 @@ function anaRender(){
   const sel = list.find(p => p.pl === asel);
   $('#atip').hidden = !sel; if(sel) $('#atip').innerHTML = tipHtml(sel);
   const cols = [['Questions', p => p.tot], ['NCERT paragraphs', p => pcs(p.para, p.tot)], ['Figure label', p => p.fig], ['Biography', p => p.bio], ['Summary only', p => p.sum], ['Diagram-based', p => p.dg + ' (' + pcs(p.dg, p.tot) + ')'], ['Beyond NCERT', p => p.b], ['Deleted or dropped', p => del(p)], ['Non-NCERT total', p => pcs(p.b + del(p), p.tot)]];
+  const pic = 'share/nn/' + ax.toLowerCase() + '-paper-by-paper-' + (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark') + '.webp';
+  $('#apic').src = pic; $('#apic').alt = 'Every ' + ax + ' paper as a picture: the share of each paper from NCERT paragraphs, hidden in NCERT, beyond NCERT and deleted syllabus';
+  $('#apicdl').href = pic; $('#apicdl').setAttribute('download', 'baio-' + ax.toLowerCase() + '-paper-by-paper.webp');
   const T = Object.assign(sumP(list), {pl: 'All ' + ax});
   $('#atbl').innerHTML = '<table><thead><tr><th scope="col">Paper</th>' + cols.map(c => '<th scope="col">' + c[0] + '</th>').join('') + '</tr></thead><tbody>'
     + list.concat([T]).map(p => '<tr' + (p === T ? ' class="tot"' : '') + '><td>' + esc(p.pl) + '</td>' + cols.map(c => '<td>' + c[1](p) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
@@ -489,6 +496,8 @@ function render(){
 }
 document.querySelector('.secs').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; k = b.dataset.k; ex = ''; history.replaceState(null, '', '#' + ({b: 'beyond', d: 'deleted', h: 'hidden', a: 'analysis'})[k]); render(); });
 $('#anx').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; ax = b.dataset.e; asel = ''; anaRender(); });
+/* the picture follows the light / dark theme */
+new MutationObserver(() => { if(k === 'a') anaRender(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 const pick = pl => { asel = pl; document.querySelectorAll('.arow').forEach(r => r.classList.toggle('on', r.dataset.p === pl)); const p = PP.find(x => x.pl === pl); $('#atip').hidden = !p; if(p) $('#atip').innerHTML = tipHtml(p); };
 $('#abars').addEventListener('click', e => { const r = e.target.closest('.arow'); if(r) pick(r.dataset.p); });
 $('#abars').addEventListener('pointerover', e => { const r = e.target.closest('.arow'); if(r && e.pointerType === 'mouse') pick(r.dataset.p); });
