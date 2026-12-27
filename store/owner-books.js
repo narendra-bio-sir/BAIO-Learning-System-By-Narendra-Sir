@@ -10,9 +10,10 @@
 (function(){
   var FOLDER = '1KFnCkpCcoL7asps0p-8n2-b1wDLfJl8-';
   /* c = class (pu1 / pu2): the Store's class chips (Both classes, I PUC, II PUC) filter these too.
-     id '' = not uploaded yet: the row says so and links to the folder. The 27 Dec 2026 PYQ Analysis
-     editions (NEET 2017-2020 and the AIPMT 2015 re-exam added; I PUC 15 MB, II PUC 13 MB) are too big for
-     the Drive connector: upload them by hand, paste each id here and drop the old-edition row.
+     id '' = not uploaded yet: the row says so and links to the folder (none at the moment).
+     The PYQ Analysis PDFs are the 27 Dec 2026 editions (NEET 2017-2020 and the AIPMT 2015 re-exam added),
+     uploaded by hand to Drive folder 1tum8l1k8BZMXDF9s4RiQsPkKC_kLaEsH; the old II PUC edition (941 Qs)
+     is still in FOLDER but no longer listed.
      g = group heading. The Exam Scorer PDFs (13 Dec 2026 rebrand of the Unit Test Prep Book, same
      content) sit in a subfolder of FOLDER; the rest are directly in FOLDER. */
   var FILES = [
@@ -24,9 +25,8 @@
     { c: 'pu2', g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Print (black & white) · 81 pages', id: '1x0pIctocyyAL2iNuKBxsalxGpkuruB8m' },
     { c: 'pu1', g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Colour · 59 pages', id: '1NWH7qq6tNCctIflKz03pTuh3tU72f0aS' },
     { c: 'pu1', g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Print (black & white) · 59 pages', id: '1C8K_AiD8mHfTBcxihumAXQcf9aXXnIeM' },
-    { c: 'pu1', g: 'NEET & KCET PYQ Analysis', t: 'I PUC · PYQ Analysis', s: 'NCERT topic-wise · Colour · 150 pages', id: '' },
-    { c: 'pu2', g: 'NEET & KCET PYQ Analysis', t: 'II PUC · PYQ Analysis', s: 'NCERT topic-wise · Colour · 158 pages', id: '' },
-    { c: 'pu2', g: 'NEET & KCET PYQ Analysis', t: 'II PUC · PYQ Analysis · old edition', s: '941 questions, before NEET 2017–2020 were added · 166 pages', id: '1L6i8L_oLlKWoBHA3xaY2X41qvgmNtkY_' },
+    { c: 'pu1', g: 'NEET & KCET PYQ Analysis', t: 'I PUC · PYQ Analysis', s: 'NCERT topic-wise · Colour · 150 pages', id: '1V8Oos8RSm6qTtUSYjN26eSAW83RTHM91' },
+    { c: 'pu2', g: 'NEET & KCET PYQ Analysis', t: 'II PUC · PYQ Analysis', s: 'NCERT topic-wise · Colour · 158 pages', id: '1hS8JuFpE8OdsOyp3AokB8pHK6dUscnaA' },
     { c: 'pu2', g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2026 board paper', s: 'Solutions · 7 pages', id: '1lYsn87bHQzUcw_9unYFrAmx8TBWDnoXd' },
     { c: 'pu2', g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2025 board paper', s: 'Solutions · 7 pages', id: '1pPotxKNFQtAxp7Lo2dhx0JG-ZPu9JBwB' },
     { c: 'pu2', g: 'Board PYQ Solutions · ₹50 each', t: 'II PUC · March 2024 board paper', s: 'Solutions · 6 pages', id: '19AR6HMzCGiJt-y-fLAAscEimzUMWpXj_' }
