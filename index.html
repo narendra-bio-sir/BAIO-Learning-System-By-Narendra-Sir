@@ -6156,6 +6156,25 @@ window.indexHardRefresh = indexHardRefresh;
 #bhFavDrawer .fve{text-align:center;padding:26px 8px;color:var(--bh-muted);font-size:13.5px;line-height:1.5}
 #bhFavDrawer .fve .s{display:block;font-size:40px;margin-bottom:8px}
 #bhFavDrawer .fvb{flex:none;margin-top:10px;min-height:48px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--fv-1),var(--fv-2));color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.22);font:800 15px inherit;font-family:inherit;cursor:pointer}
+/* running ad slot above Edit favourites: Store products for the student's class, one at a time, changing every 4 s */
+#bhFavDrawer .fva{flex:none;margin-top:8px;position:relative}
+#bhFavDrawer .fva:empty{display:none}
+#bhFavDrawer .fva a{display:flex;align-items:center;gap:11px;min-height:92px;box-sizing:border-box;padding:12px 12px 18px;border-radius:18px;text-decoration:none;color:inherit;
+  background:linear-gradient(135deg,var(--a1),var(--a2));border:1px solid rgba(255,255,255,.07);box-shadow:0 6px 16px rgba(0,0,0,.25);animation:fvaIn .35s ease}
+#bhFavDrawer .fva .cv{flex:none;width:46px;height:62px;border-radius:9px;display:grid;place-items:center;font-size:25px;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 3px 8px rgba(0,0,0,.3);overflow:hidden}
+#bhFavDrawer .fva .cv img{width:100%;height:100%;object-fit:cover;display:block}
+#bhFavDrawer .fva .tx{flex:1;min-width:0}
+#bhFavDrawer .fva small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+#bhFavDrawer .fva b{display:block;font-size:14px;font-weight:800;line-height:1.25;margin:2px 0}
+#bhFavDrawer .fva .sb{display:block;font-size:11.5px;line-height:1.35;opacity:.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#bhFavDrawer .fva em{flex:none;align-self:center;font-style:normal;font-weight:800;font-size:13px;padding:6px 10px;border-radius:99px;background:#FCD34D;color:#3B2600;white-space:nowrap}
+#bhFavDrawer .fva .dt{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+#bhFavDrawer .fva .dt i{width:5px;height:5px;border-radius:99px;background:currentColor;opacity:.3;transition:width .2s,opacity .2s}
+#bhFavDrawer .fva .dt i.on{width:14px;opacity:.85}
+:root:not([data-theme="light"]) #bhFavDrawer .fva a{color:#F3F0FF}
+[data-theme="light"] #bhFavDrawer .fva a{color:#1E1B4B;border-color:rgba(30,27,75,.06);box-shadow:0 6px 16px rgba(30,27,75,.12)}
+@keyframes fvaIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#bhFavDrawer .fva a{animation:none}}
 #bhFavSheet .bh-chs{display:flex}
 #bhFavSheet .bh-ch{cursor:default}
 #bhFavSheet .fv-tg,#bhFavSheet .fv-up{flex:none;border:0;background:transparent;color:var(--bh-ink);cursor:pointer;font-size:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
@@ -6168,6 +6187,7 @@ window.indexHardRefresh = indexHardRefresh;
     <div class="fvh"><b>⭐ My Favourites</b><button type="button" id="bhFavDClose" aria-label="Close">✕</button></div>
     <p class="fvs">Your saved tools, one tap away</p>
     <div class="fvl" id="bhFavs"></div>
+    <div class="fva" id="bhFavAd" aria-roledescription="carousel" aria-label="BAIO Store offers"></div>
     <button type="button" class="fvb" id="bhFavEdit">✏️ Edit favourites</button>
   </div>
 </div>
@@ -6180,6 +6200,45 @@ window.indexHardRefresh = indexHardRefresh;
     <div class="bh-chs" id="bhFavList"></div>
   </div>
 </div>
+<script>
+/* My Favourites drawer: running ads above "Edit favourites". Store products for the student's class (baio_zone),
+   prices from store/store-data.js when it has loaded, skipping what the student already owns in full.
+   Changes every 4 s while the drawer is open; stops when it closes. */
+(function(){
+  var box = document.getElementById('bhFavAd'), dr = document.getElementById('bhFavDrawer');
+  if(!box || !dr) return;
+  var T = null, i = 0, L = [];
+  var dark = function(){ return document.documentElement.getAttribute('data-theme') !== 'light'; };
+  function cls(){ try{ var z = JSON.parse(localStorage.getItem('baio_zone') || 'null'); if(z && z.cls == 1) return 'pu1'; }catch(e){} return 'pu2'; }
+  function owns(k, c){ if(!k) return false; try{ var s = JSON.parse(localStorage.getItem(k) || '{}') || {}; return !!(s['*'] || s[c + '-all'] || s.all); }catch(e){ return false; } }
+  function list(){
+    var c = cls(), D = window.STORE_DATA || {}, n = c === 'pu1' ? 'I PUC' : 'II PUC';
+    return [
+      {t: n + ' Biology Exam Scorer', s: 'Chapter notes, board blueprint and timed papers with worked solutions', p: '₹50', h: 'biology-prep-books.html#' + c, img: 'prep-books-assets/' + c + '/cover.jpg', a: ['#3A1A33', '#5A2350', '#FBE7F3', '#F3C6E2']},
+      {t: 'NEET Tricks', s: 'Memory tricks and NEET-style shortcut questions for every chapter', p: 'from ₹' + (D.ntPrice || 99), h: 'store.html#nt', ic: '🎯', k: 'baio_neettricks_unlock', g: ['#FFE0CC', '#FF9A5C'], a: ['#3E2216', '#5A3018', '#FFF1E8', '#FFD9C0']},
+      {t: 'Board Important', s: 'The questions that keep coming in the board exam, chapter by chapter', p: 'from ₹' + (D.biPrice || 99), h: 'store.html#bi', ic: '📌', k: 'baio_boardimp_unlock', g: ['#FFE0E0', '#FF8A8A'], a: ['#3C1C24', '#562630', '#FFEDED', '#FFD3D3']},
+      {t: 'Mind Maps', s: 'A whole chapter on one page, for quick revision', p: 'from ₹' + (D.mmPrice || 49), h: 'store.html#mm', ic: '🗺️', k: 'baio_mindmap_unlock', g: ['#D6F5EC', '#5FCFAE'], a: ['#123630', '#1A4D44', '#E6FAF3', '#C3EEDD']},
+      {t: 'Flash Cards', s: 'Quick-recall cards for every chapter', p: 'from ₹' + (D.fcPrice || 50), h: 'store.html#fc', ic: '🧠', k: 'baio_flashcards_unlock', g: ['#D3E8FF', '#7DB8FF'], a: ['#152B45', '#1E3D63', '#E8F2FF', '#C9E0FF']},
+      {t: 'NEET & KCET PYQ Analysis', s: (c === 'pu1' ? '949 I PUC' : '1168 II PUC') + ' questions mapped to their NCERT topic and page', p: '₹100', h: 'store.html#book', ic: '📊', g: ['#D5F5F0', '#4FC7B5'], a: ['#10363A', '#174C50', '#E4F8F5', '#BFEDE6']},
+      {t: 'Podcasts', s: 'Listen to every chapter on the bus or before sleep', p: 'from ₹' + (D.podPrice || 299), h: 'store.html#pod', ic: '🎧', k: 'baio_pod_unlock', g: ['#E5DEFF', '#9F8BFF'], a: ['#25204A', '#352C68', '#F0ECFF', '#DCD3FF']}
+    ].filter(function(x){ return !owns(x.k, c); });
+  }
+  function esc(t){ var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function paint(){
+    if(!L.length){ box.innerHTML = ''; return; }
+    var x = L[i % L.length], dk = dark();
+    var cv = x.img ? '<span class="cv"><img src="' + x.img + '" alt="" loading="lazy"></span>'
+                   : '<span class="cv" style="--c1:' + x.g[0] + ';--c2:' + x.g[1] + '">' + x.ic + '</span>';
+    box.innerHTML = '<a href="' + x.h + '" style="--a1:' + (dk ? x.a[0] : x.a[2]) + ';--a2:' + (dk ? x.a[1] : x.a[3]) + '" aria-label="Ad: ' + esc(x.t) + ', ' + esc(x.p) + '">' + cv +
+      '<span class="tx"><small>Ad · BAIO Store</small><b>' + esc(x.t) + '</b><span class="sb">' + esc(x.s) + '</span></span><em>' + esc(x.p) + '</em></a>' +
+      (L.length > 1 ? '<span class="dt" aria-hidden="true">' + L.map(function(_, j){ return '<i' + (j === i % L.length ? ' class="on"' : '') + '></i>'; }).join('') + '</span>' : '');
+  }
+  function start(){ stop(); L = list(); i = Math.floor(Math.random() * Math.max(1, L.length)); paint(); if(L.length > 1) T = setInterval(function(){ i++; paint(); }, 4000); }
+  function stop(){ if(T){ clearInterval(T); T = null; } }
+  new MutationObserver(function(){ if(dr.classList.contains('open')) start(); else stop(); }).observe(dr, {attributes: true, attributeFilter: ['class']});
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else if(dr.classList.contains('open')) start(); });
+})();
+</script>
 <script>
 /* My Favourites: students star the Home tools (More tools, Free Tools, the Free Notes pill) they use most,
    and those tools show in one row at the top of Home. Saved on this phone (localStorage 'baio_favs', a list of keys).
