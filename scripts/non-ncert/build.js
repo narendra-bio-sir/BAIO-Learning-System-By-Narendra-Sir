@@ -26,6 +26,26 @@ for (const line of fs.readFileSync(path.join(__dirname, 'decisions.txt'), 'utf8'
   if (w) e.w = w;
   out.push(e);
 }
+// Whole chapters removed from NCERT in 2023: their questions are left out of the PYQ practice (see
+// scripts/neet-pyq/build_old.py) but belong in the Deleted syllabus section. Read from the typed papers (tag X-<topic>).
+const DROPPED = {
+  rio: ['del-rio', 'Reproduction in Organisms was a whole chapter of NCERT Class 12 until the 2023 syllabus cut, which removed it.'],
+  food: ['del-food', 'Strategies for Enhancement in Food Production was a whole chapter of NCERT Class 12 until the 2023 syllabus cut, which removed it.'],
+  env: ['del-env', 'Environmental Issues was a whole chapter of NCERT Class 12 until the 2023 syllabus cut, which removed it.'],
+  tp: ['del-tp', 'Transport in Plants was a whole chapter of NCERT Class 11 until the 2023 syllabus cut, which removed it.'],
+  mn: ['del-mn', 'Mineral Nutrition was a whole chapter of NCERT Class 11 until the 2023 syllabus cut, which removed it.'],
+  dig: ['del-dig', 'Digestion and Absorption was a whole chapter of NCERT Class 11 until the 2023 syllabus cut, which removed it.']};
+const OLD = path.join(R, 'scripts', 'neet-pyq', 'old');
+for (const f of fs.readdirSync(OLD).filter(f => f.endsWith('.json')).sort()) {
+  const P = JSON.parse(fs.readFileSync(path.join(OLD, f), 'utf8'));
+  for (const r of P.qs) {
+    const m = /^X-(\w+)$/.exec(r.tag); if (!m) continue;
+    if (!DROPPED[m[1]]) throw new Error('unknown dropped topic ' + r.tag);
+    const e = {id: P.pk + '-' + r.s[0] + r.n, k: 'd', n: DROPPED[m[1]][1], ex: P.ex, y: P.y, pl: P.pl, qn: r.n, ch: DROPPED[m[1]][0], q: r.q, o: r.o, a: r.a, src: 'baio', dropped: 1};
+    if (r.img) e.img = r.img; if (r.x) e.x = r.x;
+    out.push(e);
+  }
+}
 // figs.txt: id|picture|caption. The NCERT figure (or biography page) behind a question, with the answer's label
 // highlighted; pictures are pyq-assets/ncert-hl/<picture>.webp, made from the NCERT page renders.
 for (const line of fs.readFileSync(path.join(__dirname, 'figs.txt'), 'utf8').split('\n')) {
@@ -37,7 +57,9 @@ for (const line of fs.readFileSync(path.join(__dirname, 'figs.txt'), 'utf8').spl
   e.nf = 'pyq-assets/ncert-hl/' + pic + '.webp'; e.nfc = cap;
 }
 const ORD = {KCET: 0, NEET: 1};
-out.sort((a, b) => (a.k < b.k ? -1 : a.k > b.k ? 1 : 0) || a.ch.localeCompare(b.ch, 'en', {numeric: true}) || ORD[a.ex] - ORD[b.ex] || a.y - b.y || a.qn - b.qn);
+// Removed whole chapters go after the current ones, Class 11 before Class 12.
+const DR = {'del-tp': 1, 'del-mn': 2, 'del-dig': 3, 'del-rio': 4, 'del-food': 5, 'del-env': 6};
+out.sort((a, b) => (a.k < b.k ? -1 : a.k > b.k ? 1 : 0) || (DR[a.ch] || 0) - (DR[b.ch] || 0) || a.ch.localeCompare(b.ch, 'en', {numeric: true}) || ORD[a.ex] - ORD[b.ex] || a.y - b.y || a.qn - b.qn);
 // Paper-wise source analysis (window.NONNCERT_PAPERS): every Biology question of each paper, sorted into
 // paragraph text, figure label, unit biography, summary, beyond NCERT and deleted. Questions the app leaves out
 // (topics dropped from the syllabus; for KCET also grace questions) count as deleted. dg = questions that show a
@@ -45,7 +67,7 @@ out.sort((a, b) => (a.k < b.k ? -1 : a.k > b.k ? 1 : 0) || a.ch.localeCompare(b.
 const TOT = {'NEET 2013': 90, 'AIPMT 2014': 90, 'AIPMT 2015': 90, 'NEET-I 2016': 90, 'NEET-II 2016': 90, 'AIPMT 2015 (Re-exam)': 90, 'NEET 2017': 90, 'NEET 2018': 90, 'NEET 2019': 90,
   'NEET 2019 (Odisha)': 90, 'NEET 2020': 90, 'NEET 2021': 100, 'NEET 2022': 100,
   'NEET 2023': 100, 'NEET 2024': 100, 'NEET 2025': 90, 'NEET 2026': 90, 'RE-NEET 2026': 90};
-const KIND = {}; for (const e of out) KIND[e.id] = e.k + (e.w ? ':' + e.w : '');
+const KIND = {}; for (const e of out) if (!e.dropped) KIND[e.id] = e.k + (e.w ? ':' + e.w : '');
 const DIAG = /\b(figure|fig\.|diagram|diagrams|graph|curve)\b/i;
 const PP = {};
 for (const q of Object.values(byId)) {
@@ -69,4 +91,4 @@ const js = '/* BAIO · NEET & KCET Biology PYQs that are not in the current NCER
   + '   para = answered from NCERT paragraphs, fig/bio/sum/box = hidden in NCERT, b = beyond NCERT, d = deleted topic, dg = diagram-based. */\n'
   + 'window.NONNCERT_PAPERS = ' + JSON.stringify(papers).replace(/\},\{"pl"/g, '},\n{"pl"') + ';\n';
 fs.writeFileSync(path.join(R, 'pyq', 'pyq-non-ncert.js'), js);
-console.log(out.length, 'questions:', out.filter(e => e.k === 'b').length, 'beyond NCERT,', out.filter(e => e.k === 'd').length, 'deleted topics,', out.filter(e => e.k === 'h').length, 'hidden in NCERT');
+console.log(out.length, 'questions (' + out.filter(e => e.dropped).length + ' from removed chapters):', out.filter(e => e.k === 'b').length, 'beyond NCERT,', out.filter(e => e.k === 'd').length, 'deleted topics,', out.filter(e => e.k === 'h').length, 'hidden in NCERT');

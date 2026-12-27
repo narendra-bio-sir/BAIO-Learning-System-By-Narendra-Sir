@@ -17,10 +17,10 @@ window.POSTERS = {
     tag: 'NEET · KCET 2027',
     lines: ['Solved 1000 MCQs.', 'Still guessing', 'what NEET will ask?'], mark: 1,
     sub: 'Study the topics NEET &amp; KCET <em>keep asking.</em>',
-    feats: [['chart', '941 real PYQs', 'NEET 2013–26 · KCET 2015–26'],
+    feats: [['chart', '2,117 PYQs · 30 papers', 'NEET 2013–26 · KCET 2015–26'],
             ['book', 'Mapped to NCERT', 'topic and page for every question'],
             ['target', 'Topic weightage', 'see what is asked most']],
-    shot: 'shot-pyq.png', badge: '941<small>PYQs MAPPED</small>',
+    shot: 'shot-pyq.png', badge: '2,117<small>PYQs MAPPED</small>',
     cta: ['PYQ Analysis', 'NEET + KCET Biology · in the BAIO app', 'FREE'],
     foot: 'I PUC + II PUC Biology<i>|</i>NEET · KCET'
   }

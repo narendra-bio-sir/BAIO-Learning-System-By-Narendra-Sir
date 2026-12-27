@@ -255,7 +255,7 @@ html:not([data-theme="light"]) .apic a{color:#160F38}
   <div class="secs" role="group" aria-label="Section"><button type="button" data-k="b" aria-pressed="true">🧭 Beyond NCERT<small id="cb"></small></button><button type="button" data-k="d" aria-pressed="false">✂️ Deleted syllabus<small id="cd"></small></button><button type="button" data-k="h" aria-pressed="false">🔍 Hidden in NCERT<small id="ch"></small></button><button type="button" data-k="a" aria-pressed="false">📊 Paper analysis<small id="ca"></small></button></div>
   <div class="intro" id="intro"></div>
   <div class="guide" id="guide" hidden>
-    <div class="gstat"><div><b>NEET 2025</b><span>Q141 asked "epiblast", a word printed only as a label in Fig 1.14(b)</span></div><div><b>71 of 1,638</b><span>Biology PYQs in BAIO are diagram-based</span></div><div><b>13 PYQs</b><span>below look non-NCERT but are hidden in NCERT</span></div></div>
+    <div class="gstat"><div><b>NEET 2025</b><span>Q141 asked "epiblast", a word printed only as a label in Fig 1.14(b)</span></div><div><b>74 of 2,118</b><span>Biology PYQs in BAIO are diagram-based</span></div><div><b>13 PYQs</b><span>below look non-NCERT but are hidden in NCERT</span></div></div>
     <details open><summary>🧩 The 5 hidden places in NCERT</summary>
       <ol>
         <li><b>Figure labels.</b> Many terms are printed only on a diagram, never in a paragraph: epiblast, perivitelline space, foam braker, uterine fundus, therapsids. If you read only the text, these look "out of syllabus". They are not.</li>
@@ -356,12 +356,12 @@ html:not([data-theme="light"]) .apic a{color:#160F38}
   <div class="chips" id="exf" role="group" aria-label="Filter by exam"></div>
   <div class="sc" id="sc"></div>
   <div id="list"></div>
-  <div class="soon" id="soon" hidden><b>Coming next in this section:</b> questions from the chapters that were removed from NCERT completely in 2023, such as Reproduction in Organisms, Transport in Plants, Mineral Nutrition, Digestion and Absorption, Strategies for Enhancement in Food Production and Environmental Issues. They are being typed from the NEET and KCET papers.</div>
+  <div class="soon" id="soon" hidden><b>Whole chapters removed in 2023</b> (Reproduction in Organisms, Transport in Plants, Mineral Nutrition, Digestion and Absorption, Strategies for Enhancement in Food Production and Environmental Issues) are listed at the end, from NEET 2017–2020, NEET 2019 (Odisha) and the AIPMT 2015 re-exam. The same chapters in the other papers are being typed and will be added here.</div>
   <p class="src">How this list was made: every NEET and KCET Biology question in BAIO PYQs was checked against the text of the 2026-27 NCERT Class 11 and 12 books, looking for words, facts and topics the book does not have. Every page was also read with OCR so that figure labels count as NCERT. Each flagged question was then read by hand. Questions that only use a new name for something NCERT teaches, or that you can solve by elimination from NCERT, are not listed. Figures in NCERT count as NCERT. A few borderline questions may be missing. <a href="pyq.html">All NEET &amp; KCET PYQs →</a></p>
   <footer>Narendra Sir · Biology Educator · BAIO Learning System</footer>
 </div>
 <script src="games/common.js?v=4"></script>
-<script src="pyq/pyq-non-ncert.js?v=6"></script>
+<script src="pyq/pyq-non-ncert.js?v=7"></script>
 <script>
 GZ.nav();
 (function(){
@@ -379,13 +379,17 @@ const CH = {
  'pu2-ch4':['Principles of Inheritance and Variation','🧬','#7B1FA2','pu2-ch4.html'], 'pu2-ch5':['Molecular Basis of Inheritance','🔬','#283593','pu2-ch5.html'], 'pu2-ch6':['Evolution','🐒','#6D4C41','pu2-ch6.html'],
  'pu2-ch7':['Human Health and Disease','🦠','#D84315','pu2-ch7.html'], 'pu2-ch8':['Microbes in Human Welfare','🧫','#558B2F','pu2-ch8.html'], 'pu2-ch9':['Biotechnology: Principles and Processes','🧬','#0277BD','ch9/'],
  'pu2-ch10':['Biotechnology and its Applications','💉','#00695C','pu2-ch10.html'], 'pu2-ch11':['Organisms and Populations','🦁','#EF6C00','pu2-ch11.html'], 'pu2-ch12':['Ecosystem','🌳','#33691E','pu2-ch12.html'],
- 'pu2-ch13':['Biodiversity and Conservation','🦋','#1B5E20','pu2-ch13.html']
+ 'pu2-ch13':['Biodiversity and Conservation','🦋','#1B5E20','pu2-ch13.html'],
+ /* whole chapters removed from NCERT in 2023 (Deleted syllabus section only) */
+ 'del-dig':['Digestion and Absorption','🍽️','#8D6E63'], 'del-mn':['Mineral Nutrition','🪴','#8D6E63'], 'del-tp':['Transport in Plants','💧','#8D6E63'],
+ 'del-env':['Environmental Issues','🏭','#8D6E63'], 'del-food':['Strategies for Enhancement in Food Production','🌾','#8D6E63'], 'del-rio':['Reproduction in Organisms','🐣','#8D6E63']
 };
 const Q = window.NONNCERT || [];
 const KEY = 'baio_nonncert_done';
 let done = {}; try{ done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){}
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} };
-const chTag = c => (c.startsWith('pu1') ? 'I PUC' : 'II PUC') + ' Ch ' + c.split('-ch')[1];
+const DELCLS = {'del-dig': 11, 'del-mn': 11, 'del-tp': 11, 'del-env': 12, 'del-food': 12, 'del-rio': 12};
+const chTag = c => c in DELCLS ? 'Removed chapter, NCERT Class ' + DELCLS[c] : (c.startsWith('pu1') ? 'I PUC' : 'II PUC') + ' Ch ' + c.split('-ch')[1];
 const lab = (q, i) => q.ol ? (q.ol === '1234' ? '(' + (i + 1) + ')' : q.ol[i]) : 'ABCD'[i];
 const INTRO = {
   b: '<p><b>Beyond NCERT</b> questions need a fact that is not in any NCERT edition: a name, a term, an example or a detail the textbook never gives.</p><p>Don\'t chase every such fact. Use these to see how far past NCERT the papers go, learn the ones that keep coming back, and keep NCERT as your main book.</p>',
