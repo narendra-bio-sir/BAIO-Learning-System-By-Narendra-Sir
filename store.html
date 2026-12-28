@@ -382,11 +382,11 @@ function render(){
   $('#list').innerHTML = h || '<div class="empty">Nothing here for this class yet.</div>';
 }
 /* after picking a category, show its items just under the sticky filter bar */
-function toList(){
+function toList(now){
   const f = $('#fbar'), ob = $('#ownerBooks');
   const tg = (ob && !ob.hidden && ob.offsetHeight) ? ob : ($('#deals').offsetHeight ? $('#deals') : $('#list'));
   const y = tg.getBoundingClientRect().top + scrollY - f.offsetHeight - 6;
-  scrollTo({top: Math.max(0, y), behavior: 'smooth'});
+  scrollTo({top: Math.max(0, y), behavior: now ? 'auto' : 'smooth'});
 }
 function pick(c){ cat = c; history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat); render(); }
 document.addEventListener('click', e => {
@@ -425,6 +425,10 @@ function close(){ const b = document.getElementById('sbg'); if(b) b.remove(); }
 document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
 window.addEventListener('pageshow', render);
 render();
+/* opened with a category (#fc, #mm, #bi … from a Home ad or link): go straight to that category's items,
+   again once images have loaded in case the page grew above them */
+if(CAT[h0] && h0 !== 'all'){ let moved = false; ['touchstart', 'wheel', 'keydown'].forEach(ev => addEventListener(ev, () => { moved = true; }, {once: true, passive: true}));
+  setTimeout(() => toList(true), 60); addEventListener('load', () => { if(!moved) toList(true); }, {once: true}); }
 if(h0 === 'deals') setTimeout(() => { const d = document.getElementById('deals'); if(d) d.scrollIntoView({block: 'start'}); }, 50);
 })();
 </script>
