@@ -2,11 +2,11 @@
 # cropped from the chapter PDF with the NCERT watermark layer emptied first.
 # Run: python3 scripts/revision-class/ncert-figs.py <folder with keboNNN.pdf> <chap, e.g. pu1-ch13>
 import io, os, sys, pymupdf as fitz
-from PIL import Image
+from PIL import Image, ImageDraw
 NC, CHAP = sys.argv[1], sys.argv[2]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figs', CHAP)
 DPI = 220
-# chap: (pdf, {name: (page index, clip in points)})
+# chap: (pdf, {name: (page index, clip in points[, rects in points painted white, e.g. a neighbouring figure])})
 FIGS = {
  'pu1-ch13': ('kebo113.pdf', {
    'fig-13-1': (1, (50, 100, 508, 376)),    # germination and seedling development in bean
@@ -42,6 +42,14 @@ FIGS = {
    'fig-5-3': (4, (288, 135, 520, 330)),     # regions of the root tip
    'fig-5-9': (7, (76, 482, 518, 676)),      # hypogynous, perigynous, epigynous
    'fig-5-14': (11, (58, 480, 285, 610)),    # dicot seed
+   'fig-5-1': (3, (30, 85, 325, 422)),       # parts of a flowering plant
+   'fig-5-4': (5, (40, 88, 280, 458)),       # structure of a leaf
+   'fig-5-6': (6, (290, 90, 540, 332)),      # phyllotaxy
+   'fig-5-11': (9, (100, 95, 520, 310)),     # aestivation
+   'fig-5-12': (10, [(400, 100, 490, 200), (398, 203, 492, 314), (398, 315, 492, 424), (398, 424, 492, 536), (398, 536, 492, 626)]),    # placentation
+   'fig-5-15': (12, (160, 108, 520, 302), [(150, 192, 280, 310)]),   # monocot seed
+   'fig-5-16': (12, (335, 440, 520, 684)),   # floral diagram, mustard
+   'fig-5-17': (13, (100, 465, 525, 688)),   # Solanum nigrum
  }),
  'pu1-ch6': ('kebo106.pdf', {
    'fig-6-1': (1, (55, 335, 535, 452)),      # stomata
@@ -99,7 +107,18 @@ for x in range(1, d.xref_length()):
     t, v = d.xref_get_key(x, 'OC')
     if t == 'xref' and int(v.split()[0]) in oc: d.update_stream(x, b'')
 os.makedirs(OUT, exist_ok=True)
-for name, (p, clip) in F.items():
-    im = Image.open(io.BytesIO(d[p].get_pixmap(dpi=DPI, clip=fitz.Rect(clip)).tobytes('png'))).convert('RGB')
+def crop(p, clip):
+    return Image.open(io.BytesIO(d[p].get_pixmap(dpi=DPI, clip=fitz.Rect(clip)).tobytes('png'))).convert('RGB')
+for name, (p, clip, *blank) in F.items():
+    if isinstance(clip[0], tuple):   # a list of clips (a tall figure) laid side by side in one row
+        parts = [crop(p, c) for c in clip]
+        im = Image.new('RGB', (sum(x.width for x in parts) + 40 * (len(parts) - 1), max(x.height for x in parts)), 'white')
+        x0 = 0
+        for x in parts: im.paste(x, (x0, (im.height - x.height) // 2)); x0 += x.width + 40
+        im.save(os.path.join(OUT, name + '.jpg'), quality=88); print(name, im.size); continue
+    im = crop(p, clip)
+    for r in (blank[0] if blank else []):
+        k = DPI / 72
+        ImageDraw.Draw(im).rectangle([(r[0] - clip[0]) * k, (r[1] - clip[1]) * k, (r[2] - clip[0]) * k, (r[3] - clip[1]) * k], fill='white')
     im.save(os.path.join(OUT, name + '.jpg'), quality=88)
     print(name, im.size)
