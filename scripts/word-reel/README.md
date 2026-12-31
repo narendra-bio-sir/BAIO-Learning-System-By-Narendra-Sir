@@ -23,5 +23,5 @@ node scripts/word-reel/render.js pu1-ch4-animal-kingdom /tmp/x --frames 5,20,130
 
 - The words and their letter points are our own. Never reuse another creator's mnemonics.
 - Every row must match the NCERT text. Every PYQ chip must be a real question in `pyq/*.js`.
-- **Voice (optional):** add one clip per section at `voice/<id>/s00.mp3`, `s01.mp3`, and so on. The sections run hook, each group, drill, cheat card, outro. A section then lasts at least as long as its clip. Without clips, the reel has only music, whooshes and pops.
+- **Voice:** the lines are in `data/<id>.vo.js`: Hindi in Devanagari, with the science terms in English. Spell out abbreviations, e.g. "N C E R T". Run `python3 scripts/word-reel/voice.py <id> hm_omega 1.08` to make one clip per line with Kokoro, a free open-source voice model that runs offline. It writes `voice/<id>/*.wav` and `manifest.json`, which are not in git. The model files go in `~/.cache/kokoro`; see the header of voice.py. Each row, question and answer then appears as its line is spoken. Without a manifest, the reel has only music and sound effects.
 - **Music:** the reel uses `scripts/explainer/music/default.mp3`. That file is not in git; it is kept in BAIO-Media `explainer-music/`.

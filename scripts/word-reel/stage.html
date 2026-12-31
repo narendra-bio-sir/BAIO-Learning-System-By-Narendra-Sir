@@ -2,7 +2,7 @@
 <html><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <!-- BAIO word reel stage (1080x1920). stage.html?c=<id>&t=<seconds> draws one frame; render.js calls frame(t) for every frame.
-     Timing: window.TIMELINE (seconds per section, from voice clips) when set, else the built-in pace below. -->
+     Timing: window.VT (voice clip lengths per section) when set, else a built-in pace. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=block">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -102,17 +102,30 @@ function icon(s){ return s.indexOf('svg:') === 0 ? SVG[s.slice(4)] : s; }
 function hexA(h, a){ var n = parseInt(h.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
 var R = window.REEL, PAL = ['#4DD0B5', '#5B9BFF', '#FFB347', '#FF7A8A', '#C3A6FF', '#8BD17C'];
 /* ---- timeline ---- */
-var SECS = [], ROW0 = 1.5, ROWD = 1.7, TAIL = 2.8;
+var SECS = [], VT = window.VT || null, VOICE = [];
+/* Each section gets a plan: row / question / answer times (seconds from the section start) and its length d.
+   With window.VT (clip lengths per section, from voice/<id>/manifest.json) the plan follows the voice; else a fixed pace. */
+function seq(durs, t0, gaps){ var st = [], t = t0; durs.forEach(function(d, i){ st.push(t); t += d + (gaps[i] == null ? .3 : gaps[i]); }); return { st: st, end: t }; }
 SECS.push({ k: 'hook', d: 6.2 });
-R.groups.forEach(function(g, i){ SECS.push({ k: 'group', g: g, i: i, d: ROW0 + g.rows.length * ROWD + TAIL }); });
-SECS.push({ k: 'drill', d: 1.6 + R.drill.length * 3.6 + 1.6 });
-SECS.push({ k: 'cheat', d: 7.5 });
-SECS.push({ k: 'outro', d: 4.5 });
-if (window.TIMELINE) SECS.forEach(function(s, i){ if (window.TIMELINE[i]) s.d = Math.max(s.d, window.TIMELINE[i]); });
+R.groups.forEach(function(g, i){ SECS.push({ k: 'group', g: g, i: i }); });
+SECS.push({ k: 'drill' }); SECS.push({ k: 'cheat', d: 7.5 }); SECS.push({ k: 'outro', d: 4.5 });
+SECS.forEach(function(s, i){
+  var v = VT && VT[i], vs = null;
+  if (s.k === 'group'){
+    var n = s.g.rows.length;
+    if (v){ vs = seq(v, .5, [.35]); s.rowT = vs.st.slice(1, 1 + n); s.chipT = v.length > n + 1 ? vs.st[n + 1] : vs.end - .3; s.rowEnd = v.length > n + 1 ? vs.st[n + 1] : vs.end; s.d = Math.max(vs.end + 1.1, s.chipT + 1.6); }
+    else { s.rowT = s.g.rows.map(function(r, k){ return 1.5 + k * 1.7; }); s.rowEnd = 1.5 + n * 1.7; s.chipT = s.rowEnd - .1; s.d = s.rowEnd + 2.8; }
+  } else if (s.k === 'drill'){
+    if (v){ var gp = [.45]; R.drill.forEach(function(){ gp.push(1.5, .6); }); vs = seq(v, .6, gp); s.qT = R.drill.map(function(q, k){ return vs.st[1 + 2 * k] - .3; }); s.aT = R.drill.map(function(q, k){ return vs.st[2 + 2 * k]; }); s.d = vs.end + .8; }
+    else { s.qT = R.drill.map(function(q, k){ return .4 + k * 3.6; }); s.aT = R.drill.map(function(q, k){ return 1.6 + k * 3.6 + 2.2; }); s.d = 1.6 + R.drill.length * 3.6 + 1.6; }
+  } else if (v){ vs = seq(v, .4, []); s.d = Math.max(s.d, vs.end + (s.k === 'outro' ? 1.2 : .7)); }
+  s.vst = vs ? vs.st : [];
+});
 var T = 0; SECS.forEach(function(s){ s.t = T; T += s.d; });
 var DUR = T, SECTION_STARTS = SECS.map(function(s){ return s.t; }), BEATS = [];
-SECS.forEach(function(s){ if (s.k === 'group') s.g.rows.forEach(function(r, k){ BEATS.push(s.t + ROW0 + k * ROWD); });
-  if (s.k === 'drill') R.drill.forEach(function(q, k){ BEATS.push(s.t + 1.6 + k * 3.6 + 2.2); }); });
+SECS.forEach(function(s, i){ s.vst.forEach(function(t, j){ VOICE.push({ s: i, j: j, t: s.t + t }); });
+  if (s.k === 'group') s.rowT.forEach(function(t){ BEATS.push(s.t + t); });
+  if (s.k === 'drill') s.aT.forEach(function(t){ BEATS.push(s.t + t); }); });
 /* ---- helpers ---- */
 function cl(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
 function ease(x){ x = cl(x); return 1 - Math.pow(1 - x, 3); }
@@ -169,17 +182,17 @@ function frame(t){
     $('cn').style.transform = 'scaleY(' + ease((lt - .2) / 1.2) + ')'; $('cn').style.transformOrigin = 'top'; $('cn2').style.transform = 'scaleX(' + ease(lt / .5) + ')'; $('cn2').style.transformOrigin = 'left';
     show($('lb'), (lt - .25) / .4, 0, 20);
     var wd = $('wd'); wd.style.opacity = ease((lt - .45) / .4);
-    var on = -1; g.rows.forEach(function(r, k){ var tk = ROW0 + k * ROWD; show($('r' + k), (lt - tk) / .38, 80, 0); if (lt >= tk) on = k;
-      $('r' + k).style.boxShadow = lt >= tk && lt < tk + ROWD ? '0 0 30px ' + hexA(PAL[k % PAL.length], .45) : '0 0 22px rgba(0,0,0,.25)'; });
-    g.word.split('').forEach(function(c, k){ var L = $('L' + k); L.className = k < on ? 'on' : k === on && lt < ROW0 + n * ROWD ? 'cur' : k <= on ? 'on' : '';
-      var pop = on === k ? back((lt - ROW0 - k * ROWD) / .3) : 1; L.style.transform = 'scale(' + (on === k ? 0.6 + 0.4 * pop + 0.12 * Math.max(0, 1 - (lt - ROW0 - k * ROWD) / .5) : 1) + ')'; });
-    show($('pq'), (lt - ROW0 - n * ROWD + .1) / .45, 0, 30);
+    var on = -1; g.rows.forEach(function(r, k){ var tk = s.rowT[k] - .1, tn = k + 1 < n ? s.rowT[k + 1] - .1 : s.rowEnd; show($('r' + k), (lt - tk) / .38, 80, 0); if (lt >= tk) on = k;
+      $('r' + k).style.boxShadow = lt >= tk && lt < tn ? '0 0 30px ' + hexA(PAL[k % PAL.length], .45) : '0 0 22px rgba(0,0,0,.25)'; });
+    g.word.split('').forEach(function(c, k){ var L = $('L' + k); L.className = k < on ? 'on' : k === on && lt < s.rowEnd ? 'cur' : k <= on ? 'on' : '';
+      var dt = on === k ? lt - s.rowT[k] + .1 : 1, pop = back(dt / .3); L.style.transform = 'scale(' + (on === k ? 0.6 + 0.4 * pop + 0.12 * Math.max(0, 1 - dt / .5) : 1) + ')'; });
+    show($('pq'), (lt - s.chipT) / .45, 0, 30);
   } else if (s.k === 'drill'){
     show($('e0'), lt / .45, 0, -30); show($('e1'), (lt - .3) / .4, 0, 20);
-    R.drill.forEach(function(q, k){ var t0 = 1.6 + k * 3.6; show($('q' + k), (lt - t0 + 1.2) / .4, 60, 0);
-      var ok = lt >= t0 + 2.2, a = $('a' + k); a.className = 'ans ' + (ok ? 'ok' : 'th'); a.textContent = ok ? q[1] + '!' : 'THINKING' + '…'.slice(0, 1);
+    R.drill.forEach(function(q, k){ show($('q' + k), (lt - s.qT[k]) / .4, 60, 0);
+      var ok = lt >= s.aT[k] - .05, a = $('a' + k); a.className = 'ans ' + (ok ? 'ok' : 'th'); a.textContent = ok ? q[1] + '!' : 'THINKING' + '…'.slice(0, 1);
       if (!ok) a.style.opacity = .55 + .45 * Math.abs(Math.sin(t * 4)); else { a.style.opacity = 1; }
-      show($('qi' + k), (lt - t0 - 2.2) / .4, 0, 0, .3); });
+      show($('qi' + k), (lt - s.aT[k]) / .4, 0, 0, .3); });
   } else if (s.k === 'cheat'){
     show($('e0'), lt / .45, 0, -30); show($('e1'), (lt - .25) / .4, 0, 20);
     R.groups.forEach(function(g, k){ show($('c' + k), (lt - .6 - k * .22) / .35, 60, 0); });
