@@ -51,7 +51,7 @@ const X = require('./text.js');
   if (run('cn')){
     const out = path.join(A, 'colour-notes'); fs.mkdirSync(out, { recursive: true });
     const COL = ['#1f8a4c', '#1f6fb0', '#d9761e', '#6c48d6', '#d63c3c', '#0d7f70'];
-    const pages = S.topics.map((t, i) => { const d = S.study[t.id], figs = (C.topicFigs || {})[t.id] || [];
+    const pages = S.topics.map((t, i) => { const d = S.study[t.id], figs = (C.cnFigs || {})[t.id] || (C.topicFigs || {})[t.id] || [];   /* cnFigs: optional colour-notes override (max two figures a page) */
       const [t1, t2] = split2(t.name);
       const secs = [[COL[0], 'Quick recap', `<ul>${d.recap.map(x => `<li>${x}</li>`).join('')}</ul>`, 'full']];
       if (figs.length > 1) secs[0][2] = secs[0][2];
