@@ -37,7 +37,7 @@ function sentences(h, L){ return SPLIT(speak(h, L)).map(x => endP(x, L)); }
 function displaySentences(h){
   const out = []; let cur = '';
   const parts = String(h).split(/(?<=[.!?।](?:<\/b>)?)\s+/);
-  parts.forEach(p => { cur = cur ? cur + ' ' + p : p; if (!/(\be\.g\.|\bi\.e\.|ಉದಾ\.|\bvs\.|\bNo\.|\bFigs?\.|\bet al\.|(^|[\s>.])[A-Z]\.)(<\/b>)?$/.test(cur)) { out.push(cur); cur = ''; } });
+  parts.forEach(p => { cur = cur ? cur + ' ' + p : p; if (!/(\be\.g\.|\bi\.e\.|ಉದಾ\.|\bvs\.|\bNo\.|\bFigs?\.|\bet al\.|\bpl\.|(^|[\s>.])[A-Z]\.|(^|[\s>])\d{1,2}\.)(<\/b>)?$/.test(cur)) { out.push(cur); cur = ''; } });
   if (cur) out.push(cur);
   return out;
 }

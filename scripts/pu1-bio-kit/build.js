@@ -179,6 +179,19 @@ rep("s['*'] || s['pu1-ch19'] || s['pu1-all']", `s['*'] || s['${K.id}'] || s['pu1
 
 /* Header, titles, jump list */
 s = s.replace(/<div class="topic-sub" id="topicSubline">[^<]*<\/div>/, () => '<div class="topic-sub" id="topicSubline">' + (C.subline || topics.map(t => t.name).join(' · ')).replace(/&(?!amp;)/g, '&amp;') + '</div>');
+/* Study Mode: each section as bullet points (one sentence per point) instead of one long paragraph */
+{
+  const OLD = '<h4>${sec.h}</h4><p>${sec.body}</p></div>`;';
+  if (!s.includes(OLD)) throw new Error('study section template not found');
+  s = s.replace(OLD, '<h4>${sec.h}</h4><ul class="sec-pts">${secPoints(sec.body).map(x=>`<li>${x}</li>`).join(\'\')}</ul></div>`;');
+  const FN = require('./text.js').displaySentences.toString().replace(/^function displaySentences/, 'function secPoints') + '\n';
+  s = s.replace('function renderStudy(){', FN + 'function renderStudy(){');
+  s = s.replace('.section p{font-size:13.5px;line-height:1.65;color:var(--ink);margin:0;}',
+    '.section p{font-size:13.5px;line-height:1.65;color:var(--ink);margin:0;}\n'
+    + '.sec-pts{margin:0;padding-left:20px;font-size:13.5px;line-height:1.6;color:var(--ink);}\n'
+    + '.sec-pts li{margin:0 0 6px;padding-left:2px;}.sec-pts li:last-child{margin-bottom:0;}\n'
+    + '.sec-pts li::marker{color:var(--teal);}');
+}
 {
   const JUMP = require('./jump.js');
   s = JUMP.apply(s, K.id);
