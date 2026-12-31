@@ -55,12 +55,6 @@ button{font-family:inherit}
 .sw input{position:absolute;opacity:0;width:0;height:0}
 .sw.cu i{background:conic-gradient(#f43f5e,#f59e0b,#22c55e,#06b6d4,#6366f1,#d946ef,#f43f5e)}
 .sw.cu i::after{display:none}
-.tg{display:flex;align-items:center;gap:12px;margin-top:12px;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 3px 10px var(--sh);cursor:pointer;font-size:13.5px;font-weight:600}
-.tg input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:99px;background:var(--soft);border:1px solid var(--line);position:relative;cursor:pointer;margin:0;transition:background .2s}
-.tg input::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
-.tg input:checked{background:var(--acc)}
-.tg input:checked::after{left:20px}
-.tg small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
 .tip{font-size:12px;color:var(--muted);line-height:1.6;margin:16px 4px 0}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);box-shadow:0 -6px 20px var(--sh);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .bar .in{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -90,8 +84,6 @@ button{font-family:inherit}
 
   <h2 class="sh">🎨 Pick a colour <small>swipe for more</small></h2>
   <div class="cols" id="cols"></div>
-
-  <label class="tg"><input type="checkbox" id="photo"><span>Show Narendra Sir's photo<small>Adds Sir's photo to the banner</small></span></label>
 
   <p class="tip">💡 <b>Share banner</b> sends the picture with the app link as the caption. On Instagram, paste the link in your bio or story link sticker. <b>Download</b> saves the picture to your phone.</p>
 </div>
@@ -166,8 +158,6 @@ var FEAT = [['📖','Study Notes'],['✅','MCQs'],['🎯','NEET Practice'],['�
 var MORE = '✨ & more · chapter by chapter';
 var FF = 'Poppins, "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
 var cv = document.getElementById('cv'), ctx = cv.getContext('2d'), T = THEMES[0];
-var img = new Image(), imgReady = new Promise(function(res){ img.onload = res; img.onerror = res; });
-img.src = 'assets/social/sir-cutout.webp';
 
 function F(px, wt){ ctx.font = (wt || 700) + ' ' + px + 'px ' + FF; }
 function mw(t, px, wt, ls){ F(px, wt); return ctx.measureText(t).width + (ls ? ls*px*(t.length - 1) : 0); }
@@ -193,7 +183,7 @@ function qr(x, y, s){
   for(var r = 0; r < n; r++) for(var c = 0; c < n; c++) if(QR[r].charAt(c) === '1') ctx.fillRect(x + (c+2)*m, y + (r+2)*m, m + .6, m + .6);
 }
 
-/* Content blocks at unit size u for a column of width W. o: grid (columns or 0 for chips), cta ('panel'|'url'), panelFull, avatar */
+/* Content blocks at unit size u for a column of width W. o: grid (columns or 0 for chips), cta ('panel'|'mini'), panelFull, noQr (QR card drawn beside the text) */
 function blocks(u, W, o){
   var B = [];
   var L = 2.3*u, nm = 'BAIO Learning System', by = 'BY NARENDRA SIR';
@@ -252,15 +242,6 @@ function blocks(u, W, o){
     txt(l1, tx, cy - .78*u, .36*u, 800, T.acc[0], .14); txt(l2, tx, cy, .62*u, 800, T.text); txt(l3, tx, cy + .74*u, .38*u, 500, T.muted); } });
   }
 
-  if(o.avatar){
-    B.push({ gap:1.0*u });
-    var A = 3.0*u, n1 = 'Narendra Sir', n2 = 'Your Biology guide · NEET · KCET · Board';
-    B.push({ h:A, w: A + .6*u + Math.max(mw(n1, .78*u, 800), mw(n2, .4*u, 600)), draw:function(x, y){
-      ctx.save(); ctx.beginPath(); ctx.arc(x + A/2, y + A/2, A/2, 0, Math.PI*2); var bgG = ctx.createLinearGradient(x, y, x + A, y + A); bgG.addColorStop(0, T.logo[0]); bgG.addColorStop(1, T.logo[1]); ctx.fillStyle = bgG; ctx.fill(); ctx.clip();
-      if(img.naturalWidth){ var iw = img.naturalWidth, ih = img.naturalHeight, S = iw*1.09, k = A/S, ccx = iw*.35, ccy = ih*.34; ctx.drawImage(img, x + A/2 - ccx*k, y + A/2 - ccy*k, iw*k, ih*k); /* zoomed out: head, shoulders and jacket */ }
-      ctx.restore(); ctx.beginPath(); ctx.arc(x + A/2, y + A/2, A/2, 0, Math.PI*2); ctx.lineWidth = .12*u; ctx.strokeStyle = grad(x, x + A, T.acc); ctx.stroke();
-      txt(n1, x + A + .6*u, y + A*.38, .78*u, 800, T.text); txt(n2, x + A + .6*u, y + A*.7, .4*u, 600, T.muted); } });
-  }
   return B;
 }
 function measure(B){ var h = 0, w = 0, gaps = 0; B.forEach(function(b){ if(b.gap != null){ h += b.gap; gaps += b.gap; } else { h += b.h; w = Math.max(w, b.w); } }); return { h:h, w:w, gaps:gaps }; }
@@ -292,48 +273,38 @@ function background(w, h, tall){
   for(var y = s/2; y < h; y += s) for(var x = s/2; x < w; x += s){ ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill(); }
   if(tall) helix(w*.962, -h*.02, h*1.04, w*.026, true);
 }
-function photo(cx, bottom, ph){
-  var pw = ph*img.naturalWidth/img.naturalHeight;
-  glow(cx, bottom - ph*.6, ph*.55, T.glow[0].slice(0,3).concat(T.light ? .22 : .5));
-  ctx.save(); ctx.shadowColor = T.shadow; ctx.shadowBlur = ph*.05; ctx.drawImage(img, cx - pw/2, bottom - ph, pw, ph); ctx.restore();
-}
 
-function draw(S, withPhoto){
+function draw(S){
   var w = S.w, h = S.h, a = w/h, tall = a <= 1.3;
   cv.width = w; cv.height = h; ctx.clearRect(0, 0, w, h);
   background(w, h, tall);
-  var hasImg = withPhoto && img.naturalWidth > 0;
   if(tall){
     var px = w*.08, top = h*(S.id === 'story' ? .11 : .07), bot = h*(S.id === 'story' ? .11 : .07);
-    var o = { grid: a > .9 ? 3 : 2, cta:'panel', panelFull:true, avatar:hasImg };
+    var o = { grid: a > .9 ? 3 : 2, cta:'panel', panelFull:true };
     place(fit(w - 2*px, h - top - bot, o), px, top, w - 2*px, h - top - bot, true);
     return;
   }
   var sa = S.safe || [0, 0, w, h], pt = sa[3]*.11, pl = S.pl != null ? S.pl*w : Math.max(sa[3]*.11, sa[2]*.05), pr = S.pr != null ? S.pr*w : sa[2]*.05;
   if(S.safe){ pl = sa[2]*.03; pr = sa[2]*.03; pt = sa[3]*.06; }
   var x0 = sa[0] + pl, x1 = sa[0] + sa[2] - pr, bw = x1 - x0, bh = sa[3] - 2*pt, y0 = sa[1] + pt;
-  var cw = bw*(hasImg ? .66 : .64), gap = bw*.04, colX = x0 + cw + gap, colW = x1 - colX;
-  var o2 = { grid:0, cta: bh >= 380 ? 'panel' : 'mini', avatar:false, noQr: !hasImg };
-  if(hasImg){
-    var ph = S.safe ? (h - sa[1] + sa[3]*.06) : h*.94; ph = Math.min(ph, colW*1.25/(img.naturalWidth/img.naturalHeight));
-    photo(colX + colW/2, h, ph);
-  } else {
-    var s = Math.min(colW*.78, bh*.8), cap = s*.13, qx = colX + (colW - s)/2, qy = y0 + (bh - s - cap)/2;
-    ctx.save(); ctx.shadowColor = T.shadow; ctx.shadowBlur = s*.08; ctx.shadowOffsetY = s*.03; qr(qx, qy, s); ctx.restore(); qr(qx, qy, s);
-    var t = 'SCAN TO OPEN', tp = s*.075; txt(t, qx + (s - mw(t, tp, 800, .14))/2, qy + s + cap*.62, tp, 800, T.muted, .14);
-  }
+  var cw = bw*.64, gap = bw*.04, colX = x0 + cw + gap, colW = x1 - colX;
+  var o2 = { grid:0, cta:'mini', noQr:true };
+  /* big QR code card in the right column */
+  var s = Math.min(colW*.78, bh*.8), cap = s*.13, qx = colX + (colW - s)/2, qy = y0 + (bh - s - cap)/2;
+  ctx.save(); ctx.shadowColor = T.shadow; ctx.shadowBlur = s*.08; ctx.shadowOffsetY = s*.03; qr(qx, qy, s); ctx.restore(); qr(qx, qy, s);
+  var t = 'SCAN TO OPEN', tp = s*.075; txt(t, qx + (s - mw(t, tp, 800, .14))/2, qy + s + cap*.62, tp, 800, T.muted, .14);
   place(fit(cw, bh, o2), x0, y0, cw, bh, false);
 }
 
 /* ---- page state ---- */
 var Q = new URLSearchParams(location.search), pref = {};
 try{ pref = JSON.parse(localStorage.getItem('baio_banner_pref') || '{}') || {}; }catch(e){}
-var st = { s: Q.get('s') || pref.s || 'post', c: Q.get('c') || pref.c || 'indigo', hex: Q.get('hex') || pref.hex || '#0F766E', p: Q.has('p') ? Q.get('p') === '1' : !!pref.p };
+var st = { s: Q.get('s') || pref.s || 'post', c: Q.get('c') || pref.c || 'indigo', hex: Q.get('hex') || pref.hex || '#0F766E' };
 if(!SIZES.some(function(z){ return z.id === st.s; })) st.s = 'post';
 function size(){ for(var i = 0; i < SIZES.length; i++) if(SIZES[i].id === st.s) return SIZES[i]; return SIZES[0]; }
 function theme(){ if(st.c === 'custom') return customTheme(st.hex); for(var i = 0; i < THEMES.length; i++) if(THEMES[i].id === st.c) return THEMES[i]; return THEMES[0]; }
 
-var sizesEl = document.getElementById('sizes'), colsEl = document.getElementById('cols'), photoEl = document.getElementById('photo');
+var sizesEl = document.getElementById('sizes'), colsEl = document.getElementById('cols');
 SIZES.forEach(function(z){
   var b = document.createElement('button'); b.type = 'button'; b.className = 'sz'; b.dataset.id = z.id;
   var k = 34/Math.max(z.w, z.h);
@@ -351,7 +322,6 @@ colsEl.appendChild(cu);
 var cuIn = cu.querySelector('input'); cuIn.value = st.hex;
 cuIn.addEventListener('input', function(){ st.hex = cuIn.value; st.c = 'custom'; update(); });
 cu.addEventListener('click', function(){ if(st.c !== 'custom'){ st.c = 'custom'; update(); } });
-photoEl.checked = st.p; photoEl.addEventListener('change', function(){ st.p = photoEl.checked; update(); });
 
 var cache = null, job = 0, fontsReady = (document.fonts ? Promise.all(['900','800','700','600','500'].map(function(w){ return document.fonts.load(w + ' 40px Poppins'); })).catch(function(){}) : Promise.resolve());
 function update(){
@@ -362,9 +332,9 @@ function update(){
   var onB = sizesEl.querySelector('.sz.on'); if(onB && sizesEl.scrollWidth > sizesEl.clientWidth){ var l = onB.offsetLeft - sizesEl.offsetLeft - 16; if(l < sizesEl.scrollLeft || l + onB.offsetWidth > sizesEl.scrollLeft + sizesEl.clientWidth) sizesEl.scrollLeft = l; }
   var z = size(); document.getElementById('capName').textContent = z.name; document.getElementById('capDim').textContent = z.w + ' × ' + z.h + ' px · ' + theme().name.replace(' (light)', '');
   var my = ++job; cache = null;
-  Promise.all([fontsReady, st.p ? imgReady : null]).then(function(){
+  fontsReady.then(function(){
     if(my !== job) return;
-    T = theme(); draw(z, st.p);
+    T = theme(); draw(z);
     window.__bannerDone = true;
     cv.toBlob(function(b){ if(my === job) cache = b; }, 'image/jpeg', .92);
   });
