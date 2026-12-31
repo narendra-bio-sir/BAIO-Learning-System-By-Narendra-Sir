@@ -3,13 +3,13 @@
    Papers: NEET 2013, NEET-I 2016, NEET-II 2016, NEET 2017–2020 (with Odisha 2019), NEET 2021–2026, RE-NEET 2026 · AIPMT 2014, 2015, 2015 re-exam · KCET 2014-2021 · COMEDK 2014, 2015. */
 window.PYQ_W={
  ex:[{k:'NEET',p:15,yrs:'2013, 2016 (I & II), 2017–2020 (with Odisha 2019), 2021–2026, RE-NEET 2026'},{k:'AIPMT',p:3,yrs:'2014, 2015, 2015 re-exam'},{k:'KCET',p:8,yrs:'2014-2021'},{k:'COMEDK',p:2,yrs:'2014, 2015'}],
- ch:{"pu1-ch1":{"t":"The Living World","i":"🌍","c":"#2E7D32","h":"","n":[15,0,3,2],"app":18},
+ ch:{"pu1-ch1":{"t":"The Living World","i":"🌍","c":"#2E7D32","h":"pu1-ch1.html","n":[15,0,3,2],"app":18},
  "pu1-ch2":{"t":"Biological Classification","i":"🌳","c":"#2E9E4F","h":"ch2/","n":[37,12,6,3],"app":55},
  "pu1-ch3":{"t":"Plant Kingdom","i":"🌿","c":"#3B8C3A","h":"ch3/","n":[38,9,7,1],"app":52},
  "pu1-ch4":{"t":"Animal Kingdom","i":"🐾","c":"#B5651D","h":"pu1-ch4.html","n":[49,12,5,0],"app":65},
  "pu1-ch5":{"t":"Morphology of Flowering Plants","i":"🌸","c":"#C2185B","h":"pu1-ch5.html","n":[44,12,7,1],"app":61},
  "pu1-ch6":{"t":"Anatomy of Flowering Plants","i":"🔬","c":"#00897B","h":"pu1-ch6.html","n":[33,5,4,2],"app":42},
- "pu1-ch7":{"t":"Structural Organisation in Animals","i":"🐸","c":"#558B2F","h":"","n":[37,5,5,3],"app":46},
+ "pu1-ch7":{"t":"Structural Organisation in Animals","i":"🐸","c":"#558B2F","h":"pu1-ch7.html","n":[37,5,5,3],"app":46},
  "pu1-ch8":{"t":"Cell: The Unit of Life","i":"🧫","c":"#6A1B9A","h":"pu1-ch8.html","n":[56,18,8,3],"app":81},
  "pu1-ch9":{"t":"Biomolecules","i":"🧪","c":"#E65100","h":"pu1-ch9.html","n":[49,4,7,5],"app":59},
  "pu1-ch10":{"t":"Cell Cycle and Cell Division","i":"🔄","c":"#1565C0","h":"pu1-ch10.html","n":[44,6,5,1],"app":54},
