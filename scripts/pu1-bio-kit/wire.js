@@ -1,14 +1,16 @@
-/* Wires the kit chapters (PU-I Ch14-17) into the hub pages: Home chapter lists, PYQ, planner, careers report,
+/* Wires the kit chapters (PU-I Ch1, Ch7, Ch14-17) into the hub pages: Home chapter lists, PYQ, planner, careers report,
    Chapter Quick Cards, Mind Maps, Handwritten Notes, Board Important, NEET Tricks, Short Notes & Tricks,
    Flash Cards, NEET facts, NCERT library, the key generator and the "Jump to Chapter" lists.
    Each new entry is cloned from the Ch18 one (or generated from the chapter's own kit data), so formats follow the page.
    Idempotent: a file that already names the chapter is skipped. Never prints key values.
-   Run from the repo root:  node scripts/pu1-bio-kit/wire.js [14 15 16 17]
+   Run from the repo root:  node scripts/pu1-bio-kit/wire.js [1 7 14 15 16 17]
    Then: python3 scripts/build-store-data.py, node scripts/board-important/build.js pu1-ch14 ...,
    the premium preview builder and python3 scripts/build-offline-manifest.py. */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..', '..'); process.chdir(ROOT);
-const CHS = process.argv.slice(2).length ? process.argv.slice(2).map(Number) : [14, 15, 16, 17];
+const CHS = process.argv.slice(2).length ? process.argv.slice(2).map(Number) : [1, 7, 14, 15, 16, 17];
+/* the existing chapter each new one is inserted before, so lists stay in chapter order */
+const NEXT = { 1: 2, 7: 8 };
 
 const rd = f => fs.readFileSync(f, 'utf8');
 function edit(file, fn, marker){
@@ -27,6 +29,14 @@ const plain = h => String(h).replace(/&minus;/g, '-').replace(/<sup>([^<]*)<\/su
 
 /* number facts per chapter, taken from the chapter's own NCERT-based study notes */
 const NUMBERS = {
+  1: [['Known and described species', '1.7-1.8 million'], ['Taxonomic categories in the hierarchy', '7 obligate (kingdom to species)'],
+      ['Words in a scientific name', '2 (genus + specific epithet)'], ['Binomial nomenclature given by', 'Carolus Linnaeus'],
+      ['Codes for naming', 'ICBN (plants), ICZN (animals)'], ['Mango', 'Mangifera indica (Anacardiaceae, Sapindales, Dicotyledonae, Angiospermae, Plantae)'],
+      ['Wheat', 'Triticum aestivum (Poaceae, Poales, Monocotyledonae)'], ['Man', 'Homo sapiens (Hominidae, Primata, Mammalia, Chordata, Animalia)'],
+      ['Housefly', 'Musca domestica (Muscidae, Diptera, Insecta, Arthropoda)'], ['Cat and tiger / dog', 'Felidae / Canidae, both in order Carnivora']],
+  7: [['Basic tissue types', '4 (epithelial, connective, muscular, neural)'], ['Indian bullfrog', 'Rana tigrina'], ['Digits on fore limb / hind limb', '4 / 5 (webbed)'],
+      ['Chambers in the frog heart', '3 (two atria, one ventricle)'], ['Cranial nerves', '10 pairs'], ['Vasa efferentia', '10-12'],
+      ['Eggs laid at a time', '2500-3000'], ['Brain divisions', '3 (fore-, mid- and hindbrain)'], ['Respiration', 'cutaneous in water, pulmonary on land']],
   14: [['Normal breathing rate', '12-16 times per minute'], ['Tidal volume (TV)', 'about 500 mL'], ['Air breathed per minute', '6000-8000 mL'],
        ['IRV / ERV / RV', '2500-3000 / 1000-1100 / 1100-1200 mL'], ['Trachea divides at', '5th thoracic vertebra'], ['Layers of the diffusion membrane', '3'],
        ['CO₂ solubility vs O₂', '20-25 times more'], ['O₂ carried', '97% by RBCs (oxyhaemoglobin), 3% in plasma'],
@@ -44,6 +54,8 @@ const NUMBERS = {
        ['Ribs', '12 pairs (true 7, false 3, floating 2)'], ['Bones in each limb', '30'], ['Carpals / tarsals', '8 / 7'], ['Phalanges in each limb', '14'], ['Types of muscles', '3 (skeletal, visceral, cardiac)']]
 };
 const INTRO = {
+  1: 'What makes something living, the 1.7-1.8 million known species, binomial nomenclature and its rules, taxonomy vs systematics, the seven taxonomic categories and the Table 1.1 examples NEET picks from.',
+  7: 'Organ and organ system, the frog Rana tigrina: aestivation and hibernation, limbs and digits, digestive, respiratory, circulatory, excretory, nervous and reproductive systems with the numbers NEET checks.',
   14: 'Respiratory organs across animals, the human airway, the mechanism of breathing, the four volumes and four capacities, gas exchange by partial pressure, O₂ and CO₂ transport and the disorders: the facts NEET checks again and again.',
   15: 'Plasma and formed elements with their counts, ABO and Rh groups, clotting, open vs closed and single vs double circulation, the heart, the cardiac cycle, ECG and the disorders: the numbers and pairs NEET loves.',
   16: 'Ammonotelic, ureotelic and uricotelic animals, excretory organs, the kidney and nephron, filtration and reabsorption numbers, the counter current mechanism and the ADH, renin-angiotensin and ANF controls.',
@@ -58,7 +70,8 @@ function load(n){
 }
 const clone18 = (x, n) => x.split('pu1-ch18').join('pu1-ch' + n).split('pu1ch18').join('pu1ch' + n).split('CH18').join('CH' + n);
 const KEYLINE = /\n\s*'pu1-ch18':\['pu1ch18_premium_unlock','[^']+'\],/;
-const keyLine = (s, n) => { const m = s.match(KEYLINE); if (!m) throw new Error('key line'); return before(s, KEYLINE, clone18(m[0], n)); };
+const keyLine = (s, n, nx) => { const m = s.match(KEYLINE); if (!m) throw new Error('key line');
+  return nx && nx !== 18 ? before(s, new RegExp(`'pu1-ch${nx}':\\[`), clone18(m[0], n).trim() + ' ') : before(s, KEYLINE, clone18(m[0], n)); };
 
 /* ---------- generated content ---------- */
 function tricksFile(L){
@@ -118,48 +131,50 @@ function fcEntry(L){
 
 /* ---------- wiring ---------- */
 for (const n of CHS){
-  const L = load(n), { C, id } = L, T = C.title, ic = C.icon, mk = `'${id}'`;
+  const L = load(n), { C, id } = L, T = C.title, ic = C.icon, mk = `'${id}'`, nx = NEXT[n] || 18;
+  const keyAt = s => keyLine(s, n, nx);
 
   /* Home and chapter lists */
-  edit('index.html', s => before(s.replace("'pu1ch18_premium_unlock'", `'pu1ch${n}_premium_unlock','pu1ch18_premium_unlock'`), /\['pu1-ch18','pu1-ch18\.html','Neural Control and Coordination'\]/, `['${id}','${id}.html','${esc(T)}'],`), `['${id}','${id}.html'`);
+  edit('index.html', s => before(s.replace("'pu1ch18_premium_unlock'", `'pu1ch${n}_premium_unlock','pu1ch18_premium_unlock'`), new RegExp(`\\['pu1-ch${nx}','[^']*','[^']*'\\]`), `['${id}','${id}.html','${esc(T)}'],`), `['${id}','${id}.html'`);
   for (const f of ['baio-chapters.js', 'dashboard.html'])
     edit(f, s => s.replace(new RegExp(`(href: '${id}\\.html'[^\\n]*?progressKey: )'pu1ch${n}_[a-z]+_progress_v1'([^\\n]*?puc: 'PUC-1') \\}`), `$1'pu1ch${n}_neural_progress_v1'$2, live: true }`), `pu1ch${n}_neural_progress_v1`);
   edit('pyq/pyq-weightage.js', s => s.replace(new RegExp(`("${id}":\\{[^}]*"h":)""`), `$1"${id}.html"`), `"h":"${id}.html"`);
   edit('pyq.html', s => s.replace(new RegExp(`('${id}':\\['[^']*','[^']*','#[0-9A-Fa-f]{6}')\\]`), `$1,'${id}.html']`), `'${id}.html'`);
-  edit('ncert-library.html', s => s.replace(new RegExp(`(\\{n:${n}, title:'[^']*', orig:\\d+)\\}`), `$1, href:'${id}.html'}`), `href:'${id}.html'`);
+  edit('ncert-library.html', s => s.replace(new RegExp(`(\\{n:${n}, title:'[^']*'(?:, orig:\\d+)?)\\}`), `$1, href:'${id}.html'}`), `href:'${id}.html'`);
   edit('pu1-planner/data.js', s => s.replace(new RegExp(`\\[${n},'[^']*','([^']*)',(\\d+,\\d+,\\[[\\d,]+\\],\\d+),''\\]`), `[${n},'${ic}','$1',$2,'${id}.html']`), `'${id}.html'`);
-  edit('careers/report.js', s => before(s, /\n\s*\[18,'🧠','Neural Control and Coordination','pu1-ch18\.html'\]/, `\n      [${n},'${ic}','${esc(T)}','${id}.html'],`), `'${id}.html'`);
-  edit('important-cards.html', s => before(s, /\{"id": "pu1-ch18"/, `{"id": "${id}", "pu": 1, "ch": ${n}, "page": "${id}.html", "title": "${T}"}, `), `"id": "${id}"`);
+  edit('careers/report.js', s => nx === 18 ? before(s, /\n\s*\[18,'🧠','Neural Control and Coordination','pu1-ch18\.html'\]/, `\n      [${n},'${ic}','${esc(T)}','${id}.html'],`)
+    : before(s, new RegExp(`\\[${nx},'[^']*','[^']*','(ch${nx}/|pu1-ch${nx}\\.html)'\\]`), `[${n},'${ic}','${esc(T)}','${id}.html'],`), `'${id}.html'`);
+  edit('important-cards.html', s => before(s, new RegExp(`\\{"id": "pu1-ch${nx}"`), `{"id": "${id}", "pu": 1, "ch": ${n}, "page": "${id}.html", "title": "${T}"}, `), `"id": "${id}"`);
 
   /* Mind Maps */
-  edit('mind-maps.html', s => keyLine(s, n), mk);
+  edit('mind-maps.html', keyAt, mk);
   const [w, h] = cp.execFileSync('python3', ['-c', `from PIL import Image;print(*Image.open('${id}-assets/mindmap.jpg').size)`]).toString().trim().split(' ').map(Number);
-  edit('mind-maps/mm-data.js', s => before(s, /\n"pu1-ch18":\[/, `\n"${id}":[{"f":"${id}-assets/mindmap.jpg","t":"One-page mind map","w":${w},"h":${h}}],`), `"${id}"`);
+  edit('mind-maps/mm-data.js', s => before(s, new RegExp(`"pu1-ch${nx}":\\[`), `"${id}":[{"f":"${id}-assets/mindmap.jpg","t":"One-page mind map","w":${w},"h":${h}}],\n`), `"${id}"`);
 
   /* Handwritten Notes */
   edit('handwritten-notes.html', s => s.replace("'pu1ch18_premium_unlock'", `'pu1ch${n}_premium_unlock','pu1ch18_premium_unlock'`), `'pu1ch${n}_premium_unlock'`);
   const pdf = `${id}-assets/pdf-handwritten_notes.pdf`, kb = Math.round(fs.statSync(pdf).size / 1024);
   const pages = +cp.execFileSync('pdfinfo', [pdf]).toString().match(/Pages:\s+(\d+)/)[1];
   edit('handwritten-notes/hw-data.js', s => { const m = s.match(/\n"pu1-ch18":\{[^}]*\},/); if (!m) throw new Error('hw-data');
-    return before(s, /\n"pu1-ch18":\{/, clone18(m[0], n).replace(/"pages":\d+/, '"pages":' + pages).replace(/"kb":\d+/, '"kb":' + kb)); }, `"${id}"`);
+    return before(s, new RegExp(`"pu1-ch${nx}":\\{`), clone18(m[0], n).slice(1).replace(/"pages":\d+/, '"pages":' + pages).replace(/"kb":\d+/, '"kb":' + kb) + '\n'); }, `"${id}"`);
 
   /* Board Important: weightage from the planner (marks, [1M,2M,3M,5M], importance) + premium key */
-  const W = { 14: '[5,[0,1,1,0],5]', 15: '[6,[1,0,0,1],5]', 16: '[6,[1,0,0,1],5]', 17: '[6,[1,0,0,1],5]' }[n];
-  edit('board-important.html', s => keyLine(s.replace('"pu1-ch18":[', `"${id}":${W},"pu1-ch18":[`), n), `"${id}"`);
+  const W = { 1: '[2,[2,0,0,0],1]', 7: '[3,[0,0,1,0],2]', 14: '[5,[0,1,1,0],5]', 15: '[6,[1,0,0,1],5]', 16: '[6,[1,0,0,1],5]', 17: '[6,[1,0,0,1],5]' }[n];
+  edit('board-important.html', s => keyAt(s.replace(`"pu1-ch${nx}":[`, `"${id}":${W},"pu1-ch${nx}":[`)), `"${id}"`);
 
   /* NEET Tricks */
-  edit('neet-tricks.html', s => keyLine(s, n), mk);
-  edit('neet-tricks/nt-pu1.js', s => before(s, /\n'pu1-ch18': \{/, '\n' + ntEntry(L) + ','), mk);
+  edit('neet-tricks.html', keyAt, mk);
+  edit('neet-tricks/nt-pu1.js', s => before(s, new RegExp(`\\n'pu1-ch${nx}': \\{`), '\n' + ntEntry(L) + ','), mk);
 
   /* Short Notes & Tricks */
   fs.writeFileSync(`tricks/${id}.js`, tricksFile(L));
-  edit('tricks.html', s => before(s, /<script src="tricks\/pu1-ch18\.js\?v=1"><\/script>/, `<script src="tricks/${id}.js?v=1"></script>\n`)
-    .replace(/\['pu1-ch18','pu1-ch18\.html','Neural Control and Coordination',18\]/, m => `['${id}','${id}.html','${esc(T)}',${n}],` + m), mk);
+  edit('tricks.html', s => before(s, new RegExp(`<script src="tricks/pu1-ch${nx}\\.js\\?v=1"></script>`), `<script src="tricks/${id}.js?v=1"></script>\n`)
+    .replace(new RegExp(`\\['pu1-ch${nx}','[^']*','[^']*',${nx}\\]`), m => `['${id}','${id}.html','${esc(T)}',${n}],` + m), mk);
 
   /* Flash Cards, NEET facts */
-  edit('flashcards/fc-pu1.js', s => before(s, /\nFC\['pu1-ch18'\]/, fcEntry(L)), `FC['${id}']`);
+  edit('flashcards/fc-pu1.js', s => before(s, new RegExp(`\\nFC\\['pu1-ch${nx}'\\]`), fcEntry(L)), `FC['${id}']`);
   const nf = JSON.parse(rd('scripts/quick-cards/neet-facts.json'));
-  if (!nf[id]){ const o = {}; for (const k of Object.keys(nf)){ if (k === 'pu1-ch18') o[id] = C.qcard.neet.map(plain); o[k] = nf[k]; }
+  if (!nf[id]){ const o = {}; for (const k of Object.keys(nf)){ if (k === 'pu1-ch' + nx) o[id] = C.qcard.neet.map(plain); o[k] = nf[k]; }
     fs.writeFileSync('scripts/quick-cards/neet-facts.json', JSON.stringify(o, null, 2) + '\n'); console.log('wired scripts/quick-cards/neet-facts.json'); }
 
   /* Key generator: the Ch18 rows cloned for this chapter (no podcast; Special Edition is already listed) */
@@ -168,13 +183,15 @@ for (const n of CHS){
     while ((m = re.exec(s))) if (!/Audio Podcast|Special Edition/.test(m[4])) hits.push(m);
     for (const m2 of hits.reverse()){ if (!m2[2].includes('CH18')) throw new Error('ns-gen key pattern');
       const row = m2[0].replace(m2[2], m2[2].split('CH18').join('CH' + n)).replace('PU1 Chapter 18 ', 'PU1 Chapter ' + n + ' ');
-      out = out.slice(0, m2.index) + row + out.slice(m2.index); }
+      const at = nx === 18 ? -1 : out.search(new RegExp(`\\n\\s*\\{ key: '[^']*',\\s*label: 'PU1 Chapter ${nx} \\\\u2014 ${m2[4].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}' \\},`));
+      const pos = at >= 0 ? at : out.indexOf(m2[0]);
+      out = out.slice(0, pos) + row + out.slice(pos); }
     return out; }, `label: 'PU1 Chapter ${n} \\u2014 Premium Unlock Code'`);
 }
 
-/* "Jump to Chapter" lists on every chapter page (Ch14-17 links; the kit pages also mark themselves) */
+/* "Jump to Chapter" lists on every chapter page (Ch1, Ch7, Ch14-17 links; the kit pages also mark themselves) */
 const JUMP = require('./jump.js'); let nj = 0;
 const pages = cp.execFileSync('grep', ['-rl', '--include=*.html', 'chapter-jump-group">PUC-1', '.']).toString().trim().split('\n');
-for (const f of pages){ const s = rd(f), m = f.match(/pu1-ch(1[4-7])\.html$/), t = JUMP.apply(s, m ? 'pu1-ch' + m[1] : undefined);
+for (const f of pages){ const s = rd(f), m = f.match(/pu1-ch(1|7|1[4-7])\.html$/), t = JUMP.apply(s, m ? 'pu1-ch' + m[1] : undefined, '../'.repeat(f.replace(/^\.\//, '').split('/').length - 1));
   if (t !== s){ fs.writeFileSync(f, t); nj++; } }
 console.log('jump lists updated:', nj, 'of', pages.length);

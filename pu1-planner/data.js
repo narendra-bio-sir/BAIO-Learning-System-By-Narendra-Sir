@@ -6,13 +6,13 @@ window.PU1_PLAN = {
   exam: '2027-02-22', examTime: '10:00 AM – 1:00 PM',
   /* [chapter, icon, title, teaching hours, marks, [1M, 2M, 3M, 5M] questions, unit, chapter app] */
   ch: [
-    [1,'🌍','The Living World',3,2,[2,0,0,0],1,''],
+    [1,'🌍','The Living World',3,2,[2,0,0,0],1,'pu1-ch1.html'],
     [2,'🦠','Biological Classification',5,4,[1,0,1,0],1,'ch2/'],
     [3,'🌿','Plant Kingdom',6,6,[1,1,1,0],1,'ch3/'],
     [4,'🐾','Animal Kingdom',9,8,[1,1,0,1],1,'pu1-ch4.html'],
     [5,'🌺','Morphology of Flowering Plants',6,5,[0,0,0,1],2,'pu1-ch5.html'],
     [6,'🔬','Anatomy of Flowering Plants',4,4,[2,1,0,0],2,'pu1-ch6.html'],
-    [7,'🐸','Structural Organisation in Animals',3,3,[0,0,1,0],2,''],
+    [7,'🐸','Structural Organisation in Animals',3,3,[0,0,1,0],2,'pu1-ch7.html'],
     [8,'🧫','Cell: The Unit of Life',11,10,[3,1,0,1],3,'pu1-ch8.html'],
     [9,'🧪','Biomolecules',7,6,[1,0,0,1],3,'pu1-ch9.html'],
     [10,'🔄','Cell Cycle and Cell Division',6,5,[0,1,1,0],3,'pu1-ch10.html'],

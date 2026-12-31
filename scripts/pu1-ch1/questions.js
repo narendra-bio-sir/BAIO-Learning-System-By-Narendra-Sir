@@ -1,0 +1,252 @@
+/* PU-I Ch1 question banks: flashcards and MCQ (15 per topic); NEET questions are in neet.js.
+   Options are written correct-first; the builder shuffles them with a balanced answer key.
+   Facts follow NCERT Class 11 Ch 1 The Living World (rationalised, reprint 2026-27; sections 1.1-1.2, Table 1.1). */
+const E='Easy', M='Medium', H='Hard';
+
+/* ---------- FLASHCARDS: [front, back] ---------- */
+const flashcards = {
+  'diversity': [
+    ['How many species are known and described?','About 1.7-1.8 million.'],
+    ['What is biodiversity?','The number and types of organisms present on earth.'],
+    ['What does each different kind of organism represent?','A species.'],
+    ['Name two extreme habitats where organisms live.','Hot springs and cold mountains (also deserts, oceans).'],
+    ['Two questions within "what is life?"','Technical: what is living vs non-living; philosophical: purpose of life.'],
+    ['Which question do scientists not attempt?','The philosophical one: the purpose of life.'],
+    ['Are all organisms already discovered?','No; new organisms are continuously being identified.'],
+    ['Who is called the "Darwin of the 20th century"?','Ernst Mayr.'],
+    ['Ernst Mayr\'s contribution to the species concept?','He pioneered the currently accepted definition of a biological species.'],
+    ['Ernst Mayr\'s "triple crown" of biology?','Balzan Prize (1983), International Prize for Biology (1994), Crafoord Prize (1999).']
+  ],
+  'naming': [
+    ['Why are local names confusing?','They vary from place to place, even within a country.'],
+    ['What is nomenclature?','Standardising the naming of organisms so each is known by the same name all over the world.'],
+    ['What is identification?','Describing an organism correctly so we know to which organism a name is attached.'],
+    ['Which comes first: identification or nomenclature?','Identification.'],
+    ['Full form of ICBN?','International Code for Botanical Nomenclature.'],
+    ['Full form of ICZN?','International Code of Zoological Nomenclature.'],
+    ['Which code names plants?','ICBN.'],
+    ['Which code names animals?','ICZN.'],
+    ['How many scientific names can one organism have?','Only one.'],
+    ['Can a scientific name be reused for another organism?','No; scientific names ensure a name is not used for any other known organism.']
+  ],
+  'binomial': [
+    ['What is binomial nomenclature?','Naming system in which each name has two components: generic name and specific epithet.'],
+    ['Who gave binomial nomenclature?','Carolus Linnaeus.'],
+    ['Scientific name of mango?','Mangifera indica.'],
+    ['In Mangifera indica, which word is the genus?','Mangifera.'],
+    ['In Mangifera indica, what is "indica"?','The specific epithet.'],
+    ['Language of biological names?','Latin or Latinised.'],
+    ['How are printed scientific names written?','In italics.'],
+    ['How are handwritten scientific names marked?','Both words are separately underlined.'],
+    ['Capital letter rule?','Genus starts with a capital letter; specific epithet with a small letter.'],
+    ['What does Linn. in Mangifera indica Linn. mean?','The species was first described by Linnaeus (author name, abbreviated, at the end).']
+  ],
+  'classification': [
+    ['What is classification?','Grouping anything into convenient categories based on easily observable characters.'],
+    ['Why is classification needed?','It is nearly impossible to study all living organisms individually.'],
+    ['What are taxa?','Convenient categories used to study organisms, e.g., plants, animals, mammals, dogs.'],
+    ['Singular of taxa?','Taxon.'],
+    ['What do we picture when we hear "mammals"?','Animals with external ears and body hair.'],
+    ['Are "plants" and "wheat" both taxa?','Yes; taxa can be at very different levels.'],
+    ['Arrange animals, dogs, mammals from lowest to highest.','Dogs, mammals, animals.'],
+    ['Give an example of a taxon in plants.','Wheat, rice or plants.'],
+    ['What is common to dogs, cats, insects as groups?','Each is a category in which we associate certain characters with members.'],
+    ['Basis of grouping in classification (NCERT)?','Easily observable characters.']
+  ],
+  'taxonomy': [
+    ['What is taxonomy?','Classifying organisms into different taxa based on characteristics.'],
+    ['Basis of modern taxonomic studies?','External and internal structure, cell structure, development process and ecological information.'],
+    ['Four processes basic to taxonomy?','Characterisation, identification, classification and nomenclature.'],
+    ['Basis of the earliest classifications?','The uses of organisms (food, clothing, shelter).'],
+    ['What is systematics?','Study of kinds of organisms, their diversities and relationships among them.'],
+    ['Origin of the word systematics?','Latin "systema" = systematic arrangement of organisms.'],
+    ['Title of Linnaeus\'s publication?','Systema Naturae.'],
+    ['What did the enlarged scope of systematics include?','Identification, nomenclature and classification.'],
+    ['Which relationships does systematics consider?','Evolutionary relationships between organisms.'],
+    ['Where are taxonomic studies useful?','Agriculture, forestry, industry and knowing our bio-resources.']
+  ],
+  'hierarchy': [
+    ['What is a taxonomic category?','A rank or step in classification that is part of the overall taxonomic arrangement.'],
+    ['What is taxonomic hierarchy?','All taxonomic categories together arranged in ranks.'],
+    ['What is a taxon?','A unit of classification representing a rank (pl. taxa).'],
+    ['Common feature of insects used to rank them?','Three pairs of jointed legs.'],
+    ['Seven common taxonomic categories?','Kingdom, phylum/division, class, order, family, genus, species.'],
+    ['Lowest taxonomic category?','Species.'],
+    ['Highest taxonomic category?','Kingdom.'],
+    ['Plant equivalent of phylum?','Division.'],
+    ['Trend in common characters from species to kingdom?','They go on decreasing.'],
+    ['Basic requirement for placing an organism in categories?','Knowledge of characters of an individual or group.'],
+    ['NCERT: are taxonomic groups morphological aggregates?','No; they are distinct biological entities, not merely morphological aggregates.']
+  ],
+  'lower': [
+    ['Define species (NCERT).','A group of individuals with fundamental similarities, distinguished from related species by distinct morphological differences.'],
+    ['Specific epithets in Mangifera indica, Solanum tuberosum, Panthera leo?','indica, tuberosum, leo.'],
+    ['Scientific name of man?','Homo sapiens.'],
+    ['Scientific name of potato?','Solanum tuberosum.'],
+    ['Define genus.','A group of related species with more characters in common than species of other genera.'],
+    ['Genus of lion, tiger and leopard?','Panthera (P. leo, P. tigris, P. pardus).'],
+    ['Genus of cats?','Felis.'],
+    ['Two other species of Solanum named in NCERT?','nigrum and melongena (brinjal).'],
+    ['Define family.','A group of related genera with less similarities than genus and species.'],
+    ['Basis of plant families?','Vegetative and reproductive features.'],
+    ['Genera in Solanaceae (NCERT)?','Solanum, Petunia and Datura.'],
+    ['Families of cat and dog?','Felidae and Canidae.']
+  ],
+  'higher': [
+    ['Define order.','An assemblage of families which show a few similar characters.'],
+    ['Order of Convolvulaceae and Solanaceae?','Polymoniales (based on floral characters).'],
+    ['Families in order Carnivora?','Felidae and Canidae.'],
+    ['Members of order Primata (NCERT)?','Monkey, gorilla and gibbon.'],
+    ['Define class.','A category that includes related orders.'],
+    ['Class of Primata and Carnivora?','Mammalia.'],
+    ['Features of phylum Chordata?','Notochord and dorsal hollow neural system.'],
+    ['Highest category for animals?','Kingdom Animalia.'],
+    ['Family and order of man?','Hominidae, Primata.'],
+    ['Class and phylum of housefly?','Insecta, Arthropoda.'],
+    ['Family and order of mango?','Anacardiaceae, Sapindales.'],
+    ['Family and order of wheat?','Poaceae, Poales.']
+  ]
+};
+
+/* ---------- MCQ: [difficulty, question, [correct, ...wrong], explanation] ---------- */
+const mcq = {
+  'diversity': [
+    [E,'The number of species known and described ranges between:',['1.7-1.8 million','17-18 million','0.7-0.8 million','170-180 million'],'NCERT 1.1.'],
+    [E,'The number and types of organisms present on earth is called:',['Biodiversity','Taxonomy','Nomenclature','Systematics'],'NCERT 1.1.'],
+    [E,'Each different kind of plant, animal or organism represents a:',['Species','Genus','Family','Kingdom'],'NCERT 1.1.'],
+    [M,'Which question about life do scientists NOT attempt to answer?',['What is the purpose of life','What is living','How living differs from non-living','How organisms are named'],'The philosophical question is left out.'],
+    [M,'If the area of observation is increased, the variety of organisms seen:',['Increases','Decreases','Remains the same','Becomes zero'],'NCERT 1.1.'],
+    [M,'Which statement about new organisms is correct?',['They are continuously being identified, even in old areas','No new organism has been found for a century','Only new areas yield new organisms','All species are already named'],'NCERT 1.1.'],
+    [E,'Which of the following is NOT listed by NCERT as a habitat of living organisms?',['Molten lava','Hot springs','Deserts','Cold mountains'],'NCERT lists cold mountains, forests, oceans, lakes, deserts, hot springs.'],
+    [M,'The question "what is living as opposed to non-living" is:',['A technical question','A philosophical question','Not a scientific question','A question of nomenclature'],'NCERT 1 intro.'],
+    [M,'Ernst Mayr is known as:',['The Darwin of the 20th century','The father of taxonomy','The father of botany','The founder of ICBN'],'NCERT unit opener.'],
+    [H,'Ernst Mayr pioneered the currently accepted definition of:',['Biological species','Genus','Binomial nomenclature','Phylum'],'NCERT unit opener.'],
+    [H,'Which prize is NOT part of Ernst Mayr\'s "triple crown" of biology?',['Nobel Prize','Balzan Prize','Crafoord Prize','International Prize for Biology'],'Balzan 1983, International Prize 1994, Crafoord 1999.'],
+    [H,'Ernst Mayr was associated with which university?',['Harvard','Oxford','Cambridge','Uppsala'],'NCERT unit opener.'],
+    [M,'Societies with an anthropocentric view of biology made:',['Limited progress in biological knowledge','Rapid progress in taxonomy','The binomial system','The first herbarium'],'NCERT unit opener.'],
+    [H,'The recognition that all living organisms are related to each other led to:',['Cultural movements for conservation of biodiversity','Abandoning classification','Use of local names','Only plant studies'],'NCERT unit opener.'],
+    [E,'A dense forest compared with a garden will show:',['A much greater number and kinds of organisms','Fewer kinds of organisms','Only plants','Only animals'],'NCERT 1.1.']
+  ],
+  'naming': [
+    [E,'Standardising the naming of organisms so each has the same name all over the world is:',['Nomenclature','Classification','Identification','Systematics'],'NCERT 1.1.'],
+    [E,'Describing an organism correctly so that a name can be attached to it is:',['Identification','Nomenclature','Classification','Characterisation of habitat'],'NCERT 1.1.'],
+    [E,'ICBN provides rules for naming:',['Plants','Animals','Bacteria only','Viruses'],'NCERT 1.1.'],
+    [E,'ICZN provides rules for naming:',['Animals','Plants','Fungi','Algae'],'NCERT 1.1.'],
+    [M,'The expanded form of ICBN is:',['International Code for Botanical Nomenclature','Indian Code for Biological Names','International Council of Botanical Names','International Code for Biological Nomenclature'],'NCERT 1.1.'],
+    [M,'The expanded form of ICZN is:',['International Code of Zoological Nomenclature','International Council for Zoo Names','Indian Code of Zoological Names','International Code of Zoological Numbers'],'NCERT 1.1.'],
+    [M,'Local names of organisms are unsuitable because they:',['Vary from place to place, even within a country','Are always in Latin','Are too short','Are given by Linnaeus'],'NCERT 1.1.'],
+    [M,'Which is NOT ensured by scientific names?',['An organism can have several valid names','Each organism has only one name','The same name is arrived at anywhere in the world','The name is not used for any other organism'],'NCERT 1.1.'],
+    [M,'Nomenclature is possible only after:',['Identification','Classification into kingdoms','Naming by local people','Publication in Systema Naturae'],'NCERT 1.1.'],
+    [H,'Scientific names for plants are based on agreed principles and criteria provided in:',['ICBN','ICZN','Systema Naturae','Table 1.1'],'NCERT 1.1.'],
+    [E,'A particular organism known by the same name all over the world is the aim of:',['Standardised naming','Local naming','Classification by uses','Ecology'],'NCERT 1.1.'],
+    [M,'Animal taxonomists have evolved:',['ICZN','ICBN','ICNB','IUCN'],'NCERT 1.1.'],
+    [H,'The description of an organism should enable people in any part of the world to:',['Arrive at the same name','Give it a new local name','Place it in any genus','Use any code'],'NCERT 1.1.'],
+    [M,'Which pair is correctly matched?',['ICBN - plants','ICZN - plants','ICBN - animals','ICZN - bacteria'],'NCERT 1.1.'],
+    [H,'Which sequence is correct?',['Identification → nomenclature','Nomenclature → identification','Classification → identification → description','Naming → description'],'Naming needs correct description first.']
+  ],
+  'binomial': [
+    [E,'Binomial nomenclature was given by:',['Carolus Linnaeus','Ernst Mayr','Charles Darwin','Aristotle'],'NCERT 1.1.'],
+    [E,'In binomial nomenclature each name has:',['Two components','One component','Three components','Four components'],'NCERT 1.1.'],
+    [E,'In Mangifera indica, Mangifera is the:',['Genus','Specific epithet','Family','Author'],'NCERT 1.1.'],
+    [E,'In Mangifera indica, indica is the:',['Specific epithet','Genus','Order','Class'],'NCERT 1.1.'],
+    [M,'Which is the correctly written scientific name of mango?',['Mangifera indica','Mangifera Indica','mangifera indica','MANGIFERA indica'],'NCERT Exercise 5.'],
+    [M,'Biological names are generally written in:',['Latin','Greek only','English','Sanskrit'],'NCERT rule 1.'],
+    [M,'When handwritten, a scientific name should be:',['Underlined separately for each word','Written in capitals','Underlined with one continuous line','Written in bold'],'NCERT rule 3.'],
+    [M,'When printed, a scientific name is written in:',['Italics','Bold capitals','Plain upright letters','Quotation marks'],'NCERT rule 1.'],
+    [E,'The first word in a biological name represents the:',['Genus','Specific epithet','Author','Family'],'NCERT rule 2.'],
+    [M,'In Mangifera indica Linn., "Linn." indicates that the species was:',['First described by Linnaeus','Named by ICZN','Found in Linnaeus\'s garden','Classified into Linnaceae'],'NCERT 1.1.'],
+    [M,'Where is the name of the author written?',['After the specific epithet, at the end','Before the genus','Between genus and epithet','Above the name'],'NCERT 1.1.'],
+    [H,'Biological names are Latinised or derived from Latin:',['Irrespective of their origin','Only for European organisms','Only for animals','Only after 2000'],'NCERT rule 1.'],
+    [H,'Which rule is violated in "Homo Sapiens"?',['Specific epithet must start with a small letter','Genus must start with a small letter','Name must be in English','Author must be first'],'NCERT rule 4.'],
+    [M,'The author\'s name in a scientific name appears in:',['Abbreviated form','Full form in capitals','Greek letters','Brackets before genus'],'NCERT 1.1.'],
+    [H,'The binomial system was accepted widely because the two-word format was found:',['Convenient','Longer','Poetic','Local'],'NCERT 1.1.']
+  ],
+  'classification': [
+    [E,'Grouping organisms into convenient categories based on easily observable characters is:',['Classification','Nomenclature','Identification','Evolution'],'NCERT 1.1.'],
+    [E,'The scientific term for convenient categories like dogs, cats and mammals is:',['Taxa','Species','Codes','Epithets'],'NCERT 1.1.'],
+    [E,'The singular of taxa is:',['Taxon','Taxum','Taxis','Taxa'],'NCERT 1.2.'],
+    [M,'When we say "mammals", we think of animals with:',['External ears and body hair','Scales and fins','Feathers and beaks','Jointed legs'],'NCERT 1.1.'],
+    [M,'Classification is necessary mainly because:',['It is nearly impossible to study all organisms individually','Organisms have local names','Linnaeus ordered it','Only plants need it'],'NCERT 1.1.'],
+    [M,'"Animals", "mammals" and "dogs" represent:',['Taxa at different levels','Taxa at the same level','Only species','Only genera'],'NCERT 1.1.'],
+    [M,'Which of these is a taxon?',['All of these','Plants','Wheat','Mammals'],'Taxa can be at very different levels.'],
+    [E,'Classification uses characters that are:',['Easily observable','Hidden and invisible','Only chemical','Only behavioural'],'NCERT 1.1.'],
+    [M,'Thinking of "Alsatians" brings to mind:',['A particular kind of dog','All mammals','All animals','Cats'],'NCERT 1.1.'],
+    [H,'Which arrangement shows taxa from higher to lower level?',['Animals - mammals - dogs','Dogs - mammals - animals','Mammals - animals - dogs','Dogs - animals - mammals'],'A dog is a mammal and mammals are animals.'],
+    [M,'Wheat and rice are examples of:',['Taxa','Kingdoms','Codes','Hierarchies'],'NCERT 1.1.'],
+    [H,'A dog is a mammal and mammals are animals. This shows that taxa:',['Are nested at different levels','Never overlap','Are all species','Are only plants'],'NCERT 1.1.'],
+    [E,'Groups such as plants, animals, dogs, cats or insects are easily:',['Recognised','Named in Latin','Invisible','Identical'],'NCERT 1.1.'],
+    [M,'The moment we use a category name, we:',['Associate certain characters with members','Forget its characters','Give it a new name','Place it in ICBN'],'NCERT 1.1.'],
+    [H,'Which of the following is NOT a taxon?',['Hot spring','Mammals','Wheat','Animals'],'A habitat is not a category of organisms.']
+  ],
+  'taxonomy': [
+    [E,'The process of classifying organisms into different taxa based on characteristics is:',['Taxonomy','Nomenclature','Ecology','Physiology'],'NCERT 1.1.'],
+    [M,'Which is NOT a basic process of taxonomy?',['Fertilisation','Characterisation','Identification','Nomenclature'],'Basic: characterisation, identification, classification, nomenclature.'],
+    [M,'The earliest classifications were based on:',['Uses of organisms','Cell structure','DNA','Evolution'],'NCERT 1.1.'],
+    [E,'The word systematics is derived from the Latin word:',['Systema','Taxis','Nomen','Genus'],'NCERT 1.1.'],
+    [M,'"Systema" means:',['Systematic arrangement of organisms','Naming of organisms','Living things','Study of cells'],'NCERT 1.1.'],
+    [E,'Linnaeus used which title for his publication?',['Systema Naturae','Origin of Species','Genera Plantarum','Species Plantarum'],'NCERT 1.1.'],
+    [M,'Systematics takes into account:',['Evolutionary relationships between organisms','Only local names','Only external colour','Only uses to man'],'NCERT 1.1.'],
+    [H,'The scope of systematics was later enlarged to include:',['Identification, nomenclature and classification','Only ecology','Only physiology','Only genetics'],'NCERT 1.1.'],
+    [M,'Which forms the basis of modern taxonomic studies?',['Structure, cell structure, development and ecological information','Only colour of organisms','Only habitat','Only size'],'NCERT 1.1.'],
+    [M,'Early humans classified organisms mainly to meet needs of:',['Food, clothing and shelter','Medicine only','Sport','Decoration'],'NCERT 1.1.'],
+    [H,'Study of different kinds of organisms, their diversities and relationships among them is:',['Systematics','Ecology','Morphology','Anatomy'],'NCERT 1.1.'],
+    [E,'Taxonomic studies are useful in:',['Agriculture, forestry and industry','Only space research','Only sports','Only music'],'NCERT summary.'],
+    [H,'Which statement is correct?',['Taxonomy is not something new','Taxonomy began only in the 20th century','Systematics ignores relationships','Classification never uses characters'],'NCERT 1.1.'],
+    [M,'Characterisation, identification, classification and nomenclature are basic to:',['Taxonomy','Physiology','Biochemistry','Ecology'],'NCERT 1.1.'],
+    [H,'Humans were interested not only in kinds of organisms but also in:',['Relationships among them','Their prices','Their local names only','Their colours only'],'This led to systematics.']
+  ],
+  'hierarchy': [
+    [E,'The lowest taxonomic category is:',['Species','Genus','Family','Kingdom'],'NCERT 1.2.'],
+    [E,'The highest taxonomic category is:',['Kingdom','Phylum','Class','Order'],'NCERT 1.2.'],
+    [E,'In plants, the category equivalent to phylum is:',['Division','Class','Order','Family'],'NCERT 1.2.'],
+    [M,'All taxonomic categories together constitute the:',['Taxonomic hierarchy','Taxon','Herbarium','Key'],'NCERT 1.2.'],
+    [M,'Each category, a unit of classification representing a rank, is a:',['Taxon','Code','Epithet','Genus only'],'NCERT 1.2.'],
+    [M,'Which sequence is in ascending order?',['Species - Genus - Order - Phylum','Genus - Species - Order - Kingdom','Kingdom - Order - Species - Phylum','Order - Family - Genus - Class'],'NCERT Exercise 7(c).'],
+    [M,'Going up from species to kingdom, the number of common characteristics:',['Decreases','Increases','Remains constant','First increases then decreases'],'NCERT 1.2.'],
+    [M,'Lower the taxon:',['More the characteristics shared by members','Fewer the shared characteristics','Greater the difficulty in classification','Larger the number of organisms'],'NCERT 1.2.'],
+    [H,'Higher the category:',['Greater the difficulty of determining relationship to other taxa at the same level','More the common characters','Simpler the classification','Fewer the organisms included'],'NCERT 1.2.'],
+    [M,'Insects are grouped by the common feature of:',['Three pairs of jointed legs','Two pairs of wings only','Notochord','Body hair'],'NCERT 1.2.'],
+    [H,'According to NCERT, taxonomic groups/categories are:',['Distinct biological entities, not merely morphological aggregates','Only morphological aggregates','Imaginary groups','Only ecological groups'],'NCERT 1.2.'],
+    [E,'Classification involves:',['A hierarchy of steps','A single step','No steps','Only naming'],'NCERT 1.2.'],
+    [M,'The basic requirement to place an organism in various categories is:',['Knowledge of its characters','Its local name','Its price','Its habitat only'],'NCERT 1.2.'],
+    [M,'NCERT Fig. 1.1 shows taxonomic categories in:',['Ascending order starting with species','Descending order starting with species','Random order','Alphabetical order'],'NCERT Fig. 1.1.'],
+    [H,'To facilitate more sound and scientific placement, taxonomists have developed:',['Sub-categories in the hierarchy','New kingdoms only','Local names','Fewer categories'],'NCERT 1.2.7.']
+  ],
+  'lower': [
+    [E,'Scientific name of human being is:',['Homo sapiens','Homo erectus','Panthera leo','Musca domestica'],'NCERT 1.2.1.'],
+    [E,'Potato and brinjal belong to the genus:',['Solanum','Petunia','Datura','Mangifera'],'NCERT 1.2.2.'],
+    [E,'Lion, tiger and leopard belong to the genus:',['Panthera','Felis','Canis','Homo'],'NCERT 1.2.2.'],
+    [M,'Scientific name of leopard is:',['Panthera pardus','Panthera tigris','Panthera leo','Felis domestica'],'NCERT 1.2.2.'],
+    [M,'Genus Felis includes:',['Cats','Lions','Tigers','Dogs'],'NCERT 1.2.2.'],
+    [M,'Solanum, Petunia and Datura are placed in the family:',['Solanaceae','Poaceae','Anacardiaceae','Convolvulaceae'],'NCERT 1.2.3.'],
+    [M,'Genus Panthera and genus Felis are placed in the family:',['Felidae','Canidae','Hominidae','Muscidae'],'NCERT 1.2.3.'],
+    [M,'The dog is placed in the family:',['Canidae','Felidae','Hominidae','Muscidae'],'NCERT 1.2.3: cat Felidae, dog Canidae.'],
+    [H,'Plant families are characterised on the basis of:',['Vegetative and reproductive features','Only vegetative features','Only uses','Only floral colour'],'NCERT 1.2.3.'],
+    [M,'In Solanum tuberosum, tuberosum is the:',['Specific epithet','Genus','Family','Order'],'NCERT 1.2.1.'],
+    [H,'Which is NOT a species of Solanum named in NCERT?',['tigris','nigrum','melongena','tuberosum'],'tigris is a species of Panthera.'],
+    [M,'Genera are aggregates of:',['Closely related species','Unrelated species','Families','Orders'],'NCERT 1.2.2.'],
+    [M,'Species are distinguished from closely related species based on:',['Distinct morphological differences','Local names','Habitat only','Size only'],'NCERT 1.2.1.'],
+    [H,'A family, compared with genus and species, has:',['Still less number of similarities','More similarities','The same similarities','No similarities'],'NCERT 1.2.3.'],
+    [E,'Each genus may have:',['One or more specific epithets','Only one species','No species','Exactly two species'],'NCERT 1.2.1.']
+  ],
+  'higher': [
+    [E,'The animal order Carnivora includes families:',['Felidae and Canidae','Hominidae and Muscidae','Poaceae and Solanaceae','Felidae and Hominidae'],'NCERT 1.2.4.'],
+    [M,'Convolvulaceae and Solanaceae are placed in the order:',['Polymoniales','Sapindales','Poales','Primata'],'NCERT 1.2.4.'],
+    [H,'Plant families are placed in order Polymoniales mainly based on:',['Floral characters','Leaf shape','Root type','Seed colour'],'NCERT 1.2.4.'],
+    [M,'Order Primata comprises:',['Monkey, gorilla and gibbon','Tiger, cat and dog','Housefly and mosquito','Mango and wheat'],'NCERT 1.2.5.'],
+    [M,'Primata and Carnivora are placed in class:',['Mammalia','Insecta','Aves','Reptilia'],'NCERT 1.2.5.'],
+    [M,'Fishes, amphibians, reptiles, birds and mammals are placed in phylum Chordata because of:',['Notochord and dorsal hollow neural system','Jointed legs','External ears','Body hair'],'NCERT 1.2.6.'],
+    [E,'The family of man is:',['Hominidae','Felidae','Muscidae','Primata'],'NCERT Table 1.1.'],
+    [M,'Housefly belongs to the order:',['Diptera','Primata','Poales','Sapindales'],'NCERT Table 1.1.'],
+    [M,'Mango belongs to the family:',['Anacardiaceae','Poaceae','Solanaceae','Muscidae'],'NCERT Table 1.1.'],
+    [M,'Wheat belongs to the class:',['Monocotyledonae','Dicotyledonae','Insecta','Mammalia'],'NCERT Table 1.1.'],
+    [H,'Which pair is correctly matched from Table 1.1?',['Mango - Sapindales','Wheat - Sapindales','Housefly - Primata','Man - Diptera'],'Mango: Sapindales; wheat: Poales.'],
+    [M,'The phylum of housefly is:',['Arthropoda','Chordata','Insecta','Diptera'],'NCERT Table 1.1.'],
+    [H,'Order and higher categories are generally identified based on:',['Aggregates of characters','A single character','Local names','Only habitat'],'NCERT 1.2.4.'],
+    [E,'Scientific name of wheat is:',['Triticum aestivum','Musca domestica','Mangifera indica','Solanum tuberosum'],'NCERT Table 1.1.'],
+    [H,'Mango and wheat share the same:',['Division Angiospermae','Class','Order','Family'],'Mango is Dicotyledonae, wheat Monocotyledonae.']
+  ]
+};
+
+const AR = ['Both A and R are true and R is the correct explanation of A','Both A and R are true but R is NOT the correct explanation of A','A is true but R is false','A is false but R is true'];
+module.exports = {flashcards, mcq, neet: require('./neet.js'), AR};

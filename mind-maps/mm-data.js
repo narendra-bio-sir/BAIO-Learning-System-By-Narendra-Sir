@@ -1,10 +1,12 @@
 /* Mind maps sold in mind-maps.html: chapter -> list of HD map images {f: file, t: kind, w, h}.
    Thumbnails (480 px, preview only) are mind-maps/thumbs/<chapter>.jpg. */
-window.MM = {"pu1-ch2":[{"f":"ch2/assets/mindmap-quick.jpg","t":"One-page mind map","w":2400,"h":1560}],
+window.MM = {"pu1-ch1":[{"f":"pu1-ch1-assets/mindmap.jpg","t":"One-page mind map","w":2400,"h":1560}],
+"pu1-ch2":[{"f":"ch2/assets/mindmap-quick.jpg","t":"One-page mind map","w":2400,"h":1560}],
 "pu1-ch3":[{"f":"ch3/assets/mindmap-quick.jpg","t":"One-page mind map","w":2400,"h":1560}],
 "pu1-ch4":[{"f":"pu1-ch4-assets/mindmap.jpg","t":"One-page mind map","w":2400,"h":1560}],
 "pu1-ch5":[{"f":"pu1-ch5-assets/mindmap.jpg","t":"One-page mind map","w":2400,"h":1560}],
 "pu1-ch6":[{"f":"pu1-ch6-assets/mindmap.jpg","t":"One-page mind map","w":2400,"h":1560}],
+"pu1-ch7":[{"f":"pu1-ch7-assets/mindmap.jpg","t":"One-page mind map","w":2400,"h":1560}],
 "pu1-ch8":[{"f":"pu1-ch8-assets/mindmap.jpg","t":"One-page mind map","w":2400,"h":1560}],
 "pu1-ch9":[{"f":"pu1-ch9-assets/mindmap.jpg","t":"One-page mind map","w":2400,"h":1560}],
 "pu1-ch10":[{"f":"pu1-ch10-assets/mindmap.jpg","t":"One-page mind map","w":2400,"h":1560}],

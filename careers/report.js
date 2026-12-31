@@ -242,8 +242,8 @@
 
   /* Biology chapters that have a chapter app, for the "Chapter Study Mode + MCQs" list (icons match the PYQ hub). */
   var CHAPTERS = {
-    'I PUC': [[2,'🌳','Biological Classification','ch2/'],[3,'🌿','Plant Kingdom','ch3/'],[4,'🐾','Animal Kingdom','pu1-ch4.html'],
-      [5,'🌸','Morphology of Flowering Plants','pu1-ch5.html'],[6,'🔬','Anatomy of Flowering Plants','pu1-ch6.html'],[8,'🧫','Cell: The Unit of Life','pu1-ch8.html'],
+    'I PUC': [[1,'🌍','The Living World','pu1-ch1.html'],[2,'🌳','Biological Classification','ch2/'],[3,'🌿','Plant Kingdom','ch3/'],[4,'🐾','Animal Kingdom','pu1-ch4.html'],
+      [5,'🌸','Morphology of Flowering Plants','pu1-ch5.html'],[6,'🔬','Anatomy of Flowering Plants','pu1-ch6.html'],[7,'🐸','Structural Organisation in Animals','pu1-ch7.html'],[8,'🧫','Cell: The Unit of Life','pu1-ch8.html'],
       [9,'🧪','Biomolecules','pu1-ch9.html'],[10,'🔄','Cell Cycle and Cell Division','pu1-ch10.html'],[11,'☀️','Photosynthesis in Higher Plants','pu1-ch11.html'],
       [12,'🍃','Respiration in Plants','pu1-ch12.html'],
       [13,'🌱','Plant Growth and Development','pu1-ch13.html'],
