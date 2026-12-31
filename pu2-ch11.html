@@ -202,7 +202,22 @@ h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif; font-weight:600; margin:0;}
 .tipex-table th{background:var(--panel-2);color:var(--gold-2);text-align:left;padding:8px 9px;font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--border);}
 .tipex-table td{padding:9px;vertical-align:top;line-height:1.55;border-bottom:1px solid var(--border);color:var(--text);}
 .tipex-table tr:last-child td{border-bottom:none;}
-.tipex-table td.tipex-organ{font-weight:700;color:var(--teal);white-space:nowrap;}
+.tipex-table td.tipex-organ{font-weight:700;color:var(--teal);}
+/* tables fit the screen: long words wrap instead of pushing the table past the edge */
+.tipex-table th,.tipex-table td{overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:10 4 4;}
+.tipex-table th{hyphens:manual;}
+/* phones: a table with 4 or more columns becomes one card per row, each value under its column name */
+@media (max-width:640px){
+.tipex-table.tipex-stack thead{display:none;}
+.tipex-table.tipex-stack,.tipex-table.tipex-stack tbody,.tipex-table.tipex-stack tr,.tipex-table.tipex-stack td{display:block;width:100%;box-sizing:border-box;}
+.tipex-table.tipex-stack tr{border:1px solid var(--border);border-radius:10px;background:var(--panel-2);margin-bottom:8px;overflow:hidden;}
+.tipex-table.tipex-stack td{border-bottom:1px solid var(--border);padding:7px 11px;}
+.tipex-table.tipex-stack tr td:last-child{border-bottom:none;}
+.tipex-table.tipex-stack td:first-child{font-weight:700;color:var(--teal);font-size:13px;}
+.tipex-table.tipex-stack td.tipex-kv{display:grid;grid-template-columns:minmax(76px,34%) 1fr;gap:10px;align-items:baseline;}
+.tipex-table.tipex-stack .tipex-k{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--gold-2);overflow-wrap:break-word;}
+.tipex-table.tipex-stack .tipex-v{min-width:0;}
+}
 .tipex-note{font-size:11.5px;color:var(--text-dim);line-height:1.55;background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin-top:10px;}
 .tipex-case{background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:12px 13px;margin-bottom:12px;}
 .tipex-case:last-child{margin-bottom:0;}
@@ -2504,6 +2519,20 @@ const TIP_EXAMPLE_BTN_LABEL = {en:'View example', kn:'ಉದಾಹರಣೆ ನ�
    paraspara-upakarite/spardhe/parabhakshane/paratantrate/sahabhojite/asahabhojite,
    Kargil/Kalaburagi, etc.) so terminology stays consistent with the rest of the
    chapter rather than introducing new, unverified translations. */
+/* wide example tables (4+ columns) stack into cards on phones; each cell gets its column name */
+function tipexFit(root){ [].forEach.call(root.querySelectorAll('table.tipex-table'), function(t){
+  var h = [].map.call(t.querySelectorAll('thead th'), function(x){ return x.textContent.trim(); });
+  var n = Math.max.apply(null, [].map.call(t.rows, function(r){ return r.cells.length; }).concat(0));
+  /* 4+ columns always stack on phones; a 2-3 column table stacks only if it still does not fit the screen */
+  var tooWide = window.matchMedia('(max-width:640px)').matches && t.scrollWidth > t.parentElement.clientWidth + 1;
+  if(n < 4 && !tooWide) return; t.classList.add('tipex-stack');
+  [].forEach.call(t.tBodies, function(b){ [].forEach.call(b.rows, function(r){ [].forEach.call(r.cells, function(c, i){
+    if(!i || !h[i]) return; var k = document.createElement('span'), v = document.createElement('span');
+    k.className = 'tipex-k'; k.textContent = h[i]; v.className = 'tipex-v';
+    while(c.firstChild) v.appendChild(c.firstChild);
+    c.appendChild(k); c.appendChild(v); c.classList.add('tipex-kv');
+  }); }); });
+}); }
 const TIP_EXAMPLES = {
   'homeostasis': {
     title: {
@@ -2647,9 +2676,11 @@ function openTipExample(key){
   const ex = TIP_EXAMPLES[key];
   if(!ex) return;
   const lang = (typeof currentLang!=='undefined' && ex.title[currentLang]) ? currentLang : 'en';
-  document.getElementById('tipExampleTitle').textContent = ex.title[lang];
+  const tt = document.createElement('textarea'); tt.innerHTML = ex.title[lang];
+  document.getElementById('tipExampleTitle').textContent = tt.value;
   document.getElementById('tipExampleBody').innerHTML = ex.render(lang);
   document.getElementById('tipExampleOverlay').style.display = 'flex';
+  tipexFit(document.getElementById('tipExampleBody'));
 }
 function closeTipExample(){
   const overlay = document.getElementById('tipExampleOverlay');
