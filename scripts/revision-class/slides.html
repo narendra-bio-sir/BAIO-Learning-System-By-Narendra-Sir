@@ -172,7 +172,7 @@ function body(s){
   switch (s.type){
     case 'plan': return ttl(s.title, s.hl) + `<div class="body"><div class="plan">${s.parts.map((p, i) => `<div class="pl t${[2,1,0,4][i % 4]}"><span class="no">${p.n}</span><span class="e">${p.ic}</span><span>${p.title}</span><span class="tm">${p.from}–${p.to}<small>${p.mins} min</small></span></div>`).join('')}</div></div>`;
     case 'part': { const p = s.pinfo, w = p.title.split(' '), k = w.length > 3 ? 2 : 1;
-      return `<div class="dv"><div class="l"><div class="k">${KICK.replace(/ · REVISION CLASS.*$/, '')}</div><div class="ic0">${p.ic}</div><div class="pn">Part ${p.n}</div><div class="time">⏱ ${p.from} – ${p.to}<small>${p.mins} min</small></div></div>
+      return `<div class="dv"><div class="l"><div class="k">${p.k || KICK.replace(/ · REVISION CLASS.*$/, '')}</div><div class="ic0">${p.ic}</div><div class="pn">Part ${p.n}</div><div class="time">⏱ ${p.from} – ${p.to}<small>${p.mins} min</small></div></div>
         <div class="r"><h2>${w.slice(0, w.length - k).join(' ')} <em>${w.slice(w.length - k).join(' ')}</em></h2><div class="in">IN THIS PART</div>${s.items.map((x, i) => `<div class="li"><i>${i + 1}</i>${x}</div>`).join('')}</div></div>`; }
     case 'timeline': return ttl(s.title, s.hl) + `<div class="body"><div class="tl" style="grid-template-columns:repeat(${s.items.length},1fr)">${s.items.map(x => `<div class="n"><div class="yr">${x[0]}</div><div class="who">${x[1]}</div><div class="what">${x[2]}</div></div>`).join('')}</div></div>`;
     case 'pts': return ttl(s.title, s.hl) + `<div class="body"><div class="col">${rows(s.pts)}</div>${s.fig ? panel(s.fig, s.cap || ('NCERT · FIG. ' + s.fig.slice(4).replace('-', '.'))) : ''}</div>`;

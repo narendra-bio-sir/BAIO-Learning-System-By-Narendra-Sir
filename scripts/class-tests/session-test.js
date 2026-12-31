@@ -41,7 +41,7 @@ const ALL = T.SECTIONS.flatMap(s => s.qs);
 ALL.forEach(q => { if (q.qfig) makeQfig(q); });
 /* diagram-based questions: a figure in the paper (identify / interpret), or a question that asks for a diagram, graph or flow chart */
 ALL.forEach(q => { q.dg = q.qfig ? 'fig' : /diagram|flow ?chart|graph/i.test(q.q) ? 'draw' : ''; });
-if (!ALL.some(q => q.dg === 'fig')) throw new Error('no figure-based question in the paper');
+if (!ALL.some(q => q.dg)) throw new Error('no diagram question (figure to identify, or diagram to draw) in the paper');
 
 /* annual (board) exam pattern: Part A = I (MCQ) + II (fill in the blanks), Part B = III (2 marks), Part C = IV (3 marks), Part D = V (5 marks) */
 const NUM = ['', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX'];
@@ -77,11 +77,11 @@ body{font-family:'Noto Serif','DejaVu Serif',Georgia,serif;font-size:11.2pt;line
 .end{text-align:center;margin-top:14px;font-size:10pt;letter-spacing:1px}
 h2{font-family:'DejaVu Sans',Arial,sans-serif;font-size:12.3pt;margin:13px 0 6px;border-bottom:1.5px solid #333;padding-bottom:3px;break-after:avoid}
 table{border-collapse:collapse;width:100%;font-size:10pt;margin:4px 0}th,td{border:1px solid #555;padding:4px 6px;text-align:center;vertical-align:middle}th{background:#eee}
-td.l,th.l{text-align:left}table.dt td{text-align:left;vertical-align:top}
+td.l,th.l{text-align:left}table.dt td{text-align:left;vertical-align:top}table.mt{border-collapse:collapse;width:auto;margin:3px 0 2px;font-size:10pt}table.mt td,table.mt th{border:1px solid #999;padding:1px 8px;text-align:left}
 .ka{margin:6px 0 9px;page-break-inside:avoid}.ka .qq{font-weight:700}.ka ul{margin:2px 0 0 18px;padding:0}.ka p{margin:3px 0}
 .sch{font-size:9.8pt;margin:3px 0 0;padding:3px 8px;border-left:3px solid #999;background:#f6f6f6}.sch b{font-family:'DejaVu Sans',Arial,sans-serif;font-size:8.8pt}
 .pts{font-family:'DejaVu Sans',Arial,sans-serif;font-size:8.4pt;font-weight:700;background:#eee;border:1px solid #999;border-radius:3px;padding:0 4px;margin-left:3px;white-space:nowrap}
-.note{font-size:9.8pt;color:#333}.fig{text-align:center;margin:4px 0}.fig img{max-width:110mm;max-height:62mm}.fig div{font-size:8.8pt;color:#333}
+.note{font-size:9.8pt;color:#333}.qbs{font-size:8.6pt;color:#555;font-style:italic;margin:1px 0 2px}.fig{text-align:center;margin:4px 0}.fig img{max-width:110mm;max-height:62mm}.fig div{font-size:8.8pt;color:#333}
 @media screen{body{padding:14px}.op,.op.w{grid-template-columns:1fr 1fr}.fig img{max-width:100%}}
 @media screen and (max-width:600px){body{font-size:15px;padding:10px}.hd .t1{font-size:20px}.hd .t2{font-size:14px}.meta{grid-template-columns:1fr 1fr;font-size:13px}.meta span:nth-child(2){border-right:0}.meta span:nth-child(-n+2){border-bottom:1px solid #111}.who{flex-wrap:wrap;gap:8px 14px}.who span{flex:1 1 40%!important}.op,.op.w{grid-template-columns:1fr}table{font-size:12.5px}.sec{flex-wrap:wrap}}`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -114,6 +114,8 @@ const extra = T.SECTIONS.filter(s => s.words).map(s => s.words.filter(w => !s.qs
 const keyTable = `<table><tr>${objective.map(q => `<th>Q${q.n}</th>`).join('')}</tr><tr>${objective.map(q => `<td>${ansOf(q)}</td>`).join('')}</tr></table>`
   + (extra.length ? `<p class="note">"${extra.join('", "')}" in the word box is the extra word.</p>` : '');
 const written = T.SECTIONS.filter(s => s.type === 'sa');
+/* q.qb: where the question comes from in the DPUE I PUC Biology Question Bank 2026-27 */
+const qbs = q => q.qb ? `<div class="qbs">I PUC Question Bank 2026-27: ${q.qb}</div>` : '';
 const schemeOf = q => `<div class="sch"><b>SCHEME OF VALUATION (${q.mk} marks):</b> ${q.p.map(p => `${p[0]} <span class="pts">${half(p[1])}</span>`).join(' · ')}</div>`;
 
 const key = doc('Answer key', `${header('ANSWER KEY')}
@@ -123,8 +125,8 @@ ${written.map(s => `<h2>Part ${s.L.part} (${s.L.r}): ${s.each} marks each (any $
 
 const sol = doc('Solutions', `${header('SOLUTIONS')}
 <h2>Part A (I and II): answers with explanation</h2>
-${objective.map(q => `<div class="ka"><span class="qq">${q.n}. ${q.q}</span><p><b>Answer: ${ansOf(q)}.</b> ${q.e}</p></div>`).join('\n')}
-${written.map(s => `<h2>Part ${s.L.part} (${s.L.r}): model answers (${s.each} marks each)</h2>` + s.qs.map(q => `<div class="ka"><span class="qq">${q.n}. ${q.q}</span>${q.m}${q.fig ? `<div class="fig"><img src="${img(q.fig)}"><div>${q.figT}</div></div>` : ''}${schemeOf(q)}</div>`).join('\n')).join('\n')}`);
+${objective.map(q => `<div class="ka"><span class="qq">${q.n}. ${q.q}</span><p><b>Answer: ${ansOf(q)}.</b> ${q.e}</p>${qbs(q)}</div>`).join('\n')}
+${written.map(s => `<h2>Part ${s.L.part} (${s.L.r}): model answers (${s.each} marks each)</h2>` + s.qs.map(q => `<div class="ka"><span class="qq">${q.n}. ${q.q}</span>${q.m}${q.fig ? `<div class="fig"><img src="${img(q.fig)}"><div>${q.figT}</div></div>` : ''}${schemeOf(q)}${qbs(q)}</div>`).join('\n')).join('\n')}`);
 
 /* blueprint tables computed from the data */
 const lv = { E: 'Easy (recall)', A: 'Average (understanding)', D: 'Difficult (explain, diagram)' }, obj = { E: 'Knowledge', A: 'Understanding', D: 'Application and skill' };
