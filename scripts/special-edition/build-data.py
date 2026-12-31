@@ -8,16 +8,16 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 sys.path.insert(0, os.path.join(HERE, 'notes'))
 MEDIA = 'https://narendra-bio-sir.github.io/BAIO-Media/special-edition/'
 CHAPTERS = [   # v = PDF version, bump it when the chapter's PDF is regenerated
-  (1, 'Sexual Reproduction in Flowering Plants', 3), (2, 'Human Reproduction', 3), (3, 'Reproductive Health', 5),
-  (4, 'Principles of Inheritance and Variation', 3), (5, 'Molecular Basis of Inheritance', 3), (6, 'Evolution', 3),
-  (7, 'Human Health and Disease', 3), (8, 'Microbes in Human Welfare', 3), (9, 'Biotechnology: Principles and Processes', 3),
-  (10, 'Biotechnology and its Applications', 3), (11, 'Organisms and Populations', 3), (12, 'Ecosystem', 3), (13, 'Biodiversity and Conservation', 3)]
+  (1, 'Sexual Reproduction in Flowering Plants', 4), (2, 'Human Reproduction', 3), (3, 'Reproductive Health', 5),
+  (4, 'Principles of Inheritance and Variation', 4), (5, 'Molecular Basis of Inheritance', 3), (6, 'Evolution', 3),
+  (7, 'Human Health and Disease', 3), (8, 'Microbes in Human Welfare', 3), (9, 'Biotechnology: Principles and Processes', 4),
+  (10, 'Biotechnology and its Applications', 4), (11, 'Organisms and Populations', 3), (12, 'Ecosystem', 3), (13, 'Biodiversity and Conservation', 3)]
 CHAPTERS_PU1 = [
   (1, 'The Living World', 3), (2, 'Biological Classification', 3), (3, 'Plant Kingdom', 3), (4, 'Animal Kingdom', 3),
-  (5, 'Morphology of Flowering Plants', 3), (6, 'Anatomy of Flowering Plants', 3), (7, 'Structural Organisation in Animals', 3),
+  (5, 'Morphology of Flowering Plants', 4), (6, 'Anatomy of Flowering Plants', 3), (7, 'Structural Organisation in Animals', 3),
   (8, 'Cell: The Unit of Life', 3), (9, 'Biomolecules', 3), (10, 'Cell Cycle and Cell Division', 3), (11, 'Photosynthesis in Higher Plants', 3),
   (12, 'Respiration in Plants', 3), (13, 'Plant Growth and Development', 3), (14, 'Breathing and Exchange of Gases', 3),
-  (15, 'Body Fluids and Circulation', 3), (16, 'Excretory Products and their Elimination', 3), (17, 'Locomotion and Movement', 3),
+  (15, 'Body Fluids and Circulation', 3), (16, 'Excretory Products and their Elimination', 4), (17, 'Locomotion and Movement', 3),
   (18, 'Neural Control and Coordination', 3), (19, 'Chemical Coordination and Integration', 3)]
 # II PUC Physics, Chemistry and Maths: (chapter, title, NCERT file, PDF version). Notes in notes/pu2_<sub>_ch<N>.py,
 # auto parts from pcm.py. No PYQ bank for PCM yet: these chapters carry formula boxes and quick checks instead.
@@ -28,10 +28,10 @@ PCM = {
          (10, 'Wave Optics', 'leph202', 1), (11, 'Dual Nature of Radiation and Matter', 'leph203', 1), (12, 'Atoms', 'leph204', 1), (13, 'Nuclei', 'leph205', 1),
          (14, 'Semiconductor Electronics: Materials, Devices and Simple Circuits', 'leph206', 1)],
  'che': [(1, 'Solutions', 'lech101', 1), (2, 'Electrochemistry', 'lech102', 1), (3, 'Chemical Kinetics', 'lech103', 1), (4, 'The d- and f-Block Elements', 'lech104', 1),
-         (5, 'Coordination Compounds', 'lech105', 1), (6, 'Haloalkanes and Haloarenes', 'lech201', 1), (7, 'Alcohols, Phenols and Ethers', 'lech202', 1),
-         (8, 'Aldehydes, Ketones and Carboxylic Acids', 'lech203', 1), (9, 'Amines', 'lech204', 1), (10, 'Biomolecules', 'lech205', 1)],
- 'mat': [(1, 'Relations and Functions', 'lemh101', 1), (2, 'Inverse Trigonometric Functions', 'lemh102', 1), (3, 'Matrices', 'lemh103', 1), (4, 'Determinants', 'lemh104', 1),
-         (5, 'Continuity and Differentiability', 'lemh105', 1), (6, 'Application of Derivatives', 'lemh106', 1), (7, 'Integrals', 'lemh201', 1),
+         (5, 'Coordination Compounds', 'lech105', 2), (6, 'Haloalkanes and Haloarenes', 'lech201', 1), (7, 'Alcohols, Phenols and Ethers', 'lech202', 1),
+         (8, 'Aldehydes, Ketones and Carboxylic Acids', 'lech203', 1), (9, 'Amines', 'lech204', 2), (10, 'Biomolecules', 'lech205', 1)],
+ 'mat': [(1, 'Relations and Functions', 'lemh101', 1), (2, 'Inverse Trigonometric Functions', 'lemh102', 2), (3, 'Matrices', 'lemh103', 1), (4, 'Determinants', 'lemh104', 2),
+         (5, 'Continuity and Differentiability', 'lemh105', 2), (6, 'Application of Derivatives', 'lemh106', 1), (7, 'Integrals', 'lemh201', 1),
          (8, 'Application of Integrals', 'lemh202', 1), (9, 'Differential Equations', 'lemh203', 1), (10, 'Vector Algebra', 'lemh204', 1),
          (11, 'Three Dimensional Geometry', 'lemh205', 1), (12, 'Linear Programming', 'lemh206', 1), (13, 'Probability', 'lemh207', 1)]}
 # I PUC Physics, Chemistry and Maths (NCERT Class XI): notes in notes/pu1_<sub>_ch<N>.py.
@@ -109,10 +109,13 @@ def legacy_ch3():
 FIX = {'Primaryproduction': 'Primary production', 'labiamajora': 'labia majora', 'Theplacenta': 'The placenta', 'PestResistant': 'Pest Resistant',
        'TandemRepeats': 'Tandem Repeats', 'diseasecausing': 'disease-causing', 'mucosaassociated': 'mucosa-associated', '5srRNA': '5S rRNA',
        'post-fertilisationevents': 'post-fertilisation events', 'sickle cellanemia': 'sickle-cell anaemia', 'Lawof': 'Law of', 'amoebiasis(amoebic dysentery': 'amoebiasis (amoebic dysentery)',
-       'specificepithet': 'specific epithet', 'vascularbundles': 'vascular bundles', 'starch sheath.Pericycle': 'starch sheath', 'conjuctive': 'conjunctive'}
+       'specificepithet': 'specific epithet', 'vascularbundles': 'vascular bundles', 'starch sheath.Pericycle': 'starch sheath', 'conjuctive': 'conjunctive',
+       # formulas set in the PDF's math fonts come out as private-use glyphs (they show as empty boxes)
+       'The 2 N \uf02b group': 'The N₂⁺ group', 'SCN \uf02d \uf0e9 \uf0f9 \uf0eb \uf0fb is called': 'is called'}
+PUA = re.compile(r'\s*[\ue000-\uf8ff]\s*')
 def auto_mark(t, c):
     for a, b in FIX.items(): t = t.replace(a, b)
-    t = t.strip(' -–,:;')
+    t = PUA.sub(' ', t).strip(' -–,:;')
     if len(t) < 3 or t.startswith('RAM HAS'): return None
     if c == 'y' and re.fullmatch(r'[\d. ]+|Chapter \d+|Column I Column II|Hormones Target gland|In Out', t): return None   # page, table and chapter numbers in bold
     if c == 'g' and re.match(r'10\d', t): return None        # 10⁶ / 10⁹ lose their superscripts in the PDF text
