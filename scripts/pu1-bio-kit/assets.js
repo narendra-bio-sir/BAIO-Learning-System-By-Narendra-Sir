@@ -58,7 +58,7 @@ const X = require('./text.js');
       figs.forEach((f, k) => secs.push([COL[(k + 1) % 6], 'NCERT Fig. ' + figNo(f), `<img src="${IMG(f)}">`, figs.length === 1 ? 'full' : '']));
       secs.push([COL[2], d.table.title, tbl(d.table), 'full']);
       d.sections.slice(0, figs.length ? 0 : 2).forEach((s, k) => secs.push([COL[(k + 3) % 6], s.h, `<p>${X.displaySentences(s.body).slice(0, 2).join(' ')}</p>`, '']));
-      if (!(figs.length && d.table.rows.length >= 6))   /* long table + figure: leave the key list out so the NCERT figure stays large */
+      if (!figs.length)   /* topic with an NCERT figure: leave the key list out (the recap covers it) so the figure stays large */
         secs.push([COL[4], d.keyList.title, `<div class="note"><ul>${d.keyList.items.map(x => `<li>${x}</li>`).join('')}</ul></div>`, 'full']);
       return { t1, t2, tag: `Topic ${i + 1} of ${S.topics.length}`, secs }; });
     for (const [i, pg] of pages.entries()){
@@ -70,6 +70,7 @@ const X = require('./text.js');
 <div class="ft"><div class="row"><span>📖 NCERT BASED</span><span>🎯 NEET FOCUSED</span><span>🧠 EASY REVISION</span><span>📝 CONCEPT CLARITY</span></div><div class="sig">Narendra Sir – Biology Educator, Founder/CEO<span>· BAIO Learning System</span></div></div><div class="pg">${i + 1} / ${pages.length}</div>
 <script>window.OVER = () => document.querySelector('.wrap').getBoundingClientRect().bottom > 1448 - 124;
 window.FIT = () => { let ih = 460, sh = 230, fs = 18.5; const st = document.documentElement.style;
+  const h1 = document.querySelector('.h1'); for (let f = 50; h1.offsetHeight > 104 && f > 30; ){ f -= 2; h1.style.fontSize = f + 'px'; }   /* long topic names: keep the title on two lines */
   for (let k = 0; k < 60 && OVER(); k++){ ih *= .93; sh *= .93; if (k > 6) fs *= .975; st.setProperty('--ih', ih + 'px'); st.setProperty('--sh', sh + 'px'); st.setProperty('--fs', fs + 'px'); } return OVER(); };</script></body></html>`;
       const over = await shot(html, 1100, 1448, path.join(out, 'page-' + String(i + 1).padStart(2, '0') + '.jpg'));
       console.log('colour page', i + 1, over ? 'OVERFLOW' : 'ok');
