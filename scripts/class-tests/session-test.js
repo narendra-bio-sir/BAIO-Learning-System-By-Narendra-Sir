@@ -125,7 +125,7 @@ ${written.map(s => `<h2>Part ${s.L.part} (${s.L.r}): ${s.each} marks each (any $
 
 const sol = doc('Solutions', `${header('SOLUTIONS')}
 <h2>Part A (I and II): answers with explanation</h2>
-${objective.map(q => `<div class="ka"><span class="qq">${q.n}. ${q.q}</span><p><b>Answer: ${ansOf(q)}.</b> ${q.e}</p>${qbs(q)}</div>`).join('\n')}
+${objective.map(q => `<div class="ka"><span class="qq">${q.n}. ${q.q}</span><p><b>Answer: ${String(ansOf(q)).replace(/\.$/, '')}.</b> ${q.e}</p>${qbs(q)}</div>`).join('\n')}
 ${written.map(s => `<h2>Part ${s.L.part} (${s.L.r}): model answers (${s.each} marks each)</h2>` + s.qs.map(q => `<div class="ka"><span class="qq">${q.n}. ${q.q}</span>${q.m}${q.fig ? `<div class="fig"><img src="${img(q.fig)}"><div>${q.figT}</div></div>` : ''}${schemeOf(q)}${qbs(q)}</div>`).join('\n')).join('\n')}`);
 
 /* blueprint tables computed from the data */
