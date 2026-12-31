@@ -29,6 +29,7 @@ const X = require('./text.js');
   const IMG = f => srv.url + K.A + '/ncert-fig-' + N + '-' + f + '.jpg';
   async function shot(html, w, h, file, q){
     await p.setViewportSize({ width: w, height: h });
+    await p.evaluate(() => { window.FIT = undefined; });   /* setContent keeps window globals from the last page */
     await p.setContent(html, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
     await p.waitForFunction(() => [...document.images].every(im => im.complete)); await p.waitForTimeout(120);
     const r = await p.evaluate(() => window.FIT ? window.FIT() : false);
@@ -57,7 +58,8 @@ const X = require('./text.js');
       figs.forEach((f, k) => secs.push([COL[(k + 1) % 6], 'NCERT Fig. ' + figNo(f), `<img src="${IMG(f)}">`, figs.length === 1 ? 'full' : '']));
       secs.push([COL[2], d.table.title, tbl(d.table), 'full']);
       d.sections.slice(0, figs.length ? 0 : 2).forEach((s, k) => secs.push([COL[(k + 3) % 6], s.h, `<p>${X.displaySentences(s.body).slice(0, 2).join(' ')}</p>`, '']));
-      secs.push([COL[4], d.keyList.title, `<div class="note"><ul>${d.keyList.items.map(x => `<li>${x}</li>`).join('')}</ul></div>`, 'full']);
+      if (!(figs.length && d.table.rows.length >= 6))   /* long table + figure: leave the key list out so the NCERT figure stays large */
+        secs.push([COL[4], d.keyList.title, `<div class="note"><ul>${d.keyList.items.map(x => `<li>${x}</li>`).join('')}</ul></div>`, 'full']);
       return { t1, t2, tag: `Topic ${i + 1} of ${S.topics.length}`, secs }; });
     for (const [i, pg] of pages.entries()){
       const html = `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${CSS.cn}
