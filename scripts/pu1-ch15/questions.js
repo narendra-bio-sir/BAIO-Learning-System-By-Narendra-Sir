@@ -1,0 +1,256 @@
+/* PU-I Ch15 question banks: flashcards and MCQ (15 per topic); NEET questions are in neet.js.
+   Options are written correct-first; the builder shuffles them with a balanced answer key.
+   Facts follow NCERT Class 11 Ch 15 Body Fluids and Circulation (reprint 2026-27; sections 15.1-15.6). */
+const E='Easy', M='Medium', H='Hard';
+const MM3='mm<sup>&minus;3</sup>';
+
+/* ---------- FLASHCARDS: [front, back] ---------- */
+const flashcards = {
+  'plasma': [
+    ['Which body fluid is most commonly used by higher organisms for transport?','Blood; lymph also helps in the transport of certain substances.'],
+    ['How do sponges and coelenterates transport materials?','They circulate water from their surroundings through their body cavities.'],
+    ['Why is blood called a connective tissue?','It is a special connective tissue made of a fluid matrix (plasma) and formed elements.'],
+    ['What share of blood is plasma?','Nearly 55 per cent.'],
+    ['Describe plasma.','A straw coloured, viscous fluid: 90-92% water and 6-8% proteins.'],
+    ['Name the major plasma proteins.','Fibrinogen, globulins and albumins.'],
+    ['Role of fibrinogen?','Clotting (coagulation) of blood.'],
+    ['Role of globulins?','Mainly defense mechanisms of the body.'],
+    ['Role of albumins?','Osmotic balance.'],
+    ['What is serum?','Plasma without the clotting factors.']
+  ],
+  'formed': [
+    ['What are formed elements?','Erythrocytes, leucocytes and platelets; nearly 45% of blood.'],
+    ['RBC count in a healthy adult man?','5 millions to 5.5 millions per mm<sup>3</sup> of blood.'],
+    ['Where are RBCs formed in adults?','In the red bone marrow.'],
+    ['Shape of mammalian RBCs?','Biconcave and, in most mammals, without a nucleus.'],
+    ['Haemoglobin content of blood?','12-16 g in every 100 ml of blood.'],
+    ['Life span of RBCs and where are they destroyed?','About 120 days; destroyed in the spleen (graveyard of RBCs).'],
+    ['WBC count?','6000-8000 per mm<sup>3</sup> of blood.'],
+    ['Name the granulocytes and agranulocytes.','Granulocytes: neutrophils, eosinophils, basophils. Agranulocytes: lymphocytes, monocytes.'],
+    ['Most and least abundant WBCs?','Neutrophils (60-65%) most; basophils (0.5-1%) least.'],
+    ['Which WBCs are phagocytic?','Neutrophils and monocytes.'],
+    ['What do basophils secrete?','Histamine, serotonin and heparin; they take part in inflammatory reactions.'],
+    ['Where do platelets come from?','From megakaryocytes, special cells in the bone marrow.']
+  ],
+  'groups': [
+    ['On what is ABO grouping based?','The presence or absence of surface antigens A and B on the RBCs.'],
+    ['What is an antigen?','A chemical that can induce an immune response.'],
+    ['What is an antibody?','A protein produced in response to an antigen.'],
+    ['Antigen and antibody of group A?','Antigen A on RBCs; anti-B antibody in plasma.'],
+    ['Antigen and antibody of group O?','No antigens; both anti-A and anti-B antibodies.'],
+    ['Who is the universal donor?','Group O.'],
+    ['Who is the universal recipient?','Group AB.'],
+    ['What happens if blood is mismatched?','Clumping (destruction) of RBCs.'],
+    ['What share of humans is Rh positive?','Nearly 80 per cent.'],
+    ['What is erythroblastosis foetalis?','Destruction of the RBCs of an Rh+ve foetus by anti-Rh antibodies from an Rh-ve mother, in later pregnancies.'],
+    ['How is erythroblastosis foetalis prevented?','By giving anti-Rh antibodies to the mother immediately after the first delivery.']
+  ],
+  'clotting': [
+    ['Why does blood clot?','To prevent excessive loss of blood after an injury or trauma.'],
+    ['What is a clot (coagulam)?','A network of fibrin threads in which dead and damaged formed elements are trapped.'],
+    ['Which enzyme converts fibrinogen to fibrin?','Thrombin.'],
+    ['From what is thrombin formed?','From inactive prothrombin, by the enzyme complex thrombokinase.'],
+    ['How is thrombokinase formed?','By a cascade of linked enzymic reactions involving inactive plasma factors.'],
+    ['Which ions are very important for clotting?','Calcium ions.'],
+    ['What starts clotting?','Factors released by platelets and by injured tissues at the site of injury.'],
+    ['What is tissue (interstitial) fluid?','Water and small solutes that move out of capillaries into spaces between cells.'],
+    ['What is lymph?','The colourless fluid in the lymphatic system, containing specialised lymphocytes.'],
+    ['Where does the lymphatic system drain?','Back into the major veins.'],
+    ['Where are fats absorbed?','Through lymph in the lacteals of the intestinal villi.']
+  ],
+  'pathways': [
+    ['Which animals have open circulation?','Arthropods and molluscs.'],
+    ['What are sinuses?','Open spaces or body cavities into which blood flows in open circulation.'],
+    ['Which animals have closed circulation?','Annelids and chordates.'],
+    ['Why is closed circulation more advantageous?','The flow of fluid can be more precisely regulated.'],
+    ['Heart of fishes?','2-chambered: one atrium and one ventricle.'],
+    ['Heart of amphibians and most reptiles?','3-chambered: two atria and one ventricle.'],
+    ['Which animals have a 4-chambered heart?','Crocodiles, birds and mammals.'],
+    ['What is single circulation?','In fishes, deoxygenated blood is pumped to the gills and oxygenated blood goes on to the body; blood passes the heart once.'],
+    ['What is incomplete double circulation?','In amphibians and reptiles, oxygenated and deoxygenated blood mix in the single ventricle.'],
+    ['What is double circulation?','In birds and mammals, two separate pathways with no mixing of blood.']
+  ],
+  'heart': [
+    ['Origin and position of the heart?','Mesodermal; in the thoracic cavity between the lungs, slightly tilted to the left.'],
+    ['What protects the heart?','The double walled pericardium enclosing pericardial fluid.'],
+    ['Which septum is thick: inter-atrial or inter-ventricular?','The inter-ventricular septum is thick; the inter-atrial septum is thin.'],
+    ['Valve between right atrium and right ventricle?','Tricuspid valve (three muscular cusps).'],
+    ['Valve between left atrium and left ventricle?','Bicuspid or mitral valve.'],
+    ['Where are semilunar valves?','At the openings of the right ventricle into the pulmonary artery and the left ventricle into the aorta.'],
+    ['Where is the SAN?','In the right upper corner of the right atrium.'],
+    ['Where is the AVN?','In the lower left corner of the right atrium, close to the atrio-ventricular septum.'],
+    ['What are Purkinje fibres?','Minute fibres from the right and left bundles spread throughout the ventricular musculature.'],
+    ['Why is the SAN the pacemaker?','It generates the maximum number of action potentials (70-75 per minute) and sets the rhythm.'],
+    ['What does autoexcitable mean?','Able to generate action potentials without any external stimuli.']
+  ],
+  'cycle': [
+    ['What is joint diastole?','All four chambers of the heart are relaxed.'],
+    ['How much does atrial systole add to ventricular filling?','About 30 per cent.'],
+    ['What is the cardiac cycle?','The cyclically repeated sequence of systole and diastole of the atria and ventricles.'],
+    ['Duration of one cardiac cycle?','0.8 seconds (at 72 beats per minute).'],
+    ['What is stroke volume?','Blood pumped by each ventricle per cardiac cycle: about 70 mL.'],
+    ['What is cardiac output?','Stroke volume × heart rate: about 5000 mL (5 L) per minute.'],
+    ['What causes the first heart sound (lub)?','Closure of the tricuspid and bicuspid valves.'],
+    ['What causes the second heart sound (dub)?','Closure of the semilunar valves.'],
+    ['What is an ECG?','A graphical representation of the electrical activity of the heart during a cardiac cycle.'],
+    ['How many leads are used for a standard ECG?','Three: one to each wrist and one to the left ankle.'],
+    ['What do P, QRS and T represent?','P: atrial depolarisation; QRS: ventricular depolarisation; T: ventricular repolarisation.']
+  ],
+  'circulation': [
+    ['Name the three layers of arteries and veins.','Tunica intima, tunica media and tunica externa.'],
+    ['Which layer is thinner in veins?','The tunica media (smooth muscle and elastic fibres).'],
+    ['What is pulmonary circulation?','Right ventricle → pulmonary artery → lungs → pulmonary veins → left atrium.'],
+    ['What is systemic circulation?','Left ventricle → aorta → tissues → veins and vena cava → right atrium.'],
+    ['What does the hepatic portal vein do?','Carries blood from the intestine to the liver before it enters the systemic circulation.'],
+    ['What is the coronary system?','Blood vessels that circulate blood exclusively to and from the cardiac musculature.'],
+    ['Why is the human heart called myogenic?','It is auto regulated by specialised muscle (nodal tissue).'],
+    ['Effect of sympathetic nerves on the heart?','Increase heart rate, strength of ventricular contraction and cardiac output.'],
+    ['Effect of parasympathetic nerves on the heart?','Decrease heart rate, speed of conduction and cardiac output.'],
+    ['Normal blood pressure and hypertension?','Normal 120/80 mm Hg; repeated readings of 140/90 or higher show hypertension.'],
+    ['What is angina pectoris?','Acute chest pain when not enough oxygen reaches the heart muscle.'],
+    ['What is heart failure?','The heart does not pump blood effectively enough; also called congestive heart failure.']
+  ]
+};
+
+/* ---------- MCQ: [difficulty, question, options (correct first), explanation] ---------- */
+const mcq = {
+  'plasma': [
+    [E,'Plasma constitutes nearly what percentage of blood?',['55%','45%','90%','30%'],'NCERT 15.1.1.'],
+    [E,'Plasma is a ______ fluid.',['Straw coloured, viscous','Colourless, watery','Red, viscous','Blue, clear'],'NCERT.'],
+    [E,'Water forms what percentage of plasma?',['90-92%','6-8%','55%','45%'],'NCERT.'],
+    [E,'Proteins form what percentage of plasma?',['6-8%','90-92%','1-2%','20-25%'],'NCERT.'],
+    [M,'The plasma protein needed for clotting is:',['Fibrinogen','Albumin','Globulin','Haemoglobin'],'NCERT.'],
+    [M,'Albumins in plasma help in:',['Osmotic balance','Clotting','Defense','Gas transport'],'NCERT.'],
+    [M,'Globulins are primarily involved in:',['Defense mechanisms','Osmotic balance','Clotting','Transport of O<sub>2</sub>'],'NCERT.'],
+    [M,'Serum is:',['Plasma without clotting factors','Plasma with formed elements','Blood without RBCs','Lymph without lymphocytes'],'NCERT.'],
+    [M,'Glucose, amino acids and lipids are present in plasma because they are:',['Always in transit in the body','Made in plasma','Stored in plasma','Waste products'],'NCERT.'],
+    [E,'Blood is a special type of:',['Connective tissue','Epithelial tissue','Muscular tissue','Nervous tissue'],'NCERT 15.1.'],
+    [M,'Organisms that circulate water from their surroundings through body cavities are:',['Sponges and coelenterates','Annelids and molluscs','Fishes and amphibians','Insects and spiders'],'NCERT intro.'],
+    [H,'Clotting factors are present in plasma in:',['An inactive form','An active form','Only after a meal','Only in lymph'],'NCERT.'],
+    [H,'Which of these is absent from serum?',['Fibrinogen','Albumin','Globulin','Glucose'],'Serum is plasma without the clotting factors; fibrinogen is used up in clotting.'],
+    [M,'Formed elements make up nearly what part of blood?',['45%','55%','90%','10%'],'NCERT 15.1.2.'],
+    [H,'Which pair is correctly matched?',['Fibrinogen: coagulation','Albumin: defense','Globulin: osmotic balance','Serum: contains fibrinogen'],'NCERT.']
+  ],
+  'formed': [
+    [E,'The most abundant cells in blood are:',['RBCs','WBCs','Platelets','Lymphocytes'],'NCERT 15.1.2.'],
+    [E,'In adults, RBCs are formed in the:',['Red bone marrow','Spleen','Liver','Lymph nodes'],'NCERT.'],
+    [E,'The average life span of RBCs is:',['120 days','12 days','30 days','1 year'],'NCERT.'],
+    [M,'The graveyard of RBCs is the:',['Spleen','Liver','Kidney','Bone marrow'],'NCERT.'],
+    [M,'Haemoglobin content of a healthy person is:',['12-16 g per 100 ml','5-5.5 g per 100 ml','1-2 g per 100 ml','25-30 g per 100 ml'],'NCERT.'],
+    [M,'RBC count of a healthy adult man is:',['5-5.5 million '+MM3,'6000-8000 '+MM3,'1.5-3.5 lakh '+MM3,'12-16 million '+MM3],'NCERT.'],
+    [M,'The WBC count averages:',['6000-8000 '+MM3,'5-5.5 million '+MM3,'60-65 '+MM3,'1,50,000 '+MM3],'NCERT.'],
+    [M,'The most abundant WBCs are:',['Neutrophils','Lymphocytes','Monocytes','Basophils'],'60-65%.'],
+    [M,'The least abundant WBCs are:',['Basophils','Eosinophils','Neutrophils','Monocytes'],'0.5-1%.'],
+    [M,'Which are agranulocytes?',['Lymphocytes and monocytes','Neutrophils and basophils','Eosinophils and basophils','Neutrophils and monocytes'],'NCERT.'],
+    [M,'Histamine, serotonin and heparin are secreted by:',['Basophils','Neutrophils','Lymphocytes','Monocytes'],'NCERT.'],
+    [M,'WBCs associated with allergic reactions are:',['Eosinophils','Neutrophils','Monocytes','B lymphocytes'],'2-3%.'],
+    [H,'Phagocytic WBCs are:',['Neutrophils and monocytes','Basophils and eosinophils','B and T lymphocytes','Basophils and lymphocytes'],'NCERT.'],
+    [M,'Platelets are produced from:',['Megakaryocytes','Lymphocytes','Erythroblasts','Monocytes'],'NCERT.'],
+    [H,'A reduction in the number of platelets leads to:',['Clotting disorders and excessive blood loss','Anaemia only','Increased immunity','Jaundice'],'NCERT.']
+  ],
+  'groups': [
+    [E,'ABO grouping is based on antigens present on:',['RBCs','WBCs','Platelets','Plasma'],'NCERT 15.1.3.1.'],
+    [E,'The universal donor blood group is:',['O','AB','A','B'],'No antigens.'],
+    [E,'The universal recipient blood group is:',['AB','O','A','B'],'No antibodies.'],
+    [M,'Plasma of group A blood contains:',['Anti-B antibody','Anti-A antibody','Both anti-A and anti-B','No antibodies'],'Table 15.1.'],
+    [M,'Group B can receive blood from:',['B and O','A and O','AB only','All groups'],'Table 15.1.'],
+    [M,'Blood group with both anti-A and anti-B antibodies is:',['O','AB','A','B'],'Table 15.1.'],
+    [M,'RBCs of group AB carry:',['Antigens A and B','No antigens','Antigen A only','Antigen B only'],'Table 15.1.'],
+    [M,'Mismatched transfusion leads to:',['Clumping of RBCs','Increase in platelets','Fall in WBCs','Clotting only'],'NCERT.'],
+    [E,'The Rh antigen is similar to an antigen found in:',['Rhesus monkeys','Rabbits','Rats','Reptiles'],'Hence Rh.'],
+    [M,'Nearly what percentage of humans are Rh positive?',['80%','20%','50%','99%'],'NCERT.'],
+    [M,'An Rh-ve person forms anti-Rh antibodies when:',['Exposed to Rh+ve blood','Born','Exposed to Rh-ve blood','Given group O blood'],'NCERT.'],
+    [H,'Erythroblastosis foetalis occurs when:',['Mother is Rh-ve and foetus is Rh+ve','Mother is Rh+ve and foetus is Rh-ve','Both are Rh-ve','Both are Rh+ve'],'NCERT.'],
+    [H,'In the first pregnancy the foetus is usually safe because:',['The placenta separates the two bloods','The mother has anti-Rh antibodies already','The foetus is Rh-ve','The foetus has no RBCs'],'NCERT.'],
+    [H,'Erythroblastosis foetalis can be avoided by giving the mother:',['Anti-Rh antibodies after the first delivery','Rh antigens before pregnancy','Group O blood','Vitamin K'],'NCERT.'],
+    [H,'Erythroblastosis foetalis may cause in the baby:',['Severe anaemia and jaundice','Hypertension','Diabetes','Goitre'],'NCERT.']
+  ],
+  'clotting': [
+    [E,'A blood clot is mainly a network of:',['Fibrin threads','Albumin','Globulins','Collagen'],'NCERT 15.1.4.'],
+    [M,'Fibrinogen is converted to fibrin by:',['Thrombin','Thrombokinase','Prothrombin','Heparin'],'NCERT.'],
+    [M,'Prothrombin is converted to thrombin by:',['Thrombokinase','Fibrin','Heparin','Albumin'],'NCERT.'],
+    [M,'Thrombokinase is formed by:',['A cascade of linked enzymic reactions','Liver cells alone','RBCs','Lymphocytes'],'NCERT.'],
+    [E,'Which ions play a very important role in clotting?',['Calcium','Sodium','Potassium','Chloride'],'NCERT.'],
+    [M,'Clotting is started by factors released from:',['Platelets and injured tissues','RBCs and lymph','Neutrophils only','Plasma albumin'],'NCERT.'],
+    [M,'The correct order of clotting is:',['Thrombokinase → thrombin → fibrin','Fibrin → thrombin → thrombokinase','Thrombin → thrombokinase → fibrin','Fibrinogen → prothrombin → thrombin'],'NCERT.'],
+    [E,'The fluid that leaks out of capillaries into tissue spaces is:',['Interstitial (tissue) fluid','Serum','Plasma','Bile'],'NCERT 15.2.'],
+    [M,'Tissue fluid has the same mineral distribution as:',['Plasma','Lymph only','Urine','Bile'],'NCERT.'],
+    [M,'What stays behind in blood vessels when tissue fluid forms?',['Larger proteins and most formed elements','Water','Glucose','Minerals'],'NCERT.'],
+    [E,'Lymph is:',['Colourless','Red','Yellow','Blue'],'NCERT.'],
+    [M,'Lymph contains specialised:',['Lymphocytes','RBCs','Platelets','Megakaryocytes'],'NCERT.'],
+    [M,'The lymphatic system drains lymph into the:',['Major veins','Major arteries','Heart directly','Kidneys'],'NCERT.'],
+    [M,'Fats are absorbed through lymph in the:',['Lacteals of intestinal villi','Gastric glands','Bile duct','Hepatic portal vein'],'NCERT.'],
+    [H,'Exchange of nutrients and gases between blood and cells always occurs through:',['Tissue fluid','Lymph vessels','Serum','RBCs directly'],'NCERT.']
+  ],
+  'pathways': [
+    [E,'Open circulatory system is found in:',['Arthropods and molluscs','Annelids and chordates','Birds and mammals','Fishes only'],'NCERT 15.3.'],
+    [E,'Closed circulatory system is found in:',['Annelids and chordates','Arthropods and molluscs','Sponges','Coelenterates'],'NCERT.'],
+    [M,'In open circulation, blood flows into spaces called:',['Sinuses','Alveoli','Lacteals','Ventricles'],'NCERT.'],
+    [M,'Closed circulation is more advantageous because:',['Flow can be more precisely regulated','It needs no heart','Blood mixes freely','It has no vessels'],'NCERT.'],
+    [E,'Fishes have a heart with:',['2 chambers','3 chambers','4 chambers','1 chamber'],'NCERT.'],
+    [M,'Amphibians have a heart with:',['2 atria and 1 ventricle','1 atrium and 1 ventricle','2 atria and 2 ventricles','1 atrium and 2 ventricles'],'NCERT.'],
+    [M,'The reptile with a 4-chambered heart is the:',['Crocodile','Lizard','Snake','Turtle'],'NCERT.'],
+    [M,'Single circulation is seen in:',['Fishes','Amphibians','Birds','Mammals'],'NCERT.'],
+    [M,'Incomplete double circulation is seen in:',['Amphibians and reptiles','Fishes','Birds','Mammals'],'NCERT.'],
+    [M,'Double circulation is seen in:',['Birds and mammals','Fishes','Amphibians','Most reptiles'],'NCERT.'],
+    [H,'The heart of a fish pumps:',['Deoxygenated blood','Oxygenated blood','Mixed blood','Lymph'],'NCERT.'],
+    [H,'In amphibians, the left atrium receives:',['Oxygenated blood from gills/lungs/skin','Deoxygenated blood from the body','Mixed blood','Lymph'],'NCERT.'],
+    [H,'In amphibians, mixing of blood occurs in the:',['Single ventricle','Left atrium','Right atrium','Sinuses'],'NCERT.'],
+    [M,'All vertebrates possess a:',['Muscular chambered heart','2-chambered heart','Open circulation','Tracheal system'],'NCERT.'],
+    [H,'Which pair is mismatched?',['Snake: 4-chambered heart','Fish: 2-chambered heart','Frog: 3-chambered heart','Pigeon: 4-chambered heart'],'Snakes (reptiles except crocodiles) have 3 chambers.']
+  ],
+  'heart': [
+    [E,'The human heart is derived from the:',['Mesoderm','Ectoderm','Endoderm','Ectoderm and endoderm'],'NCERT 15.3.1.'],
+    [E,'The heart is protected by the:',['Pericardium','Pleura','Peritoneum','Meninges'],'NCERT.'],
+    [M,'The valve between the right atrium and right ventricle is:',['Tricuspid','Bicuspid','Mitral','Semilunar'],'NCERT.'],
+    [M,'The mitral valve is also called the:',['Bicuspid valve','Tricuspid valve','Semilunar valve','Eustachian valve'],'NCERT.'],
+    [M,'Semilunar valves are found at the openings of the:',['Pulmonary artery and aorta','Vena cava','Pulmonary veins','Coronary sinus'],'NCERT.'],
+    [M,'The septum separating the two ventricles is:',['Thick-walled','Thin and muscular','Absent','Fibrous and thin'],'Inter-ventricular septum.'],
+    [M,'The septum separating atrium and ventricle of the same side is the:',['Atrio-ventricular septum','Inter-atrial septum','Inter-ventricular septum','Pericardium'],'NCERT.'],
+    [M,'The SAN is located in the:',['Right upper corner of the right atrium','Left upper corner of the left atrium','Lower left corner of the right atrium','Inter-ventricular septum'],'NCERT.'],
+    [M,'The AVN is located in the:',['Lower left corner of the right atrium','Right upper corner of the right atrium','Left ventricle','Apex of the heart'],'NCERT.'],
+    [E,'The pacemaker of the heart is the:',['SAN','AVN','Bundle of His','Purkinje fibres'],'NCERT.'],
+    [M,'The SAN generates action potentials at a rate of:',['70-75 per minute','30-40 per minute','120-130 per minute','5-10 per minute'],'NCERT.'],
+    [M,'Minute fibres spread throughout the ventricular musculature are:',['Purkinje fibres','Chordae tendinae','Papillary muscles','Bundle of Kent'],'NCERT.'],
+    [H,'The ability of nodal tissue to generate action potentials without external stimuli is called:',['Autoexcitability','Conductivity','Contractility','Refractoriness'],'NCERT.'],
+    [H,'The walls of which chambers are the thickest?',['Ventricles','Atria','Both are equal','Sinus venosus'],'NCERT.'],
+    [M,'The average heart rate of a healthy person is:',['72 beats per minute','50 beats per minute','100 beats per minute','120 beats per minute'],'NCERT.']
+  ],
+  'cycle': [
+    [E,'One cardiac cycle lasts:',['0.8 seconds','8 seconds','0.08 seconds','1.8 seconds'],'NCERT 15.3.2.'],
+    [M,'Atrial systole increases the flow of blood into the ventricles by about:',['30%','70%','10%','50%'],'NCERT.'],
+    [M,'During joint diastole the:',['AV valves are open and semilunar valves closed','AV valves are closed and semilunar valves open','All valves are closed','All valves are open'],'NCERT.'],
+    [E,'Stroke volume is about:',['70 mL','5000 mL','700 mL','7 mL'],'NCERT.'],
+    [M,'Cardiac output equals:',['Stroke volume × heart rate','Stroke volume + heart rate','Heart rate ÷ stroke volume','Blood volume × heart rate'],'NCERT.'],
+    [M,'Cardiac output of a healthy individual averages:',['5 litres per minute','70 mL per minute','1 litre per minute','15 litres per minute'],'NCERT.'],
+    [M,'The first heart sound (lub) is due to closure of the:',['Tricuspid and bicuspid valves','Semilunar valves','Aortic valve only','Pulmonary valve only'],'NCERT.'],
+    [M,'The second heart sound (dub) is due to closure of the:',['Semilunar valves','Tricuspid valve','Bicuspid valve','AV valves'],'NCERT.'],
+    [M,'During ventricular systole, the semilunar valves:',['Are forced open','Close','Stay closed throughout','Are absent'],'NCERT.'],
+    [E,'ECG is a graphical record of the heart\'s:',['Electrical activity','Sounds','Blood pressure','Blood flow'],'NCERT 15.3.3.'],
+    [M,'In a standard ECG, leads are attached to:',['Both wrists and the left ankle','Both ankles and chest','Head and chest','Right ankle only'],'NCERT.'],
+    [M,'The P-wave represents:',['Depolarisation of atria','Depolarisation of ventricles','Repolarisation of ventricles','Repolarisation of atria'],'NCERT.'],
+    [M,'The QRS complex represents:',['Depolarisation of ventricles','Depolarisation of atria','Repolarisation of ventricles','Joint diastole'],'NCERT.'],
+    [H,'The end of the T-wave marks the:',['End of systole','Beginning of systole','Atrial contraction','Closure of AV valves'],'NCERT.'],
+    [H,'Heart rate can be found from an ECG by counting the number of:',['QRS complexes in a given time','P-waves only','T-waves only','Leads'],'NCERT.']
+  ],
+  'circulation': [
+    [E,'The innermost layer of a blood vessel is the:',['Tunica intima','Tunica media','Tunica externa','Adventitia only'],'NCERT 15.4.'],
+    [M,'The tunica media is made of:',['Smooth muscle and elastic fibres','Squamous endothelium','Collagen fibres only','Cardiac muscle'],'NCERT.'],
+    [M,'The tunica media is comparatively thin in:',['Veins','Arteries','Aorta','Pulmonary artery'],'NCERT.'],
+    [M,'Pulmonary circulation begins in the:',['Right ventricle','Left ventricle','Right atrium','Left atrium'],'NCERT.'],
+    [M,'Oxygenated blood from the lungs enters the:',['Left atrium','Right atrium','Right ventricle','Vena cava'],'NCERT.'],
+    [M,'Deoxygenated blood from the body enters the:',['Right atrium','Left atrium','Left ventricle','Aorta'],'NCERT.'],
+    [M,'The hepatic portal vein carries blood from the:',['Intestine to the liver','Liver to the heart','Heart to the liver','Kidney to the liver'],'NCERT.'],
+    [M,'Blood circulation to and from the cardiac musculature is by the:',['Coronary system','Hepatic portal system','Renal portal system','Lymphatic system'],'NCERT.'],
+    [E,'The human heart is called myogenic because it is regulated by:',['Specialised muscle (nodal tissue)','Nerves only','Hormones only','The brain'],'NCERT 15.5.'],
+    [M,'The neural centre that moderates cardiac activity is in the:',['Medulla oblongata','Cerebrum','Cerebellum','Hypothalamus'],'NCERT.'],
+    [M,'Sympathetic neural signals:',['Increase heart rate and cardiac output','Decrease heart rate','Stop the heart','Decrease cardiac output'],'NCERT.'],
+    [M,'Parasympathetic neural signals:',['Decrease heart rate and cardiac output','Increase heart rate','Increase strength of contraction','Increase cardiac output'],'NCERT.'],
+    [E,'Normal blood pressure is:',['120/80 mm Hg','140/90 mm Hg','100/60 mm Hg','160/100 mm Hg'],'NCERT 15.6.'],
+    [M,'Coronary artery disease is also called:',['Atherosclerosis','Angina','Heart failure','Hypertension'],'NCERT.'],
+    [H,'Acute chest pain due to inadequate O<sub>2</sub> to heart muscle is:',['Angina pectoris','Heart failure','Cardiac arrest','Hypertension'],'NCERT.']
+  ]
+};
+
+const AR = ['Both A and R are true and R is the correct explanation of A','Both A and R are true but R is NOT the correct explanation of A','A is true but R is false','A is false but R is true'];
+module.exports = {flashcards, mcq, neet: require('./neet.js'), AR};
