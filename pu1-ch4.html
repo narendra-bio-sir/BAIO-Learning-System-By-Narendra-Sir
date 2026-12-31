@@ -1352,6 +1352,13 @@ function nextStepNudge(fromTab){
   </div>`;
 }
 
+function secPoints(h){
+  const out = []; let cur = '';
+  const parts = String(h).split(/(?<=[.!?।](?:<\/b>)?)\s+/);
+  parts.forEach(p => { cur = cur ? cur + ' ' + p : p; if (!/(\?|\b[eE]\.g\.|\b[iI]\.e\.|ಉದಾ\.|उदा\.|[\u0900-\u097F]\.|(^|[\s>])(?:[\u0C80-\u0CFF]{1,8}\.){2,}|\bvs\.|\bNo\.|\bFigs?\.|\bet al\.|\bpl\.|(^|[\s>.])[A-Z]\.|(^|[\s>])\d{1,2}\.)(<\/b>)?$/.test(cur)) { out.push(cur); cur = ''; } });
+  if (cur) out.push(cur);
+  return out;
+}
 function renderStudy(){
   const en = DATA.study[currentTopic];
   const trans = (currentLang!=='en') && STUDY_TRANSLATIONS_CH4[currentTopic] && STUDY_TRANSLATIONS_CH4[currentTopic][currentLang];
@@ -1360,7 +1367,7 @@ function renderStudy(){
   html += `<button class="study-fs-btn" onclick="toggleContentFullscreen(true)">&#10688; Full Screen Mode</button>`;
   html += `<div class="chiprow">${d.recap.map(c=>`<span class="chip">${c}</span>`).join('')}</div>`;
   d.sections.forEach(sec=>{
-    html += `<div class="section"><h4>${sec.h}</h4><div class="section-body">${sec.body}</div></div>`;
+    html += `<div class="section"><h4>${sec.h}</h4><div class="section-body">${/^\s*<(ul|ol)\b/i.test(sec.body) ? sec.body : `<ul>${secPoints(sec.body).map(x=>`<li>${x}</li>`).join('')}</ul>`}</div></div>`;
   });
   if(d.table){
     html += `<div class="tbl-title">${d.table.title}</div>`;

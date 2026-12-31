@@ -200,6 +200,9 @@ h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif; font-weight:600; margin:0;}
 .section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin-bottom:10px;overflow-wrap:break-word;word-break:break-word;}
 .section h4{color:var(--teal);font-size:14px;margin-bottom:6px;}
 .section p{font-size:13.5px;line-height:1.65;color:var(--ink);margin:0;}
+.sec-pts{margin:0;padding-left:20px;font-size:13.5px;line-height:1.6;color:var(--ink);}
+.sec-pts li{margin:0 0 6px;padding-left:2px;}.sec-pts li:last-child{margin-bottom:0;}
+.sec-pts li::marker{color:var(--teal);}
 .section b{color:var(--gold);} .section i{color:var(--teal);font-style:italic;}
 
 table.factbl{width:100%;border-collapse:collapse;margin-top:6px;font-size:12px;table-layout:fixed;}
@@ -1726,6 +1729,13 @@ function nextStepNudge(fromTab){
   </div>`;
 }
 
+function secPoints(h){
+  const out = []; let cur = '';
+  const parts = String(h).split(/(?<=[.!?।](?:<\/b>)?)\s+/);
+  parts.forEach(p => { cur = cur ? cur + ' ' + p : p; if (!/(\?|\b[eE]\.g\.|\b[iI]\.e\.|ಉದಾ\.|उदा\.|[\u0900-\u097F]\.|(^|[\s>])(?:[\u0C80-\u0CFF]{1,8}\.){2,}|\bvs\.|\bNo\.|\bFigs?\.|\bet al\.|\bpl\.|(^|[\s>.])[A-Z]\.|(^|[\s>])\d{1,2}\.)(<\/b>)?$/.test(cur)) { out.push(cur); cur = ''; } });
+  if (cur) out.push(cur);
+  return out;
+}
 function renderStudy(){
   const en = DATA.study[currentTopic];
   const trans = (currentLang!=='en') && STUDY_TRANSLATIONS_CH13[currentTopic] && STUDY_TRANSLATIONS_CH13[currentTopic][currentLang];
@@ -1735,7 +1745,7 @@ function renderStudy(){
   html += exBarHtml('study');
   html += `<div class="chiprow" data-ex="recap">${d.recap.map(c=>`<span class="chip">${c}</span>`).join('')}</div>`;
   d.sections.forEach((sec,i)=>{
-    html += `<div class="section" data-ex="sec${i}"><h4>${sec.h}</h4><p>${sec.body}</p></div>`;
+    html += `<div class="section" data-ex="sec${i}"><h4>${sec.h}</h4><ul class="sec-pts">${secPoints(sec.body).map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
   });
   if(d.table){
     html += `<div data-ex="table">`;
