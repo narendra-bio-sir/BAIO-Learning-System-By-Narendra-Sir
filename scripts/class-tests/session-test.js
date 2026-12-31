@@ -77,7 +77,7 @@ body{font-family:'Noto Serif','DejaVu Serif',Georgia,serif;font-size:11.2pt;line
 .end{text-align:center;margin-top:14px;font-size:10pt;letter-spacing:1px}
 h2{font-family:'DejaVu Sans',Arial,sans-serif;font-size:12.3pt;margin:13px 0 6px;border-bottom:1.5px solid #333;padding-bottom:3px;break-after:avoid}
 table{border-collapse:collapse;width:100%;font-size:10pt;margin:4px 0}th,td{border:1px solid #555;padding:4px 6px;text-align:center;vertical-align:middle}th{background:#eee}
-td.l,th.l{text-align:left}table.dt td{text-align:left;vertical-align:top}
+td.l,th.l{text-align:left}table.dt td{text-align:left;vertical-align:top}table.mt{border-collapse:collapse;width:auto;margin:3px 0 2px;font-size:10pt}table.mt td,table.mt th{border:1px solid #999;padding:1px 8px;text-align:left}
 .ka{margin:6px 0 9px;page-break-inside:avoid}.ka .qq{font-weight:700}.ka ul{margin:2px 0 0 18px;padding:0}.ka p{margin:3px 0}
 .sch{font-size:9.8pt;margin:3px 0 0;padding:3px 8px;border-left:3px solid #999;background:#f6f6f6}.sch b{font-family:'DejaVu Sans',Arial,sans-serif;font-size:8.8pt}
 .pts{font-family:'DejaVu Sans',Arial,sans-serif;font-size:8.4pt;font-weight:700;background:#eee;border:1px solid #999;border-radius:3px;padding:0 4px;margin-left:3px;white-space:nowrap}

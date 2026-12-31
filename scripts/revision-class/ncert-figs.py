@@ -49,7 +49,10 @@ FIGS = {
    'fig-6-4': (4, (48, 228, 500, 698)),      # T.S. dicot and monocot stem
  }),
  'pu1-ch9': ('kebo109.pdf', {
-   'fig-9-3': (8, (52, 98, 304, 416)),       # protein structure
+   'fig-9-1': (3, (40, 86, 545, 684)),      # small molecular weight compounds
+  'fig-9-1n': (3, (40, 453, 545, 674)),     # nitrogen bases, nucleosides, nucleotide
+  'fig-9-2': (6, (48, 392, 566, 712)),      # portion of glycogen
+  'fig-9-3': (8, (52, 98, 304, 416)),       # protein structure
    'fig-9-4': (11, (283, 95, 520, 314)),     # activation energy
    'fig-9-5': (12, (52, 522, 538, 682)),     # pH, temperature, substrate concentration
  }),
