@@ -60,7 +60,11 @@ FIGS = {
    'fig-10-1': (1, (298, 118, 502, 320)),    # cell cycle
  }),
  'pu1-ch11': ('kebo111.pdf', {
+   'fig-11-1': (3, (64, 98, 285, 450)),      # Priestley's experiment
    'fig-11-2': (5, (88, 492, 510, 686)),     # chloroplast
+   'fig-11-3': (6, (300, 105, 540, 582)),    # absorption and action spectra
+   'fig-11-4': (7, (62, 292, 292, 486)),     # light harvesting complex
+   'fig-11-6': (9, (62, 110, 292, 312)),     # cyclic photophosphorylation
    'fig-11-5': (8, (280, 110, 520, 320)),    # Z scheme
    'fig-11-7': (10, (72, 100, 462, 400)),    # ATP synthesis through chemiosmosis
    'fig-11-8': (13, (116, 116, 466, 512)),   # Calvin cycle
