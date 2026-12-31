@@ -76,6 +76,7 @@ FIGS = {
    'fig-12-2': (4, (282, 398, 512, 642)),    # anaerobic respiration
    'fig-12-3': (6, (272, 98, 514, 324)),    # Krebs cycle
    'fig-12-4': (7, (52, 98, 326, 542)),      # electron transport system
+   'fig-12-5': (8, (284, 126, 514, 300)),    # ATP synthesis in mitochondria
  }),
  'pu1-ch18': ('kebo118.pdf', {
    'fig-18-1': (2, (55, 108, 270, 456)),     # neuron
