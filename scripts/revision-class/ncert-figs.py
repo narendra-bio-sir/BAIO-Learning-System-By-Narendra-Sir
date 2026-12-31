@@ -22,6 +22,10 @@ FIGS = {
    'fig-13-11': (10, (60, 104, 296, 282)),  # apical dominance
  }),
  'pu1-ch2': ('kebo102.pdf', {
+   'fig-2-1': (2, (58, 572, 556, 684)),      # bacteria of different shapes
+   'fig-2-2': (3, (325, 450, 505, 662)),     # Nostoc
+   'fig-2-4': (5, [(340, 98, 520, 276), (340, 282, 525, 393), (340, 395, 520, 522), (340, 535, 530, 650)]),   # protists
+   'fig-2-5': (7, [(330, 236, 490, 368), (330, 372, 490, 492), (330, 495, 490, 668)]),   # fungi: Mucor, Aspergillus, Agaricus
    'fig-2-6': (10, (60, 100, 540, 335)),     # TMV and bacteriophage
  }),
  'pu1-ch3': ('kebo103.pdf', {
