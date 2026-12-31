@@ -59,11 +59,11 @@ const S = [
       ['5️⃣', 'Adenylic, guanylic, cytidylic, thymidylic, uridylic acids']
     ],
     note: 'Question bank 3-mark: what are nucleotides, and name the five. Adenosine, guanosine, thymidine, uridine and cytidine are nucleosides; adenylic, thymidylic, guanylic, uridylic and cytidylic acids are nucleotides. DNA and RNA consist of nucleotides only.' },
-  ...pyq({ part: 1, min: 0.75, ex: 'RE-NEET 2026',
-    q: 'Arrange the elements in descending order of their percentage weight in the human body: (a) Oxygen (b) Carbon (c) Hydrogen (d) Nitrogen',
-    o: ['(b), (c), (d), (a)', '(b), (a), (c), (d)', '(a), (b), (c), (d)', '(c), (a), (b), (d)'], a: 2,
-    x: 'Oxygen 65 · carbon 18.5 · hydrogen 9.5 · nitrogen 3.3 (Table 9.1).',
-    note: '20 seconds. Point back at the numbers.' }),
+  ...pyq({ part: 1, min: 0.75, ex: "KCET 2020",
+    q: "The element whose percentage weight is highest in both the earth's crust and the human body is",
+    o: ["Hydrogen", "Carbon", "Oxygen", "Calcium"], a: 2,
+    x: "Table 9.1: <b>oxygen</b> is 46.6% of the earth's crust and 65% of the human body.",
+    note: "15 seconds." }),
 
   /* ---------------- Part 2 ---------------- */
   part(2, ['Primary and secondary metabolites', 'Micro- vs macromolecules', 'Why lipids sit in the acid-insoluble fraction'], 'Part 2, about seven minutes.'),
@@ -89,11 +89,11 @@ const S = [
       ['🚫', 'Vesicles are <b>water insoluble</b> → acid-insoluble pool']
     ],
     note: 'Question bank 3-mark: lipids are not strictly macromolecules, substantiate. They are small molecules, but because they form membranes they separate with the macromolecular fraction.' },
-  ...pyq({ part: 2, min: 0.75, ex: 'NEET 2021',
-    q: 'Identify the incorrect pair.',
-    o: ['Toxin – Abrin', 'Lectins – Concanavalin A', 'Drugs – Ricin', 'Alkaloids – Codeine'], a: 2,
-    x: '<b>Ricin is a toxin</b>. Drugs: vinblastin, curcumin.',
-    note: '20 seconds.' }),
+  ...pyq({ part: 2, min: 0.75, ex: "KCET 2024",
+    q: "The exoskeleton of arthropods is made up of a complex polysaccharide known as",
+    o: ["Hyaluronic acid", "Chitin", "Waxes", "Cellulose"], a: 1,
+    x: "Exoskeletons of arthropods have a complex polysaccharide called <b>chitin</b>.",
+    note: "15 seconds." }),
 
   /* ---------------- Part 3 ---------------- */
   part(3, ['Proteins: heteropolymers and their jobs', 'Polysaccharides: cellulose to chitin', 'Nucleic acids: three parts of a nucleotide'], 'Part 3, about nine minutes.'),
@@ -118,11 +118,11 @@ const S = [
       ['Macromolecules', 'With polysaccharides and polypeptides: the <b>true</b> macromolecular fraction']
     ],
     note: 'A nucleotide has three chemically distinct components: a heterocyclic compound, a monosaccharide and phosphoric acid. Thymine is a pyrimidine present only in DNA; uracil only in RNA; cytosine in both (question bank fill in the blank).' },
-  ...pyq({ part: 3, min: 0.75, ex: 'NEET 2023',
-    q: 'Cellulose does not form blue colour with iodine because',
-    o: ['It breaks down when iodine reacts with it', 'It is a disaccharide', 'It is a helical molecule', 'It does not contain complex helices and hence cannot hold iodine'], a: 3,
-    x: 'Starch helices hold I₂ (blue); cellulose has <b>no complex helices</b>.',
-    note: '20 seconds.' }),
+  ...pyq({ part: 3, min: 0.75, ex: "KCET 2016",
+    q: "In a polysaccharide, the monosaccharides are linked by",
+    o: ["Peptide bond", "Phosphoester bond", "Glycosidic bond", "Hydrogen bond"], a: 2,
+    x: "Individual monosaccharides in a polysaccharide are linked by a <b>glycosidic bond</b>.",
+    note: "15 seconds." }),
 
   /* ---------------- Part 4 ---------------- */
   part(4, ['Four levels of protein structure', 'Haemoglobin: quaternary', 'Recall round 1'], 'Part 4, about six minutes.'),
@@ -162,11 +162,11 @@ const S = [
       ['🛝', 'Enzymes <b>lower the activation energy</b>']
     ],
     note: 'y-axis: potential energy; x-axis: progress of reaction. Activation energy is the difference in average energy content of S and the transition state. Whether the reaction is exothermic or endothermic, S has to go through the transition state. Point to the two humps: without enzyme (higher) and with enzyme (lower). Question bank: 100 moles in 20 seconds gives a rate of 5 moles per second.' },
-  ...pyq({ part: 5, min: 0.75, ex: 'NEET 2025',
-    q: 'Name the class of enzyme that catalyses: S – G + S′ → S + S′ – G (G is a group other than hydrogen).',
-    o: ['Hydrolase', 'Lyase', 'Transferase', 'Ligase'], a: 2,
-    x: '<b>Transferases</b> move a group G (not hydrogen) between two substrates.',
-    note: '20 seconds; a bridge to the classes in Part 6.' }),
+  ...pyq({ part: 5, min: 0.75, ex: "KCET 2016",
+    q: "What is the role of a competitive inhibitor during enzyme action?",
+    o: ["It enhances enzyme action", "It declines the enzyme action", "It alters the active site and prevents substrate binding", "It inhibits breaking of chemical bonds of the substrate"], a: 1, wide: true,
+    x: "The inhibitor resembles the substrate and competes for the binding site, so the substrate cannot bind and <b>enzyme action declines</b>.",
+    note: "20 seconds. Malonate and succinic dehydrogenase is the NCERT example." }),
 
   /* ---------------- Part 6 ---------------- */
   part(6, ['Catalytic cycle', 'Temperature, pH, substrate, inhibitors', 'Six classes and three co-factors'], 'Part 6, about ten minutes.'),

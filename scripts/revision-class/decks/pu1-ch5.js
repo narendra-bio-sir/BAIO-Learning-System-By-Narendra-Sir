@@ -45,7 +45,7 @@ const S = [
     ],
     tip: 'Functions: absorption of water and minerals, anchorage, storage of food, synthesis of plant growth regulators',
     note: 'Question bank MCQ I.1 (radicle), I.2 (Monstera: adventitious), I.3 (synthesis of carbohydrates is NOT a root function), I.4. 2-mark III.3 and III.4; 3-mark IV.1. NEET 2020: roots from the base of the stem are fibrous roots.' },
-  { type: 'fig', title: 'Regions of the', hl: 'Root Tip', part: 1, min: 2, fig: 'fig-5-3', cap: 'NCERT · FIG. 5.3 · THE REGIONS OF THE ROOT-TIP',
+  { type: 'fig', title: 'Regions of the', hl: 'Root Tip', part: 1, min: 3.5, fig: 'fig-5-3', cap: 'NCERT · FIG. 5.3 · THE REGIONS OF THE ROOT-TIP',
     pts: [
       ['🧢', '<b>Root cap</b>: thimble-like; protects the tender apex'],
       ['🔁', '<b>Meristematic activity</b>: small, thin-walled cells, dense protoplasm, divide repeatedly'],
@@ -53,11 +53,6 @@ const S = [
       ['🌿', '<b>Maturation</b>: cells differentiate; <b>root hairs</b> absorb water and minerals']
     ],
     note: 'Question bank 3-mark IV.2 (in today\'s test) and IV.5; 5-mark V.2 with diagram. MCQ I.5: to see mitosis, select the region of meristematic activity. NEET 2026: root hairs arise from the region of maturation.' },
-  ...pyq({ part: 1, min: 0.75, ex: 'NEET 2017',
-    q: 'Root hairs develop from the region of:',
-    o: ['Elongation', 'Root cap', 'Meristematic activity', 'Maturation'], a: 3,
-    x: 'Some epidermal cells of the <b>region of maturation</b> form root hairs.',
-    note: '20 seconds. NEET 2026 asked it again.' }),
 
   /* ---------------- Part 2 ---------------- */
   part(2, ['The stem', 'Parts of a leaf, venation', 'Simple vs compound; phyllotaxy'], 'Part 2, about nine minutes.'),
@@ -80,7 +75,7 @@ const S = [
   { type: 'vs', title: 'Simple vs', hl: 'Compound Leaf', part: 2, min: 1.5, a: 'Simple', b: 'Compound',
     rows: [['Lamina', 'Entire, or incisions <b>do not touch the midrib</b>', 'Incisions <b>reach the midrib</b>: leaflets'], ['Bud', 'In the axil of the petiole', 'In the axil of the petiole, <b>not of leaflets</b>'], ['Types', 'One undivided or incised blade', '<b>Pinnate</b>: leaflets on a rachis (<b>neem</b>) · <b>palmate</b>: at the tip of the petiole (<b>silk cotton</b>)']],
     note: 'Question bank 2-mark III.7 and III.9; 3-mark IV.8 and IV.9. MCQ I.9: neem has a pinnately compound leaf. The rachis represents the midrib.' },
-  { type: 'fig', title: 'Phyllotaxy:', hl: 'Leaf Arrangement', part: 2, min: 1.5, fig: 'fig-5-6', cap: 'NCERT · FIG. 5.6 · DIFFERENT TYPES OF PHYLLOTAXY',
+  { type: 'fig', title: 'Phyllotaxy:', hl: 'Leaf Arrangement', part: 2, min: 3, fig: 'fig-5-6', cap: 'NCERT · FIG. 5.6 · DIFFERENT TYPES OF PHYLLOTAXY',
     pts: [
       ['1️⃣', '<b>Alternate</b>: one leaf per node: <b>china rose, mustard, sunflower</b>'],
       ['2️⃣', '<b>Opposite</b>: a pair per node: <b>Calotropis, guava</b>'],
@@ -88,11 +83,6 @@ const S = [
       ['📏', 'Phyllotaxy = pattern of arrangement of <b>leaves</b> on the stem']
     ],
     note: 'Question bank 3-mark IV.11 (in today\'s test); 5-mark V.3 (a) pattern called phyllotaxy, (b) three types, (c) one leaf per node: alternate. MCQ I.12: whorled, opposite, alternate refer to the arrangement of leaves.' },
-  ...pyq({ part: 2, min: 0.75, ex: 'NEET 2019 (Odisha)',
-    q: 'Which of the following shows whorled phyllotaxy?',
-    o: ['Calotropis', 'Mustard', 'China rose', 'Alstonia'], a: 3,
-    x: '<b>Alstonia</b> is whorled; Calotropis is opposite; mustard and china rose are alternate.',
-    note: '20 seconds.' }),
 
   /* ---------------- Part 3 ---------------- */
   part(3, ['Racemose vs cymose', 'The flower: whorls, symmetry, merous, bracts', 'Hypogynous, perigynous, epigynous'], 'Part 3, about eight minutes.'),
@@ -115,11 +105,16 @@ const S = [
       ['🧭', 'Based on calyx, corolla, androecium <b>relative to the ovary</b>']
     ],
     note: 'Question bank 3-mark IV.12; MCQ I.17 (plum, in today\'s test) and I.26 (identify from the figure); fill-in II.8 (perigynous). NEET 2024 used these figures; NEET 2020: ray florets have an inferior ovary.' },
-  ...pyq({ part: 3, min: 0.75, ex: 'NEET 2020',
-    q: 'The ovary is half inferior in:',
-    o: ['Mustard', 'Sunflower', 'Plum', 'Brinjal'], a: 2,
-    x: '<b>Plum</b> is perigynous: ovary half inferior. Mustard and brinjal are hypogynous.',
-    note: '20 seconds.' }),
+  ...pyq({ part: 3, min: 0.375, ex: "KCET 2021",
+    q: "An epigynous flower is one in which",
+    o: ["Ovary is superior and other floral parts are inferior", "Ovary is inferior and other floral parts are superior", "All the floral parts are at the same level", "None of the above"], a: 1, wide: true,
+    x: "The thalamus encloses the ovary; other parts arise above it: <b>inferior ovary</b>.",
+    note: "15 seconds." }),
+  ...pyq({ part: 3, min: 0.375, ex: "KCET 2017",
+    q: "Which of the following plants produces zygomorphic flowers?",
+    o: ["Hibiscus", "Canna", "Gulmohar", "Mustard"], a: 2,
+    x: "Zygomorphic flowers: pea, <b>gulmohur</b>, bean, <i>Cassia</i>.",
+    note: "15 seconds." }),
   ...recall({ round: 1, part: 3, min: 1.25,
     qs: ['Region of the root tip where cells divide?', 'Swollen leaf base in legumes?', 'Phyllotaxy of guava?', 'Order of flowers in cymose?'],
     as: ['<b>Meristematic activity</b>', '<b>Pulvinus</b>', '<b>Opposite</b>', '<b>Basipetal</b>'] }),
@@ -170,11 +165,16 @@ const S = [
       ['🌸', '<b>Free central</b>: no septa: <b>Dianthus, primrose</b> · <b>basal</b>: one ovule: <b>sunflower, marigold</b>']
     ],
     note: 'Question bank 5-mark V.7 and V.9 and VI.3 (identify A to D). MCQ I.22 (primrose: free central), I.23 (mustard: parietal). NEET 2026 and RE-NEET 2026 both matched placentation with examples; NEET 2019: parietal.' },
-  ...pyq({ part: 4, min: 0.75, ex: 'NEET 2021',
-    q: 'Diadelphous stamens are found in:',
-    o: ['Citrus', 'Pea', 'China rose and citrus', 'China rose'], a: 1,
-    x: '<b>Pea</b>: two bundles. China rose is monoadelphous; citrus polyadelphous.',
-    note: '20 seconds. NEET 2022: Pisum sativum has vexillary aestivation and diadelphous stamens.' }),
+  ...pyq({ part: 4, min: 0.375, ex: "KCET 2026",
+    q: "Identify the flower with polyadelphous condition.",
+    o: ["Mustard", "China rose", "Citrus", "Pea"], a: 2,
+    x: "Stamens united in more than two bundles, <b>polyadelphous</b>, as in citrus.",
+    note: "15 seconds. China rose is monoadelphous, pea diadelphous." }),
+  ...pyq({ part: 4, min: 0.375, ex: "KCET 2022",
+    q: "The stalk of the stamen is the",
+    o: ["Peduncle", "Filament", "Pedicel", "Petiole"], a: 1,
+    x: "A stamen has a stalk, the <b>filament</b>, and an anther.",
+    note: "10 seconds." }),
 
   /* ---------------- Part 5 ---------------- */
   part(5, ['The fruit and the pericarp', 'Dicot seed', 'Monocot seed'], 'Part 5, about seven minutes.'),
@@ -194,7 +194,7 @@ const S = [
       ['🫘', 'Endospermic: <b>castor</b> · non-endospermous: <b>bean, gram, pea</b>']
     ],
     note: 'Question bank 2-mark III.17 (two layers of seed coat); MCQ I.27 (hilum); fill-in II.6 (micropyle). NEET 2024 asked which part of the seed forms the root (the radicle).' },
-  { type: 'fig', title: 'Monocotyledonous', hl: 'Seed', part: 5, min: 1.5, fig: 'fig-5-15', cap: 'NCERT · FIG. 5.15 · STRUCTURE OF A MONOCOTYLEDONOUS SEED',
+  { type: 'fig', title: 'Monocotyledonous', hl: 'Seed', part: 5, min: 3, fig: 'fig-5-15', cap: 'NCERT · FIG. 5.15 · STRUCTURE OF A MONOCOTYLEDONOUS SEED',
     pts: [
       ['🌽', 'Generally endospermic (orchids: non-endospermic); bulky <b>endosperm</b>'],
       ['🧱', '<b>Aleurone layer</b>: proteinous, separates embryo'],
@@ -202,11 +202,6 @@ const S = [
       ['🧦', '<b>Coleoptile</b> sheathes plumule · <b>coleorhiza</b> sheathes radicle']
     ],
     note: 'Question bank 5-mark V.10 and V.11 (draw and explain), VI.1 (label A to E); 2-mark III.20 coleoptile vs coleorhiza (in today\'s test). MCQ I.25 (scutellum, in today\'s test), I.28 (aleurone: protein layer); fill-in II.5.' },
-  ...pyq({ part: 5, min: 0.75, ex: 'NEET 2017',
-    q: 'Coconut fruit is a:',
-    o: ['Berry', 'Nut', 'Capsule', 'Drupe'], a: 3,
-    x: 'Coconut, like mango, is a <b>drupe</b>; its mesocarp is fibrous.',
-    note: '20 seconds.' }),
 
   /* ---------------- Part 6 ---------------- */
   part(6, ['Floral formula symbols', 'Floral diagram', 'Family Solanaceae'], 'Part 6, about seven minutes.'),
@@ -227,14 +222,9 @@ const S = [
     ],
     tip: '⊕ ⚥ K<sub>(5)</sub> C<sub>(5)</sub> A<sub>5</sub> G<sub>(2)</sub> superior',
     note: 'Today\'s other 5-mark choice: salient features of Solanaceae with floral formula and economic importance (question bank V.12; VI.2 asks the floral diagram from the formula). Stem underground in potato (Solanum tuberosum). NEET 2019 Odisha: obliquely placed bicarpellary ovary in Solanum.' },
-  { type: 'nums', title: 'Solanaceae:', hl: 'Economic Importance', part: 6, min: 1.25,
+  { type: 'nums', title: 'Solanaceae:', hl: 'Economic Importance', part: 6, min: 2.75,
     items: [['Food', 'tomato'], ['Food', 'brinjal, potato'], ['Spice', 'chilli'], ['Medicine', 'belladonna'], ['Medicine', 'ashwagandha'], ['Fumigatory', 'tobacco'], ['Ornamental', 'petunia'], ['Family', '“potato family”']],
     note: 'Question bank 2-mark III.8 (economically important plants); fill-in II.9 (belladonna and ashwagandha: Solanaceae); MCQ I.29 (mustard and Argemone are not Solanaceae).' },
-  ...pyq({ part: 6, min: 0.75, ex: 'NEET 2019 (Odisha)',
-    q: 'Bicarpellary ovary with obliquely placed septum is seen in:',
-    o: ['Sesbania', 'Brassica', 'Aloe', 'Solanum'], a: 3,
-    x: 'Solanaceae: gynoecium <b>bicarpellary, obliquely placed</b>, as in <b>Solanum</b>.',
-    note: '20 seconds.' }),
   ...recall({ round: 2, part: 6, min: 1,
     qs: ['Aestivation of cotton?', 'Stamens attached to perianth?', 'Placentation in Dianthus?', 'Proteinous layer of maize seed?'],
     as: ['<b>Twisted</b>', '<b>Epiphyllous</b> (lily)', '<b>Free central</b>', '<b>Aleurone layer</b>'] }),
