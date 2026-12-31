@@ -38,12 +38,14 @@ T.SECTIONS.forEach(s => s.qs.forEach(q => { q.n = ++n; q.mk = s.each; q.sec = s;
 const total = T.SECTIONS.reduce((a, s) => a + s.each * (s.answer === 'all' ? s.qs.length : s.answer), 0);
 if (total !== 20) throw new Error('paper totals ' + total);
 const ALL = T.SECTIONS.flatMap(s => s.qs);
-ALL.forEach(q => { if (q.qfig) makeQfig(q); });
+/* q.qbfig: a diagram cropped from the question bank (jpg in $QB_FIGS, never committed); shown in the paper and, unless q.fig names another figure, in the solutions */
+ALL.forEach(q => { if (q.qfig) makeQfig(q);
+  else if (q.qbfig){ if (!process.env.QB_FIGS) throw new Error('set QB_FIGS (folder with the question bank figure crops)'); q.qimg = path.join(process.env.QB_FIGS, q.qbfig + '.jpg'); if (!q.fig) q.fig = q.qimg; } });
 /* diagram-based questions: a figure in the paper (identify / interpret), or a question that asks for a diagram, graph or flow chart */
 /* optional sub-questions: q.sub = [[label, text, marks?], ...], printed one below the other (after the figure) with the marks at the right */
 const subs = q => q.sub ? `<div class="sqs">${q.sub.map(([l, t, mk]) => `<div class="sq"><span class="sl">${l}</span><span class="st">${t}</span>${mk != null ? `<span class="sm">(${mk})</span>` : ''}</div>`).join('')}</div>` : '';
 const qtext = q => q.q + (q.sub ? ' ' + q.sub.map(x => x[1]).join(' ') : '');
-ALL.forEach(q => { q.dg = q.qfig ? 'fig' : /diagram|flow ?chart|graph/i.test(qtext(q)) ? 'draw' : ''; });
+ALL.forEach(q => { q.dg = q.qimg ? 'fig' : /diagram|flow ?chart|graph/i.test(qtext(q)) ? 'draw' : ''; });
 if (!ALL.some(q => q.dg)) throw new Error('no diagram question (figure to identify, or diagram to draw) in the paper');
 
 /* annual (board) exam pattern: Part A = I (MCQ) + II (fill in the blanks), Part B = III (2 marks), Part C = IV (3 marks), Part D = V (5 marks) */
