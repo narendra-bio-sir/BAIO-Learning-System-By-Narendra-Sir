@@ -1,0 +1,22 @@
+# I PUC Maths Ch 11 Introduction to Three Dimensional Geometry: Special Edition notes, keyed by NCERT page number.
+JOIN = {216: 215}
+SEC = {210: 'Signs in Octants', 211: 'Examples 1–2 · Exercise 11.1 · 11.4 Distance', 212: 'Examples 3–5', 213: 'Exercise 11.2 · Miscellaneous Examples', 214: 'Miscellaneous Examples', 215: 'Miscellaneous Exercise · Summary · Historical Note'}
+NOTES = {
+ 208: [{'h': '11.1 Introduction', 'c': 't', 'b': ['A point in a plane needs two numbers; in space it needs three', 'Example: a ball hanging in a room needs its height above the floor too', 'Three mutually perpendicular lines give the coordinates of a point in space']}],
+ 209: [{'h': '11.2 Axes and planes (Fig 11.2)', 'c': 't', 'b': ['Axes X′OX, Y′OY, Z′OZ through origin O: rectangular coordinate system', 'Coordinate planes: XY, YZ, ZX', 'The three planes divide space into <b>eight octants</b>: XOYZ, X′OYZ, X′OY′Z, XOY′Z, and their images below (Z′)']},
+      {'h': '11.3 Coordinates of a point', 'c': 'p', 'b': ['Drop perpendiculars to the planes: P(x, y, z)', 'x = distance from YZ-plane, y from ZX-plane, z from XY-plane']}],
+ 210: [{'h': 'Table 11.1: signs (Fig 11.3)', 'c': 't', 'tb': [['I', '(+, +, +)'], ['II', '(−, +, +)'], ['III', '(−, −, +)'], ['IV', '(+, −, +)'], ['V', '(+, +, −)'], ['VI', '(−, +, −)'], ['VII', '(−, −, −)'], ['VIII', '(+, −, −)']]},
+      {'h': 'Remark', 'c': 'p', 'tb': [['Origin', '(0, 0, 0)'], ['On x-axis', '(x, 0, 0)'], ['On y-axis', '(0, y, 0)'], ['On z-axis', '(0, 0, z)'], ['On XY-plane', '(x, y, 0)'], ['On YZ-plane', '(0, y, z)'], ['On ZX-plane', '(x, 0, z)']]}],
+ 211: [{'h': 'Examples 1–2', 'c': 't', 'b': ['P(2, 4, 5): foot F on ZX-plane is (2, 0, 5)', '(−3, 1, 2) in octant II; (−3, 1, −2) in octant VI']},
+       {'h': 'Exercise 11.1 focus', 'c': 'p', 'ck': ['y and z coordinates of a point on the x-axis are zero', 'Octants of given points', 'Fill in the blanks on axes and planes']},
+       {'h': '11.4 Distance between two points (Fig 11.4)', 'c': 'o', 'fx': [['Distance', 'PQ = √[(x<sub>2</sub> − x<sub>1</sub>)<sup>2</sup> + (y<sub>2</sub> − y<sub>1</sub>)<sup>2</sup> + (z<sub>2</sub> − z<sub>1</sub>)<sup>2</sup>]'], ['From origin', 'OP = √(x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>)']], 'b': ['Proof: PQ is the diagonal of a cuboid with edges along the axes']}],
+ 212: [{'h': 'Examples 3–5', 'c': 't', 'b': ['(1, −3, 4) and (−4, 1, 2): √45 = 3√5', 'P(−2, 3, 5), Q(1, 2, 3), R(7, 0, −1) collinear: PQ + QR = PR (√14 + 2√14 = 3√14)', '(0, 7, −10), (1, 6, −6), (4, 9, −6): two equal sides → isosceles triangle']},
+       {'h': 'Using distances', 'c': 'p', 'ck': ['Collinear: sum of two distances = third', 'Right triangle: Pythagoras on the three sides', 'Parallelogram: opposite sides equal; rectangle: diagonals equal too']}],
+ 213: [{'h': 'Exercise 11.2 focus', 'c': 't', 'ck': ['Distances between given pairs of points', 'Show points are collinear', 'Vertices of right-angled, isosceles triangles or a parallelogram', 'Locus of points equidistant from two points', 'Locus with sum of distances from two points constant']},
+       {'h': 'Example 6', 'c': 'p', 'b': ['PA<sup>2</sup> + PB<sup>2</sup> = 2k<sup>2</sup> for A(3, 4, 5), B(−1, 3, −7)', 'Locus: 2(x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>) − 4x − 14y + 4z + 109 = 2k<sup>2</sup>']}],
+ 214: [{'h': 'Miscellaneous examples', 'c': 't', 'b': ['Use the distance formula to prove shapes (parallelogram, rectangle, square) from vertices', 'Find a missing vertex from equal-distance conditions']}],
+ 215: [{'h': 'Miscellaneous exercise focus', 'c': 't', 'ck': ['Fourth vertex of a parallelogram', 'Lengths of medians of a triangle', 'Coordinates of a point with given distances from axes', 'Locus of P with PA + PB constant']},
+       {'h': 'Summary', 'c': 'p', 'ck': ['Three mutually perpendicular axes; three coordinate planes; eight octants', 'Point in space: (x, y, z)', 'On x-axis (x, 0, 0); on XY-plane (x, y, 0)', 'Distance: √[(x<sub>2</sub> − x<sub>1</sub>)<sup>2</sup> + (y<sub>2</sub> − y<sub>1</sub>)<sup>2</sup> + (z<sub>2</sub> − z<sub>1</sub>)<sup>2</sup>]']},
+       {'h': 'Historical note', 'c': 'o', 'b': ['Descartes (1596–1650), father of analytical geometry, worked in the plane (1637)', 'Fermat (1601–1665) and La Hire (1640–1718) likewise; three-dimensional coordinates developed later']},
+       {'h': 'Quick checks', 'c': 't', 'qa': [['Octant of (−1, −2, −3)?', 'VII'], ['Distance of (3, 4, 12) from origin?', '13'], ['Coordinates of a point on the YZ-plane?', '(0, y, z)']]}],
+}

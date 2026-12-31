@@ -1,0 +1,33 @@
+# I PUC Physics Ch 8 Mechanical Properties of Solids: Special Edition notes, keyed by NCERT page number.
+JOIN = {178: 177, 179: 177}
+SEC = {176: 'Summary', 177: 'Points to Ponder · Exercises'}
+NOTES = {
+ 167: [{'h': 'Elasticity and plasticity', 'c': 't', 'b': ['Real bodies deform under force', '<b>Elasticity</b>: property of regaining original size and shape when the force is removed', '<b>Plasticity</b>: no tendency to regain shape (putty, mud)']},
+       {'h': 'Why it matters', 'c': 'p', 'b': ['Design of buildings, bridges, cranes, ropes depends on elastic behaviour']}],
+ 168: [{'h': '8.2 Stress', 'c': 't', 'fx': [['Stress', 'σ = F/A (N m<sup>−2</sup> = Pa)']], 'b': ['Restoring force per unit area', 'Dimensions [M L<sup>−1</sup> T<sup>−2</sup>]']},
+       {'h': 'Types of stress and strain (Fig 8.1)', 'c': 'p', 'tb': [['Tensile / compressive (longitudinal) stress', 'longitudinal strain ΔL/L'], ['Shearing (tangential) stress', 'shearing strain Δx/L = tan θ ≈ θ'], ['Hydraulic stress', 'volume strain ΔV/V']]}],
+ 169: [{'h': 'Hydraulic stress', 'c': 't', 'b': ['Body in a fluid: equal pressure all round; volume changes, shape does not']},
+       {'h': '8.3 Hooke’s law', 'c': 'p', 'b': ['<b>For small deformations, stress is directly proportional to strain</b>'], 'fx': [['Hooke', 'stress = k × strain']]},
+       {'h': '8.4 Stress–strain curve (Fig 8.2)', 'c': 'o', 'tb': [['O to A', 'linear: Hooke’s law obeyed'], ['A to B (yield point / elastic limit)', 'not proportional, but recovers'], ['Beyond B', 'permanent set: plastic deformation'], ['D', 'ultimate tensile strength'], ['E', 'fracture point']], 'b': ['D and E close: <b>brittle</b>; far apart: <b>ductile</b>']}],
+ 170: [{'h': 'Elastomers', 'c': 't', 'b': ['Rubber, aorta tissue (Fig 8.3): large elastic region but do not obey Hooke’s law']},
+       {'h': '8.5 Elastic moduli', 'c': 'p', 'b': ['Ratio of stress to strain = modulus of elasticity']},
+       {'h': '8.5.1 Young’s modulus', 'c': 'o', 'fx': [['Y', 'Y = σ/ε = (F/A)/(ΔL/L) = FL/(AΔL)']], 'b': ['Same unit as stress (Pa); Table 8.1: steel ≈ 200 GPa, aluminium 70 GPa']}],
+ 171: [{'h': 'Steel is most elastic', 'c': 't', 'b': ['0.1% strain in 0.1 cm<sup>2</sup> wire: steel 2000 N, aluminium 690 N, brass 900 N, copper 1100 N', 'Metals have large Y; that is why steel is used in heavy-duty machines']},
+       {'h': 'Examples 8.1–8.2', 'c': 'p', 'tb': [['8.1 Steel rod r = 10 mm, 1.0 m, 100 kN', 'stress 3.18 × 10<sup>8</sup> Pa; elongation 1.59 mm; strain 0.16%'], ['8.2 Copper 2.2 m + steel 1.6 m, d = 3.0 mm, total stretch 0.70 mm', 'load ≈ 1.8 × 10<sup>2</sup> N']]},
+       {'h': 'Example 8.3: human pyramid (Fig 8.4)', 'c': 'o', 'b': ['Bottom performer supports 220 kg; each thighbone 1078 N']}],
+ 172: [{'h': 'Example 8.3 answer', 'c': 't', 'b': ['Thighbone 50 cm long, radius 2.0 cm, Y = 9.4 × 10<sup>9</sup> Pa', 'Compression ≈ <b>4.7 × 10<sup>−5</sup> m</b>: tiny']},
+       {'h': '8.5.2 Shear modulus (Fig 8.5)', 'c': 'p', 'fx': [['G', 'G = (F/A)/(Δx/L) = F/(Aθ)']], 'b': ['Also called <b>modulus of rigidity</b>', 'Usually G ≈ Y/3 (Table 8.2)']},
+       {'h': 'Example 8.4', 'c': 'o', 'b': ['Lead slab 50 cm side, 10 cm thick, shear force 9.0 × 10<sup>4</sup> N', 'Upper edge displaced ≈ <b>0.16 mm</b> (Fig 8.6)']}],
+ 173: [{'h': '8.5.3 Bulk modulus', 'c': 't', 'fx': [['B', 'B = −p/(ΔV/V)'], ['Compressibility', 'k = 1/B']], 'b': ['Negative sign: pressure increase → volume decrease', 'Table 8.3: solids have largest B, gases smallest']},
+       {'h': 'Table 8.4: summary of moduli', 'c': 'p', 'tb': [['Tensile/compressive', 'Young’s modulus: solids only'], ['Shearing', 'shear modulus: solids only'], ['Hydraulic', 'bulk modulus: solids, liquids, gases']]}],
+ 174: [{'h': 'Compressibility', 'c': 't', 'b': ['Gases about a million times more compressible than solids', 'Solids: tight coupling of neighbouring atoms']},
+       {'h': '8.5.4 Poisson’s ratio', 'c': 'p', 'fx': [['Poisson’s ratio', 'σ = lateral strain/longitudinal strain = (Δd/d)/(ΔL/L)']], 'b': ['No units; steel 0.28–0.30, aluminium about 0.33']},
+       {'h': 'Example 8.5', 'c': 'o', 'b': ['Indian ocean depth 3000 m, B<sub>water</sub> = 2.2 × 10<sup>9</sup> Pa', 'Fractional compression ΔV/V ≈ <b>1.36%</b>']},
+       {'h': '8.5.5 Elastic potential energy', 'c': 'b', 'fx': [['Energy per unit volume', 'u = ½ × stress × strain']], 'b': ['Total: U = ½ × stress × strain × volume']}],
+ 175: [{'h': '8.6 Applications', 'c': 't', 'tb': [['Crane rope for 10 t load', 'r ≈ 1 cm; with safety factor 10, ≈ 3 cm; made of many thin strands'], ['Bridges and beams (Fig 8.6)', 'sag δ = Wl<sup>3</sup>/(4bd<sup>3</sup>Y): increase depth d'], ['I-shaped girders (Fig 8.7)', 'large load surface with less weight; avoid buckling'], ['Mountains', 'height limited to about 10 km by shear strength of rock']]}],
+ 176: [{'h': 'Summary', 'c': 't', 'ck': ['Stress = F/A; strain = fractional change', 'Three stresses: tensile/compressive, shearing, hydraulic', 'Hooke’s law; stress–strain curve; ductile vs brittle', 'Y, G, B; Poisson’s ratio; u = ½ stress × strain']},
+       {'h': 'Formula box', 'c': 'p', 'fx': [['Y', 'FL/(AΔL)'], ['G', 'F/(Aθ)'], ['B', '−pV/ΔV']]}],
+ 177: [{'h': 'Points to ponder', 'c': 't', 'b': ['Wire hung from a ceiling with weight F: tension at any cross-section is F, not 2F', 'Hooke’s law fails for large strains', 'Rubber is not more elastic than steel: steel has far larger Y', 'Elastic limit and ultimate strength are different points']},
+       {'h': 'Exercises: focus', 'c': 'p', 'ck': ['Stress–strain graphs A and B: larger Y, stronger material (8.3)', 'Steel vs copper wires same load (8.5)', 'Rigid bar on three wires (8.10)', 'Bulk modulus of water from data (8.12); density at 80 atm (8.13)']},
+       {'h': 'Quick checks', 'c': 'o', 'qa': [['Which modulus is defined for all states of matter?', 'Bulk modulus'], ['Unit of strain?', 'None (it is a ratio)'], ['Elastic energy per unit volume?', '½ × stress × strain']]}],
+}
