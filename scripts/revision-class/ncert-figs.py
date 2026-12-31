@@ -98,7 +98,9 @@ FIGS = {
  }),
  'pu1-ch18': ('kebo118.pdf', {
    'fig-18-1': (2, (55, 108, 270, 456)),     # neuron
+   'fig-18-2': (3, (78, 104, 392, 310)),     # impulse conduction through an axon
    'fig-18-3': (4, (152, 444, 486, 686)),    # axon terminal and synapse
+   'fig-18-4': (5, (60, 444, 448, 690)),     # sagittal section of the human brain
  }),
  'pu1-ch19': ('kebo119.pdf', {
    'fig-19-2': (2, (282, 98, 512, 365)),     # pituitary and hypothalamus

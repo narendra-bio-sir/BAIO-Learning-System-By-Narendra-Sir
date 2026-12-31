@@ -6,7 +6,7 @@ const id = process.argv[2]; if (!id) { console.error('usage: render.js <deck id>
 const { META: M, PARTS, SLIDES } = require('./decks/' + id + '.js');
 const ROOT = path.join(__dirname, '..', '..'), OUT = path.join(ROOT, M.chap + '-assets', 'revision', id);
 const plain = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-const CFG = { chap: M.chap, kick: 'PU-I BIOLOGY · CHAPTER ' + M.n + ' · REVISION CLASS' + (M.part ? ' · ' + M.part.toUpperCase() : ''), ref: 'NCERT Biology Class XI, Chapter ' + M.n };
+const CFG = { chap: M.chap, kick: 'PU-I BIOLOGY · CHAPTER ' + M.n + ' · REVISION CLASS' + (M.part ? ' · ' + M.part.toUpperCase() : ''), ref: M.ref || ('NCERT Biology Class XI, Chapter ' + M.n) };
 (async () => {
   const only = process.argv[3] ? process.argv[3].split(',').map(Number) : null;
   fs.mkdirSync(OUT, { recursive: true });
@@ -14,7 +14,7 @@ const CFG = { chap: M.chap, kick: 'PU-I BIOLOGY · CHAPTER ' + M.n + ' · REVISI
   const D = SLIDES.map((s, i) => Object.assign({}, s, { n: i + 1, total: SLIDES.length, parts: PARTS }));
   await p.goto(srv.url + 'scripts/revision-class/slides.html'); await p.evaluate(() => document.fonts.ready);
   await p.evaluate(c => window.setCfg(c), CFG);
-  const cover = { chap: M.chap, n: M.n, t1: M.t1, t2: M.t2, sub: M.coverSub, fig: M.coverFig, chips: M.chips, next: M.next, big: M.big };
+  const cover = { chap: M.chap, n: M.n, t1: M.t1, t2: M.t2, sub: M.coverSub, tag: M.coverTag, fig: M.coverFig, chips: M.chips, next: M.next, big: M.big };
   const log = [];
   for (const s of D){
     if (only && !only.includes(s.n)) continue;
