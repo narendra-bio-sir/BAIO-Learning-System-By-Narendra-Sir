@@ -241,30 +241,23 @@ function blocks(u, W, o){
           txt(it[0], cx + .55*u, cy + chh/2, fp2, 700, m ? T.more[2] : T.text); cx += it[2] + g2; }); }); } });
   }
 
-  if(o.cta === 'panel'){
-    B.push({ gap:1.0*u });
-    var q = 3.1*u, pd = .36*u, l1 = 'FREE APP  ·  OPEN IN ANY BROWSER', u1 = 'narendra-bio-sir.github.io/', u2 = 'BAIO-Learning-System-By-Narendra-Sir', l4 = 'Scan the QR code or tap the link',
-        tw = Math.max(mw(l1, .36*u, 800, .05), mw(u1, .45*u, 700), mw(u2, .45*u, 700), mw(l4, .36*u, 500)), pw = pd + q + .6*u + tw + .6*u;
-    B.push({ h: q + 2*pd, w:pw, draw:function(x, y, WW){
-      box(x, y, o.panelFull ? WW : pw, q + 2*pd, .55*u, T.panel, T.line, lw); qr(x + pd, y + pd, q);
-      var tx = x + pd + q + .6*u, cy = y + pd + q/2;
-      txt(l1, tx, cy - 1.08*u, .36*u, 800, T.acc[0], .05); txt(u1, tx, cy - .33*u, .45*u, 700, T.text); txt(u2, tx, cy + .32*u, .45*u, 700, T.text); txt(l4, tx, cy + 1.08*u, .36*u, 500, T.muted); } });
-  } else {
-    B.push({ gap:.85*u });
-    var up = .42*u, a1 = 'FREE APP  ·  ', b1 = 'narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir', wa = mw(a1, up, 800), wb = mw(b1, up, 600), one2 = wa + wb <= W,
-        b2a = 'narendra-bio-sir.github.io/', b2b = 'BAIO-Learning-System-By-Narendra-Sir';
-    B.push({ h:(one2 ? 1 : 2)*up*1.5, w: one2 ? wa + wb : Math.max(wa + mw(b2a, up, 600), mw(b2b, up, 600)), draw:function(x, y){
-      txt(a1, x, y + up*.75, up, 800, T.acc[0]);
-      if(one2) txt(b1, x + wa, y + up*.75, up, 600, T.sub);
-      else { txt(b2a, x + wa, y + up*.75, up, 600, T.sub); txt(b2b, x, y + up*2.25, up, 600, T.sub); } } });
+  /* QR panel (no web address: the QR code opens the app) */
+  if(!o.noQr){
+  B.push({ gap: o.cta === 'panel' ? 1.0*u : .9*u });
+  var q = (o.cta === 'panel' ? 3.1 : 2.5)*u, pd = .36*u, l1 = 'FREE APP', l2 = 'Scan to open BAIO', l3 = 'Works in any phone browser',
+      tw = Math.max(mw(l1, .36*u, 800, .14), mw(l2, .62*u, 800), mw(l3, .38*u, 500)), pw = pd + q + .6*u + tw + .7*u;
+  B.push({ h: q + 2*pd, w:pw, draw:function(x, y, WW){
+    box(x, y, o.panelFull ? WW : pw, q + 2*pd, .55*u, T.panel, T.line, lw); qr(x + pd, y + pd, q);
+    var tx = x + pd + q + .6*u, cy = y + pd + q/2;
+    txt(l1, tx, cy - .78*u, .36*u, 800, T.acc[0], .14); txt(l2, tx, cy, .62*u, 800, T.text); txt(l3, tx, cy + .74*u, .38*u, 500, T.muted); } });
   }
 
   if(o.avatar){
     B.push({ gap:1.0*u });
     var A = 2.5*u, n1 = 'Narendra Sir', n2 = 'Your Biology guide · NEET · KCET · Board';
     B.push({ h:A, w: A + .6*u + Math.max(mw(n1, .78*u, 800), mw(n2, .4*u, 600)), draw:function(x, y){
-      ctx.save(); ctx.beginPath(); ctx.arc(x + A/2, y + A/2, A/2, 0, Math.PI*2); ctx.fillStyle = T.card; ctx.fill(); ctx.clip();
-      if(img.naturalWidth){ var iw = img.naturalWidth, ih = img.naturalHeight, s = iw*.46; ctx.drawImage(img, iw*.54 - s/2, ih*.27 - s/2, s, s, x, y, A, A); }
+      ctx.save(); ctx.beginPath(); ctx.arc(x + A/2, y + A/2, A/2, 0, Math.PI*2); var bgG = ctx.createLinearGradient(x, y, x + A, y + A); bgG.addColorStop(0, T.logo[0]); bgG.addColorStop(1, T.logo[1]); ctx.fillStyle = bgG; ctx.fill(); ctx.clip();
+      if(img.naturalWidth){ var iw = img.naturalWidth, ih = img.naturalHeight, s = iw*.68; ctx.drawImage(img, 0, ih*.02, s, s, x, y, A, A); /* head and shoulders: the face sits in the left part of the cut-out */ }
       ctx.restore(); ctx.beginPath(); ctx.arc(x + A/2, y + A/2, A/2, 0, Math.PI*2); ctx.lineWidth = .12*u; ctx.strokeStyle = grad(x, x + A, T.acc); ctx.stroke();
       txt(n1, x + A + .6*u, y + A*.38, .78*u, 800, T.text); txt(n2, x + A + .6*u, y + A*.7, .4*u, 600, T.muted); } });
   }
@@ -320,7 +313,7 @@ function draw(S, withPhoto){
   if(S.safe){ pl = sa[2]*.03; pr = sa[2]*.03; pt = sa[3]*.06; }
   var x0 = sa[0] + pl, x1 = sa[0] + sa[2] - pr, bw = x1 - x0, bh = sa[3] - 2*pt, y0 = sa[1] + pt;
   var cw = bw*(hasImg ? .66 : .64), gap = bw*.04, colX = x0 + cw + gap, colW = x1 - colX;
-  var o2 = { grid:0, cta: hasImg && bh >= 380 ? 'panel' : 'url', avatar:false };
+  var o2 = { grid:0, cta: bh >= 380 ? 'panel' : 'mini', avatar:false, noQr: !hasImg };
   if(hasImg){
     var ph = S.safe ? (h - sa[1] + sa[3]*.06) : h*.94; ph = Math.min(ph, colW*1.25/(img.naturalWidth/img.naturalHeight));
     photo(colX + colW/2, h, ph);
