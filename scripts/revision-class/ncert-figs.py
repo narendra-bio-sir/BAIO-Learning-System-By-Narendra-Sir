@@ -66,6 +66,10 @@ FIGS = {
  }),
  'pu1-ch10': ('kebo110.pdf', {
    'fig-10-1': (1, (298, 118, 502, 320)),    # cell cycle
+   'fig-10-2a': (3, [(345, 108, 505, 236), (345, 240, 505, 362), (345, 386, 505, 522), (345, 526, 505, 650)]),   # mitosis: prophase to metaphase
+   'fig-10-2b': (4, [(62, 105, 222, 270), (62, 292, 222, 460), (62, 486, 222, 642)]),   # mitosis: anaphase, telophase, daughter cells
+   'fig-10-3': (7, (40, 102, 535, 322)),     # stages of meiosis I
+   'fig-10-4': (8, (50, 100, 540, 361)),     # stages of meiosis II
  }),
  'pu1-ch11': ('kebo111.pdf', {
    'fig-11-1': (3, (64, 98, 285, 450)),      # Priestley's experiment
