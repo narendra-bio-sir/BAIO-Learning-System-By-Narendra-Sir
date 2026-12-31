@@ -28,6 +28,9 @@ window.BPYQ = {
   fig: {
     pollen:'NCERT Fig 1.5 (b): a microspore maturing into a pollen grain; the last one is the mature 2-celled pollen grain',
     embryo:'NCERT Fig 1.14: (a) a typical dicot embryo; (b) L.S. of a grass embryo (monocot)',
+    'embryo-d':'NCERT Fig 1.14 (a): a typical dicot embryo',
+    'embryo-m':'NCERT Fig 1.14 (b): L.S. of a grass embryo (monocot)',
+    pollen2:'NCERT Fig 1.5 (b): the mature 2-celled pollen grain',
     esac:'NCERT Fig 1.8: (a) ovule with megaspore mother cell, dyad and tetrad; (b) 2-, 4- and 8-nucleate embryo sac; (c) mature embryo sac',
     pistil:'NCERT Fig 1.12: pollen germinating on the stigma and the pollen tube growing into the embryo sac',
     wind:'NCERT Fig 1.10: a wind-pollinated plant with a compact inflorescence and well-exposed stamens',
@@ -37,6 +40,8 @@ window.BPYQ = {
     snap:'NCERT Fig 4.6: incomplete dominance in snapdragon (red × white → pink; F2 1 red : 2 pink : 1 white)',
     bee:'NCERT Fig 4.13: sex determination in honey bee',
     pedigree:'NCERT Fig 4.13: symbols used in human pedigree analysis',
+    'pedigree-23':'NCERT Fig 4.13: pedigree symbols for sex unspecified and mating',
+    'pedigree-7':'NCERT Fig 4.13: pedigree symbol for mating between relatives (consanguineous mating)',
     tu:'NCERT Fig 5.9: schematic structure of a transcription unit',
     lac:'NCERT Fig 5.14: the lac operon without and with the inducer',
     fp:'NCERT Fig 5.16: schematic representation of DNA fingerprinting',
@@ -47,16 +52,17 @@ window.BPYQ = {
     pyrb:'NCERT Fig 12.4 (b): upright pyramid of biomass',
     pyrc:'NCERT Fig 12.4 (c): an inverted pyramid, the same shape as 21 primary consumers on 4 producers'
   },
-  /* 'year-no': [figure, 'q' = part of the question | 'a' = with the answer] */
+  /* 'year-no': [figure, 'q' = part of the question | 'a' = with the answer]
+     Only questions that ask for a diagram (draw, sketch, schematic, refer to the figure, or diagram options) get one,
+     and the figure shows only what is asked: the dicot or the monocot embryo, the mature pollen grain alone, etc. */
   qf: {
     '2026-43':['fp','q'], '2026-44':['pbr','q'],
-    '2024-37':['female','a'], '2026-36':['female','a'], '2025-35':['mammary','a'], '2025-29':['male','a'],
-    '2025-21':['embryo','a'], '2026-28':['embryo','a'], '2026-21':['pollen','a'], '2026-35':['esac','a'],
-    '2024-45':['pistil','a'], '2025-28':['wind','a'],
-    '2024-38':['snap','a'], '2025-37':['snap','a'], '2026-37':['snap','a'], '2025-36':['bee','a'], '2024-18':['bee','a'],
-    '2025-7':['pedigree','a'], '2026-23':['pedigree','a'],
-    '2024-41a':['tu','a'], '2025-43':['tu','a'], '2026-38':['lac','a'], '2024-47':['hiv','a'],
-    '2025-40':['rdna','a'], '2024-12':['pcr','a'], '2026-10':['pcr','a'],
+    '2024-37':['female','a'], '2026-36':['female','a'], '2025-35':['mammary','a'],
+    '2025-21':['embryo-d','a'], '2026-28':['embryo-m','a'], '2026-21':['pollen2','a'],
+    '2024-38':['snap','a'], '2026-37':['snap','a'], '2025-36':['bee','a'],
+    '2025-7':['pedigree-7','a'], '2026-23':['pedigree-23','a'],
+    '2024-41a':['tu','a'], '2025-43':['tu','a'], '2024-47':['hiv','a'],
+    '2025-40':['rdna','a'], '2026-10':['pcr','a'],
     '2024-35':['pyrb','a'], '2026-34':['pyrb','a'], '2025-34':['pyrc','a']
   },
   q: [

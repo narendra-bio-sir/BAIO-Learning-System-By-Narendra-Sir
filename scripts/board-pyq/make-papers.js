@@ -18,6 +18,12 @@ const D = ctx.window.BPYQ;
 const CH = {}; D.ch.forEach(c => { CH[c[0]] = c; });
 const b64 = (f, t) => `data:${t};base64,` + fs.readFileSync(path.join(ROOT, f)).toString('base64');
 const FIG = (k) => b64('board-pyq/fig/' + k + '.webp', 'image/webp');
+/* WebP width in pixels (VP8, VP8L or VP8X header): figures are cropped at 3× NCERT print size, so every figure is
+   shown at the same scale (half its pixel width, about 1.5× the book) and a small crop such as one pedigree symbol stays small */
+const figW = (k) => { const b = fs.readFileSync(path.join(ROOT, 'board-pyq/fig/' + k + '.webp')), t = b.toString('ascii', 12, 16);
+  if (t === 'VP8X') return 1 + b.readUIntLE(24, 3);
+  if (t === 'VP8L') return 1 + (b.readUInt32LE(21) & 0x3FFF);
+  return b.readUInt16LE(26) & 0x3FFF; };
 const LOGO = b64('icon-192.png', 'image/png'), APPQR = b64('qr-code.png', 'image/png');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -144,12 +150,13 @@ table.mt td,table.mt th{text-align:left}
 .key{break-before:page}
 h2{font-family:'DejaVu Sans',Arial,sans-serif;font-size:12pt;margin:11px 0 5px;color:#0B6F5E;border-bottom:1.5px solid #0B6F5E;padding-bottom:3px;break-after:avoid}
 .ka{margin:4px 0 8px;position:relative;z-index:1}
+.ka .fig{break-before:avoid}   /* a figure stays on the page of its question */
 .kh{page-break-inside:avoid}
 .ka .qq{font-weight:700}
 .ka .tg{font-family:'DejaVu Sans',Arial,sans-serif;font-size:7.8pt;font-weight:700;color:#0B6F5E;background:#E3F4EE;border-radius:3px;padding:0 4px;margin-left:4px;white-space:nowrap}
 .ka p{margin:2px 0 0}
 .fig{text-align:center;margin:4px 0 2px;page-break-inside:avoid}
-.fig img{max-width:118mm;max-height:70mm}
+.fig img{max-width:118mm;max-height:58mm;height:auto;object-fit:contain}
 .fig div{font-size:8.3pt;color:#444}
 .figs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}.figs .fig{flex:1 1 80mm;max-width:90mm;page-break-inside:avoid}.figs .fig img{max-width:100%;max-height:62mm}
 table.ak{width:100%}table.ak td{font-size:9pt;text-align:left}
@@ -213,13 +220,13 @@ ${partE}
 
   /* ---------- answer key ---------- */
   const tag = (q) => `<span class="tg">${q.c ? 'Ch ' + q.c : 'Old syllabus'} · ${esc(q.tp)}</span>`;
-  const figOf = (q) => { const f = D.qf[y + '-' + q.no]; return f && f[1] === 'a' ? `<div class="fig"><img src="${FIG(f[0])}"><div>${esc(D.fig[f[0]])}</div></div>` : ''; };
+  const figOf = (q) => { const f = D.qf[y + '-' + q.no]; return f && f[1] === 'a' ? `<div class="fig"><img src="${FIG(f[0])}" style="width:${Math.round(figW(f[0]) / 2)}px"><div>${esc(D.fig[f[0]])}</div></div>` : ''; };
   const one = [...gA1, ...gA2];
   const akRows = [];
   for (let i = 0; i < one.length; i += 2) akRows.push(`<tr>${[one[i], one[i + 1]].filter(Boolean).map(q => `<td style="width:7%;text-align:center"><b>${num(q)}</b></td><td style="width:43%">${esc(q.a)} ${tag(q)}${D.qf[y + '-' + q.no] ? ' <i>(see figure below)</i>' : ''}</td>`).join('')}</tr>`);
   const longQ = (list) => list.map(q => {
-    if (q.no === '41a') return [q41a, q41b].map((p, i) => `<div class="ka"><div class="kh"><span class="qq">${num(q)}${i ? ' b' : ' a'}) ${esc(p.t)}</span>${tag(p)}<p>${esc(p.a)}</p></div>${figOf(p)}</div>`).join('');
-    return `<div class="ka"><div class="kh"><span class="qq">${num(q)}. ${esc(q.t)}</span>${tag(q)}<p>${esc(q.a)}</p></div>${figOf(q)}</div>`;
+    if (q.no === '41a') return [q41a, q41b].map((p, i) => `<div class="ka${figOf(p) ? ' kf' : ''}"><div class="kh"><span class="qq">${num(q)}${i ? ' b' : ' a'}) ${esc(p.t)}</span>${tag(p)}<p>${esc(p.a)}</p></div>${figOf(p)}</div>`).join('');
+    return `<div class="ka${figOf(q) ? ' kf' : ''}"><div class="kh"><span class="qq">${num(q)}. ${esc(q.t)}</span>${tag(q)}<p>${esc(q.a)}</p></div>${figOf(q)}</div>`;
   }).join('\n');
   const mk = {}; Q.forEach(q => { mk[q.c] = (mk[q.c] || 0) + q.m; });
   const cw = D.ch.filter(c => c[0] || mk[0]).map(c => `<tr><td>${c[0] || '–'}</td><td>${esc(c[1])}</td><td><b>${mk[c[0]] || 0}</b></td><td>${c[0] ? c[3] : '–'}</td></tr>`).join('');
