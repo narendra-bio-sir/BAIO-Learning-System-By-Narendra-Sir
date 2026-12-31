@@ -63,7 +63,7 @@ const S = [
 
   /* ---------------- Part 2 ---------------- */
   part(2, ['Shapes and nutrition of bacteria', 'Archaebacteria and eubacteria', 'Reproduction; mycoplasma'], 'Part 2, about ten minutes.'),
-  { type: 'figw', title: 'Kingdom Monera:', hl: 'Bacteria', part: 2, min: 2, fig: 'fig-2-1', cap: 'NCERT · FIG. 2.1 · BACTERIA OF DIFFERENT SHAPES',
+  { type: 'fig', title: 'Kingdom Monera:', hl: 'Bacteria', part: 2, min: 2, fig: 'fig-2-1', cap: 'NCERT · FIG. 2.1 · BACTERIA OF DIFFERENT SHAPES',
     pts: [
       ['🦠', 'Bacteria: <b>sole members</b> of Monera; most abundant; almost everywhere'],
       ['🔵', '<b>Coccus</b> (spherical), <b>Bacillus</b> (rod), <b>Vibrium</b> (comma), <b>Spirillum</b> (spiral)'],
@@ -113,7 +113,7 @@ const S = [
       ['🔁', 'Reproduce asexually and sexually by <b>cell fusion and zygote formation</b>']
     ],
     note: 'Question bank 2-mark III.12 (how protists reproduce); 5-mark V.4. MCQ I.14 and I.15. NEET-I 2016: chrysophytes, euglenoids, dinoflagellates and slime moulds are Protista.' },
-  { type: 'figw', title: 'Protists:', hl: 'Four Examples', part: 3, min: 2, fig: 'fig-2-4', cap: 'NCERT · FIG. 2.4 · (a) DINOFLAGELLATES (b) EUGLENA (c) SLIME MOULD (d) PARAMOECIUM',
+  { type: 'fig', title: 'Protists:', hl: 'Four Examples', part: 3, min: 2, fig: 'fig-2-4', cap: 'NCERT · FIG. 2.4 · (a) DINOFLAGELLATES (b) EUGLENA (c) SLIME MOULD (d) PARAMOECIUM',
     pts: [
       ['🐚', '<b>Chrysophytes</b>: diatoms, desmids; silica walls; <b>diatomaceous earth</b>'],
       ['🔴', '<b>Dinoflagellates</b>: cellulose plates, 2 flagella; <b>Gonyaulax</b>: red tides'],

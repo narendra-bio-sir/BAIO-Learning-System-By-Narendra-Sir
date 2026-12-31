@@ -57,8 +57,10 @@ FIGS = {
  }),
  'pu1-ch6': ('kebo106.pdf', {
    'fig-6-1': (1, (55, 335, 535, 452)),      # stomata
+   'fig-6-2': (2, [(318, 100, 472, 198), (318, 210, 472, 350), (318, 358, 472, 490)]),   # radial, conjoint closed, conjoint open
    'fig-6-3': (3, (55, 80, 300, 556)),       # T.S. dicot and monocot root
    'fig-6-4': (4, (48, 228, 500, 698)),      # T.S. dicot and monocot stem
+   'fig-6-5': (5, (55, 286, 316, 692)),      # T.S. dicot and monocot leaf
  }),
  'pu1-ch9': ('kebo109.pdf', {
    'fig-9-1': (3, (40, 86, 545, 684)),      # small molecular weight compounds
