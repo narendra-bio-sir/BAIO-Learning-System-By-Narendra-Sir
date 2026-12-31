@@ -36,6 +36,7 @@ body{font-family:Inter,system-ui,sans-serif}
 .tc-b .i{font-size:18px;flex:none}
 .tc-l{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font:700 12.5px Inter}
 .tc-l a{color:var(--teal);text-decoration:none}
+#ptt{border:1.5px solid var(--line);border-radius:16px;background:var(--panel);padding:14px;margin-top:14px;scroll-margin-top:80px}#ptt h2{font:800 16px Inter;margin:0 0 8px}#ptt table{width:100%;border-collapse:collapse;font:600 13px Inter}#ptt th,#ptt td{text-align:left;padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}#ptt th{font-weight:800;color:var(--teal);border-top:0}#ptt small{display:block;font-weight:500;opacity:.75}#ptt a{color:var(--teal)}#ptt td:nth-child(-n+2){white-space:nowrap}
 .tl{margin-top:18px;text-align:center;font:600 12.5px Inter;color:var(--dim)}
 .tl button{border:0;background:none;color:var(--teal);font:800 12.5px Inter;cursor:pointer;padding:4px}
 .md{position:fixed;inset:0;z-index:2100;display:none;align-items:center;justify-content:center;background:rgba(10,12,20,.55);padding:16px}
@@ -65,10 +66,11 @@ body{font-family:Inter,system-ui,sans-serif}
 </div></header>
 <main class="wrap">
   <section class="hero">
-    <div class="eyebrow" style="color:var(--teal)">I PUC Biology · Revision Session · Section SHARP</div>
-    <h1><span class="ic">📝</span>Revision tests · 20 marks, 30 minutes</h1>
-    <p>Each revision class is 1 hour 30 minutes: one hour of revision, then a 30-minute test on what was revised, in the board blueprint pattern. The question paper, answer key and solutions open here for students at <b>5:00 PM on the test day</b>.</p>
+    <div class="eyebrow" id="hEy" style="color:var(--teal)">I PUC Biology · Revision Session · Section SHARP</div>
+    <h1 id="hH"><span class="ic">📝</span>Revision tests · 20 marks, 30 minutes</h1>
+    <p id="hP">Each revision class is 1 hour 30 minutes: one hour of revision, then a 30-minute test on what was revised, in the board blueprint pattern. The question paper, answer key and solutions open here for students at <b>5:00 PM on the test day</b>.</p>
   </section>
+  <div id="ptt" hidden></div>
   <div class="ct-list" id="list"></div>
   <p class="tl" id="tl"></p>
   <footer>BAIO Learning System · Narendra Sir · Revision Tests</footer>
@@ -117,8 +119,27 @@ body{font-family:Inter,system-ui,sans-serif}
     { id: 'pu1-ch10', t: 'Ch 10 · Cell Cycle and Cell Division', s: 'Cell cycle, mitosis, meiosis and their significance', dl: 'Thu 21 Jan', rel: '2027-01-21T00:00:00+05:30' },
     { id: 'pu1-ch2', t: 'Ch 2 · Biological Classification', s: 'Five kingdoms, Monera, Protista, Fungi, viruses, viroids, prions, lichens', dl: 'Wed 27 Jan', rel: '2027-01-27T00:00:00+05:30' },
     { id: 'pu1-ch6', t: 'Ch 6 · Anatomy of Flowering Plants', s: 'Tissue systems, dicot and monocot root, stem and leaf', dl: 'Thu 28 Jan', rel: '2027-01-28T00:00:00+05:30' },
-    { id: 'pu1-ch18-ch1', t: 'Ch 18 + Ch 1 · Neural Control and Coordination & The Living World', s: 'Neuron, nerve impulse, synapse, brain · nomenclature, taxonomic categories', dl: 'Sat 30 Jan', rel: '2027-01-30T00:00:00+05:30' }
+    { id: 'pu1-ch18-ch1', t: 'Ch 18 + Ch 1 · Neural Control and Coordination & The Living World', s: 'Neuron, nerve impulse, synapse, brain · nomenclature, taxonomic categories', dl: 'Sat 30 Jan', rel: '2027-01-30T00:00:00+05:30' },
+    /* Prime section (Subject teacher: Sirisha Madam · Prepared by: Narendra Sir): full-chapter Revision Sessions 4-7, questions different from the Sharp tests.
+       Kept apart from Section Sharp: class-test.html shows only Sharp tests, class-test.html?sec=prime only these, with their own time table.
+       lab replaces the Sharp 'Revision Test N' label; each opens only when Sir releases it. */
+    { id: 'pu1-prime-rs4-ch15', sec: 'prime', lab: 'Prime · Revision Session 4', t: 'Ch 15 · Body Fluids and Circulation · Full chapter', s: 'Blood, lymph, circulatory pathways, double circulation, cardiac cycle, ECG, disorders', dl: 'Fri 1 Jan', rel: '2027-01-01T00:00:00+05:30' },
+    { id: 'pu1-prime-rs5-ch16', sec: 'prime', lab: 'Prime · Revision Session 5', t: 'Ch 16 · Excretory Products and their Elimination · Full chapter', s: 'Excretory system, urine formation, tubules, concentration of filtrate, regulation, disorders', dl: 'Sat 9 Jan', rel: '2027-01-09T00:00:00+05:30' },
+    { id: 'pu1-prime-rs6-ch9', sec: 'prime', lab: 'Prime · Revision Session 6', t: 'Ch 9 · Biomolecules · Full chapter', s: 'Chemical analysis, metabolites, proteins, polysaccharides, nucleic acids, enzymes', dl: 'Wed 13 Jan', rel: '2027-01-13T00:00:00+05:30' },
+    { id: 'pu1-prime-rs7-ch11', sec: 'prime', lab: 'Prime · Revision Session 7', t: 'Ch 11 · Photosynthesis in Higher Plants · Full chapter', s: 'Early experiments, pigments, light reaction, electron transport, Calvin cycle, C4 pathway, factors', dl: 'Wed 27 Jan', rel: '2027-01-27T00:00:00+05:30' }
   ];
+  /* one section per view: Sharp (default, with its revision classes and time table) or Prime (?sec=prime, own time table) */
+  var Q0 = new URLSearchParams(location.search), PRIME = Q0.get('sec') === 'prime' || /^pu1-prime-/.test(Q0.get('t') || '');
+  TESTS = TESTS.filter(function(x){ return PRIME ? x.sec === 'prime' : !x.sec; });
+  if(PRIME){
+    document.title = 'Prime Section Revision Sessions · I PUC Biology | BAIO Learning System';
+    $('hEy').textContent = 'I PUC Biology · Revision Session · Section PRIME';
+    $('hH').innerHTML = '<span class="ic">📝</span>Prime section · revision sessions · 20 marks, 30 minutes';
+    $('hP').innerHTML = 'Full-chapter revision session papers for <b>Section PRIME</b> in the board blueprint pattern. Subject teacher: <b>Sirisha Madam</b> · Prepared by: <b>Narendra Sir</b>. The question paper, answer key and solutions open for students only when Sir releases them after the test.';
+    $('ptt').hidden = false;
+    $('ptt').innerHTML = '<h2>📅 Prime section time table</h2><table><tr><th>Session</th><th>Date</th><th>Chapter (full chapter)</th></tr>' +
+      TESTS.map(function(x){ return '<tr><td>' + esc(x.lab.replace('Prime · Revision ', '')) + '</td><td>' + esc(x.dl) + '</td><td><a href="#t-' + x.id + '">' + esc(x.t.replace(' · Full chapter', '')) + '</a></td></tr>'; }).join('') + '</table>';
+  }
   /* Revision Test I, II, IV, V, ... as printed on the question papers. Ch 13 became one test (II), and the later tests keep their
      printed numbers (Ch 3 Part 1 is still IV) until Sir asks for them to be renumbered, so III is unused for now. */
   function rn(i){ var n = TESTS[i].no || i + 2; return [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce(function(r, p){ while(n >= p[0]){ r += p[1]; n -= p[0]; } return r; }, ''); }
@@ -141,18 +162,18 @@ body{font-family:Inter,system-ui,sans-serif}
   function render(){
     var own = !!teacherKey;
     $('list').innerHTML = TESTS.map(function(x, n){
-      if(x.pub) return '<div class="tc' + (x.id === HI ? ' hi' : '') + '" id="t-' + x.id + '"><div class="tc-h"><div><em class="rn">Revision Test ' + rn(n) + '</em><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></div><span>📅 ' + esc(x.dl) + '</span></div>' +
+      if(x.pub) return '<div class="tc' + (x.id === HI ? ' hi' : '') + '" id="t-' + x.id + '"><div class="tc-h"><div><em class="rn">' + (x.lab || 'Revision Test ' + rn(n)) + '</em><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></div><span>📅 ' + esc(x.dl) + '</span></div>' +
         '<p class="tc-st ok">✅ Open: question paper, answer key and solutions.</p><div class="tc-b">' +
         DOCS.map(function(d, i){ return '<a href="' + x.pub[d[0]] + '" target="_blank" rel="noopener"' + (i === 0 ? ' class="pri"' : '') + '><span class="i">' + d[1] + '</span>' + d[2] + '</a>'; }).join('') +
         '<a href="' + x.pub.bp + '" target="_blank" rel="noopener"><span class="i">📐</span>Blueprint</a></div>' +
         '<div class="tc-l"><a href="' + x.page + '">⏱ 1-hour revision class ›</a></div></div>';
       var st = state[x.id], open = !!st.k, cls = open ? (own && !st.pub ? 'own' : 'ok') : '';
       var msg = st.msg || (open ? (cls === 'own' ? '🔒 Only you can see these. Students see them only after you release them.' : '✅ Open: question paper, answer key and solutions.') : '🔒 Opens for students only when Sir releases it, after the test on ' + x.dl + '.');
-      return '<div class="tc' + (x.id === HI ? ' hi' : '') + '" id="t-' + x.id + '"><div class="tc-h"><div><em class="rn">Revision Test ' + rn(n) + '</em><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></div><span>📅 ' + esc(x.dl) + '</span></div>' +
+      return '<div class="tc' + (x.id === HI ? ' hi' : '') + '" id="t-' + x.id + '"><div class="tc-h"><div><em class="rn">' + (x.lab || 'Revision Test ' + rn(n)) + '</em><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></div><span>📅 ' + esc(x.dl) + '</span></div>' +
         '<p class="tc-st ' + cls + '">' + esc(msg) + '</p><div class="tc-b">' +
         DOCS.map(function(d, i){ return '<button type="button" data-t="' + x.id + '" data-d="' + d[0] + '"' + (i === 0 ? ' class="pri"' : '') + (open ? '' : ' disabled') + '><span class="i">' + (open ? d[1] : '🔒') + '</span>' + d[2] + '</button>'; }).join('') +
         '<a href="' + MEDIA + x.id + '-blueprint.pdf" target="_blank" rel="noopener"><span class="i">📐</span>Blueprint</a></div>' +
-        '<div class="tc-l">' + (x.deck ? '<a href="revision-class.html?d=' + x.deck + '">⏱ 1-hour revision class ›</a>' : '<a href="pu1-revision-schedule.html#d-' + x.rel.slice(0, 10) + '">📅 Time table ›</a>') + (open ? '' : '<a href="#" data-r="' + x.id + '">↻ Check again</a>') + '</div></div>';
+        '<div class="tc-l">' + (x.deck ? '<a href="revision-class.html?d=' + x.deck + '">⏱ 1-hour revision class ›</a>' : x.sec === 'prime' ? '<a href="#ptt">📅 Prime time table ›</a>' : '<a href="pu1-revision-schedule.html#d-' + x.rel.slice(0, 10) + '">📅 Time table ›</a>') + (open ? '' : '<a href="#" data-r="' + x.id + '">↻ Check again</a>') + '</div></div>';
     }).join('');
     $('tl').innerHTML = own ? 'Teacher view on this phone · <button type="button" id="lo">Log out</button>' : '<button type="button" id="li">Teacher login</button>';
     if($('lo')) $('lo').onclick = function(){ try{ localStorage.removeItem(TKEY); }catch(e){} location.reload(); };
@@ -212,7 +233,7 @@ body{font-family:Inter,system-ui,sans-serif}
     if(!x || !st.k) return;
     load(id).then(function(p){ return S.decrypt({ name: 'AES-GCM', iv: u8(p.docs[d].iv) }, st.k, u8(p.docs[d].ct)); }).then(function(buf){
       $('df').srcdoc = new TextDecoder().decode(buf);
-      $('dt').textContent = 'Revision Test ' + rn(TESTS.indexOf(x)) + ' · ' + name + ' · ' + x.t.replace(' · Plant Growth and Development', '');
+      $('dt').textContent = (x.lab || 'Revision Test ' + rn(TESTS.indexOf(x))) + ' · ' + name + ' · ' + x.t.replace(' · Plant Growth and Development', '');
       $('dv').classList.add('on'); document.body.style.overflow = 'hidden';
       if(!dvOn){ dvOn = true; history.pushState({ ctDoc: 1 }, ''); }
     }).catch(function(){ alert('Could not open the document. Check your connection and try again.'); });

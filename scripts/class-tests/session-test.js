@@ -1,4 +1,4 @@
-// SRN Mehta PU College Kalaburagi · I PUC Biology revision-class tests (20 marks, 30 minutes, Section SHARP), one per class day.
+// SRN Mehta PU College Kalaburagi · I PUC Biology revision-class tests (20 marks, 30 minutes; Section SHARP, and the Prime section's revision-session papers), one per class day.
 // Each test is a data file in tests/<id>.js (questions, answers, marking scheme, model solutions, NCERT figures). The tests/ folder is kept out of git (it holds the answers); seal.py stores each source inside its sealed file and `seal.py recover` restores it.
 // Builds four documents as HTML + PDF:
 //   <id>-question-paper, <id>-answer-key (answers + scheme of valuation), <id>-solutions (full model answers with diagrams),
@@ -38,9 +38,14 @@ T.SECTIONS.forEach(s => s.qs.forEach(q => { q.n = ++n; q.mk = s.each; q.sec = s;
 const total = T.SECTIONS.reduce((a, s) => a + s.each * (s.answer === 'all' ? s.qs.length : s.answer), 0);
 if (total !== 20) throw new Error('paper totals ' + total);
 const ALL = T.SECTIONS.flatMap(s => s.qs);
-ALL.forEach(q => { if (q.qfig) makeQfig(q); });
+/* q.qbfig: a diagram cropped from the question bank (jpg in $QB_FIGS, never committed); shown in the paper and, unless q.fig names another figure, in the solutions */
+ALL.forEach(q => { if (q.qfig) makeQfig(q);
+  else if (q.qbfig){ if (!process.env.QB_FIGS) throw new Error('set QB_FIGS (folder with the question bank figure crops)'); q.qimg = path.join(process.env.QB_FIGS, q.qbfig + '.jpg'); if (!q.fig) q.fig = q.qimg; } });
 /* diagram-based questions: a figure in the paper (identify / interpret), or a question that asks for a diagram, graph or flow chart */
-ALL.forEach(q => { q.dg = q.qfig ? 'fig' : /diagram|flow ?chart|graph/i.test(q.q) ? 'draw' : ''; });
+/* optional sub-questions: q.sub = [[label, text, marks?], ...], printed one below the other (after the figure) with the marks at the right */
+const subs = q => q.sub ? `<div class="sqs">${q.sub.map(([l, t, mk]) => `<div class="sq"><span class="sl">${l}</span><span class="st">${t}</span>${mk != null ? `<span class="sm">(${mk})</span>` : ''}</div>`).join('')}</div>` : '';
+const qtext = q => q.q + (q.sub ? ' ' + q.sub.map(x => x[1]).join(' ') : '');
+ALL.forEach(q => { q.dg = q.qimg ? 'fig' : /diagram|flow ?chart|graph/i.test(qtext(q)) ? 'draw' : ''; });
 if (!ALL.some(q => q.dg)) throw new Error('no diagram question (figure to identify, or diagram to draw) in the paper');
 
 /* annual (board) exam pattern: Part A = I (MCQ) + II (fill in the blanks), Part B = III (2 marks), Part C = IV (3 marks), Part D = V (5 marks) */
@@ -74,6 +79,7 @@ body{font-family:'Noto Serif','DejaVu Serif',Georgia,serif;font-size:11.2pt;line
 .wb{text-align:center;font-weight:700;margin:2px 0 5px}
 .pt{text-align:center;font-family:'DejaVu Sans',Arial,sans-serif;font-weight:800;letter-spacing:1px;margin:9px 0 2px;break-after:avoid}
 .qf{margin:3px 0 1px}.qf img{display:block;max-width:100%}
+.sqs{margin:2px 0 1px}.sq{display:flex;align-items:baseline;gap:4px;margin:1px 0}.sq .sl{width:20px;flex:none}.sq .st{flex:1}.sq .sm{flex:none;padding-left:8px;white-space:nowrap}.ka .qq .sqs{font-weight:700}
 .end{text-align:center;margin-top:14px;font-size:10pt;letter-spacing:1px}
 h2{font-family:'DejaVu Sans',Arial,sans-serif;font-size:12.3pt;margin:13px 0 6px;border-bottom:1.5px solid #333;padding-bottom:3px;break-after:avoid}
 table{border-collapse:collapse;width:100%;font-size:10pt;margin:4px 0}th,td{border:1px solid #555;padding:4px 6px;text-align:center;vertical-align:middle}th{background:#eee}
@@ -94,10 +100,13 @@ const roman = n => [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce(
    their printed numbers (Ch 3 Part 1 stays IV, ...) until Sir asks for them to be renumbered, so III is unused for now. */
 const FIXED = { 'pu1-ch13': 'II' };
 const RN = FIXED[M.id] || (ORDER.indexOf(M.id) > -1 ? roman(ORDER.indexOf(M.id) + 2) : '');   /* Test I was Ch 8 on 24 Dec, so 26 Dec is II */
-const header = sub => `<div class="hd"><div class="t1">${TITLE}</div><div class="t2">I PUC BIOLOGY · REVISION TEST${RN ? ' – ' + RN : ''}${sub ? ' · ' + sub : ''}</div><div class="t3">${esc(chLine)}</div><div class="t4">Lecturer name: ${TEACHER}</div></div>
+/* optional per-test header (e.g. the Prime section's revision-session papers): M.heading replaces 'REVISION TEST – N',
+   M.staff replaces the 'Lecturer name' line */
+const HEAD = M.heading || 'REVISION TEST' + (RN ? ' – ' + RN : ''), STAFF = M.staff || 'Lecturer name: ' + TEACHER;
+const header = sub => `<div class="hd"><div class="t1">${TITLE}</div><div class="t2">I PUC BIOLOGY · ${HEAD}${sub ? ' · ' + sub : ''}</div><div class="t3">${esc(chLine)}</div><div class="t4">${esc(STAFF)}</div></div>
 <div class="meta"><span>Date: ${M.date}</span><span>Time: 30 Minutes</span><span>Max. Marks: 20</span><span>Section: ${M.section}</span></div>`;
 const doc = (title, b) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${css}</style></head><body>${b}</body></html>`;
-const qline = q => `<div class="q"><span class="n">${q.n}.</span><div class="b">${q.q}${q.qimg ? `<div class="qf"><img src="${img(q.qimg)}" style="height:${q.qfigH || 34}mm"></div>` : ''}${q.o ? `<div class="op${q.wide ? ' w' : ''}">${q.o.map((o, i) => `<span>${'abcd'[i]}) ${o}</span>`).join('')}</div>` : ''}</div></div>`;
+const qline = q => `<div class="q"><span class="n">${q.n}.</span><div class="b">${q.q}${q.qimg ? `<div class="qf"><img src="${img(q.qimg)}" style="height:${q.qfigH || 34}mm"></div>` : ''}${subs(q)}${q.o ? `<div class="op${q.wide ? ' w' : ''}">${q.o.map((o, i) => `<span>${'abcd'[i]}) ${o}</span>`).join('')}</div>` : ''}</div></div>`;
 const secHead = s => (s === T.SECTIONS.find(x => x.L.part === s.L.part) ? `<div class="pt">PART – ${s.L.part}</div>` : '') + `<div class="sec"><span>${s.L.r}. ${s.L.t}</span><span class="mk">${s.answer === 'all' ? s.qs.length : s.answer} × ${s.each} = ${(s.answer === 'all' ? s.qs.length : s.answer) * s.each}</span></div>`;
 const half = v => v % 1 ? (Math.floor(v) || '') + '½' : v;
 const and = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join('');
@@ -120,13 +129,13 @@ const schemeOf = q => `<div class="sch"><b>SCHEME OF VALUATION (${q.mk} marks):<
 
 const key = doc('Answer key', `${header('ANSWER KEY')}
 <h2>Part A (I and II): answers (1 mark each)</h2>${keyTable}
-${written.map(s => `<h2>Part ${s.L.part} (${s.L.r}): ${s.each} marks each (any ${s.answer})</h2>` + s.qs.map(q => `<div class="ka"><span class="qq">${q.n}. ${q.q}</span>${schemeOf(q)}</div>`).join('\n')).join('\n')}
+${written.map(s => `<h2>Part ${s.L.part} (${s.L.r}): ${s.each} marks each (any ${s.answer})</h2>` + s.qs.map(q => `<div class="ka"><div class="qq">${q.n}. ${q.q}${subs(q)}</div>${schemeOf(q)}</div>`).join('\n')).join('\n')}
 <p class="note">Give marks for any correct point in the student's own words. Full model answers with diagrams are in the Solutions.</p>`);
 
 const sol = doc('Solutions', `${header('SOLUTIONS')}
 <h2>Part A (I and II): answers with explanation</h2>
-${objective.map(q => `<div class="ka"><span class="qq">${q.n}. ${q.q}</span><p><b>Answer: ${String(ansOf(q)).replace(/\.$/, '')}.</b> ${q.e}</p>${qbs(q)}</div>`).join('\n')}
-${written.map(s => `<h2>Part ${s.L.part} (${s.L.r}): model answers (${s.each} marks each)</h2>` + s.qs.map(q => `<div class="ka"><span class="qq">${q.n}. ${q.q}</span>${q.m}${q.fig ? `<div class="fig"><img src="${img(q.fig)}"><div>${q.figT}</div></div>` : ''}${schemeOf(q)}${qbs(q)}</div>`).join('\n')).join('\n')}`);
+${objective.map(q => `<div class="ka"><div class="qq">${q.n}. ${q.q}${subs(q)}</div><p><b>Answer: ${String(ansOf(q)).replace(/\.$/, '')}.</b> ${q.e}</p>${qbs(q)}</div>`).join('\n')}
+${written.map(s => `<h2>Part ${s.L.part} (${s.L.r}): model answers (${s.each} marks each)</h2>` + s.qs.map(q => `<div class="ka"><div class="qq">${q.n}. ${q.q}${subs(q)}</div>${q.m}${q.fig ? `<div class="fig"><img src="${img(q.fig)}"><div>${q.figT}</div></div>` : ''}${schemeOf(q)}${qbs(q)}</div>`).join('\n')).join('\n')}`);
 
 /* blueprint tables computed from the data */
 const lv = { E: 'Easy (recall)', A: 'Average (understanding)', D: 'Difficult (explain, diagram)' }, obj = { E: 'Knowledge', A: 'Understanding', D: 'Application and skill' };

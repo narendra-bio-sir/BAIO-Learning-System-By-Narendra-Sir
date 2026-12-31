@@ -110,6 +110,17 @@ FIGS = {
    'fig-19-5a': (9, (64, 366, 536, 653)),    # protein hormone action
    'fig-19-5b': (10, (36, 76, 520, 442)),    # steroid hormone action
  }),
+ 'pu1-ch15': ('kebo115.pdf', {
+   'fig-15-1': (1, (58, 584, 534, 688)),     # formed elements in blood
+   'fig-15-3': (8, (283, 104, 516, 208)),    # standard ECG
+   'fig-15-4': (9, (130, 172, 470, 410)),    # schematic plan of blood circulation
+ }),
+ 'pu1-ch16': ('kebo116.pdf', {
+   'fig-16-2': (2, (272, 98, 522, 316)),     # L.S. of kidney
+   'fig-16-3': (2, (54, 398, 440, 660)),     # nephron with blood vessels, duct and tubule
+   'fig-16-4': (3, (84, 95, 314, 332)),      # Malpighian body
+   'fig-16-6': (6, (48, 282, 520, 688)),     # nephron and vasa recta: counter current mechanism
+ }),
 }
 pdf, F = FIGS[CHAP]
 d = fitz.open(os.path.join(NC, pdf))
