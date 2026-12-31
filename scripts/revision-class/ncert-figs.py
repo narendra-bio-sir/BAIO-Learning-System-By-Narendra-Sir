@@ -25,8 +25,18 @@ FIGS = {
    'fig-2-6': (10, (60, 100, 540, 335)),     # TMV and bacteriophage
  }),
  'pu1-ch3': ('kebo103.pdf', {
+   'fig-3-1a': (2, (60, 100, 520, 281)),     # green algae: Volvox, Ulothrix
+   'fig-3-1b': (2, (40, 284, 520, 486)),     # brown algae: Laminaria, Fucus, Dictyota
+   'fig-3-1c': (2, (60, 492, 520, 672)),     # red algae: Porphyra, Polysiphonia
+   'fig-3-2ab': (5, (110, 215, 515, 420)),   # Marchantia female and male thalli
    'fig-3-2c': (5, (68, 425, 285, 668)),     # Funaria gametophyte and sporophyte
+   'fig-3-2d': (5, (295, 425, 545, 668)),    # Sphagnum gametophyte
+   'fig-3-3a': (8, (40, 105, 300, 345)),     # Selaginella
    'fig-3-3b': (8, (315, 108, 502, 432)),    # Equisetum
+   'fig-3-3c': (8, (68, 445, 230, 656)),     # fern
+   'fig-3-3d': (8, (325, 433, 475, 682)),    # Salvinia
+   'fig-3-4': (10, (312, 100, 520, 660)),    # Cycas, Pinus, Ginkgo
+   'fig-3-5': (11, (215, 265, 502, 472)),    # dicot and monocot angiosperms
  }),
  'pu1-ch5': ('kebo105.pdf', {
    'fig-5-3': (4, (288, 135, 520, 330)),     # regions of the root tip
