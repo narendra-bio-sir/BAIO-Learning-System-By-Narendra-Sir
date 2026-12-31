@@ -46,6 +46,10 @@ body{font-family:Inter,system-ui,sans-serif}
 .tr img{cursor:zoom-in}
 .fs{position:fixed;inset:0;z-index:2000;background:#000;display:none}
 .fs.on{display:block}
+/* landscape on a phone held upright, where the screen cannot be turned (rotation lock unsupported): turn the viewer's contents (the full screen element itself cannot be transformed) */
+.fin{position:absolute;inset:0}
+.fs.rot .fin{inset:auto;top:0;left:100%;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+.fbar .fr{display:flex;gap:8px}.fx.frt{width:auto;padding:0 14px;border-radius:999px;font:700 13px Inter,sans-serif;white-space:nowrap}
 .ftr{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:0}
 .ftr::-webkit-scrollbar{display:none}
 .ftr img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always;display:block}
@@ -114,10 +118,12 @@ body{font-family:Inter,system-ui,sans-serif}
   <footer>BAIO Learning System · Narendra Sir · Revision Class</footer>
 </main>
 <div class="fs" id="fs" role="dialog" aria-modal="true" aria-label="Full screen slides">
+<div class="fin">
   <div class="ftr" id="ftr" tabindex="0"></div>
-  <div class="fbar"><b id="fc"></b><button class="fx" id="fx" type="button" aria-label="Close full screen">✕</button></div>
+  <div class="fbar"><b id="fc"></b><span class="fr"><button class="fx frt" id="frt" type="button" aria-label="Turn to portrait or landscape">⟳ Rotate</button><button class="fx" id="fx" type="button" aria-label="Close full screen">✕</button></span></div>
   <button class="nv p" id="fp" type="button" aria-label="Previous slide">‹</button>
   <button class="nv n" id="fn" type="button" aria-label="Next slide">›</button>
+</div>
 </div>
 <script>
 (function(){
@@ -171,11 +177,14 @@ body{font-family:Inter,system-ui,sans-serif}
   function fsOpen(i){
     if(fsOn) return; fsOn = true; fs.classList.add('on'); document.body.style.overflow = 'hidden'; fsJump(i);
     history.pushState({ rvFs: 1 }, '');
-    if(fs.requestFullscreen) fs.requestFullscreen().catch(function(){});
+    /* slides are 16:9: on a phone held upright, show them in landscape */
+    var wantLand = innerHeight > innerWidth && matchMedia('(pointer:coarse)').matches;
+    (fs.requestFullscreen ? fs.requestFullscreen() : Promise.reject()).catch(function(){}).then(function(){ if(wantLand && fsOn) land(true); });
     try{ ftr.focus({ preventScroll: true }); }catch(e){}
   }
   function fsClose(how){
     if(!fsOn) return; fsOn = false; fs.classList.remove('on'); document.body.style.overflow = '';
+    land(false);
     if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){});
     go(fi, true);
     if(how === 'pop') return;
@@ -183,7 +192,20 @@ body{font-family:Inter,system-ui,sans-serif}
     else if(history.state && history.state.rvFs) history.back();
   }
   ftr.addEventListener('scroll', function(){ var i = Math.round(ftr.scrollLeft / ftr.clientWidth); if(i !== fi){ fi = i; fsUpd(); } }, { passive: true });
-  window.addEventListener('resize', function(){ if(fsOn) ftr.scrollLeft = fi * ftr.clientWidth; else tr.scrollLeft = idx * tr.clientWidth; });
+  /* landscape: lock the screen turned (Android, installed app) or, where that is not allowed, turn the viewer */
+  var isLand = false;
+  function land(on){
+    isLand = on; fs.classList.remove('rot');
+    var so = screen.orientation;
+    if(on){
+      var turn = function(){ if(isLand && fsOn && innerHeight > innerWidth) fs.classList.add('rot'); refit(); };
+      (so && so.lock ? so.lock('landscape') : Promise.reject()).then(function(){ setTimeout(turn, 500); }, turn);
+    } else { try{ if(so && so.unlock) so.unlock(); }catch(e){} }
+    refit();
+  }
+  function refit(){ setTimeout(function(){ if(fsOn) ftr.scrollLeft = fi * ftr.clientWidth; }, 60); }
+  $('frt').onclick = function(){ land(!(isLand || innerWidth > innerHeight)); };
+  window.addEventListener('resize', function(){ if(fs.classList.contains('rot') && innerWidth > innerHeight) fs.classList.remove('rot'); if(fsOn) ftr.scrollLeft = fi * ftr.clientWidth; else tr.scrollLeft = idx * tr.clientWidth; });
   window.addEventListener('popstate', function(){ if(fsOn) fsClose('pop'); });
   document.addEventListener('fullscreenchange', function(){ if(!document.fullscreenElement && fsOn) fsClose('fsexit'); });
   document.addEventListener('keydown', function(e){
