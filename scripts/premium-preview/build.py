@@ -50,6 +50,12 @@ def mark(im):
 def save(im, name):
     p = os.path.join(OUT, name); im.save(p, 'JPEG', quality=78, optimize=True, progressive=True); return 'premium/preview/' + name
 
+MEDIA_URL = 'https://narendra-bio-sir.github.io/BAIO-Media/'
+def local_pdf(f):
+    """PDFs live in the BAIO-Media repo (a sibling checkout); fall back to the main repo for old paths."""
+    if f.startswith(MEDIA_URL): return os.path.join(ROOT, '..', 'BAIO-Media', f[len(MEDIA_URL):])
+    return os.path.join(ROOT, f)
+
 def base_of(cid):
     h = STORE['ch'][cid].get('h') or ''
     return h + 'assets/' if h.endswith('/') else cid + '-assets/'
@@ -59,7 +65,7 @@ for cid, c in STORE['ch'].items():
     if not c.get('h'): continue
     e = {}
     if cid in HWN:
-        doc = fitz.open(os.path.join(ROOT, HWN[cid]['f'])); e['hw'] = []; e['hwN'] = doc.page_count
+        doc = fitz.open(local_pdf(HWN[cid]['f'])); e['hw'] = []; e['hwN'] = doc.page_count
         for i in range(min(2, doc.page_count)):
             pg = doc[i]; z = 900 / pg.rect.width
             pix = pg.get_pixmap(matrix=fitz.Matrix(z, z))

@@ -1,6 +1,6 @@
 /* "Jump to Chapter" list on the chapter pages: adds the kit chapters (PU-I Ch14-17) after Chapter 13, and marks the
    current chapter.  apply(html, 'pu1-ch14') for a page the kit builds; apply(html) on any other page adds the links only. */
-const NEW = { 14: ['🫁', 'Breathing and Exchange of Gases'], 15: ['❤️', 'Body Fluids and Circulation'], 16: ['🫘', 'Excretory Products and their Elimination'], 17: ['💪', 'Locomotion and Movement'] };
+const NEW = { 14: ['🫁', 'Breathing and Exchange of Gases'], 15: ['❤️', 'Body Fluids and Circulation'], 16: ['💧', 'Excretory Products and their Elimination'], 17: ['🦴', 'Locomotion and Movement'] };
 const link = (href, ic, n, t) => `      <a class="notif-modal-item chapter-jump-item" href="${href}">
         <span class="chapter-jump-icon">${ic}</span>
         <span><b>Chapter ${n}</b><span class="chapter-jump-title">${t}</span></span>
