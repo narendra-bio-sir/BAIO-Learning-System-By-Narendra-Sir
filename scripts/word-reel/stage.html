@@ -105,7 +105,7 @@ var R = window.REEL, PAL = ['#4DD0B5', '#5B9BFF', '#FFB347', '#FF7A8A', '#C3A6FF
 var SECS = [], VT = window.VT || null, VOICE = [];
 /* Each section gets a plan: row / question / answer times (seconds from the section start) and its length d.
    With window.VT (clip lengths per section, from voice/<id>/manifest.json) the plan follows the voice; else a fixed pace. */
-function seq(durs, t0, gaps){ var st = [], t = t0; durs.forEach(function(d, i){ st.push(t); t += d + (gaps[i] == null ? .3 : gaps[i]); }); return { st: st, end: t }; }
+function seq(durs, t0, gaps, g0){ var st = [], t = t0; durs.forEach(function(d, i){ st.push(t); t += d + (gaps[i] == null ? (g0 == null ? .3 : g0) : gaps[i]); }); return { st: st, end: t }; }
 SECS.push({ k: 'hook', d: 6.2 });
 R.groups.forEach(function(g, i){ SECS.push({ k: 'group', g: g, i: i }); });
 SECS.push({ k: 'drill' }); SECS.push({ k: 'cheat', d: 7.5 }); SECS.push({ k: 'outro', d: 4.5 });
@@ -113,10 +113,10 @@ SECS.forEach(function(s, i){
   var v = VT && VT[i], vs = null;
   if (s.k === 'group'){
     var n = s.g.rows.length;
-    if (v){ vs = seq(v, .5, [.35]); s.rowT = vs.st.slice(1, 1 + n); s.chipT = v.length > n + 1 ? vs.st[n + 1] : vs.end - .3; s.rowEnd = v.length > n + 1 ? vs.st[n + 1] : vs.end; s.d = Math.max(vs.end + 1.1, s.chipT + 1.6); }
+    if (v){ vs = seq(v, .35, [.25], .18); s.rowT = vs.st.slice(1, 1 + n); s.chipT = v.length > n + 1 ? vs.st[n + 1] : vs.end - .2; s.rowEnd = v.length > n + 1 ? vs.st[n + 1] : vs.end; s.d = Math.max(vs.end + .6, s.chipT + 1.3); }
     else { s.rowT = s.g.rows.map(function(r, k){ return 1.5 + k * 1.7; }); s.rowEnd = 1.5 + n * 1.7; s.chipT = s.rowEnd - .1; s.d = s.rowEnd + 2.8; }
   } else if (s.k === 'drill'){
-    if (v){ var gp = [.45]; R.drill.forEach(function(){ gp.push(1.5, .6); }); vs = seq(v, .6, gp); s.qT = R.drill.map(function(q, k){ return vs.st[1 + 2 * k] - .3; }); s.aT = R.drill.map(function(q, k){ return vs.st[2 + 2 * k]; }); s.d = vs.end + .8; }
+    if (v){ var gp = [.35]; R.drill.forEach(function(){ gp.push(1.3, .4); }); vs = seq(v, .5, gp); s.qT = R.drill.map(function(q, k){ return vs.st[1 + 2 * k] - .3; }); s.aT = R.drill.map(function(q, k){ return vs.st[2 + 2 * k]; }); s.d = vs.end + .8; }
     else { s.qT = R.drill.map(function(q, k){ return .4 + k * 3.6; }); s.aT = R.drill.map(function(q, k){ return 1.6 + k * 3.6 + 2.2; }); s.d = 1.6 + R.drill.length * 3.6 + 1.6; }
   } else if (v){ vs = seq(v, .4, []); s.d = Math.max(s.d, vs.end + (s.k === 'outro' ? 1.2 : .7)); }
   s.vst = vs ? vs.st : [];
@@ -151,7 +151,7 @@ function build(i){
       '<div class="abs rows">' + g.rows.map(function(r, k){ return '<div class="row" id="r' + k + '" style="--rc:' + PAL[k % PAL.length] + '"><div class="bd">' + g.word[k] + '</div><div><b>' + r[0] + '</b><small>' + r[1] + '</small></div></div>'; }).join('') + '</div>' +
       '<div class="abs pyq" id="pq" style="top:' + (650 + n * 150) + 'px"><span>' + g.chip + '</span></div>';
   } else if (s.k === 'drill'){
-    h += '<div class="abs chipR" style="--c:#6EE7C8">SELF CHECK</div><div class="abs dr-h" id="e0">4-QUESTION ORAL DRILL</div><div class="abs dr-s" id="e1">Bina dekhe answer socho!</div>' +
+    h += '<div class="abs chipR" style="--c:#6EE7C8">SELF CHECK</div><div class="abs dr-h" id="e0">4-QUESTION ORAL DRILL</div><div class="abs dr-s" id="e1">' + (R.drillSub || 'Bina dekhe answer socho!') + '</div>' +
       R.drill.map(function(q, k){ return '<div class="abs dq" id="q' + k + '" style="top:' + (390 + k * 290) + 'px;--qc:' + PAL[k] + '"><div class="tx"><b>Q' + (k + 1) + '. ' + q[0] + '</b><span class="ans th" id="a' + k + '">THINKING…</span></div><div class="qi" id="qi' + k + '">' + icon(q[2]) + '</div></div>'; }).join('');
   } else if (s.k === 'cheat'){
     h += '<div class="abs chipR" style="--c:#FFD23F">SAVE THIS!</div><div class="abs cc-h" id="e0">SCREENSHOT CHEAT CARD</div><div class="abs cc-s" id="e1">Animal Kingdom · 9 phyla · 9 words</div><div class="abs cc">' +
