@@ -1,4 +1,4 @@
-// SRN Mehta PU College Kalaburagi · I PUC Biology revision-class tests (20 marks, 30 minutes, Section SHARP), one per class day.
+// SRN Mehta PU College Kalaburagi · I PUC Biology revision-class tests (20 marks, 30 minutes; Section SHARP, and the Prime section's revision-session papers), one per class day.
 // Each test is a data file in tests/<id>.js (questions, answers, marking scheme, model solutions, NCERT figures). The tests/ folder is kept out of git (it holds the answers); seal.py stores each source inside its sealed file and `seal.py recover` restores it.
 // Builds four documents as HTML + PDF:
 //   <id>-question-paper, <id>-answer-key (answers + scheme of valuation), <id>-solutions (full model answers with diagrams),
@@ -94,7 +94,10 @@ const roman = n => [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce(
    their printed numbers (Ch 3 Part 1 stays IV, ...) until Sir asks for them to be renumbered, so III is unused for now. */
 const FIXED = { 'pu1-ch13': 'II' };
 const RN = FIXED[M.id] || (ORDER.indexOf(M.id) > -1 ? roman(ORDER.indexOf(M.id) + 2) : '');   /* Test I was Ch 8 on 24 Dec, so 26 Dec is II */
-const header = sub => `<div class="hd"><div class="t1">${TITLE}</div><div class="t2">I PUC BIOLOGY · REVISION TEST${RN ? ' – ' + RN : ''}${sub ? ' · ' + sub : ''}</div><div class="t3">${esc(chLine)}</div><div class="t4">Lecturer name: ${TEACHER}</div></div>
+/* optional per-test header (e.g. the Prime section's revision-session papers): M.heading replaces 'REVISION TEST – N',
+   M.staff replaces the 'Lecturer name' line */
+const HEAD = M.heading || 'REVISION TEST' + (RN ? ' – ' + RN : ''), STAFF = M.staff || 'Lecturer name: ' + TEACHER;
+const header = sub => `<div class="hd"><div class="t1">${TITLE}</div><div class="t2">I PUC BIOLOGY · ${HEAD}${sub ? ' · ' + sub : ''}</div><div class="t3">${esc(chLine)}</div><div class="t4">${esc(STAFF)}</div></div>
 <div class="meta"><span>Date: ${M.date}</span><span>Time: 30 Minutes</span><span>Max. Marks: 20</span><span>Section: ${M.section}</span></div>`;
 const doc = (title, b) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${css}</style></head><body>${b}</body></html>`;
 const qline = q => `<div class="q"><span class="n">${q.n}.</span><div class="b">${q.q}${q.qimg ? `<div class="qf"><img src="${img(q.qimg)}" style="height:${q.qfigH || 34}mm"></div>` : ''}${q.o ? `<div class="op${q.wide ? ' w' : ''}">${q.o.map((o, i) => `<span>${'abcd'[i]}) ${o}</span>`).join('')}</div>` : ''}</div></div>`;
