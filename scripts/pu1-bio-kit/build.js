@@ -179,6 +179,8 @@ rep("s['*'] || s['pu1-ch19'] || s['pu1-all']", `s['*'] || s['${K.id}'] || s['pu1
 
 /* Header, titles, jump list */
 s = s.replace(/<div class="topic-sub" id="topicSubline">[^<]*<\/div>/, () => '<div class="topic-sub" id="topicSubline">' + (C.subline || topics.map(t => t.name).join(' · ')).replace(/&(?!amp;)/g, '&amp;') + '</div>');
+/* Study Mode: each section as bullet points (one sentence per point) instead of one long paragraph */
+s = require('./study-points.js').apply(s);
 {
   const JUMP = require('./jump.js');
   s = JUMP.apply(s, K.id);

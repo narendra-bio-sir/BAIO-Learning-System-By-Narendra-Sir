@@ -107,7 +107,7 @@ p,li{font-size:var(--hf,35px);line-height:calc(var(--hf,35px) * 1.54)}td,th{font
     const topic = (t, i) => { const s = S.study[t.id], f = (C.topicFigs || {})[t.id] || [];
       return `<section class="topic"><div class="head"><h2><span>${i + 1}</span>${t.name}</h2>
   <div class="recap"><b>Quick recap</b><ul>${s.recap.map(x => `<li>${x}</li>`).join('')}</ul></div></div>
-  ${s.sections.map(x => `<h3>${x.h}</h3><p>${x.body}</p>`).join('')}
+  ${s.sections.map(x => `<h3>${x.h}</h3><ul class="pts">${X.displaySentences(x.body).map(y => `<li>${y}</li>`).join('')}</ul>`).join('')}
   ${f.map(g => `<figure><img src="${img(g)}"><figcaption>NCERT Class XI Fig. ${figNo(g)} · ${C.figs[g]}</figcaption></figure>`).join('')}
   <div class="tb"><h3>${s.table.title}</h3><table><thead><tr>${s.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   <div class="key"><b>${s.keyList.title}</b><ul>${s.keyList.items.map(x => `<li>${x}</li>`).join('')}</ul></div></section>`; };
@@ -122,7 +122,7 @@ p,li{font-size:var(--hf,35px);line-height:calc(var(--hf,35px) * 1.54)}td,th{font
 h2 span{display:inline-flex;width:10mm;height:10mm;border-radius:50%;background:#6c48d6;color:#fff;font:800 13pt Inter;align-items:center;justify-content:center;flex:none}
 h3{break-after:avoid;font:800 12pt Inter;color:#0d6e5c;margin:5mm 0 1.5mm}p{margin:0 0 2mm;text-align:justify}b{color:#b3261e}
 .recap,.key{border-radius:3mm;padding:3mm 5mm;margin:2mm 0 3mm;break-inside:avoid}.recap{background:#eef0ff;border-left:4px solid #3b3fb0}.key{background:#fff6e0;border-left:4px solid #e0a000}
-.recap>b,.key>b{color:#2b2f8f;font-weight:800}ul{margin:1.5mm 0 0;padding-left:5mm}li{margin:.8mm 0}
+.recap>b,.key>b{color:#2b2f8f;font-weight:800}ul{margin:1.5mm 0 0;padding-left:5mm}li{margin:.8mm 0}.pts{margin:1mm 0 2.5mm}.pts li{margin:1.3mm 0}.pts li::marker{color:#2b2f8f}
 h3+p{break-before:avoid}.tb h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}tbody tr:nth-child(-n+2),tbody tr:nth-last-child(2){break-after:avoid}figure{margin:4mm 0;text-align:center;break-inside:avoid}figure img{max-width:100%;max-height:96mm}figcaption{font:600 9pt Inter;color:#5b6578;margin-top:1.5mm}
 table{border-collapse:collapse;width:100%;font-size:9.6pt;margin:1mm 0 3mm}th{background:#2b2f8f;color:#fff;text-align:left;padding:2mm 3mm}td{border:1px solid #d5d9ee;padding:1.8mm 3mm;vertical-align:top}tr:nth-child(even) td{background:#f6f7ff}
 </style></head><body>
