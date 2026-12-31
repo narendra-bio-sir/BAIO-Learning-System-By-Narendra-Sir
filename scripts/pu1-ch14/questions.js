@@ -1,0 +1,250 @@
+/* PU-I Ch14 question banks: flashcards and MCQ (15 per topic); NEET questions are in neet.js.
+   Options are written correct-first; the builder shuffles them with a balanced answer key.
+   Facts follow NCERT Class 11 Ch 14 Breathing and Exchange of Gases (reprint 2026-27; sections 14.1-14.6). */
+const E='Easy', M='Medium', H='Hard';
+
+/* ---------- FLASHCARDS: [front, back] ---------- */
+const flashcards = {
+  'organs': [
+    ['What is breathing?','The exchange of O<sub>2</sub> from the atmosphere with CO<sub>2</sub> produced by the cells; commonly called respiration.'],
+    ['Why must CO<sub>2</sub> be removed from cells?','It is harmful; it is released during catabolic reactions that break down glucose, amino acids and fatty acids.'],
+    ['On what do breathing mechanisms depend?','Mainly on the habitat and the level of organisation of the animal.'],
+    ['How do sponges, coelenterates and flatworms exchange gases?','By simple diffusion over their entire body surface.'],
+    ['Respiratory surface of the earthworm?','Its moist cuticle.'],
+    ['How do insects carry air within the body?','Through a network of tubes called tracheal tubes.'],
+    ['What is branchial respiration?','Respiration through gills, used by most aquatic arthropods, molluscs and fishes.'],
+    ['What is pulmonary respiration?','Respiration through lungs (vascularised bags), used by terrestrial forms.'],
+    ['Which vertebrates respire through lungs?','Amphibians, reptiles, birds and mammals.'],
+    ['What is cutaneous respiration?','Respiration through the moist skin, as in frogs.']
+  ],
+  'human': [
+    ['Where do the external nostrils open?','Above the upper lips; they lead to the nasal chamber through the nasal passage.'],
+    ['Which part is the common passage for food and air?','The pharynx.'],
+    ['Why is the larynx called the sound box?','It is a cartilaginous box that helps in sound production.'],
+    ['Function of the epiglottis?','A thin elastic cartilaginous flap that covers the glottis during swallowing and prevents food entering the larynx.'],
+    ['Where does the trachea divide?','In the mid-thoracic cavity, at the level of the 5th thoracic vertebra, into right and left primary bronchi.'],
+    ['Branching order after the primary bronchi?','Secondary bronchi → tertiary bronchi → bronchioles → terminal bronchioles → alveoli.'],
+    ['Which airways have incomplete cartilaginous rings?','Trachea, primary, secondary and tertiary bronchi and initial bronchioles.'],
+    ['What are alveoli?','Very thin, irregular-walled, vascularised bag-like structures arising from each terminal bronchiole.'],
+    ['What makes up the lungs?','The branching network of bronchi, bronchioles and alveoli.'],
+    ['What covers the lungs?','A double-layered pleura with pleural fluid between the layers, which reduces friction.'],
+    ['Outer vs inner pleural membrane?','Outer: in contact with the thoracic lining. Inner: in contact with the lung surface.']
+  ],
+  'steps': [
+    ['Extent of the conducting part?','From the external nostrils up to the terminal bronchioles.'],
+    ['What forms the respiratory (exchange) part?','The alveoli and their ducts.'],
+    ['Four functions of the conducting part?','Transports air to the alveoli, clears foreign particles, humidifies the air and brings it to body temperature.'],
+    ['Where does actual diffusion of gases occur?','In the exchange part (alveoli).'],
+    ['Boundaries of the thoracic chamber?','Dorsally vertebral column, ventrally sternum, laterally ribs, below the dome-shaped diaphragm.'],
+    ['Why is the air-tight thorax essential for breathing?','A change in thoracic volume is reflected in the lung cavity; we cannot alter pulmonary volume directly.'],
+    ['Step 1 of respiration?','Breathing (pulmonary ventilation): air drawn in and CO<sub>2</sub>-rich alveolar air released.'],
+    ['Steps 2 to 4 of respiration?','Diffusion across the alveolar membrane, transport of gases by blood, diffusion between blood and tissues.'],
+    ['Step 5 of respiration?','Utilisation of O<sub>2</sub> by cells for catabolic reactions and release of CO<sub>2</sub> (cellular respiration).']
+  ],
+  'mechanism': [
+    ['Two stages of breathing?','Inspiration (air drawn in) and expiration (alveolar air released out).'],
+    ['What moves air into and out of the lungs?','A pressure gradient between the lungs and the atmosphere.'],
+    ['Condition for inspiration?','Intra-pulmonary pressure is less than atmospheric pressure (negative pressure in the lungs).'],
+    ['Condition for expiration?','Intra-pulmonary pressure is higher than atmospheric pressure.'],
+    ['Muscles that generate the pressure gradients?','The diaphragm and the external and internal intercostal muscles.'],
+    ['Effect of diaphragm contraction?','Increases thoracic volume in the antero-posterior axis.'],
+    ['Effect of external intercostal contraction?','Lifts the ribs and sternum; increases thoracic volume in the dorso-ventral axis.'],
+    ['What happens during expiration?','Diaphragm and intercostals relax, thoracic and pulmonary volumes fall, lung pressure rises slightly above atmospheric.'],
+    ['How can breathing be made forceful?','With the help of additional muscles in the abdomen.'],
+    ['Normal breathing rate?','12-16 times per minute in a healthy human.']
+  ],
+  'volumes': [
+    ['Instrument used to measure lung volumes?','Spirometer; used in clinical assessment of pulmonary functions.'],
+    ['Tidal volume?','Air inspired or expired in a normal respiration; about 500 mL.'],
+    ['Air breathed per minute by a healthy man?','About 6000-8000 mL.'],
+    ['Inspiratory reserve volume (IRV)?','Extra air inspired by forcible inspiration; 2500-3000 mL.'],
+    ['Expiratory reserve volume (ERV)?','Extra air expired by forcible expiration; 1000-1100 mL.'],
+    ['Residual volume (RV)?','Air remaining in the lungs even after forcible expiration; 1100-1200 mL.'],
+    ['Inspiratory capacity?','TV + IRV: total air inspired after a normal expiration.'],
+    ['Expiratory capacity?','TV + ERV: total air expired after a normal inspiration.'],
+    ['Functional residual capacity?','ERV + RV: air remaining after a normal expiration.'],
+    ['Vital capacity?','ERV + TV + IRV: maximum air breathed in after forced expiration (or out after forced inspiration).'],
+    ['Total lung capacity?','RV + ERV + TV + IRV = vital capacity + residual volume.']
+  ],
+  'exchange': [
+    ['Primary site of exchange of gases?','The alveoli.'],
+    ['By which process are gases exchanged?','Simple diffusion, mainly down pressure/concentration gradients.'],
+    ['Factors affecting the rate of diffusion?','Partial pressure gradient, solubility of the gas and thickness of the membrane.'],
+    ['What is partial pressure?','The pressure contributed by an individual gas in a mixture of gases (pO<sub>2</sub>, pCO<sub>2</sub>).'],
+    ['pO<sub>2</sub> and pCO<sub>2</sub> of atmospheric air?','159 mm Hg and 0.3 mm Hg.'],
+    ['pO<sub>2</sub> and pCO<sub>2</sub> in alveoli?','104 mm Hg and 40 mm Hg.'],
+    ['pO<sub>2</sub> and pCO<sub>2</sub> of deoxygenated blood and tissues?','40 mm Hg and 45 mm Hg.'],
+    ['pO<sub>2</sub> and pCO<sub>2</sub> of oxygenated blood?','95 mm Hg and 40 mm Hg.'],
+    ['How much more soluble is CO<sub>2</sub> than O<sub>2</sub>?','20-25 times.'],
+    ['Three layers of the diffusion membrane?','Squamous epithelium of alveoli, endothelium of alveolar capillaries and basement substance between them.'],
+    ['Thickness of the diffusion membrane?','Much less than a millimetre.']
+  ],
+  'transport': [
+    ['Percentage of O<sub>2</sub> carried by RBCs?','About 97 per cent; 3 per cent is dissolved in plasma.'],
+    ['How is CO<sub>2</sub> transported?','70% as bicarbonate, 20-25% by RBCs as carbamino-haemoglobin, about 7% dissolved in plasma.'],
+    ['What is haemoglobin?','A red, iron-containing pigment in RBCs.'],
+    ['How many O<sub>2</sub> molecules can one haemoglobin carry?','A maximum of four.'],
+    ['Factors affecting O<sub>2</sub>-Hb binding?','Mainly pO<sub>2</sub>; also pCO<sub>2</sub>, H<sup>+</sup> concentration and temperature.'],
+    ['Shape of the oxygen dissociation curve?','Sigmoid (S-shaped): % saturation of Hb plotted against pO<sub>2</sub>.'],
+    ['Conditions in alveoli favouring oxyhaemoglobin formation?','High pO<sub>2</sub>, low pCO<sub>2</sub>, less H<sup>+</sup>, lower temperature.'],
+    ['O<sub>2</sub> delivered by 100 ml oxygenated blood?','About 5 ml.'],
+    ['What is carbamino-haemoglobin?','CO<sub>2</sub> bound to haemoglobin (20-25% of CO<sub>2</sub>).'],
+    ['Enzyme that forms bicarbonate?','Carbonic anhydrase; very high in RBCs, minute amounts in plasma.'],
+    ['CO<sub>2</sub> delivered by 100 ml deoxygenated blood to the alveoli?','About 4 ml.']
+  ],
+  'regulation': [
+    ['Which system regulates the respiratory rhythm?','The neural system.'],
+    ['Respiratory rhythm centre is located in?','The medulla region of the brain.'],
+    ['Pneumotaxic centre is located in?','The pons region of the brain.'],
+    ['Function of the pneumotaxic centre?','Moderates the rhythm centre; reduces the duration of inspiration and alters the respiratory rate.'],
+    ['Chemosensitive area is sensitive to?','CO<sub>2</sub> and hydrogen ions; it lies adjacent to the rhythm centre.'],
+    ['Peripheral receptors for CO<sub>2</sub> and H<sup>+</sup>?','Receptors associated with the aortic arch and carotid artery.'],
+    ['Role of O<sub>2</sub> in regulating respiratory rhythm?','Quite insignificant.'],
+    ['What is asthma?','Difficulty in breathing with wheezing due to inflammation of bronchi and bronchioles.'],
+    ['What is emphysema?','A chronic disorder in which alveolar walls are damaged, decreasing the respiratory surface; mainly from cigarette smoking.'],
+    ['Occupational respiratory disorders?','Long dust exposure (grinding, stone-breaking) causes inflammation, fibrosis and lung damage; workers should wear masks.']
+  ]
+};
+
+/* ---------- MCQ: [difficulty, question, [correct, wrong, wrong, wrong], explanation] ---------- */
+const mcq = {
+  'organs': [
+    [E,'The exchange of O<sub>2</sub> from the atmosphere with CO<sub>2</sub> produced by cells is called:',['Breathing','Digestion','Excretion','Circulation'],'NCERT 14 intro.'],
+    [E,'Sponges exchange gases by:',['Simple diffusion over the body surface','Gills','Lungs','Tracheal tubes'],'Lower invertebrates.'],
+    [E,'Insects transport atmospheric air within the body through:',['Tracheal tubes','Gills','Lungs','Moist skin'],'NCERT 14.1.'],
+    [E,'The respiratory surface of the earthworm is its:',['Moist cuticle','Gills','Lungs','Trachea'],'NCERT 14.1.'],
+    [M,'Respiration through gills is called:',['Branchial respiration','Pulmonary respiration','Cutaneous respiration','Tracheal respiration'],'Gills = branchial.'],
+    [M,'Respiration through lungs is called:',['Pulmonary respiration','Branchial respiration','Cutaneous respiration','Anaerobic respiration'],'Lungs = pulmonary.'],
+    [M,'Frogs can respire through their moist skin. This is:',['Cutaneous respiration','Branchial respiration','Tracheal respiration','Pulmonary respiration'],'NCERT 14.1.'],
+    [M,'Gills are used by most:',['Aquatic arthropods and molluscs','Terrestrial insects','Birds','Reptiles'],'NCERT 14.1.'],
+    [M,'Which group exchanges gases by simple diffusion over the entire body?',['Flatworms','Insects','Fishes','Birds'],'Lower invertebrates.'],
+    [M,'Among vertebrates, gills are used by:',['Fishes','Reptiles','Birds','Mammals'],'Others use lungs.'],
+    [M,'Breathing mechanisms vary among animals mainly due to:',['Habitat and level of organisation','Body colour','Diet only','Size of the heart'],'NCERT 14.1.'],
+    [H,'Which pair is correctly matched?',['Insect: tracheal tubes','Earthworm: gills','Fish: lungs','Sponge: lungs'],'Earthworm moist cuticle, fish gills.'],
+    [H,'Which animal shows both pulmonary and cutaneous respiration?',['Frog','Fish','Earthworm','Cockroach'],'Lungs + moist skin.'],
+    [H,'CO<sub>2</sub> is removed from cells because it is:',['Harmful, released during catabolic reactions','A source of energy','Needed for digestion','A hormone'],'NCERT intro.'],
+    [H,'Lungs are vascularised bags used by:',['Terrestrial forms','Aquatic arthropods','Coelenterates','Flatworms'],'Pulmonary respiration.']
+  ],
+  'human': [
+    [E,'The common passage for food and air is the:',['Pharynx','Larynx','Trachea','Bronchus'],'NCERT 14.1.1.'],
+    [E,'The sound box is the:',['Larynx','Pharynx','Trachea','Epiglottis'],'Cartilaginous box for sound.'],
+    [E,'Entry of food into the larynx is prevented by the:',['Epiglottis','Glottis','Pleura','Diaphragm'],'Flap over glottis.'],
+    [M,'The trachea divides into primary bronchi at the level of the:',['5th thoracic vertebra','3rd cervical vertebra','1st lumbar vertebra','7th thoracic vertebra'],'NCERT 14.1.1.'],
+    [M,'The trachea extends up to the:',['Mid-thoracic cavity','Abdominal cavity','Neck only','Diaphragm'],'NCERT.'],
+    [M,'Incomplete cartilaginous rings support all EXCEPT:',['Terminal bronchioles','Trachea','Primary bronchi','Tertiary bronchi'],'Only initial bronchioles have rings.'],
+    [M,'Each terminal bronchiole gives rise to many:',['Alveoli','Bronchi','Tracheae','Pleurae'],'NCERT.'],
+    [M,'The lungs are covered by:',['Double-layered pleura','Single peritoneum','Pericardium','Meninges'],'NCERT.'],
+    [M,'Pleural fluid:',['Reduces friction on the lung surface','Carries oxygen','Produces mucus for trapping dust','Exchanges gases'],'NCERT.'],
+    [M,'The outer pleural membrane is in close contact with the:',['Thoracic lining','Lung surface','Heart','Diaphragm only'],'Inner one touches the lung.'],
+    [M,'The epiglottis is made of:',['Elastic cartilage (cartilaginous flap)','Bone','Smooth muscle only','Adipose tissue'],'Thin elastic cartilaginous flap.'],
+    [H,'Correct sequence of air flow:',['Nostrils → nasal chamber → pharynx → larynx → trachea','Nostrils → larynx → pharynx → trachea','Pharynx → nostrils → larynx → trachea','Nostrils → trachea → larynx → pharynx'],'NCERT 14.1.1.'],
+    [H,'The branching network forming the lungs consists of:',['Bronchi, bronchioles and alveoli','Trachea and larynx','Pharynx and nasal chamber','Pleura and diaphragm'],'NCERT.'],
+    [H,'Alveoli are described as:',['Thin, irregular-walled, vascularised bags','Thick cartilaginous tubes','Muscular chambers','Ciliated ducts'],'NCERT.'],
+    [H,'Which statement about the human respiratory system is correct?',['The nasal chamber opens into the pharynx','The larynx opens into the pharynx from below the trachea','The trachea has complete rings','There is one lung'],'NCERT.']
+  ],
+  'steps': [
+    [E,'The conducting part of the respiratory system extends from external nostrils to:',['Terminal bronchioles','Alveoli','Pharynx','Larynx'],'NCERT.'],
+    [E,'The exchange part consists of:',['Alveoli and their ducts','Trachea and bronchi','Nasal chamber','Pharynx and larynx'],'NCERT.'],
+    [M,'Which is NOT a function of the conducting part?',['Diffusion of O<sub>2</sub> into blood','Humidifying air','Clearing foreign particles','Bringing air to body temperature'],'Diffusion is in the exchange part.'],
+    [M,'The floor of the thoracic chamber is formed by the:',['Diaphragm','Sternum','Ribs','Vertebral column'],'Dome-shaped diaphragm.'],
+    [M,'Ventrally, the thoracic chamber is formed by the:',['Sternum','Vertebral column','Diaphragm','Pelvis'],'NCERT.'],
+    [M,'The thoracic chamber is anatomically:',['An air-tight chamber','Open to the abdomen','Filled with blood','Filled with pleural fluid only'],'NCERT.'],
+    [M,'Change in thoracic volume is reflected in the:',['Pulmonary cavity','Abdominal cavity','Cranial cavity','Pericardial cavity'],'NCERT.'],
+    [M,'Breathing is also called:',['Pulmonary ventilation','Cellular respiration','Transpiration','Circulation'],'Step (i).'],
+    [M,'Utilisation of O<sub>2</sub> by cells for catabolic reactions is:',['Cellular respiration','Breathing','Ventilation','Diffusion'],'Step (v).'],
+    [H,'How many steps does respiration involve according to NCERT?',['Five','Three','Two','Seven'],'Steps (i)-(v).'],
+    [H,'The thoracic chamber is formed laterally by the:',['Ribs','Sternum','Diaphragm','Clavicle'],'NCERT.'],
+    [H,'Why is the thoracic arrangement essential for breathing?',['We cannot directly alter pulmonary volume','Lungs have their own muscles','Air enters only by active transport','The diaphragm pumps blood'],'NCERT.'],
+    [H,'Correct order of the steps of respiration:',['Breathing → alveolar diffusion → transport → tissue diffusion → cellular respiration','Transport → breathing → diffusion','Cellular respiration → breathing → transport','Diffusion → breathing → transport'],'NCERT.'],
+    [H,'The site of actual diffusion of O<sub>2</sub> and CO<sub>2</sub> between blood and air is the:',['Exchange part','Conducting part','Pharynx','Nasal passage'],'NCERT.'],
+    [H,'Dorsally the thoracic chamber is bounded by the:',['Vertebral column','Sternum','Ribs','Diaphragm'],'NCERT.']
+  ],
+  'mechanism': [
+    [E,'Inspiration occurs when intra-pulmonary pressure is:',['Less than atmospheric pressure','More than atmospheric pressure','Equal to atmospheric pressure','Zero'],'Negative pressure.'],
+    [E,'A healthy human breathes about:',['12-16 times per minute','30-40 times per minute','5-6 times per minute','72 times per minute'],'NCERT.'],
+    [M,'Inspiration is initiated by contraction of the:',['Diaphragm','Internal intercostals','Abdominal muscles','Heart'],'NCERT 14.2.'],
+    [M,'Contraction of the diaphragm increases thoracic volume in the:',['Antero-posterior axis','Dorso-ventral axis','Lateral axis only','No axis'],'NCERT.'],
+    [M,'Contraction of external intercostal muscles:',['Lifts the ribs and sternum','Lowers the diaphragm only','Compresses the lungs','Closes the glottis'],'Dorso-ventral axis.'],
+    [M,'During expiration the diaphragm:',['Relaxes and arches upwards','Contracts and flattens','Remains unchanged','Moves downward'],'Fig. 14.2b.'],
+    [M,'Expiration occurs when intra-pulmonary pressure is:',['Slightly above atmospheric','Below atmospheric','Equal to atmospheric','Negative'],'NCERT.'],
+    [M,'The strength of inspiration and expiration can be increased by:',['Additional muscles in the abdomen','The pharynx','The epiglottis','The pleura'],'NCERT.'],
+    [M,'An increase in pulmonary volume causes intra-pulmonary pressure to:',['Decrease','Increase','Stay the same','Double'],'Boyle-type relation.'],
+    [H,'Which muscles help generate pressure gradients in breathing?',['Diaphragm, external and internal intercostals','Biceps and triceps','Cardiac muscles','Sphincters'],'NCERT.'],
+    [H,'In inspiration, thoracic volume increases in which axes?',['Antero-posterior and dorso-ventral','Only dorso-ventral','Only lateral','None'],'Diaphragm + intercostals.'],
+    [H,'Which change does NOT occur during inspiration?',['Diaphragm arches upwards','Ribs are raised','Thoracic volume increases','Lung pressure falls'],'That is expiration.'],
+    [H,'The movement of air into and out of the lungs depends on:',['A pressure gradient between lungs and atmosphere','Active pumping by alveoli','Contraction of the lungs','Osmosis'],'NCERT.'],
+    [H,'The correct sequence of events in inspiration is:',['Muscles contract → thoracic volume ↑ → pulmonary volume ↑ → pressure ↓ → air enters','Air enters → volume ↑ → muscles contract','Pressure ↑ → air enters → volume ↓','Muscles relax → volume ↑ → air enters'],'NCERT.'],
+    [H,'Relaxation of the diaphragm and intercostal muscles leads to:',['Expiration','Inspiration','Swallowing','Sneezing only'],'NCERT.']
+  ],
+  'volumes': [
+    [E,'Volume of air inspired or expired during a normal respiration:',['Tidal volume','Vital capacity','Residual volume','Total lung capacity'],'About 500 mL.'],
+    [E,'Lung volumes are measured using a:',['Spirometer','Sphygmomanometer','Stethoscope','Electrocardiograph'],'NCERT.'],
+    [E,'Tidal volume is approximately:',['500 mL','1500 mL','2500 mL','5000 mL'],'NCERT.'],
+    [M,'Air remaining in the lungs even after a forcible expiration:',['Residual volume','Tidal volume','ERV','IRV'],'1100-1200 mL.'],
+    [M,'IRV averages:',['2500-3000 mL','1000-1100 mL','1100-1200 mL','500 mL'],'NCERT.'],
+    [M,'ERV averages:',['1000-1100 mL','2500-3000 mL','500 mL','4000 mL'],'NCERT.'],
+    [M,'Inspiratory capacity equals:',['TV + IRV','TV + ERV','ERV + RV','RV + IRV'],'NCERT.'],
+    [M,'Functional residual capacity equals:',['ERV + RV','TV + IRV','TV + ERV','VC + RV'],'Air left after normal expiration.'],
+    [M,'Vital capacity equals:',['ERV + TV + IRV','TV + RV','ERV + RV','RV + IRV + ERV + TV'],'NCERT.'],
+    [M,'Total lung capacity equals:',['VC + RV','VC − RV','TV + ERV','IC + TV'],'NCERT.'],
+    [M,'A healthy man breathes per minute about:',['6000-8000 mL','500 mL','1000 mL','20,000 mL'],'500 × 12-16.'],
+    [H,'If TV = 500, IRV = 2500, ERV = 1000 and RV = 1200 mL, total lung capacity is:',['5200 mL','4000 mL','3000 mL','1700 mL'],'500 + 2500 + 1000 + 1200.'],
+    [H,'With the same values, functional residual capacity is:',['2200 mL','1500 mL','3000 mL','4000 mL'],'ERV + RV = 1000 + 1200.'],
+    [H,'Expiratory capacity is the total volume of air a person can expire after a:',['Normal inspiration','Forced inspiration','Normal expiration','Forced expiration'],'TV + ERV.'],
+    [H,'Which volume is NOT included in vital capacity?',['Residual volume','Tidal volume','IRV','ERV'],'RV cannot be exhaled.']
+  ],
+  'exchange': [
+    [E,'The primary sites of exchange of gases are the:',['Alveoli','Bronchi','Trachea','Pharynx'],'NCERT 14.3.'],
+    [E,'Gases are exchanged at the alveoli by:',['Simple diffusion','Active transport','Osmosis','Phagocytosis'],'NCERT.'],
+    [M,'pO<sub>2</sub> in alveolar air (mm Hg) is:',['104','159','40','95'],'Table 14.1.'],
+    [M,'pCO<sub>2</sub> in atmospheric air (mm Hg) is:',['0.3','40','45','104'],'Table 14.1.'],
+    [M,'pO<sub>2</sub> of oxygenated blood (mm Hg) is:',['95','40','104','159'],'Table 14.1.'],
+    [M,'pCO<sub>2</sub> in tissues (mm Hg) is:',['45','40','0.3','95'],'Table 14.1.'],
+    [M,'The solubility of CO<sub>2</sub> compared to O<sub>2</sub> is:',['20-25 times higher','20-25 times lower','Equal','2 times higher'],'NCERT.'],
+    [M,'The pressure contributed by an individual gas in a mixture is called:',['Partial pressure','Osmotic pressure','Atmospheric pressure','Blood pressure'],'NCERT.'],
+    [M,'The total thickness of the diffusion membrane is:',['Much less than a millimetre','About 1 cm','About 5 mm','About 1 mm'],'NCERT.'],
+    [M,'pO<sub>2</sub> of deoxygenated blood (mm Hg) is:',['40','95','104','159'],'Table 14.1.'],
+    [H,'The diffusion membrane does NOT include:',['Pleural membrane','Squamous epithelium of alveoli','Endothelium of capillaries','Basement substance'],'Three layers only.'],
+    [H,'The direction of the CO<sub>2</sub> gradient is:',['Tissues → blood → alveoli','Alveoli → blood → tissues','Atmosphere → tissues','Blood → tissues → alveoli'],'Opposite to O<sub>2</sub>.'],
+    [H,'Which factor does NOT affect the rate of diffusion of gases?',['Colour of blood','Partial pressure gradient','Solubility of the gas','Thickness of membrane'],'NCERT.'],
+    [H,'More CO<sub>2</sub> than O<sub>2</sub> diffuses per unit difference in partial pressure because CO<sub>2</sub>:',['Is far more soluble','Is lighter','Is actively transported','Binds the membrane'],'20-25 times solubility.'],
+    [H,'The basement substance consists of:',['Basement membranes of the alveolar epithelium and capillary endothelium','Cartilage','Pleural fluid','Smooth muscle'],'NCERT.']
+  ],
+  'transport': [
+    [E,'About how much O<sub>2</sub> is transported by RBCs?',['97 per cent','70 per cent','3 per cent','50 per cent'],'NCERT 14.4.'],
+    [E,'Maximum O<sub>2</sub> molecules carried by one haemoglobin molecule:',['Four','One','Two','Eight'],'NCERT.'],
+    [E,'Oxygen binds haemoglobin to form:',['Oxyhaemoglobin','Carbamino-haemoglobin','Carboxyhaemoglobin','Methaemoglobin'],'Reversible.'],
+    [M,'About 70 per cent of CO<sub>2</sub> is transported as:',['Bicarbonate','Carbamino-haemoglobin','Dissolved CO<sub>2</sub>','Carbonic acid in RBC'],'NCERT.'],
+    [M,'CO<sub>2</sub> carried as carbamino-haemoglobin is about:',['20-25 per cent','70 per cent','7 per cent','97 per cent'],'NCERT.'],
+    [M,'CO<sub>2</sub> carried dissolved in plasma is about:',['7 per cent','3 per cent','25 per cent','70 per cent'],'NCERT.'],
+    [M,'The oxygen dissociation curve is:',['Sigmoid','Linear','Hyperbolic','Bell-shaped'],'Fig. 14.5.'],
+    [M,'The enzyme that converts CO<sub>2</sub> to bicarbonate is:',['Carbonic anhydrase','Pepsin','Amylase','Lipase'],'High in RBCs.'],
+    [M,'100 ml of oxygenated blood delivers to tissues about:',['5 ml O<sub>2</sub>','20 ml O<sub>2</sub>','1 ml O<sub>2</sub>','50 ml O<sub>2</sub>'],'NCERT.'],
+    [M,'100 ml of deoxygenated blood delivers to the alveoli about:',['4 ml CO<sub>2</sub>','5 ml CO<sub>2</sub>','40 ml CO<sub>2</sub>','0.4 ml CO<sub>2</sub>'],'NCERT.'],
+    [H,'Conditions favouring formation of oxyhaemoglobin:',['High pO<sub>2</sub>, low pCO<sub>2</sub>, less H<sup>+</sup>, lower temperature','Low pO<sub>2</sub>, high pCO<sub>2</sub>, more H<sup>+</sup>','High temperature and high H<sup>+</sup>','Low pO<sub>2</sub> and low temperature'],'Alveolar conditions.'],
+    [H,'In the tissues, which condition favours dissociation of O<sub>2</sub>?',['High pCO<sub>2</sub>','High pO<sub>2</sub>','Low H<sup>+</sup>','Low temperature'],'NCERT.'],
+    [H,'The major factor affecting binding of CO<sub>2</sub> to haemoglobin (besides pCO<sub>2</sub>) is:',['pO<sub>2</sub>','pH of saliva','Blood glucose','Body weight'],'NCERT.'],
+    [H,'At the alveoli, the carbonic anhydrase reaction proceeds towards:',['Formation of CO<sub>2</sub> and H<sub>2</sub>O','Formation of HCO<sub>3</sub><sup>&minus;</sup>','Formation of glucose','No reaction'],'Low pCO<sub>2</sub>.'],
+    [H,'Where is carbonic anhydrase present in very high concentration?',['RBCs','Plasma','Alveolar wall','Lymph'],'Minute amounts in plasma.']
+  ],
+  'regulation': [
+    [E,'The respiratory rhythm centre is present in the:',['Medulla','Pons','Cerebellum','Hypothalamus'],'NCERT 14.5.'],
+    [E,'The pneumotaxic centre is present in the:',['Pons','Medulla','Cerebrum','Spinal cord'],'NCERT.'],
+    [E,'Inflammation of bronchi and bronchioles with wheezing is:',['Asthma','Emphysema','Fibrosis','Pneumonia'],'NCERT 14.6.'],
+    [M,'The chemosensitive area is highly sensitive to:',['CO<sub>2</sub> and H<sup>+</sup>','O<sub>2</sub> only','Glucose','Na<sup>+</sup>'],'NCERT.'],
+    [M,'A signal from the pneumotaxic centre can:',['Reduce the duration of inspiration','Stop the heart','Increase inspiration time','Close the epiglottis'],'NCERT.'],
+    [M,'Receptors associated with which structures sense CO<sub>2</sub> and H<sup>+</sup>?',['Aortic arch and carotid artery','Pulmonary vein','Vena cava','Renal artery'],'NCERT.'],
+    [M,'The role of oxygen in the regulation of respiratory rhythm is:',['Quite insignificant','Most important','Only during sleep','Only in children'],'NCERT.'],
+    [M,'Damage of alveolar walls with decreased respiratory surface is:',['Emphysema','Asthma','Bronchitis','Goitre'],'NCERT.'],
+    [M,'A major cause of emphysema is:',['Cigarette smoking','Iodine deficiency','Vitamin C deficiency','Excess exercise'],'NCERT.'],
+    [M,'Occupational respiratory disorders are common in industries involving:',['Grinding or stone-breaking','Software','Fruit packing','Teaching'],'Dust.'],
+    [H,'Long exposure to dust leads to inflammation and:',['Fibrosis','Hypertrophy of heart','Goitre','Diabetes'],'Proliferation of fibrous tissue.'],
+    [H,'Workers in dusty industries should:',['Wear protective masks','Eat more salt','Stop breathing','Drink less water'],'NCERT.'],
+    [H,'The chemosensitive area is situated:',['Adjacent to the rhythm centre in the medulla','In the pons','In the lungs','In the heart'],'NCERT.'],
+    [H,'An increase in CO<sub>2</sub> and H<sup>+</sup> in blood leads to:',['Activation of the chemosensitive area and adjusted breathing','Decreased breathing','No change','Stopping of the rhythm centre'],'NCERT.'],
+    [H,'Respiratory rhythm is maintained mainly by:',['Respiratory rhythm centre in the medulla','Pneumotaxic centre alone','Lungs themselves','Diaphragm alone'],'NCERT summary.']
+  ]
+};
+
+const AR = ['Both A and R are true and R is the correct explanation of A','Both A and R are true but R is NOT the correct explanation of A','A is true but R is false','A is false but R is true'];
+module.exports = {flashcards, mcq, neet: require('./neet.js'), AR};
