@@ -61,11 +61,11 @@ const S = [
       ['🐝', 'Animals: mitosis in <b>diploid somatic cells</b>; exception: haploid <b>male honey bees</b>; plants: haploid and diploid']
     ],
     note: 'Question bank MCQ I.4 and I.5 (cells in G0 exit the cell cycle), I.27 (male honey bees). NEET 2019: cells in G0 exit the cell cycle. KCET 2019: G0 cells remain metabolically active.' },
-  ...pyq({ part: 1, min: 0.75, ex: 'NEET 2021',
-    q: 'The centriole undergoes duplication during:',
-    o: ['Prophase', 'Metaphase', 'G<sub>2</sub> phase', 'S phase'], a: 3,
-    x: 'In animal cells, during the <b>S phase</b>, DNA replicates in the nucleus and the <b>centriole duplicates</b> in the cytoplasm.',
-    note: '20 seconds.' }),
+  ...pyq({ part: 1, min: 0.75, ex: "KCET 2019",
+    q: "Cells in the quiescent stage (G₀)",
+    o: ["Show indefinite proliferation", "Remain metabolically active", "Always become cancerous", "Remain metabolically inactive"], a: 1,
+    x: "Cells in G₀ <b>remain metabolically active</b> but no longer proliferate unless called on.",
+    note: "15 seconds." }),
 
   /* ---------------- Part 2 ---------------- */
   part(2, ['M phase: equational division', 'Prophase', 'Metaphase'], 'Part 2, about eight minutes.'),
@@ -85,7 +85,7 @@ const S = [
       ['🫥', 'End of prophase: <b>no Golgi complex, ER, nucleolus, nuclear envelope</b>']
     ],
     note: 'Question bank 3-mark IV.5 (explain prophase); 2-mark III.6 (structures that disappear, in today\'s test).' },
-  { type: 'pts', title: 'Metaphase', hl: 'Key Events', part: 2, min: 2,
+  { type: 'pts', title: 'Metaphase', hl: 'Key Events', part: 2, min: 3.5,
     pts: [
       ['🧨', 'Starts with <b>complete disintegration</b> of the nuclear envelope'],
       ['🔬', 'Condensation complete: best stage to study <b>chromosome morphology</b>'],
@@ -93,11 +93,6 @@ const S = [
       ['➖', 'Chromosomes aligned at the equator: the <b>metaphase plate</b>']
     ],
     note: 'Question bank 2-mark III.7 (key features of metaphase); fill-in II.4 (metaphase plate); MCQ I.10 (spindle fibres attach to kinetochores). NEET 2024 and NEET 2013 both asked kinetochore attachment.' },
-  ...pyq({ part: 2, min: 0.75, ex: 'NEET 2024',
-    q: 'Spindle fibres attach to kinetochores of chromosomes during:',
-    o: ['Anaphase', 'Telophase', 'Prophase', 'Metaphase'], a: 3,
-    x: 'A key feature of <b>metaphase</b>: spindle fibres attach to kinetochores of chromosomes.',
-    note: '20 seconds.' }),
   ...recall({ round: 1, part: 2, min: 1.25,
     qs: ['Cell cycle time of yeast?', 'Phase in which DNA doubles?', 'Inactive stage cells enter from G₁?', 'Discs on the centromere?'],
     as: ['About <b>90 minutes</b>', '<b>S phase</b> (2C → 4C)', '<b>G₀</b> (quiescent stage)', '<b>Kinetochores</b>'] }),
@@ -123,11 +118,11 @@ const S = [
       ['🩹', '<b>Cell repair</b>: epidermis, gut lining, blood cells; <b>meristems</b> (apical, lateral cambium)']
     ],
     note: 'Question bank 2-mark III.9 (syncytium, in today\'s test); 3-mark IV.3 (significance of mitosis, in today\'s test). Mitosis is usually restricted to diploid cells; some lower plants and social insects show it in haploid cells.' },
-  ...pyq({ part: 3, min: 0.75, ex: 'NEET 2022',
-    q: 'Which one of the following never occurs during mitotic cell division?',
-    o: ['Coiling and condensation of the chromatids', 'Spindle fibres attach to kinetochores of chromosomes', 'Movement of centrioles towards opposite poles', 'Pairing of homologous chromosomes'], a: 3,
-    x: '<b>Pairing of homologous chromosomes</b> (synapsis) happens only in prophase I of meiosis.',
-    note: '20 seconds. NEET-I 2016 asked the same idea: synapsis is not a feature of mitosis.' }),
+  ...pyq({ part: 3, min: 0.75, ex: "KCET 2026",
+    q: "A mitosis slide shows (i) splitting of centromeres and formation of daughter chromatids (ii) chromatids migrating to opposite poles. The stage is",
+    o: ["Metaphase", "Telophase", "Anaphase", "Prophase"], a: 2,
+    x: "Centromeres split and chromatids move to opposite poles in <b>anaphase</b>.",
+    note: "20 seconds." }),
 
   /* ---------------- Part 4 ---------------- */
   part(4, ['Meiosis: key features', 'Five stages of prophase I', 'Crossing over and chiasmata'], 'Part 4, about ten minutes.'),
@@ -158,16 +153,16 @@ const S = [
       ['4', 'Terminalisation', 'Chiasmata terminalise; by the end of <b>diakinesis</b> the nucleolus disappears']
     ],
     note: 'Question bank MCQ I.20: (ii) synapsis → (i) crossing over → (iii) terminalisation of chiasmata → (iv) disappearance of nucleolus, option d. AIPMT 2015 re-exam and KCET 2021 asked the same order.' },
-  ...pyq({ part: 4, min: 0.75, ex: 'NEET 2023',
-    q: 'Recombination nodules appear at which sub-stage of prophase I?',
-    o: ['Diakinesis', 'Pachytene', 'Zygotene', 'Diplotene'], a: 1,
-    x: '<b>Pachytene</b> is characterised by recombination nodules, the sites of crossing over.',
-    note: '20 seconds. NEET 2022 asked what the nodules mark: sites at which crossing over occurs.' }),
-  ...pyq({ part: 4, min: 0.75, ex: 'NEET 2020',
-    q: 'Dissolution of the synaptonemal complex occurs during:',
-    o: ['Zygotene', 'Diplotene', 'Leptotene', 'Pachytene'], a: 1,
-    x: 'The beginning of <b>diplotene</b> is recognised by the dissolution of the synaptonemal complex.',
-    note: '20 seconds. NEET 2018: separation of paired homologues begins in diplotene.' }),
+  ...pyq({ part: 4, min: 0.75, ex: "KCET 2023",
+    q: "The complex formed by a pair of synapsed homologous chromosomes is called",
+    o: ["Bivalent", "Pentavalent", "Univalent", "Triad"], a: 0,
+    x: "A pair of synapsed homologues is a <b>bivalent</b> or tetrad (zygotene).",
+    note: "15 seconds." }),
+  ...pyq({ part: 4, min: 0.75, ex: "KCET 2024",
+    q: "The enzyme recombinase is required at which stage of meiosis I?",
+    o: ["Pachytene", "Zygotene", "Diplotene", "Diakinesis"], a: 0,
+    x: "Crossing over in <b>pachytene</b> is mediated by the enzyme recombinase.",
+    note: "15 seconds." }),
 
   /* ---------------- Part 5 ---------------- */
   part(5, ['Metaphase I to telophase I', 'Interkinesis', 'Meiosis II'], 'Part 5, about eight minutes.'),
@@ -187,11 +182,11 @@ const S = [
       ['4️⃣', '<b>Telophase II</b>: <b>tetrad</b> of cells: four haploid daughter cells']
     ],
     note: 'Question bank 2-mark III.13 to III.16; 5-mark V.5 (explain meiosis II); fill-in II.10 (tetrad). NEET 2023: division of centromere in anaphase II.' },
-  ...pyq({ part: 5, min: 0.75, ex: 'NEET 2023',
-    q: 'Which stage of meiosis involves division of the centromere?',
-    o: ['Telophase', 'Metaphase I', 'Metaphase II', 'Anaphase II'], a: 3,
-    x: '<b>Anaphase II</b> begins with the simultaneous splitting of the centromere of each chromosome.',
-    note: '20 seconds.' }),
+  ...pyq({ part: 5, min: 0.75, ex: "KCET 2026",
+    q: "A diploid cell with 8 chromosomes undergoes meiosis. How many chromosomes does each daughter cell have at the end of meiosis I?",
+    o: ["8", "4", "16", "32"], a: 1,
+    x: "Meiosis I is reductional: homologues separate, so each cell gets <b>4</b>.",
+    note: "20 seconds." }),
 
   /* ---------------- Part 6 ---------------- */
   part(6, ['Significance of meiosis', 'Mitosis vs meiosis', 'DNA and chromosome counts'], 'Part 6, about six minutes.'),
@@ -202,14 +197,9 @@ const S = [
       ['Evolution', 'Variations are very important for the process of <b>evolution</b>']
     ],
     note: 'Question bank 3-mark IV.4 (significance of meiosis). Paradoxically, the process itself reduces the chromosome number by half.' },
-  { type: 'vs', title: 'Mitosis vs', hl: 'Meiosis', part: 6, min: 2.5, a: 'Mitosis', b: 'Meiosis',
+  { type: 'vs', title: 'Mitosis vs', hl: 'Meiosis', part: 6, min: 4, a: 'Mitosis', b: 'Meiosis',
     rows: [['Where', 'Diploid <b>somatic</b> cells', '<b>Gametogenesis</b> (specialised diploid cells)'], ['Divisions', 'One', '<b>Two</b>, one DNA replication'], ['Pairing', 'No synapsis or crossing over', '<b>Synapsis, crossing over</b>'], ['Result', '<b>2 diploid</b>, identical cells', '<b>4 haploid</b> cells'], ['Called', '<b>Equational</b> division', '<b>Reduction</b> division']],
     note: 'Question bank 5-mark V.4: differentiate between mitosis and meiosis. NEET-I 2016: synapsis is not a feature of mitosis.' },
-  ...pyq({ part: 6, min: 0.75, ex: 'NEET 2021',
-    q: 'Fruit fly has 8 chromosomes (2n). If G<sub>1</sub> has 8 chromosomes, how many will there be after S phase?',
-    o: ['16', '4', '32', '8'], a: 3,
-    x: 'S phase doubles the DNA (2C → 4C), but the chromosome number stays <b>2n = 8</b>.',
-    note: '20 seconds.' }),
   ...recall({ round: 2, part: 6, min: 1,
     qs: ['Enzyme for crossing over?', 'X-shaped sites in diplotene?', 'Stage between meiosis I and II?', 'Cells formed after telophase I?'],
     as: ['<b>Recombinase</b>', '<b>Chiasmata</b>', '<b>Interkinesis</b>', '<b>Dyad</b> of cells'] }),
