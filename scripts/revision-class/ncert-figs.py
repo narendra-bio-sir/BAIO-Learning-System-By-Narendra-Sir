@@ -85,6 +85,10 @@ FIGS = {
  'pu1-ch19': ('kebo119.pdf', {
    'fig-19-2': (2, (282, 98, 512, 365)),     # pituitary and hypothalamus
    'fig-19-4': (5, (150, 244, 494, 508)),    # adrenal gland
+   'fig-19-1': (1, (40, 95, 322, 446)),      # location of endocrine glands
+   'fig-19-3': (3, (55, 195, 255, 645)),     # thyroid and parathyroid
+   'fig-19-5a': (9, (90, 336, 545, 650)),    # protein hormone action
+   'fig-19-5b': (10, (36, 76, 520, 442)),    # steroid hormone action
  }),
 }
 pdf, F = FIGS[CHAP]
