@@ -152,6 +152,8 @@ details.bprint summary::-webkit-details-marker{display:none;}
 .bp-table tbody th, .bp-table tfoot th{text-align:left; font-weight:600;}
 .bp-table td small, .bp-table tbody th small{display:block; font-size:9.5px; color:var(--ink-dim); font-weight:400;}
 .bp-table tbody th{min-width:96px;}
+/* phones: the blueprint fits the screen instead of scrolling sideways */
+@media (max-width:480px){ .bp-table{font-size:10.5px;} .bp-table th, .bp-table td{padding:5px 3px;} .bp-table thead th{white-space:normal; font-size:10px;} .bp-table thead th span{font-size:8.5px;} .bp-table tbody th{min-width:0; width:28%;} .bp-table td small, .bp-table tbody th small{font-size:8.5px;} }
 .bp-table td.z{color:var(--ink-dim);}
 .bp-table td.t{font-weight:700; color:var(--gold);}
 .bp-table tfoot td, .bp-table tfoot th{font-size:10.5px; color:var(--ink-dim); border-bottom:none;}
@@ -184,6 +186,18 @@ details.sol summary::-webkit-details-marker{display:none;}
 .sol-t{width:100%; border-collapse:collapse; font-size:11.5px; margin:4px 0 8px;}
 .sol-t th, .sol-t td{border:1px solid var(--line); padding:5px 6px; vertical-align:top; text-align:left;}
 .sol-t tr:first-child th{background:var(--panel); color:var(--teal);}
+/* phones: a comparison table with 4 or more columns becomes one card per row, each value beside its column name */
+@media (max-width:640px){
+ .sol-t.st-stack, .sol-t.st-stack tbody, .sol-t.st-stack tr, .sol-t.st-stack th, .sol-t.st-stack td{display:block; width:100%; box-sizing:border-box;}
+ .sol-t.st-stack tr:first-child{display:none;}
+ .sol-t.st-stack tr{border:1px solid var(--line); border-radius:9px; margin-bottom:6px; overflow:hidden;}
+ .sol-t.st-stack th, .sol-t.st-stack td{border:0; border-bottom:1px solid var(--line);}
+ .sol-t.st-stack tr > :last-child{border-bottom:0;}
+ .sol-t.st-stack tr > :first-child{background:var(--panel); color:var(--teal); font-weight:700;}
+ .sol-t.st-stack td.st-kv, .sol-t.st-stack th.st-kv{display:grid; grid-template-columns:minmax(72px,36%) 1fr; gap:8px; align-items:baseline;}
+ .sol-t .st-k{font-size:10px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:var(--teal); overflow-wrap:break-word;}
+ .sol-t .st-v{min-width:0;}
+}
 .sol-fig{margin:8px 0 6px; text-align:center;}
 .sol-fig img{max-width:100%; max-height:340px; height:auto; width:auto; border-radius:6px; background:#fff; border:1px solid var(--line);}
 .sol-fig figcaption{font-size:10.5px; color:var(--ink-dim); margin-top:3px;}
@@ -2415,6 +2429,22 @@ if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   });
 }
+</script>
+<script>
+/* comparison tables in the solutions: 4+ columns stack into cards on phones (see .st-stack) */
+(function(){ [].forEach.call(document.querySelectorAll('table.sol-t'), function(t){
+  var rows = t.rows; if(!rows.length) return;
+  var n = Math.max.apply(null, [].map.call(rows, function(r){ return r.cells.length; }));
+  if(n < 4) return;
+  var h = [].map.call(rows[0].cells, function(c){ return c.textContent.trim(); });
+  t.classList.add('st-stack');
+  for(var r = 1; r < rows.length; r++) [].forEach.call(rows[r].cells, function(c, i){
+    if(!i || !h[i]) return; var k = document.createElement('span'), v = document.createElement('span');
+    k.className = 'st-k'; k.textContent = h[i]; v.className = 'st-v';
+    while(c.firstChild) v.appendChild(c.firstChild);
+    c.appendChild(k); c.appendChild(v); c.classList.add('st-kv');
+  });
+}); })();
 </script>
 </body>
 </html>
