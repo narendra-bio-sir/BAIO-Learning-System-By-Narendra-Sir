@@ -1,0 +1,28 @@
+# I PUC Maths Ch 8 Sequences and Series: Special Edition notes, keyed by NCERT page number.
+JOIN = {146: 145, 150: 149}
+SEC = {136: 'Terms of a Sequence', 138: 'Examples 2–3 · Exercise 8.1', 140: 'General Term · Sum of n Terms', 141: 'Examples 5–8', 142: 'Examples 9–10', 145: 'Exercise 8.2', 147: 'Miscellaneous Examples · Exercise', 148: 'Miscellaneous Exercise', 149: 'Summary · Historical Note'}
+NOTES = {
+ 135: [{'h': '8.1 Introduction', 'c': 't', 'b': ['Sequence: objects listed in order (first, second, …)', 'Population growth, money in a bank, bacteria: patterns called progressions']},
+       {'h': '8.2 Sequences', 'c': 'p', 'b': ['Ancestors of a person: 2, 4, 8, 16, … ', '1/3 = 0.333…: approximations 0.3, 0.33, 0.333, …']}],
+ 136: [{'h': 'Terms', 'c': 't', 'b': ['a<sub>1</sub>, a<sub>2</sub>, …, a<sub>n</sub>; a<sub>n</sub> = nth or general term', '<b>Finite</b> sequence: finite number of terms; <b>infinite</b>: otherwise', 'A sequence is a function with domain N (or {1, 2, …, k})', 'Fibonacci: a<sub>1</sub> = a<sub>2</sub> = 1, a<sub>n</sub> = a<sub>n−1</sub> + a<sub>n−2</sub>: 1, 1, 2, 3, 5, 8, …']}],
+ 137: [{'h': '8.3 Series', 'c': 't', 'b': ['a<sub>1</sub> + a<sub>2</sub> + … + a<sub>n</sub>: series of the sequence; finite or infinite', 'Sigma notation: Σ<sub>k=1</sub><sup>n</sup> a<sub>k</sub>', 'Remark: “series” means the indicated sum, not the sum itself']},
+       {'h': 'Example 1', 'c': 'p', 'b': ['a<sub>n</sub> = 2n + 5: first three terms 7, 9, 11']}],
+ 138: [{'h': 'Examples 2–3', 'c': 't', 'b': ['a<sub>n</sub> = (n − 1)(2 − n)(3 + n): a<sub>20</sub> = 19 × (−18) × 23 = −7866', 'a<sub>1</sub> = 1, a<sub>n</sub> = a<sub>n−1</sub> + 2: 1, 3, 5, 7, 9; series 1 + 3 + 5 + 7 + 9']},
+       {'h': 'Exercise 8.1 focus', 'c': 'p', 'ck': ['First five terms from a formula for a<sub>n</sub>', 'Find a given term (a<sub>17</sub>, a<sub>24</sub> …)', 'Recursive sequences and their series', 'Fibonacci ratio a<sub>n+1</sub>/a<sub>n</sub>']}],
+ 139: [{'h': '8.4 Geometric progression', 'c': 't', 'b': ['Each term after the first is a constant multiple of the previous', 'a, ar, ar<sup>2</sup>, …; a = first term, r = common ratio (≠ 0)', 'Examples: 2, 6, 18, 54 (r = 3); 1/9, −1/27, 1/81 (r = −1/3)']}],
+ 140: [{'h': '8.4.1 General term', 'c': 't', 'fx': [['nth term', 'a<sub>n</sub> = ar<sup>n−1</sup>']], 'b': ['Example 4: 5, 25, 125, …: a<sub>10</sub> = 5<sup>10</sup>, a<sub>n</sub> = 5<sup>n</sup>']},
+       {'h': '8.4.2 Sum of n terms', 'c': 'p', 'fx': [['r ≠ 1', 'S<sub>n</sub> = a(r<sup>n</sup> − 1)/(r − 1) = a(1 − r<sup>n</sup>)/(1 − r)'], ['r = 1', 'S<sub>n</sub> = na']]}],
+ 141: [{'h': 'Examples 5–8', 'c': 't', 'tb': [['2, 8, 32, …: which term is 131072?', '9th (4<sup>n−1</sup> = 65536 = 4<sup>8</sup>)'], ['3rd term 24, 6th 192: 10th term', 'r = 2, a = 6: 6 × 2<sup>9</sup> = 3072'], ['1 + 2/3 + 4/9 + …', 'S<sub>n</sub> = 3[1 − (2/3)<sup>n</sup>]; S<sub>5</sub> = 211/81'], ['3, 3/2, 3/4, … sum 3069/512', 'n = 10']]}],
+ 142: [{'h': 'Example 9', 'c': 't', 'b': ['Take terms a/r, a, ar: product a<sup>3</sup> = −1 ⇒ a = −1', 'Sum 13/12 ⇒ r = −3/4 or −4/3; terms 4/3, −1, 3/4 (or reversed)']},
+       {'h': 'Example 10', 'c': 'p', 'b': ['5 + 55 + 555 + … to n terms = (5/9)[(10 + 100 + …) − n] = (50/81)(10<sup>n</sup> − 1) − 5n/9']}],
+ 143: [{'h': 'Example 11', 'c': 't', 'b': ['Ancestors in 10 generations: 2 + 4 + … + 2<sup>10</sup> = 2(2<sup>10</sup> − 1) = 2046']},
+       {'h': '8.4.3 Geometric mean', 'c': 'p', 'fx': [['GM of a, b', 'G = √(ab)'], ['n GMs between a and b', 'r = (b/a)<sup>1/(n+1)</sup>']], 'b': ['GM of 2 and 8 is 4']}],
+ 144: [{'h': 'Example 12', 'c': 't', 'b': ['Three numbers between 1 and 256 in GP: r<sup>4</sup> = 256 ⇒ r = 4: 4, 16, 64']},
+       {'h': '8.5 A.M. and G.M.', 'c': 'p', 'fx': [['Inequality', 'A ≥ G, A = (a + b)/2, G = √(ab)'], ['Proof', 'A − G = (√a − √b)<sup>2</sup>/2 ≥ 0']], 'b': ['Example 13: AM 10, GM 8: numbers 16 and 4']}],
+ 145: [{'h': 'Exercise 8.2 focus', 'c': 't', 'ck': ['20th and nth terms of 5/2, 5/4, 5/8, …', '12th term when 8th is 192 and r = 2', '5th, 8th, 11th terms are p, q, s: show q<sup>2</sup> = ps', 'Sums to n terms of 0.15 + 0.015 + …, x<sup>3</sup>, x<sup>5</sup>, …', 'Insert GMs; find numbers from AM and GM', 'Bacteria doubling, compound interest on ₹500 at 10%']}],
+ 147: [{'h': 'Example 14', 'c': 't', 'b': ['(a<sup>2</sup> + b<sup>2</sup> + c<sup>2</sup>)p<sup>2</sup> − 2(ab + bc + cd)p + (b<sup>2</sup> + c<sup>2</sup> + d<sup>2</sup>) ≤ 0', 'Rewrite as (ap − b)<sup>2</sup> + (bp − c)<sup>2</sup> + (cp − d)<sup>2</sup> ≤ 0 ⇒ each is 0 ⇒ b/a = c/b = d/c = p: a, b, c, d in GP']}],
+ 148: [{'h': 'Miscellaneous exercise focus', 'c': 't', 'ck': ['If a, b, c, d are in GP, (a<sup>n</sup> + b<sup>n</sup>), (b<sup>n</sup> + c<sup>n</sup>), (c<sup>n</sup> + d<sup>n</sup>) are in GP', 'Roots of x<sup>2</sup> − 3x + p = 0 and x<sup>2</sup> − 12x + q = 0 in GP', 'Ratio of numbers from AM : GM = m : n', 'Sum of 8 + 88 + 888 + …; 0.6 + 0.66 + …', 'Product of n terms of a GP = (first × last)<sup>n/2</sup>']}],
+ 149: [{'h': 'Summary', 'c': 't', 'ck': ['Sequence: function on N; series: sum of its terms', 'GP: a<sub>n</sub> = ar<sup>n−1</sup>', 'S<sub>n</sub> = a(r<sup>n</sup> − 1)/(r − 1), r ≠ 1', 'GM = √(ab); A ≥ G for positive a, b']},
+       {'h': 'Historical note', 'c': 'p', 'b': ['Aryabhata (476), Brahmagupta (598), Mahavira (850) and Bhaskara (1114–1185) considered sums of squares and cubes', 'Leonardo Fibonacci (1170–1250) found the Fibonacci sequence', 'James Gregory used the term infinite series in 1671']},
+       {'h': 'Quick checks', 'c': 'o', 'qa': [['nth term of a GP?', 'ar<sup>n−1</sup>'], ['GM of 4 and 9?', '6'], ['Sum of 1 + 2 + 4 + … to 10 terms?', '1023']]}],
+}
