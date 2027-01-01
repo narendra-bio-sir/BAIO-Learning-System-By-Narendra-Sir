@@ -37,6 +37,8 @@ body{font-family:Inter,system-ui,sans-serif}
 .tc-l{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font:700 12.5px Inter}
 .tc-l a{color:var(--teal);text-decoration:none}
 #ptt{border:1.5px solid var(--line);border-radius:16px;background:var(--panel);padding:14px;margin-top:14px;scroll-margin-top:80px}#ptt h2{font:800 16px Inter;margin:0 0 8px}#ptt table{width:100%;border-collapse:collapse;font:600 13px Inter}#ptt th,#ptt td{text-align:left;padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}#ptt th{font-weight:800;color:var(--teal);border-top:0}#ptt small{display:block;font-weight:500;opacity:.75}#ptt a{color:var(--teal)}#ptt td:nth-child(-n+2){white-space:nowrap}
+.tpk{display:flex;gap:12px;align-items:center;margin-top:14px;padding:13px 14px;border-radius:16px;border:1.5px solid #FDBA74;background:rgba(253,186,116,.14);color:var(--ink);text-decoration:none}
+.tpk .i{font-size:26px;flex:none}.tpk b{display:block;font:800 14.5px/1.3 'Space Grotesk',sans-serif}.tpk small{display:block;font:600 12.5px/1.4 Inter;color:var(--dim);margin-top:2px}.tpk em{flex:none;font:800 13px Inter;font-style:normal;color:var(--teal)}
 .tl{margin-top:18px;text-align:center;font:600 12.5px Inter;color:var(--dim)}
 .tl button{border:0;background:none;color:var(--teal);font:800 12.5px Inter;cursor:pointer;padding:4px}
 .md{position:fixed;inset:0;z-index:2100;display:none;align-items:center;justify-content:center;background:rgba(10,12,20,.55);padding:16px}
@@ -71,6 +73,7 @@ body{font-family:Inter,system-ui,sans-serif}
     <p id="hP">Each revision class is 1 hour 30 minutes: one hour of revision, then a 30-minute test on what was revised, in the board blueprint pattern. The question paper, answer key and solutions open here for students at <b>5:00 PM on the test day</b>.</p>
   </section>
   <div id="ptt" hidden></div>
+  <a class="tpk" id="tpk" target="_blank" rel="noopener"><span class="i">📚</span><span style="flex:1;min-width:0"><b>Topics to practise · Revision Tests V to XVI</b><small>All questions come from the PUE Question Bank 2026-27. Topics, dates and a simple blueprint for every test.</small></span><em>PDF ›</em></a>
   <div class="ct-list" id="list"></div>
   <p class="tl" id="tl"></p>
   <footer>BAIO Learning System · Narendra Sir · Revision Tests</footer>
@@ -140,12 +143,15 @@ body{font-family:Inter,system-ui,sans-serif}
     $('ptt').innerHTML = '<h2>📅 Prime section time table</h2><table><tr><th>Session</th><th>Date</th><th>Chapter (full chapter)</th></tr>' +
       TESTS.map(function(x){ return '<tr><td>' + esc(x.lab.replace('Prime · Revision ', '')) + '</td><td>' + esc(x.dl) + '</td><td><a href="#t-' + x.id + '">' + esc(x.t.replace(' · Full chapter', '')) + '</a></td></tr>'; }).join('') + '</table>';
   }
-  /* Revision Test I, II, IV, V, ... as printed on the question papers. Ch 13 became one test (II), and the later tests keep their
-     printed numbers (Ch 3 Part 1 is still IV) until Sir asks for them to be renumbered, so III is unused for now. */
-  function rn(i){ var n = TESTS[i].no || i + 2; return [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce(function(r, p){ while(n >= p[0]){ r += p[1]; n -= p[0]; } return r; }, ''); }
+  /* Revision Test I, II, III, ... in time-table order from the first revision test (Ch 8 is I, Ch 13 is II, Ch 3 Part 1 is III), as printed on the question papers */
+  function rn(i){ var n = TESTS[i].no || i + 1; return [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce(function(r, p){ while(n >= p[0]){ r += p[1]; n -= p[0]; } return r; }, ''); }
   var DOCS = [['paper', '📝', 'Question paper'], ['key', '🔑', 'Answer key'], ['sol', '✅', 'Solutions']];
   var SITE = 'https://narendra-bio-sir.github.io';
   var SAME = location.origin === SITE, MEDIA = (SAME ? '' : SITE) + '/BAIO-Media/class-tests/';
+  /* Sharp topics-to-practise sheets (scripts/class-tests/topics-sheet): one booklet + one page per test, public in BAIO-Media/class-tests/topics */
+  var TOPICS = ['pu1-ch9-p1', 'pu1-ch9-p2', 'pu1-ch11-p1', 'pu1-ch11-p2', 'pu1-ch12-p1', 'pu1-ch12-p2', 'pu1-ch19', 'pu1-ch5', 'pu1-ch10', 'pu1-ch2', 'pu1-ch6', 'pu1-ch18-ch1'];
+  function tpl(x){ return TOPICS.indexOf(x.id) > -1 ? '<a href="' + MEDIA + 'topics/' + x.id + '-topics.pdf" target="_blank" rel="noopener">📚 Topics to practise ›</a>' : ''; }
+  if(PRIME) $('tpk').hidden = true; else $('tpk').href = MEDIA + 'topics/sharp-revision-tests-topics.pdf';
   var TKEY = 'baio_ct_teacher_v1', S = crypto && crypto.subtle;
   function u8(b){ var s = atob(b), a = new Uint8Array(s.length); for(var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
   /* past the release time by the web server's clock (falls back to this device's clock off the site) */
@@ -173,7 +179,7 @@ body{font-family:Inter,system-ui,sans-serif}
         '<p class="tc-st ' + cls + '">' + esc(msg) + '</p><div class="tc-b">' +
         DOCS.map(function(d, i){ return '<button type="button" data-t="' + x.id + '" data-d="' + d[0] + '"' + (i === 0 ? ' class="pri"' : '') + (open ? '' : ' disabled') + '><span class="i">' + (open ? d[1] : '🔒') + '</span>' + d[2] + '</button>'; }).join('') +
         '<a href="' + MEDIA + x.id + '-blueprint.pdf" target="_blank" rel="noopener"><span class="i">📐</span>Blueprint</a></div>' +
-        '<div class="tc-l">' + (x.deck ? '<a href="revision-class.html?d=' + x.deck + '">⏱ 1-hour revision class ›</a>' : x.sec === 'prime' ? '<a href="#ptt">📅 Prime time table ›</a>' : '<a href="pu1-revision-schedule.html#d-' + x.rel.slice(0, 10) + '">📅 Time table ›</a>') + (open ? '' : '<a href="#" data-r="' + x.id + '">↻ Check again</a>') + '</div></div>';
+        '<div class="tc-l">' + tpl(x) + (x.deck ? '<a href="revision-class.html?d=' + x.deck + '">⏱ 1-hour revision class ›</a>' : x.sec === 'prime' ? '<a href="#ptt">📅 Prime time table ›</a>' : '<a href="pu1-revision-schedule.html#d-' + x.rel.slice(0, 10) + '">📅 Time table ›</a>') + (open ? '' : '<a href="#" data-r="' + x.id + '">↻ Check again</a>') + '</div></div>';
     }).join('');
     $('tl').innerHTML = own ? 'Teacher view on this phone · <button type="button" id="lo">Log out</button>' : '<button type="button" id="li">Teacher login</button>';
     if($('lo')) $('lo').onclick = function(){ try{ localStorage.removeItem(TKEY); }catch(e){} location.reload(); };

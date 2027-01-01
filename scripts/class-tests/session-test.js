@@ -92,14 +92,14 @@ td.l,th.l{text-align:left}table.dt td{text-align:left;vertical-align:top}table.m
 @media screen and (max-width:600px){body{font-size:15px;padding:10px}.hd .t1{font-size:20px}.hd .t2{font-size:14px}.meta{grid-template-columns:1fr 1fr;font-size:13px}.meta span:nth-child(2){border-right:0}.meta span:nth-child(-n+2){border-bottom:1px solid #111}.who{flex-wrap:wrap;gap:8px 14px}.who span{flex:1 1 40%!important}.op,.op.w{grid-template-columns:1fr}table{font-size:12.5px}.sec{flex-wrap:wrap}}`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const chLine = CHS.map(c => `Chapter ${c.n}: ${c.name}`).join(' & ') + (M.part ? ' · ' + M.part : '');
-/* Revision Test II, III, ... XVII in time-table order (the same order as TESTS in class-test.html) */
-const ORDER = ['pu1-ch13-p1', 'pu1-ch13-p2', 'pu1-ch3-p1', 'pu1-ch3-p2', 'pu1-ch9-p1', 'pu1-ch9-p2', 'pu1-ch11-p1', 'pu1-ch11-p2',
+/* Revision Test I, II, III, ... XVI in time-table order from the first revision test (the same order as TESTS in class-test.html):
+   I is Ch 8 (24 Dec), II is Ch 13 (29 Dec, Parts 1 and 2 merged into one full-chapter test), III is Ch 3 Part 1, and so on. */
+const ORDER = ['pu1-ch8', 'pu1-ch13', 'pu1-ch3-p1', 'pu1-ch3-p2', 'pu1-ch9-p1', 'pu1-ch9-p2', 'pu1-ch11-p1', 'pu1-ch11-p2',
   'pu1-ch12-p1', 'pu1-ch12-p2', 'pu1-ch19', 'pu1-ch5', 'pu1-ch10', 'pu1-ch2', 'pu1-ch6', 'pu1-ch18-ch1'];
 const roman = n => [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce((r, [v, l]) => { while (n >= v) { r += l; n -= v; } return r; }, '');
-/* Ch 13 became one full-chapter class and test on Tue 29 Dec (no class on 26 Dec): it is Revision Test II. The other tests keep
-   their printed numbers (Ch 3 Part 1 stays IV, ...) until Sir asks for them to be renumbered, so III is unused for now. */
-const FIXED = { 'pu1-ch13': 'II' };
-const RN = FIXED[M.id] || (ORDER.indexOf(M.id) > -1 ? roman(ORDER.indexOf(M.id) + 2) : '');   /* Test I was Ch 8 on 24 Dec, so 26 Dec is II */
+/* the old Ch 13 part files (pu1-ch13-p1/-p2) are not used any more; they would print as Revision Test II too */
+const FIXED = { 'pu1-ch13-p1': 'II', 'pu1-ch13-p2': 'II' };
+const RN = FIXED[M.id] || (ORDER.indexOf(M.id) > -1 ? roman(ORDER.indexOf(M.id) + 1) : '');
 /* optional per-test header (e.g. the Prime section's revision-session papers): M.heading replaces 'REVISION TEST – N',
    M.staff replaces the 'Lecturer name' line */
 const HEAD = M.heading || 'REVISION TEST' + (RN ? ' – ' + RN : ''), STAFF = M.staff || 'Lecturer name: ' + TEACHER;
