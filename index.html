@@ -1630,6 +1630,53 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     <script src="home-christmas.js?v=4"></script>
     <script src="home-festivals.js?v=4"></script>
     <script>
+    /* Carousel cards: each corner icon (emoji) and each photo stack ends the same distance from the card's right
+       edge as the words start from its left edge (the card's left padding), in every theme. Emoji carry different
+       empty space and differ between phones, so each is painted on a hidden canvas (with its tilt) to find where
+       its visible edge really is. */
+    (function(){
+      function tilt(cs){ var m = /matrix\(([^)]+)\)/.exec(cs.transform || ''); if(!m) return 0; var p = m[1].split(','); return Math.atan2(parseFloat(p[1]), parseFloat(p[0])); }
+      function inkRight(el){
+        var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize) || 46, w = el.offsetWidth, h = el.offsetHeight, t = (el.textContent || '').trim();
+        if(!w || !h || !t) return null;
+        var W = Math.ceil(Math.max(w, h) * 2 + fs), c = document.createElement('canvas'); c.width = W; c.height = W;
+        var g = c.getContext('2d', {willReadFrequently: true}); if(!g) return null;
+        g.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; g.textBaseline = 'alphabetic'; g.fillStyle = '#000';
+        var mt = g.measureText(t), asc = mt.fontBoundingBoxAscent || fs * .9, desc = mt.fontBoundingBoxDescent || fs * .25;
+        g.translate(W / 2, W / 2); g.rotate(tilt(cs)); g.translate(-w / 2, -h / 2);
+        g.fillText(t, 0, (h - (asc + desc)) / 2 + asc);
+        var d = g.getImageData(0, 0, W, W).data, R = -1;
+        for(var x = W - 1; x >= 0 && R < 0; x--) for(var y = 0; y < W; y++) if(d[(y * W + x) * 4 + 3] > 110){ R = x + 1; break; }
+        if(R < 0) return null;
+        var r = el.getBoundingClientRect(); return r.left + r.width / 2 + (R - W / 2);
+      }
+      function fitCards(){
+        document.querySelectorAll('.bh-slide').forEach(function(card){
+          var C = card.getBoundingClientRect(); if(!C.width) return;
+          var gap = parseFloat(getComputedStyle(card).paddingLeft) || 16;
+          card.querySelectorAll(':scope > .deco, :scope > .crown, .bh-slide > * > .deco').forEach(function(el){
+            try{
+              el.style.right = '';
+              var ink = inkRight(el); if(ink == null) return;
+              var cur = parseFloat(getComputedStyle(el).right) || 0;
+              el.style.right = Math.round(cur + ink - (C.right - gap)) + 'px';
+            }catch(e){}
+          });
+          var ph = card.querySelector('.ph');
+          if(ph){
+            ph.style.marginRight = '';
+            var R = -1e9; ph.querySelectorAll('img').forEach(function(im){ R = Math.max(R, im.getBoundingClientRect().right); });
+            if(R > -1e9) ph.style.marginRight = Math.round(R - (C.right - gap)) + 'px';
+          }
+        });
+      }
+      function soon(){ try{ fitCards(); }catch(e){} }
+      soon();
+      window.addEventListener('load', soon);
+      window.addEventListener('resize', soon);
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+      setTimeout(soon, 1500);
+    })();
     /* Hero drawing: the same gap on the right as the words have on the left (the hero's left padding), for every
        theme. Each theme draws a different shape inside the same box, so the drawing is painted on a hidden canvas,
        its visible right edge found (faint glows ignored) and the drawing moved to match. Runs again when the theme,
@@ -1643,6 +1690,9 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
         if(!w || !ht) return;
         try{
           var c = s.cloneNode(true); c.removeAttribute('style'); c.removeAttribute('class');
+          /* words in the drawing (e.g. "2027") use the page's web font, which a drawing painted as a picture cannot
+             see, so they are left out of the picture and measured live on the page instead */
+          [].forEach.call(c.querySelectorAll('text'), function(t){ t.parentNode.removeChild(t); });
           c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); c.setAttribute('width', w); c.setAttribute('height', ht);
           var img = new Image();
           img.onload = function(){
@@ -1652,10 +1702,14 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
               var g = cv.getContext('2d', {willReadFrequently: true}); g.drawImage(img, 0, 0, w, ht);
               var d = g.getImageData(0, 0, w, ht).data, R = -1;
               for(var x = w - 1; x >= 0 && R < 0; x--) for(var y = 0; y < ht; y++) if(d[(y * w + x) * 4 + 3] > 110){ R = x + 1; break; }
-              if(R < 0) return;
-              var H = h.getBoundingClientRect(), S2 = s.getBoundingClientRect();
+              var H = h.getBoundingClientRect(), S2 = s.getBoundingClientRect(), edge = R < 0 ? -1e9 : S2.left + R;
+              [].forEach.call(s.querySelectorAll('text'), function(t){
+                if(t.closest('defs,clipPath,mask,pattern,symbol')) return;
+                var q = t.getBoundingClientRect(); if(q.width && getComputedStyle(t).visibility !== 'hidden') edge = Math.max(edge, q.right);
+              });
+              if(edge < -1e8) return;
               var gap = parseFloat(getComputedStyle(h).paddingLeft) || 20, cur = parseFloat(getComputedStyle(s).right) || 0;
-              s.style.right = Math.round(cur + gap - (H.right - (S2.left + R))) + 'px';
+              s.style.right = Math.round(cur + gap - (H.right - edge)) + 'px';
             }catch(e){}
           };
           img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
