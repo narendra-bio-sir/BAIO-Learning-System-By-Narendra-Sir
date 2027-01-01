@@ -5333,6 +5333,12 @@ window.indexHardRefresh = indexHardRefresh;
     chs(puc).forEach(function(c){
       var a=document.createElement('a'); a.className='bh-ch'+(c.live?'':' soon');
       if(c.live) a.href=c.href; else a.setAttribute('aria-disabled','true');
+      if(c.live){   /* press and hold a chapter: share its link and a social media banner (see the hold-share script) */
+        var n=(String(c.num).match(/\d+/)||[''])[0];
+        a.setAttribute('data-chap',puc==='PUC-1'?'I PUC':'II PUC'); a.setAttribute('data-n',n);
+        a.setAttribute('data-key','ch-'+(puc==='PUC-1'?'pu1':'pu2')+'-'+n); a.setAttribute('data-ic',c.icon||'📘');
+        a.setAttribute('data-desc',c.desc||'');
+      }
       a.innerHTML='<span class="e">'+esc(c.icon||'📘')+'</span><span class="t"><small>'+esc(c.num)+'</small><b>'+esc(c.title)+'</b></span><span class="st">'+(c.live?(started(c)?'● Started':'Open ›'):'Soon')+'</span>';
       list.appendChild(a);
     });
@@ -5804,8 +5810,8 @@ window.indexHardRefresh = indexHardRefresh;
 </script>
 <style>
 /* Press and hold a Home tool to share its link and a social media banner */
-.bh-chip,.bh-dlpill{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.bh-chip.bh-held,.bh-dlpill.bh-held,#bhFavDrawer .bh-ch.bh-held{transform:scale(.94);transition:transform .15s}
+.bh-chip,.bh-dlpill,.bh-ch[data-chap]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.bh-chip.bh-held,.bh-dlpill.bh-held,#bhFavDrawer .bh-ch.bh-held,.bh-ch[data-chap].bh-held{transform:scale(.94);transition:transform .15s}
 #bhHoldShare{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,6,30,.55)}
 #bhHoldShare[hidden]{display:none}
 #bhHoldShare .hs{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--bh-card,#1E1742);color:var(--bh-ink,#F1EEFF);border-radius:22px 22px 0 0;padding:18px 16px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.35)}
@@ -5866,13 +5872,14 @@ window.indexHardRefresh = indexHardRefresh;
   <div class="hs-pv" id="bhHsPv" hidden role="dialog" aria-modal="true" aria-label="Banner full size"><img id="bhHsPvImg" alt="Social media banner, full size"><button type="button" id="bhHsPvClose">Close preview</button></div>
 </div>
 <script>
-/* Press and hold any Home tool chip (More tools, Free Tools), the Free Notes pill or a row in the My Favourites side menu to get its link to share,
+/* Press and hold any Home tool chip (More tools, Free Tools), the Free Notes pill, a row in the My Favourites side menu or a chapter in the
+   Chapters sheet (I PUC / II PUC Biology) to get its link to share,
    and a ready-made social media banner (square post or 9:16 status) drawn on a canvas.
    Chips that are links share that page; chips that open a sheet on Home share index.html#go=<chip id>,
    and Home opens that sheet when the link is opened. */
 (function(){
   var SITE = 'https://narendra-bio-sir.github.io/BAIO-Learning-System-By-Narendra-Sir/';
-  var SEL = '.bh-chip, .bh-dlpill, #bhFavDrawer .bh-ch[data-fav]', HOLD = 550, timer = null, start = null, held = null, suppressUntil = 0;
+  var SEL = '.bh-chip, .bh-dlpill, #bhFavDrawer .bh-ch[data-fav], .bh-ch[data-chap]', HOLD = 550, timer = null, start = null, held = null, suppressUntil = 0;
   var box = document.getElementById('bhHoldShare'), cur = null, fmt = 'post', bnBlob = null, bnJob = 0, sch = 'purple';
   try{ sch = localStorage.getItem('baio_banner_scheme') || 'purple'; }catch(e){}
   function $id(i){ return document.getElementById(i); }
@@ -5896,11 +5903,11 @@ window.indexHardRefresh = indexHardRefresh;
     if(!a || a.toLowerCase() === nameOf(el).toLowerCase()) return 'I PUC & II PUC Biology · NEET · KCET';
     return a.charAt(0).toUpperCase() + a.slice(1);
   }
-  function keyOf(el){ return el.id || (el.getAttribute('href') || '').replace(/\.html/, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function keyOf(el){ return el.getAttribute('data-key') || el.id || (el.getAttribute('href') || '').replace(/\.html/, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function msg(c){ return c.name + ' · BAIO Learning System by Narendra Sir'; }
   function favBtn(){
     var b = $id('bhHsFav'), F = window.baioFav, on = !!(F && cur && F.has(cur.key));
-    b.hidden = !F; b.classList.toggle('on', on); b.textContent = on ? '⭐ In My Favourites · tap to remove' : '☆ Add to My Favourites';
+    b.hidden = !F || !!(cur && cur.chap); b.classList.toggle('on', on); b.textContent = on ? '⭐ In My Favourites · tap to remove' : '☆ Add to My Favourites';
   }
   $id('bhHsFav').onclick = function(){ if(cur && window.baioFav){ window.baioFav.toggle(cur.key); favBtn(); } };
   function open(el){
@@ -5908,6 +5915,14 @@ window.indexHardRefresh = indexHardRefresh;
     if(el.hasAttribute('data-fav') && window.baioFav){ var o = window.baioFav.orig(el.getAttribute('data-fav')); if(o) el = o; }
     var k = keyOf(el);
     cur = { url: linkFor(el), name: nameOf(el), icon: iconOf(el), badge: badgeOf(el), line: lineOf(el), key: k, feats: FEAT[k] || null, head: (HEAD[k] || [])[0] || null, sub: (HEAD[k] || [])[1] || null };
+    if(el.hasAttribute('data-chap')){   /* a chapter: its title, class and the chapter's own topics */
+      var cls = el.getAttribute('data-chap'), no = el.getAttribute('data-n'), tb = el.querySelector('.t b');
+      cur.name = (tb ? tb.textContent : cur.name).replace(/\s+/g, ' ').trim();
+      cur.chap = cls; cur.badge = cls + ' · CHAPTER ' + no;
+      cur.sub = '📘 ' + cls + ' Biology · Board · NEET · KCET';
+      cur.feats = [el.getAttribute('data-desc') || cur.name, 'Notes, mind map, flash cards and MCQs', 'Board questions and NEET & KCET PYQs'];
+      cur.find = 'Scan the QR to open the BAIO app, then tap Chapters → ' + cls + ' Biology → Chapter ' + no + '.';
+    }
     $id('bhHsTitle').textContent = cur.name;
     $id('bhHsIc').textContent = cur.icon;
     $id('bhHsUrl').textContent = cur.url;
@@ -6149,7 +6164,7 @@ window.indexHardRefresh = indexHardRefresh;
     x.fillStyle = '#1E1442'; x.font = '800 ' + (story ? 44 : 34) + 'px ' + FONT;
     x.fillText(c.badge === 'FREE' ? 'Free on BAIO' : 'Now on BAIO', tx, cy + (story ? 80 : 56));
     x.fillStyle = '#4B4470'; x.font = '500 ' + (story ? 30 : 23) + 'px ' + FONT;
-    wrap(x, 'Scan the QR to open the BAIO app, then find "' + c.name + '" on Home.', tw, 3)
+    wrap(x, c.find || ('Scan the QR to open the BAIO app, then find "' + c.name + '" on Home.'), tw, 3)
       .forEach(function(l, i){ x.fillText(l, tx, cy + (story ? 134 : 96) + i * (story ? 42 : 31)); });
     if(story){ x.fillStyle = P.soft; x.font = '600 32px ' + FONT; x.textAlign = 'center'; x.fillText('Tap the link in the caption to open it', W / 2, H - 60); x.textAlign = 'left'; }
     return cv;

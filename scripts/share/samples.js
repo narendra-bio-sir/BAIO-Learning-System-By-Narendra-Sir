@@ -1,5 +1,5 @@
 // Sample screens for the Home "press and hold" share banners (share/samples/<key>.jpg, 360x720).
-// <key> is the chip's id, or its page name (see keyOf in index.html). The banner shows it in a phone frame.
+// <key> is the chip's id, or its page name (see keyOf in index.html); chapters use ch-pu1-<n> / ch-pu2-<n>. The banner shows it in a phone frame.
 // Also the sample sheets fanned out on the Diagram Worksheets slide and banner (share/dws/<n>.jpg, 4:5).
 // Usage (from the repo root): node scripts/share/samples.js [key ...]   (needs Playwright)
 const path = require('path'), http = require('http'), fs = require('fs');
@@ -82,6 +82,19 @@ const SHOTS = {
   'bhQuoteChip': ['index.html', HOME('bhQuoteChip')],
   'bhFreeNotesChip': ['index.html', HOME('bhFreeNotesChip')],
 };
+// chapters (press and hold a chapter in the Chapters sheet): ch-pu1-<n> / ch-pu2-<n>, the top of each live chapter app
+const CHAP_SETUP = `(function(){ var st = document.createElement('style');
+  st.textContent = '#studentModalOverlay,#announcementModalOverlay,.modal-overlay,[id$="ModalOverlay"],#whatsNewBanner{display:none!important}body{overflow:auto!important}';
+  document.head.appendChild(st); window.scrollTo(0, 0); })()`;
+(function(){
+  const vm = require('vm'), box = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'baio-chapters.js'), 'utf8'), box);
+  (box.window.BAIO_CHAPTERS || []).forEach(c => {
+    if (!c.live || !/^PUC-[12]$/.test(c.puc)) return;
+    const n = (String(c.num).match(/\d+/) || [''])[0];
+    SHOTS['ch-' + (c.puc === 'PUC-1' ? 'pu1' : 'pu2') + '-' + n] = [c.href + (c.href.endsWith('/') ? 'index.html' : ''), CHAP_SETUP];
+  });
+})();
 // share/dws/<n>.jpg: the top of a worksheet with its whole first diagram, 4:5 (answers shown on the third)
 const SHEETS = { 'dws/1': ['pu2-s1', false], 'dws/2': ['pu1-s1', false], 'dws/3': ['pu1-s2', true] };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
