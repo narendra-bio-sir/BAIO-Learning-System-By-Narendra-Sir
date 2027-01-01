@@ -80,6 +80,28 @@
     }
     return nativeScrollTo.apply(window, arguments);
   };
-  function boot(){ try{ build(); }catch(e){} reveal(); setTimeout(function(){ hsReady = true; }, 600); }
+  /* Chapter icon: the same gap on the right as the text has on the left (the header's left padding).
+     An emoji has empty space at its sides that differs from phone to phone, so the visible glyph is measured
+     on a canvas with the page's own font and the icon is moved until its visible right edge sits that far in. */
+  function alignArt(){
+    var header = document.querySelector('.app > .header'), a = header && header.querySelector('.hs-art');
+    if(!a || !a.getBoundingClientRect().width) return;
+    var gap = parseFloat(getComputedStyle(header).paddingLeft) || 18;
+    var cs = getComputedStyle(a), fs = parseFloat(cs.fontSize) || 72;
+    var W = Math.ceil(fs * 3), H = Math.ceil(fs * 2), x0 = Math.round(fs * 0.5);
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var g = c.getContext('2d', {willReadFrequently: true}); if(!g) return;
+    g.font = fs + 'px ' + cs.fontFamily; g.textBaseline = 'top'; g.fillStyle = '#000';
+    g.fillText(a.textContent, x0, Math.round(fs * 0.3));
+    var d = g.getImageData(0, 0, W, H).data, R = -1;
+    for(var i = W - 1; i >= 0 && R < 0; i--) for(var j = 0; j < H; j++) if(d[(j * W + i) * 4 + 3] > 24){ R = i; break; }
+    if(R < 0) return;
+    var empty = a.getBoundingClientRect().width - (R + 1 - x0);   /* blank space between the glyph and the box's right side */
+    a.style.right = Math.round(gap - empty) + 'px';
+  }
+  function alignSoon(){ try{ alignArt(); }catch(e){} }
+  window.addEventListener('resize', alignSoon);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(alignSoon);
+  function boot(){ try{ build(); }catch(e){} alignSoon(); reveal(); setTimeout(function(){ hsReady = true; }, 600); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
