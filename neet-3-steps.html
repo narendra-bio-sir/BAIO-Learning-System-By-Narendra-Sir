@@ -98,7 +98,12 @@ body, body *:not(svg):not(svg *):not(code):not(pre):not(canvas){font-family:'Pop
   var msg=document.getElementById('msg');
   function copy(t){ if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
     return new Promise(function(res){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();res();}); }
+  /* Share: link plus a social media banner (post or status) in the Home banner colours */
   document.getElementById('shareBtn').addEventListener('click',function(){
+    if(window.BAIOPageShare){ BAIOPageShare.open({ name:'Prepare for NEET in 3 simple steps', icon:'🎯', url:URL_, text:TEXT, badge:'FREE',
+      sub:'🩺 NEET daily plan · 65 minutes a day', shot:'share/samples/neet-3-steps.jpg', file:'NEET-3-steps',
+      feats:['Learn · 45 min of study','Practise · 10 NEET MCQs','Revise · 5-question Bio Zone'],
+      find:'Scan the QR to open the BAIO app, then watch the 4-minute guide and start today.' }); return; }
     if(navigator.share){ navigator.share({title:'Prepare for NEET in 3 simple steps',text:TEXT,url:URL_}).catch(function(){}); }
     else { window.open('https://wa.me/?text='+encodeURIComponent(TEXT+'\n'+URL_),'_blank'); }
   });
@@ -109,6 +114,7 @@ body, body *:not(svg):not(svg *):not(code):not(pre):not(canvas){font-family:'Pop
   set(t);b.addEventListener('click',function(){set(r.getAttribute('data-theme')==='dark'?'light':'dark',true);});
 })();
 </script>
+<script src="chapter-ui/page-share.js?v=1"></script>
 <script>
 /* Videos are served from the BAIO---Videos site. Browsers ignore "download" on links to another site,
    so fetch the file and save it here; if that fails, open the video instead. */
