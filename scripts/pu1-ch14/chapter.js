@@ -30,7 +30,7 @@ module.exports = {
     regulation: 'Make a labelled chart of the regulation of respiration: rhythm centre, pneumotaxic centre, chemosensitive area and peripheral receptors, with the role of each.' },
   tipExamples: { 0: 'human', 1: 'volumes', 2: 'mechanism', 3: 'exchange', 4: 'transport' },
   comparePick: 'Pick any two parts to generate',
-  premium: 'upi://pay?pa=paytm.s4qa42a@pty&pn=Narendra%20Sir&am=1999&cu=INR&tn=PU-I%20Ch%2014%20Premium',
+  premium: 'https://rzp.io/rzp/nSUmHfi',
   planner: { marks: 5, pattern: [0, 1, 1, 0] },
   qcard: { board: ['Human respiratory system (labelled diagram)', 'Respiratory volumes and capacities', 'Mechanism of inspiration and expiration', 'Partial pressures and exchange of gases', 'Transport of O<sub>2</sub> and CO<sub>2</sub>', 'Regulation of respiration · disorders'],
     neet: ['FRC = ERV + RV · VC = ERV + TV + IRV · TLC = VC + RV', 'Trachea divides at the 5th thoracic vertebra', 'Alveolar pO<sub>2</sub> 104, pCO<sub>2</sub> 40 mm Hg (Table 14.1)', 'CO<sub>2</sub>: 70% bicarbonate · 20-25% carbamino-Hb · 7% plasma', 'Pneumotaxic centre (pons) shortens inspiration', 'High pCO<sub>2</sub>, H<sup>+</sup>, temperature: O<sub>2</sub> released'] },
