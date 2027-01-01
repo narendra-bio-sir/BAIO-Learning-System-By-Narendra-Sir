@@ -65,7 +65,7 @@ window.STUDY_ABROAD = {
     { n:'National Overseas Scholarship · Karnataka Prabuddha', t:{en:'Govt support for SC/ST and other eligible students for master’s/PhD abroad', kn:'ವಿದೇಶದಲ್ಲಿ ಸ್ನಾತಕೋತ್ತರ/PhD ಗೆ SC/ST ಮತ್ತು ಇತರ ಅರ್ಹ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಸರ್ಕಾರದ ನೆರವು', hi:'विदेश में मास्टर्स/PhD के लिए SC/ST व अन्य पात्र छात्रों को सरकारी सहायता'} }
   ],
   ui: {
-    en:{ btnT:'Study abroad', btnS:'MBBS abroad and other degrees abroad: countries, costs, rules, exams, scholarships and loans',
+    en:{ btnT:'Study abroad', btnS:'Step-by-step guide: how, when and where to apply. MBBS abroad and other degrees abroad: countries, costs, rules, exams, scholarships and loans',
          h:'✈️ Study abroad', sub:'Studying abroad is a big decision. Know the rules, the real cost and the risks before you choose.',
          med:'🩺 MBBS abroad', oth:'🌍 Other degrees', rulesH:'📜 NMC rules you must follow', cH:'🌏 Popular countries',
          dur:'Duration', cost:'Total cost (approx.)', costY:'Cost per year (approx.)', lang:'Teaching', exam:'Exams', intake:'Intake', work:'Work after study',
@@ -75,7 +75,7 @@ window.STUDY_ABROAD = {
          loanBtn:'See education loans',
          safeH:'⚠️ Stay safe', safe:['Never pay a large amount to an agent before you get the official offer letter from the university.','Check the university on the NMC notices (for MBBS) or official rankings, and read reviews by Indian students.','Check part-time work rules — you cannot count on part-time work to pay the fees.','Keep copies of all documents, and register on the MADAD portal / with the Indian Embassy.'],
          note:'Costs are rough totals including living, in rupees, and change every year with fees and exchange rates. Rules change too: confirm with the NMC, the university and the embassy before deciding.' },
-    kn:{ btnT:'ವಿದೇಶದಲ್ಲಿ ಶಿಕ್ಷಣ', btnS:'ವಿದೇಶದಲ್ಲಿ MBBS ಮತ್ತು ಇತರ ಪದವಿ: ದೇಶಗಳು, ವೆಚ್ಚ, ನಿಯಮ, ಪರೀಕ್ಷೆ, ವಿದ್ಯಾರ್ಥಿವೇತನ, ಸಾಲ',
+    kn:{ btnT:'ವಿದೇಶದಲ್ಲಿ ಶಿಕ್ಷಣ', btnS:'ಹಂತ ಹಂತದ ಮಾರ್ಗದರ್ಶಿ: ಹೇಗೆ, ಯಾವಾಗ, ಎಲ್ಲಿ ಅರ್ಜಿ. ವಿದೇಶದಲ್ಲಿ MBBS ಮತ್ತು ಇತರ ಪದವಿ: ದೇಶಗಳು, ವೆಚ್ಚ, ನಿಯಮ, ಪರೀಕ್ಷೆ, ವಿದ್ಯಾರ್ಥಿವೇತನ, ಸಾಲ',
          h:'✈️ ವಿದೇಶದಲ್ಲಿ ಶಿಕ್ಷಣ', sub:'ವಿದೇಶದಲ್ಲಿ ಓದುವುದು ದೊಡ್ಡ ನಿರ್ಧಾರ. ಆಯ್ಕೆ ಮಾಡುವ ಮೊದಲು ನಿಯಮ, ನಿಜವಾದ ವೆಚ್ಚ ಮತ್ತು ಅಪಾಯಗಳನ್ನು ತಿಳಿಯಿರಿ.',
          med:'🩺 ವಿದೇಶದಲ್ಲಿ MBBS', oth:'🌍 ಇತರ ಪದವಿಗಳು', rulesH:'📜 ಪಾಲಿಸಬೇಕಾದ NMC ನಿಯಮಗಳು', cH:'🌏 ಜನಪ್ರಿಯ ದೇಶಗಳು',
          dur:'ಅವಧಿ', cost:'ಒಟ್ಟು ವೆಚ್ಚ (ಅಂದಾಜು)', costY:'ವರ್ಷದ ವೆಚ್ಚ (ಅಂದಾಜು)', lang:'ಬೋಧನಾ ಭಾಷೆ', exam:'ಪರೀಕ್ಷೆಗಳು', intake:'ಪ್ರವೇಶ ಅವಧಿ', work:'ಓದಿನ ನಂತರ ಕೆಲಸ',
@@ -85,7 +85,7 @@ window.STUDY_ABROAD = {
          loanBtn:'ಶಿಕ್ಷಣ ಸಾಲ ನೋಡಿ',
          safeH:'⚠️ ಸುರಕ್ಷಿತವಾಗಿರಿ', safe:['ವಿಶ್ವವಿದ್ಯಾಲಯದ ಅಧಿಕೃತ ಆಫರ್ ಪತ್ರ ಸಿಗುವ ಮೊದಲು ಏಜೆಂಟರಿಗೆ ದೊಡ್ಡ ಮೊತ್ತ ಕೊಡಬೇಡಿ.','ವಿಶ್ವವಿದ್ಯಾಲಯವನ್ನು NMC ಸೂಚನೆಗಳಲ್ಲಿ (MBBS) ಅಥವಾ ಅಧಿಕೃತ ಶ್ರೇಣಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ; ಭಾರತೀಯ ವಿದ್ಯಾರ್ಥಿಗಳ ಅನುಭವ ಓದಿ.','ಅರೆಕಾಲಿಕ ಕೆಲಸದ ನಿಯಮ ನೋಡಿ — ಶುಲ್ಕ ಕಟ್ಟಲು ಅರೆಕಾಲಿಕ ಕೆಲಸವನ್ನು ನಂಬಬೇಡಿ.','ಎಲ್ಲಾ ದಾಖಲೆಗಳ ಪ್ರತಿಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ; MADAD ಪೋರ್ಟಲ್ / ಭಾರತೀಯ ರಾಯಭಾರ ಕಚೇರಿಯಲ್ಲಿ ನೋಂದಾಯಿಸಿ.'],
          note:'ವೆಚ್ಚಗಳು ಜೀವನ ವೆಚ್ಚ ಸೇರಿದ ಅಂದಾಜು ಮೊತ್ತ, ಶುಲ್ಕ ಮತ್ತು ವಿನಿಮಯ ದರದೊಂದಿಗೆ ಪ್ರತಿ ವರ್ಷ ಬದಲಾಗುತ್ತವೆ. ನಿಯಮಗಳೂ ಬದಲಾಗುತ್ತವೆ: ನಿರ್ಧರಿಸುವ ಮೊದಲು NMC, ವಿಶ್ವವಿದ್ಯಾಲಯ ಮತ್ತು ರಾಯಭಾರ ಕಚೇರಿಯಲ್ಲಿ ದೃಢಪಡಿಸಿ.' },
-    hi:{ btnT:'विदेश में पढ़ाई', btnS:'विदेश में MBBS और अन्य डिग्री: देश, खर्च, नियम, परीक्षा, स्कॉलरशिप और लोन',
+    hi:{ btnT:'विदेश में पढ़ाई', btnS:'कदम-दर-कदम गाइड: कैसे, कब और कहाँ आवेदन करें। विदेश में MBBS और अन्य डिग्री: देश, खर्च, नियम, परीक्षा, स्कॉलरशिप और लोन',
          h:'✈️ विदेश में पढ़ाई', sub:'विदेश में पढ़ाई बड़ा फ़ैसला है। चुनने से पहले नियम, असली खर्च और जोखिम जान लें।',
          med:'🩺 विदेश में MBBS', oth:'🌍 अन्य डिग्री', rulesH:'📜 मानने ज़रूरी NMC नियम', cH:'🌏 लोकप्रिय देश',
          dur:'अवधि', cost:'कुल खर्च (अनुमान)', costY:'सालाना खर्च (अनुमान)', lang:'पढ़ाई की भाषा', exam:'परीक्षाएँ', intake:'प्रवेश सत्र', work:'पढ़ाई के बाद काम',
