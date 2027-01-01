@@ -12,6 +12,7 @@ const ROOT = path.join(__dirname, '..');
 
 const HTML_FILES = [
   'index.html',
+  'worksheets.html',
   'analytics.html',
   'announcements.html',
   'guide.html',
