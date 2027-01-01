@@ -82,10 +82,15 @@ const SHOTS = {
   'bhQuoteChip': ['index.html', HOME('bhQuoteChip')],
   'bhFreeNotesChip': ['index.html', HOME('bhFreeNotesChip')],
 };
-// chapters (press and hold a chapter in the Chapters sheet): ch-pu1-<n> / ch-pu2-<n>, the top of each live chapter app
+// chapters (press and hold a chapter in the Chapters sheet): ch-pu1-<n> / ch-pu2-<n>, each live chapter app scrolled to its "Start learning" grid
 const CHAP_SETUP = `(function(){ var st = document.createElement('style');
   st.textContent = '#studentModalOverlay,#announcementModalOverlay,.modal-overlay,[id$="ModalOverlay"],#whatsNewBanner{display:none!important}body{overflow:auto!important}';
-  document.head.appendChild(st); window.scrollTo(0, 0); })()`;
+  document.head.appendChild(st); document.documentElement.style.scrollBehavior = 'auto';
+  /* the "Start learning" grid (6 ways to study) fills the lower screen, just above the bottom bar, with the cards above it */
+  var g = document.querySelector('.hs-grid'), nav = document.querySelector('.hs-nav, .bottom-nav, nav');
+  if (g) { var nb = nav && getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().height : 0;
+    window.scrollTo(0, Math.max(0, g.getBoundingClientRect().bottom + scrollY - (innerHeight - nb - 14))); }
+  else window.scrollTo(0, 0); })()`;
 (function(){
   const vm = require('vm'), box = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'baio-chapters.js'), 'utf8'), box);
