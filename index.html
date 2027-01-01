@@ -551,7 +551,7 @@ body{background:var(--bh-bg);}
 .bh-hero h1{font-family:inherit;font-size:27px;line-height:1.08;font-weight:800;margin:10px 0 0;max-width:58%;color:#fff;}
 .bh-hero p{font-size:12px;opacity:.88;margin:6px 0 0;max-width:55%;color:#fff;}
 .bh-go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#FFC93C;color:#3A2600 !important;font-weight:700;font-size:13px;padding:9px 16px;border-radius:99px;box-shadow:0 6px 14px rgba(0,0,0,.18);position:relative;z-index:1;}
-.bh-hero svg{position:absolute;right:-18px;top:18px;width:200px;height:200px;filter:drop-shadow(0 12px 18px rgba(40,0,90,.4));animation:none;}
+.bh-hero svg{position:absolute;right:14px;top:22px;width:176px;height:176px;filter:drop-shadow(0 12px 18px rgba(40,0,90,.4));animation:none;}
 @keyframes bhFloat{50%{transform:translateY(-6px) rotate(4deg);}}
 @media (prefers-reduced-motion:reduce){.bh-hero svg{animation:none;}}
 .bh-promo{position:relative;margin-top:14px}
@@ -1164,7 +1164,7 @@ body{background:var(--bh-bg);}
 .bh-nav a.on{color:var(--bh-p3);}[data-theme="light"] .bh-nav a.on{color:var(--bh-p1);}
 .bh-nav a em{font-style:normal;font-size:20px;}
 .bh-nav .bh-fab{width:58px;height:58px;border-radius:50%;margin-top:-34px;background:linear-gradient(135deg,#5B2EE0,#A47BFF);display:grid;place-items:center;font-size:27px;box-shadow:0 10px 22px rgba(91,46,224,.45);border:5px solid var(--bh-bg);}
-@media(max-width:370px){.bh-hero h1{font-size:23px;max-width:62%;}.bh-hero p{max-width:60%;}.bh-hero svg{width:150px;height:150px;right:-26px;top:26px;}.bh-tile b{font-size:14.5px;}}
+@media(max-width:370px){.bh-hero h1{font-size:23px;max-width:62%;}.bh-hero p{max-width:60%;}.bh-hero svg{width:136px;height:136px;right:12px;top:40px;}.bh-tile b{font-size:14.5px;}}
 @media(min-width:760px){.bh-grid{grid-template-columns:repeat(4,1fr);}.bh-hero{min-height:230px;padding:30px 32px;}.bh-hero h1{font-size:36px;}.bh-hero svg{width:250px;height:250px;right:20px;top:-10px;}.faq-chat-btn{bottom:16px;}.faq-chat-panel{bottom:62px;}}
 @media(min-width:1100px){.bh-cls{display:grid;grid-template-columns:repeat(3,1fr);}}
 @media(min-width:1024px){.qr-corner-widget{display:none;bottom:16px;}}
@@ -1629,6 +1629,48 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
     <script src="home-season.js?v=4"></script>
     <script src="home-christmas.js?v=4"></script>
     <script src="home-festivals.js?v=4"></script>
+    <script>
+    /* Hero drawing: the same gap on the right as the words have on the left (the hero's left padding), for every
+       theme. Each theme draws a different shape inside the same box, so the drawing is painted on a hidden canvas,
+       its visible right edge found (faint glows ignored) and the drawing moved to match. Runs again when the theme,
+       the drawing or the screen width changes. */
+    (function(){
+      var seq = 0;
+      function fit(){
+        var h = document.querySelector('.bh-hero'), s = h && h.querySelector(':scope > svg');
+        if(!s) return;
+        var my = ++seq, S = s.getBoundingClientRect(), w = Math.round(S.width), ht = Math.round(S.height);
+        if(!w || !ht) return;
+        try{
+          var c = s.cloneNode(true); c.removeAttribute('style'); c.removeAttribute('class');
+          c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); c.setAttribute('width', w); c.setAttribute('height', ht);
+          var img = new Image();
+          img.onload = function(){
+            if(my !== seq) return;
+            try{
+              var cv = document.createElement('canvas'); cv.width = w; cv.height = ht;
+              var g = cv.getContext('2d', {willReadFrequently: true}); g.drawImage(img, 0, 0, w, ht);
+              var d = g.getImageData(0, 0, w, ht).data, R = -1;
+              for(var x = w - 1; x >= 0 && R < 0; x--) for(var y = 0; y < ht; y++) if(d[(y * w + x) * 4 + 3] > 110){ R = x + 1; break; }
+              if(R < 0) return;
+              var H = h.getBoundingClientRect(), S2 = s.getBoundingClientRect();
+              var gap = parseFloat(getComputedStyle(h).paddingLeft) || 20, cur = parseFloat(getComputedStyle(s).right) || 0;
+              s.style.right = Math.round(cur + gap - (H.right - (S2.left + R))) + 'px';
+            }catch(e){}
+          };
+          img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
+        }catch(e){}
+      }
+      fit();
+      window.addEventListener('load', fit);
+      window.addEventListener('resize', function(){ var s = document.querySelector('.bh-hero > svg'); if(s) s.style.right = ''; fit(); });
+      try{
+        var svg = document.querySelector('.bh-hero > svg');
+        if(svg) new MutationObserver(function(){ svg.style.right = ''; requestAnimationFrame(fit); }).observe(svg, {childList: true, attributes: true, attributeFilter: ['viewBox', 'class']});
+        new MutationObserver(function(){ requestAnimationFrame(fit); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-season', 'data-theme', 'data-xmas']});
+      }catch(e){}
+    })();
+    </script>
 
     <!-- Exam alert: the next II PUC Biology exam with a countdown and what to read. It also opens as a pop-up once a day
          while that exam is coming (EXAMS below; each one shows until the end of its exam day). Hidden for I PUC students. -->
