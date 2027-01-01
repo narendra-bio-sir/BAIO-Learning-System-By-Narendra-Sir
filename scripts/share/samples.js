@@ -13,6 +13,8 @@ const SHOTS = {
   // pages: the tool's own page
   'bhGmChip': ['guru-mantra.html'],
   'bhStoreChip': ['store.html'],
+  // pages opened by BAIOPageShare (chapter-ui/page-share.js): the page itself, scrolled to its main content
+  'neet-3-steps': ['neet-3-steps.html', "window.scrollTo(0, document.querySelector('video').offsetTop + 150)"],
   'bhSolChip': ['model-paper-solutions.html'],
   'bhBookChip': ['biology-prep-books.html'],
   'bhMmChip': ['mind-maps.html'],
