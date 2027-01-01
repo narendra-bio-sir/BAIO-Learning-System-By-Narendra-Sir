@@ -6285,11 +6285,14 @@ window.indexHardRefresh = indexHardRefresh;
 #bhFavDrawer .fve{text-align:center;padding:26px 8px;color:var(--bh-muted);font-size:13.5px;line-height:1.5}
 #bhFavDrawer .fve .s{display:block;font-size:40px;margin-bottom:8px}
 #bhFavDrawer .fvb{flex:none;margin-top:10px;min-height:48px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--fv-1),var(--fv-2));color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.22);font:800 15px inherit;font-family:inherit;cursor:pointer}
-/* running ad slot above Edit favourites: Store products for the student's class, one at a time, changing every 4 s */
+/* running ad slot above Edit favourites: Store products for the student's class in a swipeable track that scrolls on by itself */
 #bhFavDrawer .fva{flex:none;margin-top:8px;position:relative}
+#bhFavDrawer .fva .tr{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;border-radius:18px}
+#bhFavDrawer .fva .tr::-webkit-scrollbar{display:none}
+#bhFavDrawer .fva .tr>a{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
 #bhFavDrawer .fva:empty{display:none}
 #bhFavDrawer .fva a{display:flex;align-items:center;gap:11px;min-height:92px;box-sizing:border-box;padding:12px 12px 18px;border-radius:18px;text-decoration:none;color:inherit;
-  background:linear-gradient(135deg,var(--a1),var(--a2));border:1px solid rgba(255,255,255,.07);box-shadow:0 6px 16px rgba(0,0,0,.25);animation:fvaIn .35s ease}
+  background:linear-gradient(135deg,var(--a1),var(--a2));border:1px solid rgba(255,255,255,.07);box-shadow:0 6px 16px rgba(0,0,0,.25)}
 #bhFavDrawer .fva .cv{flex:none;width:46px;height:62px;border-radius:9px;display:grid;place-items:center;font-size:25px;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 3px 8px rgba(0,0,0,.3);overflow:hidden}
 #bhFavDrawer .fva .cv img{width:100%;height:100%;object-fit:cover;display:block}
 #bhFavDrawer .fva .tx{flex:1;min-width:0}
@@ -6298,12 +6301,12 @@ window.indexHardRefresh = indexHardRefresh;
 #bhFavDrawer .fva .sb{display:block;font-size:11.5px;line-height:1.35;opacity:.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #bhFavDrawer .fva em{flex:none;align-self:center;font-style:normal;font-weight:800;font-size:13px;padding:6px 10px;border-radius:99px;background:#FCD34D;color:#3B2600;white-space:nowrap}
 #bhFavDrawer .fva .dt{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:5px;pointer-events:none}
-#bhFavDrawer .fva .dt i{width:5px;height:5px;border-radius:99px;background:currentColor;opacity:.3;transition:width .2s,opacity .2s}
+#bhFavDrawer .fva .dt i{width:5px;height:5px;border-radius:99px;background:currentColor;opacity:.3;transition:width .35s ease,opacity .35s ease}
 #bhFavDrawer .fva .dt i.on{width:14px;opacity:.85}
 :root:not([data-theme="light"]) #bhFavDrawer .fva a{color:#F3F0FF}
 [data-theme="light"] #bhFavDrawer .fva a{color:#1E1B4B;border-color:rgba(30,27,75,.06);box-shadow:0 6px 16px rgba(30,27,75,.12)}
-@keyframes fvaIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#bhFavDrawer .fva a{animation:none}}
+#bhFavDrawer .fva .dt{color:#F3F0FF}
+[data-theme="light"] #bhFavDrawer .fva .dt{color:#1E1B4B}
 #bhFavSheet .bh-chs{display:flex}
 #bhFavSheet .bh-ch{cursor:default}
 #bhFavSheet .fv-tg,#bhFavSheet .fv-up{flex:none;border:0;background:transparent;color:var(--bh-ink);cursor:pointer;font-size:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
@@ -6332,7 +6335,7 @@ window.indexHardRefresh = indexHardRefresh;
 <script>
 /* My Favourites drawer: running ads above "Edit favourites". Store products for the student's class (baio_zone),
    prices from store/store-data.js when it has loaded, skipping what the student already owns in full.
-   Changes every 4 s while the drawer is open; stops when it closes. */
+   Swipe it by hand, or it scrolls on smoothly every 4.5 s while the drawer is open; stops when it closes. */
 (function(){
   var box = document.getElementById('bhFavAd'), dr = document.getElementById('bhFavDrawer');
   if(!box || !dr) return;
@@ -6353,18 +6356,41 @@ window.indexHardRefresh = indexHardRefresh;
     ].filter(function(x){ return !owns(x.k, c); });
   }
   function esc(t){ var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-  function paint(){
-    if(!L.length){ box.innerHTML = ''; return; }
-    var x = L[i % L.length], dk = dark();
+  /* every ad in one track: swipe it by hand, or let it move on by itself (smooth scroll, 4.5 s a slide).
+     A touch pauses the auto-scroll; it carries on 6 s after the last swipe. */
+  var tr = null, dt = null, P = 0;
+  function slide(x){
+    var dk = dark();
     var cv = x.img ? '<span class="cv"><img src="' + x.img + '" alt="" loading="lazy"></span>'
                    : '<span class="cv" style="--c1:' + x.g[0] + ';--c2:' + x.g[1] + '">' + x.ic + '</span>';
-    box.innerHTML = '<a href="' + x.h + '" style="--a1:' + (dk ? x.a[0] : x.a[2]) + ';--a2:' + (dk ? x.a[1] : x.a[3]) + '" aria-label="Ad: ' + esc(x.t) + ', ' + esc(x.p) + '">' + cv +
-      '<span class="tx"><small>Ad · BAIO Store</small><b>' + esc(x.t) + '</b><span class="sb">' + esc(x.s) + '</span></span><em>' + esc(x.p) + '</em></a>' +
-      (L.length > 1 ? '<span class="dt" aria-hidden="true">' + L.map(function(_, j){ return '<i' + (j === i % L.length ? ' class="on"' : '') + '></i>'; }).join('') + '</span>' : '');
+    return '<a href="' + x.h + '" style="--a1:' + (dk ? x.a[0] : x.a[2]) + ';--a2:' + (dk ? x.a[1] : x.a[3]) + '" aria-label="Ad: ' + esc(x.t) + ', ' + esc(x.p) + '">' + cv +
+      '<span class="tx"><small>Ad · BAIO Store</small><b>' + esc(x.t) + '</b><span class="sb">' + esc(x.s) + '</span></span><em>' + esc(x.p) + '</em></a>';
   }
-  function start(){ stop(); L = list(); i = Math.floor(Math.random() * Math.max(1, L.length)); paint(); if(L.length > 1) T = setInterval(function(){ i++; paint(); }, 4000); }
+  function paint(){
+    if(!L.length){ box.innerHTML = ''; tr = dt = null; return; }
+    box.innerHTML = '<div class="tr">' + L.map(slide).join('') + '</div>' +
+      (L.length > 1 ? '<span class="dt" aria-hidden="true">' + L.map(function(){ return '<i></i>'; }).join('') + '</span>' : '');
+    tr = box.querySelector('.tr'); dt = box.querySelector('.dt');
+    tr.scrollLeft = i * tr.clientWidth; dots();
+    var sc = null;
+    tr.addEventListener('scroll', function(){ if(sc) cancelAnimationFrame(sc); sc = requestAnimationFrame(function(){ i = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)); dots(); }); }, {passive: true});
+    ['touchstart', 'pointerdown', 'wheel'].forEach(function(ev){ tr.addEventListener(ev, hold, {passive: true}); });
+    tr.addEventListener('touchend', later, {passive: true});
+    tr.addEventListener('pointerup', later, {passive: true});
+  }
+  function dots(){ if(!dt) return; var k = i % L.length; Array.prototype.forEach.call(dt.children, function(d, j){ d.className = j === k ? 'on' : ''; }); }
+  function next(){
+    if(!tr || !L.length) return;
+    i = (i + 1) % L.length;
+    var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tr.scrollTo({left: i * tr.clientWidth, behavior: rm ? 'auto' : 'smooth'});
+  }
+  function run(){ stop(); if(L.length > 1) T = setInterval(next, 4500); }
+  function hold(){ stop(); if(P){ clearTimeout(P); P = 0; } }
+  function later(){ if(P) clearTimeout(P); P = setTimeout(function(){ P = 0; if(dr.classList.contains('open') && !document.hidden) run(); }, 6000); }
+  function start(){ stop(); L = list(); i = Math.floor(Math.random() * Math.max(1, L.length)); paint(); run(); }
   function stop(){ if(T){ clearInterval(T); T = null; } }
-  new MutationObserver(function(){ if(dr.classList.contains('open')) start(); else stop(); }).observe(dr, {attributes: true, attributeFilter: ['class']});
+  new MutationObserver(function(){ if(dr.classList.contains('open')) start(); else { stop(); if(P){ clearTimeout(P); P = 0; } } }).observe(dr, {attributes: true, attributeFilter: ['class']});
   document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else if(dr.classList.contains('open')) start(); });
 })();
 </script>
@@ -6445,7 +6471,7 @@ window.indexHardRefresh = indexHardRefresh;
   /* swipe the menu to the right to close it */
   (function(){
     var p = dr.querySelector('.fvp'), x0 = null, y0 = 0;
-    p.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    p.addEventListener('touchstart', function(e){ if(e.target.closest && e.target.closest('.fva')){ x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     p.addEventListener('touchend', function(e){ if(x0 === null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0); x0 = null; if(dx > 70 && dy < 60) shut(); }, { passive: true });
   })();
   var menuFav = document.getElementById('bhMenuFav');
