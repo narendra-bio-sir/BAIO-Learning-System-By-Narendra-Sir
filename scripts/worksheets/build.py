@@ -267,7 +267,7 @@ def main():
                 'sheets': sheets}
         with open(os.path.join(OUT, cid + '.json'), 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
-        index.append({'id': cid, 'puc': puc, 'ch': cn, 'title': TITLES[n - 1], 'ic': ICONS[n - 1], 'bp': bp['marks'],
+        index.append({'id': cid, 'puc': puc, 'ch': cn, 'title': TITLES[n - 1], 'ic': ICONS[n - 1], 'bp': bp['marks'], 'bq': bp['q'],
                       'sheets': [[x['id'], x['title'], x['marks']] for x in sheets]})
         tc = [0] * len(topics); none = 0
         for kind in pools:
