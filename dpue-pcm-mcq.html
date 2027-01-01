@@ -70,20 +70,27 @@ body{font-family:Inter,system-ui,sans-serif}
   <section class="hero">
     <div class="eyebrow" style="color:var(--teal)" id="eyebrow">DPUE CET material 2026-27</div>
     <h1><span class="ic">🎯</span><span>DPUE CET MCQs: PCM</span></h1>
-    <p>The official chapter-wise MCQ material of the Department of Pre-University Education (DPUE), Karnataka, for Physics, Chemistry and Maths. Every chapter starts with a synopsis, followed by MCQs with answers, including past CET questions.</p>
+    <p>The official chapter-wise MCQ material of the Department of Pre-University Education (DPUE), Karnataka, for Physics, Chemistry and Maths. Every chapter starts with a synopsis, followed by MCQs with answers, including past CET questions. Chemistry MCQs can also be practised here as a tap-to-answer quiz.</p>
     <div class="cls" role="group" aria-label="Class"><button type="button" data-cls="pu1">I PUC</button><button type="button" data-cls="pu2">II PUC</button></div>
     <div class="sub" role="group" aria-label="Subject" id="subs"></div>
     <p class="jump"><a href="dpue-cet-mcq.html">🧬 Biology MCQs (practice quiz)</a><a href="pcm.html">📚 PCME chapter apps</a></p>
   </section>
+  <section class="blk" id="qz" hidden>
+    <h2 class="hd2" id="qzt">✏️ Practice MCQs</h2>
+    <p class="s">The same DPUE questions, typed for practice. Pick a chapter and tap an option to check it against the DPUE answer key. Questions with drawn structures or equations are shown as printed. Your answers stay on this phone.</p>
+    <div class="chs" id="qzl"></div>
+    <div id="quiz" style="margin-top:12px"></div>
+  </section>
   <section class="blk" id="pdfs">
     <h2 class="hd2" id="ttl">📄 Chapter PDFs</h2>
-    <p class="s">Tap <b>View</b> to read inside the app or <b>Download</b> to save the PDF. Answers are given in the PDF (marked next to each question or in a key at the end).</p>
+    <p class="s">Tap <b>View</b> to read inside the app or <b>Download</b> to save the PDF. The answer key is at the end of each PDF. Letters such as (E), (A) or (D) printed next to a question mark how hard it is (easy, average, difficult), not the answer.</p>
     <div class="pdfs" id="pdfl"></div>
     <p class="cnt" id="cnt"></p>
   </section>
   <p class="note">Source: DPUE Karnataka, 2026-27 CET material (chapter-wise multiple choice questions for competitive exams) for I PUC and II PUC Physics, Chemistry and Mathematics. The PDFs are shared as issued by the department.</p>
   <footer>BAIO Learning System · Narendra Sir · DPUE CET MCQs</footer>
 </main>
+<script src="dpue-mcq/pcm-quiz.js?v=1"></script>
 <script>
 (function(){
   'use strict';
@@ -110,6 +117,26 @@ body{font-family:Inter,system-ui,sans-serif}
   };
   var APPS = {pu1:{phy:14, che:9, mat:14}, pu2:{phy:5, che:5, mat:5}};
   var NOTE = {pu2che:'Chapter 5 (Coordination Compounds) is not in the DPUE material.'};
+  /* typed practice quizzes (dpue-mcq/pcm/*.js): questions per chapter */
+  var QZ = {"pu1":{"che":{"1":62,"2":60,"3":60,"4":70,"5":52,"6":76,"7":50,"8":50,"9":59}},"pu2":{"che":{"1":90,"2":78,"3":75,"4":97,"6":75,"7":74,"8":60,"9":75,"10":67}}};
+  var qch = 0;
+  function qzRow(r){
+    var n = QZ[cls][sub][r[0]], st = window.DPUEPCM ? window.DPUEPCM.stats(cls, sub, r[0]) : {a: 0, ok: 0}, pct = Math.round(st.a * 100 / n);
+    return '<button type="button" data-q="' + r[0] + '" class="' + (r[0] === qch ? 'on' : '') + '" aria-pressed="' + (r[0] === qch) + '"><span class="ic">' + r[2] + '</span><span class="tx"><b>' + esc(r[0] + '. ' + r[1]) + '</b><small>' + n + ' MCQs' + (st.a ? ' · ' + st.ok + ' correct' : '') + '</small></span><span class="pg">' + st.a + '/' + n + '<i>' + (st.a ? pct + '% done' : 'Start') + '</i></span><span class="bar"><i style="width:' + pct + '%"></i></span></button>';
+  }
+  function qzDraw(){
+    var has = QZ[cls] && QZ[cls][sub], nm = cls === 'pu1' ? 'I PUC' : 'II PUC';
+    $('qz').hidden = !has;
+    if (!has) { $('quiz').innerHTML = ''; qch = 0; return; }
+    $('qzt').textContent = '✏️ ' + nm + ' ' + SUB[sub].n + ' · practice MCQs';
+    $('qzl').innerHTML = D[cls][sub].filter(function(r){ return QZ[cls][sub][r[0]]; }).map(qzRow).join('');
+  }
+  function qzOpen(n){
+    qch = n; qzDraw();
+    var r = D[cls][sub].filter(function(x){ return x[0] === n; })[0];
+    window.DPUEPCM.mount($('quiz'), {cls: cls, sub: sub, ch: n, icon: r[2], subName: SUB[sub].n, onChange: qzDraw});
+    $('quiz').scrollIntoView({block: 'start', behavior: 'smooth'});
+  }
 
   var q = location.search, cls = /[?&]cls=(pu[12])\b/.exec(q), sub = /[?&]sub=(phy|che|mat)\b/.exec(q);
   cls = cls ? cls[1] : null; sub = sub ? sub[1] : null;
@@ -134,12 +161,16 @@ body{font-family:Inter,system-ui,sans-serif}
     [].forEach.call(document.querySelectorAll('.cls button'), function(b){ var on = b.getAttribute('data-cls') === cls; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     $('ttl').textContent = '📄 ' + nm + ' ' + S.n + ' · chapter PDFs';
     $('pdfl').innerHTML = L.map(row).join('');
+    if (qch && !(QZ[cls] && QZ[cls][sub] && QZ[cls][sub][qch] && $('quiz').getAttribute('data-k') === cls + sub)) { qch = 0; $('quiz').innerHTML = ''; }
+    $('quiz').setAttribute('data-k', cls + sub);
+    qzDraw();
     var pages = L.reduce(function(a, r){ return a + r[3]; }, 0);
     $('cnt').textContent = L.length + ' chapters · ' + pages + ' pages. ' + (NOTE[cls + sub] || '');
     try{ localStorage.setItem('baio_dpue_pcm_cls', cls); localStorage.setItem('baio_dpue_pcm_sub', sub); history.replaceState(null, '', location.pathname + '?cls=' + cls + '&sub=' + sub); }catch(e){}
   }
   document.querySelector('.cls').addEventListener('click', function(e){ var b = e.target.closest('button[data-cls]'); if (b){ cls = b.getAttribute('data-cls'); draw(); } });
   $('subs').addEventListener('click', function(e){ var b = e.target.closest('button[data-sub]'); if (b){ sub = b.getAttribute('data-sub'); draw(); } });
+  $('qzl').addEventListener('click', function(e){ var b = e.target.closest('button[data-q]'); if (b && window.DPUEPCM) qzOpen(+b.getAttribute('data-q')); });
   function reader(){ return window.baioPdfReader ? Promise.resolve() : new Promise(function(res, rej){ var s = document.createElement('script'); s.src = 'notes/free/reader.js?v=1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   $('pdfl').addEventListener('click', function(e){
     var b = e.target.closest('button[data-n]'); if (!b) return;
