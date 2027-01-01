@@ -2,8 +2,8 @@
 
 Questions come from the PU Question Bank already in the app (board-question-assignment-builder.html).
 Each question is placed in one topic of scripts/worksheets/topics.py by keyword match. Per chapter we build:
-  - one whole-chapter worksheet in the board-paper pattern (Part A-I MCQ, A-II fill in the blanks with a
-    word box, B 2-mark, C 3-mark, D 5-mark) plus a diagram-practice section, and
+  - one whole-chapter worksheet that follows the chapter's 2026-27 blueprint (only the question types the
+    board sets from this chapter, in the same ratio, about 30 marks; see full_counts) plus diagram practice, and
   - one worksheet per topic (same parts, fewer questions) with its own diagram practice.
 Questions that need a picture we do not have ("given below", "identify A, B ...") are left out;
 "draw / labelled diagram" questions get a drawing box instead of answer lines.
@@ -34,6 +34,21 @@ BP1 = [(2,2,0,0,0),(4,1,0,1,0),(6,1,1,1,0),(8,1,1,0,1),(5,0,0,0,1),(4,2,1,0,0),(
   (5,0,1,1,0),(6,1,0,0,1),(6,1,0,0,1),(7,2,1,1,0),(5,0,1,1,0),(6,1,0,0,1),(6,1,0,0,1),(6,1,0,0,1),(4,1,0,1,0),(6,1,0,0,1)]
 # II PUC: Model Question Paper blueprint 2024-25 -> marks per chapter
 BP2 = [11, 10, 6, 13, 13, 7, 11, 7, 7, 6, 6, 4, 4]
+# II PUC: KSEAB Blue Print 2026-27 -> (1-mark Qs, 2-mark, 3-mark, 5-mark) per chapter (questions set, choices included)
+BP2Q = [(1,1,1,1),(2,0,1,1),(1,1,1,0),(1,1,0,2),(1,1,0,2),(2,1,1,0),(3,0,1,1),(2,1,1,0),(2,0,0,1),(1,0,0,1),(1,0,0,1),(1,0,1,0),(2,1,0,0)]
+FULL_TARGET = 30   # marks in a whole-chapter worksheet
+
+
+def full_counts(puc, cn):
+    """Whole-chapter worksheet in the chapter's own blueprint ratio: every board question of the chapter is
+    practised x times (x >= 3) so the sheet carries about 30 marks. One-mark questions are split into
+    MCQs and fill in the blanks (2 : 1), as in Part A of the paper."""
+    marks, q = (BP1[cn - 1][0], BP1[cn - 1][1:]) if puc == 1 else (BP2[cn - 1], BP2Q[cn - 1])
+    assert q[0] + 2 * q[1] + 3 * q[2] + 5 * q[3] == marks, (puc, cn)
+    x = max(3, round(FULL_TARGET / marks))
+    one = q[0] * x
+    nf = one // 3
+    return {'x': x, 'marks': marks, 'q': list(q), 'n': (one - nf, nf, q[1] * x, q[2] * x, q[3] * x)}
 
 FIG = re.compile(r"(given|shown) (below|above)|(in|with reference to|with respect to|refer(ring)? to|from|observe|study|look at) the (above |given |following )?(diagram|figure|graph|table|chart|picture|image)|"
                  r"the (diagram|figure|graph|table|chart) (below|above|given|shown)|(diagram|figure) below|following (diagram|figure|graph|flow ?chart|table|chart|pathway)|"
@@ -43,11 +58,24 @@ FIG_CS = re.compile(r"labell?ed from [A-E]|\b[A-E]\s*[–-]\s*[A-F]\b|label?l?ed
 OK = re.compile(r"(?<!observe the )(?<!observe )two statements|statement i\b|characters (are )?given below|read them|given below[:.]? *(i\)|a\))", re.I)   # text-only, no picture needed
 DRAW = re.compile(r"\b(draw|sketch)\b|schematic(ally)?|punnet|work out the cross|pedigree chart|flow ?chart|graphical(ly)? represent|diagrammatic view|labell?ed diagram|diagrammatic(ally)? represent|with (a )?(neat )?diagram|schematic (diagram|representation)", re.I)
 
+# a picture is needed even when the question goes on "a) ... b) ..." (the OK exception) if it names a figure
+FIG_HARD = re.compile(r"\bthe (below|above) (graph|diagram|figure|table|picture)|\b(diagram|figure|graph|picture|image|illustration|ECG|marked|labell?ed (as|parts?))\b.{0,80}\b(given|shown) (below|above)|"
+                      r"\brefer(ring)? (to )?the (above |given |following )?(diagram|figure|graph|picture|image|ECG)|(given|shown) (below|above)\W{0,3}\s*(a\)|i\)).{0,40}\b(label|identify|name the parts?|marked)", re.I)
+MATCH = re.compile(r"\bfill (out|in) the (tabular|table)|\btabular column|\bmatch the following|\bcolumn\s*[-–]?\s*(1|i|a)\b", re.I)   # match-the-column tables lost their columns in the bank
+
+
+def needs_fig(t):
+    return bool(FIG_HARD.search(t) or ((FIG.search(t) or FIG_CS.search(t)) and not OK.search(t)))
+
 
 def clean(t):
     t = re.sub(r'\s+', ' ', (t or '')).strip()
     t = re.sub(r'…+|\.{4,}', '________', t)
     t = re.sub(r'\s*PART\s*[–-]\s*[A-E]\b.*$', '', t)
+    t = re.sub(r'\s+[IVX]{1,4}\.+\s*Answer (the following|any).*$', '', t)      # next section's instruction glued on
+    t = re.sub(r'\s+\d*\s*Marks? Each\b.*$', '', t, flags=re.I)
+    t = re.sub(r'(_{3,}\s*[a-z]+\s+)\1', r'\1', t)
+    t = re.sub(r'\b([A-Za-z]{4,})\s+\1\b', r'\1', t)                              # doubled word from the OCR
     m = re.search(r'\s\d{1,2}\.\s+(?=[A-Z]|[a-d]\))', t)          # two questions merged by the OCR ("... 4. Describe ...")
     if m and m.start() > 15:
         t = t[:m.start()].strip()
@@ -147,13 +175,13 @@ def main():
                         if t[:1].isalpha() and t[:1].islower():
                             dropped += 1; continue
                         pools['fill'].append({'t': t, '_x': t}); continue
-                    if not p or ((FIG.search(p[0]) or FIG_CS.search(p[0])) and not OK.search(p[0])):
+                    if not p or needs_fig(p[0]) or MATCH.search(p[0]):
                         dropped += 1; continue
                     item = {'t': p[0], 'o': p[1]}
                     text = p[0] + ' ' + ' '.join(p[1])
                 else:
                     t = clean(q['text'])
-                    if len(t) < 12 or ((FIG.search(t) or FIG_CS.search(t)) and not OK.search(t)):
+                    if len(t) < 12 or needs_fig(t) or MATCH.search(t):
                         dropped += 1; continue
                     if kind == 'fill' and t[:1].isalpha() and t[:1].islower():
                         dropped += 1; continue
@@ -168,6 +196,8 @@ def main():
         tag_all([q for v in pools.values() for q in v], topics)
         used = set()
         def take(kind, n_, k=None, prefer_new=False, draw_first=False):
+            if n_ <= 0:
+                return []
             pool = [q for q in pools[kind] if k is None or q['k'] == k]
             if prefer_new:
                 fresh = [q for q in pool if id(q) not in used]
@@ -222,16 +252,17 @@ def main():
                 continue
             sheets.append({'id': f't{i + 1}', 'title': tp['name'], 'parts': P, 'dia': dia,
                            'marks': sum(p['m'] * len(p['q']) for p in P)})
-        full = parts(10, 5, 5, 5, 3, prefer_new=True)
+        fc = full_counts(puc, cn)
+        full = parts(*fc['n'], prefer_new=True)
         fdia = []
         for tp in topics:                                     # one diagram from every topic first, then the rest
             if tp['dia']: fdia.append(tp['dia'][0])
         for tp in topics:
             fdia += [d for d in tp['dia'][1:]]
         fdia = fdia[:4] or ['Make a neat, labelled flow chart (concept map) of the whole chapter from memory.']
-        sheets.insert(0, {'id': 'full', 'title': 'Whole Chapter', 'parts': full, 'dia': fdia,
+        sheets.insert(0, {'id': 'full', 'title': 'Whole Chapter', 'parts': full, 'dia': fdia[:2], 'x': fc['x'],
                           'marks': sum(p['m'] * len(p['q']) for p in full)})
-        bp = {'marks': BP1[cn - 1][0], 'q': list(BP1[cn - 1][1:])} if puc == 1 else {'marks': BP2[cn - 1]}
+        bp = {'marks': fc['marks'], 'q': fc['q']}
         data = {'id': cid, 'puc': puc, 'ch': cn, 'title': TITLES[n - 1], 'ic': ICONS[n - 1], 'bp': bp, 'bank': bank,
                 'sheets': sheets}
         with open(os.path.join(OUT, cid + '.json'), 'w', encoding='utf-8') as f:
