@@ -198,6 +198,27 @@ ul.dl{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.55}ul.dl li{
 .abc dt{color:var(--dim);font-weight:700}.abc dd{margin:0;font-weight:600}
 .abc p{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--dim)}
 ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{margin:4px 0}
+/* study abroad: How to apply guide */
+.agd .agh{font-size:17px;margin-top:14px}
+.agp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.agp div{padding:10px 12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.agp span{font-size:24px;line-height:1}.agp b{display:block;margin-top:4px;font:700 14.5px/1.3 'Space Grotesk','Noto Sans Kannada','Noto Sans Devanagari'}
+.agp small{display:block;margin-top:3px;font-size:12.5px;line-height:1.45;color:var(--dim)}
+@media(max-width:420px){.agp{grid-template-columns:1fr}}
+ol.agt{list-style:none;margin:8px 0 0;padding:0 0 0 18px;border-left:3px solid #0EA5E9}
+ol.agt>li{position:relative;margin:0 0 12px}
+ol.agt>li::before{content:'';position:absolute;left:-26px;top:3px;width:13px;height:13px;border-radius:50%;background:#0EA5E9;box-shadow:0 0 0 3px var(--panel,#fff)}
+ol.agt>li>b{display:block;font:700 14.5px/1.3 'Space Grotesk','Noto Sans Kannada','Noto Sans Devanagari';color:#0284C7}
+:root[data-theme="dark"] ol.agt>li>b{color:#7DD3FC}
+ol.agt ul.dl{margin-top:2px}
+.agn{margin-top:4px!important;font-size:12.5px!important}
+.abc dd a{color:var(--teal);font-weight:700}
+ul.agc{list-style:none;margin:6px 0 0;padding:0;font-size:14px;line-height:1.5}
+ul.agc li{position:relative;padding:5px 0 5px 28px;border-bottom:1px dashed var(--line)}
+ul.agc li::before{content:'☑️';position:absolute;left:0;top:4px;font-size:15px}
+a.abx.agl{text-decoration:none;color:inherit}
+.seg2.ctabs.t3{grid-template-columns:repeat(3,1fr)}
+a.abx.agl small{font-weight:600;color:var(--teal);font-size:11.5px;margin-left:4px}
 .abx{display:grid;gap:2px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}.abx b{font-weight:800}.abx span{color:var(--dim)}
 .abw{margin-top:10px;padding:10px 12px;border-radius:14px;border:1.5px solid #E0A82E;background:color-mix(in srgb,#E0A82E 9%,var(--panel))}
 .abw h4{margin:0 0 2px!important}
@@ -364,7 +385,8 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
 <script src="careers/data-col.js?v=3"></script>
 <script src="careers/data-col-klb.js?v=1"></script>
 <script src="careers/data-course-col.js?v=3"></script>
-<script src="careers/data-abroad.js?v=2"></script>
+<script src="careers/data-abroad.js?v=3"></script>
+<script src="careers/data-abroad-guide.js?v=1"></script>
 <script src="careers/data-cal.js?v=1"></script>
 <script src="careers/data-cal-more.js?v=1"></script>
 <script src="careers/report.js?v=18"></script>
@@ -415,7 +437,7 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
   try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
   function clearHash(){ try{ if(location.hash && !/report=/.test(location.hash)) history.replaceState(null, '', location.href.split('#')[0]); }catch(e){} }
   var TC = window.TOP_COLLEGES, colTab = null, colF = 'all';
-  var AB = window.STUDY_ABROAD, abTab = null;
+  var AB = window.STUDY_ABROAD, AG = window.STUDY_ABROAD_GUIDE, abTab = null;
   var CC = window.COURSE_COLS;
   /* Members only: scholarships, education loans, top colleges and study abroad are shown only after a student
      opens their own report (roll number + report-card password) or the teacher's master code is unlocked
@@ -701,13 +723,37 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
     $('cal').innerHTML = html + '<p class="note">'+esc(u.note)+'</p>';
   }
   function toCal(tab){ calTab = tab || null; renderCal(); $('cal').scrollIntoView({ behavior:'smooth', block:'start' }); clearHash(); }
+  /* Study abroad → How to apply: the step-by-step guide (careers/data-abroad-guide.js) */
+  function guideHtml(g){
+    var li = function(a){ return a.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join(''); };
+    var host = function(url){ return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, ''); };
+    return '<div class="agd"><h4 class="agh">'+esc(g.h)+'</h4><p class="sub">'+esc(g.sub)+'</p>'
+      + '<h4>'+esc(g.pathH)+'</h4><div class="agp">' + g.paths.map(function(p){ return '<div><span>'+p.ic+'</span><b>'+esc(p.t)+'</b><small>'+esc(p.d)+'</small></div>'; }).join('') + '</div>'
+      + '<h4>'+esc(g.planH)+'</h4><ol class="agt">' + AG.plan.map(function(st){ return '<li><b>'+esc(L(st.when))+'</b><ul class="dl">'+li(st.items.map(L))+'</ul></li>'; }).join('') + '</ol>'
+      + '<p class="sub agn">ℹ️ '+esc(g.planNote)+'</p>'
+      + '<h4>'+esc(g.whereH)+'</h4><div class="abl">' + AG.where.map(function(x){
+          return '<div class="abc"><div class="hd"><span class="fl">'+x.f+'</span><b>'+esc(x.n)+'</b></div><dl>'
+            + '<dt>'+esc(g.wPortal)+'</dt><dd><a href="'+x.url+'" target="_blank" rel="noopener">'+esc(x.portal)+'</a></dd>'
+            + '<dt>'+esc(g.wWhen)+'</dt><dd>'+esc(L(x.when))+'</dd><dt>'+esc(g.wVisa)+'</dt><dd>'+esc(L(x.visa))+'</dd></dl>'
+            + '<p>💡 '+esc(L(x.tip))+'</p></div>'; }).join('') + '</div>'
+      + '<h4>'+esc(g.medH)+'</h4><ol class="dl">' + li(AG.med.map(L)) + '</ol>'
+      + '<h4>'+esc(g.docsH)+'</h4><p class="sub">'+esc(g.docsSub)+'</p><ul class="agc">' + li(AG.docs.map(L)) + '</ul>'
+      + '<h4>'+esc(g.moneyH)+'</h4><ul class="dl">' + li(g.money) + '</ul>'
+      + '<div class="abw"><h4>'+esc(g.mistakesH)+'</h4><ul class="dl">' + li(AG.mistakes.map(L)) + '</ul></div>'
+      + '<h4>'+esc(g.helpH)+'</h4><p class="sub">'+esc(g.helpSub)+'</p>' + AG.help.map(function(x){
+          return '<a class="abx agl" href="'+x.url+'" target="_blank" rel="noopener"><b>'+esc(x.n)+' <small>'+esc(host(x.url))+' ↗</small></b><span>'+esc(L(x.t))+'</span></a>'; }).join('')
+      + '<p class="note">'+esc(g.note)+'</p></div>';
+  }
   function renderAbroad(){
     if(!AB){ $('abroad').hidden = true; $('abOpen').hidden = true; return; }
-    var u = AB.ui[lang] || AB.ui.en, tab = abTab || (stream === 'pcm' ? 'oth' : 'med');
+    var u = AB.ui[lang] || AB.ui.en, tab = abTab || (AG ? 'guide' : (stream === 'pcm' ? 'oth' : 'med'));
+    if(tab === 'guide' && !AG) tab = stream === 'pcm' ? 'oth' : 'med';
+    var g = AG ? (AG.ui[lang] || AG.ui.en) : null, tabs = (AG ? ['guide'] : []).concat(['med','oth']);
     $('abT').textContent = u.btnT; $('abS').textContent = u.btnS;
     var li = function(a){ return a.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join(''); };
     var html = '<h3 id="abH">'+u.h+'</h3><p class="sub">'+esc(u.sub)+'</p>'
-      + '<div class="seg2 ctabs" role="tablist">' + ['med','oth'].map(function(k){ return '<button type="button" role="tab" aria-selected="'+(k===tab)+'" class="'+(k===tab?'on':'')+'" data-at="'+k+'"><b>'+u[k]+'</b></button>'; }).join('') + '</div>';
+      + '<div class="seg2 ctabs'+(tabs.length > 2 ? ' t3' : '')+'" role="tablist">' + tabs.map(function(k){ return '<button type="button" role="tab" aria-selected="'+(k===tab)+'" class="'+(k===tab?'on':'')+'" data-at="'+k+'"><b>'+(k === 'guide' ? g.tab : u[k])+'</b></button>'; }).join('') + '</div>';
+    if(tab === 'guide'){ $('abroad').innerHTML = html + guideHtml(g); return; }
     if(tab === 'med') html += '<h4>'+u.rulesH+'</h4><ul class="dl">' + li(AB.med.rules.map(L)) + '</ul>';
     html += '<h4>'+u.cH+'</h4><div class="abl">' + AB[tab].countries.map(function(x){
       var d = '<dt>'+u.dur+'</dt><dd>'+esc(x.d)+'</dd>' + (tab === 'med'
@@ -930,7 +976,7 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
   render();
   /* members-only deep link before the report has loaded: remember it and open it once the code is accepted;
      for anyone without a code the link just opens the page normally */
-  var GATED = /^(scholarships|loans|finder|colleges(-med|-eng)?|abroad(-med|-oth)?|sch-|ln-)/.test(h);
+  var GATED = /^(scholarships|loans|finder|colleges(-med|-eng)?|abroad(-med|-oth|-guide)?|sch-|ln-)/.test(h);
   if(GATED && !member()) pendingLink = function(){ deepLink(); };
   else deepLink();
   function deepLink(){
@@ -943,7 +989,7 @@ ol.dl{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}ol.dl li{
     try{ document.fonts.ready.then(function(){ setTimeout(colsAlign, 60); }); }catch(e){}
     if(document.readyState === 'complete') setTimeout(colsAlign, 400); else window.addEventListener('load', function(){ setTimeout(colsAlign, 60); }, { once:true });
   }
-  else if(/^abroad(-med|-oth)?$/.test(h)){
+  else if(/^abroad(-med|-oth|-guide)?$/.test(h)){
     var abAlign = function(){ $('abroad').scrollIntoView({ block:'start' }); };
     setTimeout(function(){ abTab = h.split('-')[1] || null; renderAbroad(); abAlign(); }, 200);
     try{ document.fonts.ready.then(function(){ setTimeout(abAlign, 60); }); }catch(e){}
