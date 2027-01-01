@@ -60,7 +60,7 @@
       mk:'+5 for a correct answer · −1 for a wrong answer.',
       adm:'Central universities (Delhi, BHU, JNU, Hyderabad and others), many state and private universities; ICAR uses CUET UG scores for its all-India seats in BSc Agriculture and allied courses in state agricultural universities.',
       tip:'Pick the domain subjects your target courses ask for before you fill the form.' },
-    'BITSAT 2027': { by:'Birla Institute of Technology and Science (BITS), Pilani', web:'bitsadmission.com',
+    'BITSAT 2027': { by:'Birla Institute of Technology and Science (BITS), Pilani', web:'admissions.bits-pilani.ac.in',
       el:'Class 12 with Physics, Chemistry and Maths (or Biology for B.Pharm): 75% aggregate in PCM and at least 60% in each subject. Only Class 12 toppers of each board get direct admission.',
       pat:'Computer-based · 130 questions: Physics 30, Chemistry 30, English proficiency 10, Logical reasoning 20, Mathematics (or Biology) 40 · 3 hours. Two sessions; the better score counts.',
       mk:'+3 for a correct answer · −1 for a wrong answer.',
