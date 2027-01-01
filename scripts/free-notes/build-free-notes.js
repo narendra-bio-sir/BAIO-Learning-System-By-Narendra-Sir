@@ -11,9 +11,19 @@
 //    colour notes) are left out on purpose. Chapters whose page lives in a folder (ch2/, ch3/, ch9/)
 //    are read from that folder's index.html.
 //
-//   --index-only  keep the revision-notes PDFs already in notes/free/ and only rebuild free-notes.js
+// 3. Narendra Sir's Typed Notes 2 for every chapter (scripts/free-notes/typed-notes-2.js, BAIO-Media/notes/typed-2/).
+//
+// PDFs live in the BAIO-Media repo (../BAIO-Media, served at MEDIA); a file is listed only if it exists there.
+//
+//   --index-only  keep the revision-notes PDFs already in BAIO-Media/notes/free/ and only rebuild free-notes.js
 const {chromium} = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), OUT = path.join(ROOT, 'notes', 'free');
+const MEDIA = 'https://narendra-bio-sir.github.io/BAIO-Media/', MROOT = path.join(ROOT, '..', 'BAIO-Media');
+const PDF_OUT = path.join(MROOT, 'notes', 'free');
+const TN = "Narendra Sir's Typed Notes";
+// a link in a chapter page → its file on disk (BAIO-Media for MEDIA links, else this repo)
+const local = (h) => { const p = h.split('?')[0]; return p.startsWith(MEDIA) ? path.join(MROOT, p.slice(MEDIA.length)) : path.join(ROOT, p); };
+const TN2 = (() => { try { return JSON.parse(fs.readFileSync(path.join(MROOT, 'notes', 'typed-2', 'index.json'), 'utf8')); } catch (e) { return {}; } })();
 const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp'};
 const SRC = [
   {k: '1', page: 'biology-unittest1-prep.html', cls: 'I PUC Biology'},
@@ -27,10 +37,16 @@ const pad = (n) => String(n).padStart(2, '0');
 const FOLDER = {'1-2': 'ch2/', '1-3': 'ch3/', '2-9': 'ch9/'};
 function folderExtras(k, dir) {
   const s = fs.readFileSync(path.join(ROOT, dir, 'index.html'), 'utf8'), files = [];
-  const add = (e, t, h) => { if (fs.existsSync(path.join(ROOT, dir, h.split('?')[0]))) files.push({e, t, h: dir + h}); };
-  const want = [['notes', '📄', "Sir's Typed Notes"], ['typed_notes', '📄', "Sir's Typed Notes"], ['study_guide', '📗', 'Complete Notes'], ['comprehensive', '📗', 'Complete Notes'], ['revision_notes', '⚡', k === '1' ? 'Rapid Revision' : 'Quick Summary']];
+  const add = (e, t, h) => { const u = /^https?:/.test(h) ? h : dir + h; if (fs.existsSync(local(u))) files.push({e, t, h: u}); };
+  const want = [['notes', '📄', TN], ['typed_notes', '📄', TN], ['study_guide', '📗', 'Complete Notes'], ['comprehensive', '📗', 'Complete Notes'], ['revision_notes', '⚡', k === '1' ? 'Rapid Revision' : 'Quick Summary']];
   for (const [key, e, t] of want) {
     const m = s.match(new RegExp('"' + key + '":\\s*\\{"title":\\s*"[^"]*",\\s*"desc":\\s*"[^"]*",\\s*"section":\\s*"[^"]*",\\s*"data":\\s*"([^"]+\\.pdf)"'));
+    if (m && !files.some((f) => f.t === t)) add(e, t, m[1]);
+  }
+  // Ch 2 keeps its downloads in the {"file.pdf": {"label", "b64": url}} form
+  const b64 = [['10_SRN_Typed_Notes.pdf', '📄', TN], ['00_Complete_Study_Notes.pdf', '📗', 'Complete Notes'], ['00b_Revision_Notes.pdf', '⚡', k === '1' ? 'Rapid Revision' : 'Quick Summary']];
+  for (const [key, e, t] of b64) {
+    const m = s.match(new RegExp('"' + key.replace(/\./g, '\\.') + '":\\s*\\{"label":\\s*"[^"]*",\\s*"b64":\\s*"([^"]+)"'));
     if (m && !files.some((f) => f.t === t)) add(e, t, m[1]);
   }
   return {page: dir, files};
@@ -40,16 +56,16 @@ function chapterExtras(k, n) {
   const f = path.join(ROOT, 'pu' + k + '-ch' + n + '.html');
   if (!fs.existsSync(f)) return {page: null, files: []};
   const s = fs.readFileSync(f, 'utf8'), files = [];
-  const add = (e, t, h) => { const p = h.split('?')[0]; if (fs.existsSync(path.join(ROOT, p))) files.push({e, t, h}); };
+  const add = (e, t, h) => { if (fs.existsSync(local(h))) files.push({e, t, h}); };
   if (k === '1') {
     // label from the page's own title (Ch 5 stores the typed notes under the "comprehensive" key)
-    const label = (title, key) => /typed/i.test(title) ? ['📄', "Sir's Typed Notes"] : /revision/i.test(title) || key === 'revision_notes' ? ['⚡', 'Rapid Revision'] : ['📗', 'Complete Notes'];
+    const label = (title, key) => /typed/i.test(title) ? ['📄', TN] : /revision/i.test(title) || key === 'revision_notes' ? ['⚡', 'Rapid Revision'] : ['📗', 'Complete Notes'];
     for (const key of ['typed_notes', 'comprehensive', 'revision_notes']) {
       const m = s.match(new RegExp('"' + key + '":\\s*\\{\\s*"title":\\s*"([^"]*)"[^}]*?"data":\\s*"([^"]+\\.pdf[^"]*)"'));
       if (m) { const [e, t] = label(m[1], key); add(e, t, m[2]); }
     }
   } else {
-    const want = [['10_Typed_Notes.pdf', '📄', "Sir's Typed Notes"], ['00_Complete_Study_Notes.pdf', '📗', 'Complete Notes'], ['00b_Revision_Notes.pdf', '⚡', 'Quick Summary']];
+    const want = [['10_Typed_Notes.pdf', '📄', TN], ['00_Complete_Study_Notes.pdf', '📗', 'Complete Notes'], ['00b_Revision_Notes.pdf', '⚡', 'Quick Summary']];
     for (const [key, e, t] of want) {
       const m = s.match(new RegExp('"' + key.replace(/\./g, '\\.') + '":\\s*\\{"label":\\s*"[^"]*",\\s*"b64":\\s*"([^"]+)"'));
       if (m) add(e, t, m[1]);
@@ -79,7 +95,7 @@ body{margin:0!important;padding:0!important;-webkit-print-color-adjust:exact;pri
 `;
 
 (async () => {
-  fs.mkdirSync(OUT, {recursive: true});
+  fs.mkdirSync(OUT, {recursive: true}); fs.mkdirSync(PDF_OUT, {recursive: true});
   const srv = http.createServer((q, r) => {
     const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
     if (fs.existsSync(p) && fs.statSync(p).isFile()) { r.setHeader('content-type', TYPES[path.extname(p)] || 'application/octet-stream'); r.end(fs.readFileSync(p)); }
@@ -133,12 +149,18 @@ body{margin:0!important;padding:0!important;-webkit-print-color-adjust:exact;pri
       await p.evaluate(() => Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
       await p.evaluate(() => document.fonts.ready);
       const file = 'pu' + src.k + '-ch' + pad(ch.n) + '-' + slug(ch.name) + '.pdf';
-      if (!(INDEX_ONLY && fs.existsSync(path.join(OUT, file)))) await p.pdf({path: path.join(OUT, file), format: 'A4', printBackground: true, margin: {top: '12mm', bottom: '14mm', left: '12mm', right: '12mm'},
+      if (!(INDEX_ONLY && fs.existsSync(path.join(PDF_OUT, file)))) await p.pdf({path: path.join(PDF_OUT, file), format: 'A4', printBackground: true, margin: {top: '12mm', bottom: '14mm', left: '12mm', right: '12mm'},
         displayHeaderFooter: true, headerTemplate: '<span></span>',
         footerTemplate: '<div style="width:100%;font:9px Inter,Arial,sans-serif;color:#7a857f;padding:0 12mm;display:flex;justify-content:space-between"><span>BAIO Learning System · ' + src.cls + ' · Ch ' + ch.n + ' · Free revision notes</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'});
-      const pages = (fs.readFileSync(path.join(OUT, file), 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+      const pages = (fs.readFileSync(path.join(PDF_OUT, file), 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
       const ex = chapterExtras(src.k, ch.n);
-      list.push({n: ch.n, t: ch.name, page: ex.page, files: [{e: '📘', t: 'Revision Notes', h: 'notes/free/' + file, pg: pages}].concat(ex.files)});
+      const files = [{e: '📘', t: 'Revision Notes', h: MEDIA + 'notes/free/' + file, pg: pages}].concat(ex.files);
+      const t2 = TN2['pu' + src.k + '-ch' + ch.n];
+      if (t2 && fs.existsSync(path.join(MROOT, 'notes', 'typed-2', t2.file))) {
+        const at = files.findIndex((f) => f.t === TN);
+        files.splice(at < 0 ? 1 : at + 1, 0, {e: '📝', t: TN + ' 2', h: MEDIA + 'notes/typed-2/' + t2.file, pg: t2.pages});
+      }
+      list.push({n: ch.n, t: ch.name, page: ex.page, files});
       console.log(src.cls, 'Ch', ch.n, ch.name, '→', file, pages + ' pp', '+', ex.files.map((f) => f.t).join(', ') || '—');
     }
     data[src.k] = {t: src.cls, prep: src.page, ch: list};
