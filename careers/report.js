@@ -50,6 +50,8 @@
   };
   function bandOf(p){ return p >= 70 ? 'strong' : p >= 50 ? 'competitive' : p >= 30 ? 'needs-work' : 'high-risk'; }
   var BC = { strong:'#2F9E6B', competitive:'#C9A227', 'needs-work':'#E08A1E', 'high-risk':'#D0544B' };
+  /* badge fills: deeper shades of BC so the white badge text stays readable (4.5:1+) */
+  var PC = { strong:'#1F7F52', competitive:'#8F6F0A', 'needs-work':'#A9560A', 'high-risk':'#B83F37' };
   function pIdx(p){ return p >= 90 ? 0 : p >= 75 ? 1 : p >= 50 ? 2 : 3; }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
   function M(o, lang){ return typeof o === 'string' ? o : (o[lang] || o.en); }
@@ -359,7 +361,7 @@
   function examRow(u, lang, label, x){
     if(!x) return '<div class="mrow"><div class="mh"><b>'+label+'</b><span class="mut">'+u.noTest+'</span></div></div>';
     var b = bandOf(x.p);
-    return '<div class="mrow"><div class="mh"><b>'+label+'</b><span class="pill" style="background:'+BC[b]+'">'+u.band[b]+' · '+Math.round(x.p)+'%</span></div>'
+    return '<div class="mrow"><div class="mh"><b>'+label+'</b><span class="pill" style="background:'+PC[b]+'">'+u.band[b]+' · '+Math.round(x.p)+'%</span></div>'
       + bar(x.p, BC[b]) + '<div class="mut">'+esc(u.latest(x.lb, x.sc, x.mx))+' · '+u.tests(x.n)+' '+trendTxt(u, x.tr)+'</div>'
       + (x.sub && x.sub.length ? '<div class="chipsm">'+x.sub.map(function(sb){ return '<span>'+sb[0]+' '+sb[1]+'/'+sb[2]+'</span>'; }).join('')+'</div>' : '') + '</div>';
   }
@@ -370,7 +372,7 @@
     h += goalHtml(r, lang);
     h += '<h4>'+u.stand+'</h4>';
     if(r.th){ var pi = pIdx(r.th.p), col = ['#2F9E6B','#C9A227','#E08A1E','#D0544B'][pi];
-      h += '<div class="mrow"><div class="mh"><b>'+u.theory+'</b><span class="pill" style="background:'+col+'">'+u.pband[pi]+'</span></div>'+bar(r.th.p, col)
+      h += '<div class="mrow"><div class="mh"><b>'+u.theory+'</b><span class="pill" style="background:'+['#1F7F52','#8F6F0A','#A9560A','#B83F37'][pi]+'">'+u.pband[pi]+'</span></div>'+bar(r.th.p, col)
         + '<div class="mut">'+esc(u.rank(r.th.rk, r.th.of, r.th.lb))+' · '+u.tests(r.th.n)+' '+trendTxt(u, r.th.tr)+'</div></div>'; }
     if(pcmOnly(r)) h += examRow(u, lang, u.kpcm, r.kpcm) + examRow(u, lang, u.jee, r.jee);
     else if(engGoal(r)){
