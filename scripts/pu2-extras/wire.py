@@ -4,7 +4,7 @@ Usage: python3 scripts/pu2-extras/wire.py"""
 import json, os, re
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(D, '..', '..'))
 PAGES = json.load(open(os.path.join(D, 'cn-pages.json')))
-V = 1   # bump to refresh cached data / pages
+V = 2   # bump to refresh cached data / pages
 
 
 def sub1(s, old, new, label):
