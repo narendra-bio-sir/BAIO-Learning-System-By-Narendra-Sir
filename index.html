@@ -551,7 +551,7 @@ body{background:var(--bh-bg);}
 .bh-hero h1{font-family:inherit;font-size:27px;line-height:1.08;font-weight:800;margin:10px 0 0;max-width:58%;color:#fff;}
 .bh-hero p{font-size:12px;opacity:.88;margin:6px 0 0;max-width:55%;color:#fff;}
 .bh-go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#FFC93C;color:#3A2600 !important;font-weight:700;font-size:13px;padding:9px 16px;border-radius:99px;box-shadow:0 6px 14px rgba(0,0,0,.18);position:relative;z-index:1;}
-.bh-hero svg{position:absolute;right:14px;top:22px;width:176px;height:176px;filter:drop-shadow(0 12px 18px rgba(40,0,90,.4));animation:none;}
+.bh-hero svg{position:absolute;right:3px;top:22px;width:176px;height:176px;filter:drop-shadow(0 12px 18px rgba(40,0,90,.4));animation:none;}
 @keyframes bhFloat{50%{transform:translateY(-6px) rotate(4deg);}}
 @media (prefers-reduced-motion:reduce){.bh-hero svg{animation:none;}}
 /* Hero drawing stays hidden until its final art (season/festival) and position are set, so a refresh never shows
@@ -1170,8 +1170,8 @@ body{background:var(--bh-bg);}
 .bh-nav a.on{color:var(--bh-p3);}[data-theme="light"] .bh-nav a.on{color:var(--bh-p1);}
 .bh-nav a em{font-style:normal;font-size:20px;}
 .bh-nav .bh-fab{width:58px;height:58px;border-radius:50%;margin-top:-34px;background:linear-gradient(135deg,#5B2EE0,#A47BFF);display:grid;place-items:center;font-size:27px;box-shadow:0 10px 22px rgba(91,46,224,.45);border:5px solid var(--bh-bg);}
-@media(max-width:370px){.bh-hero h1{font-size:23px;max-width:62%;}.bh-hero p{max-width:60%;}.bh-hero svg{width:136px;height:136px;right:12px;top:40px;}.bh-tile b{font-size:14.5px;}}
-@media(min-width:760px){.bh-grid{grid-template-columns:repeat(4,1fr);}.bh-hero{min-height:230px;padding:30px 32px;}.bh-hero h1{font-size:36px;}.bh-hero svg{width:250px;height:250px;right:20px;top:-10px;}.faq-chat-btn{bottom:16px;}.faq-chat-panel{bottom:62px;}}
+@media(max-width:370px){.bh-hero h1{font-size:23px;max-width:62%;}.bh-hero p{max-width:60%;}.bh-hero svg{width:136px;height:136px;right:7px;top:40px;}.bh-tile b{font-size:14.5px;}}
+@media(min-width:760px){.bh-grid{grid-template-columns:repeat(4,1fr);}.bh-hero{min-height:230px;padding:30px 32px;}.bh-hero h1{font-size:36px;}.bh-hero svg{width:250px;height:250px;right:6px;top:-10px;}.faq-chat-btn{bottom:16px;}.faq-chat-panel{bottom:62px;}}
 @media(min-width:1100px){.bh-cls{display:grid;grid-template-columns:repeat(3,1fr);}}
 @media(min-width:1024px){.qr-corner-widget{display:none;bottom:16px;}}
 @media(min-width:1540px){.qr-corner-widget{display:block;}}
@@ -1492,7 +1492,7 @@ body{padding-bottom:96px;}
 .qr-corner-widget{bottom:94px;}
 </style>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "YOUR_CLOUDFLARE_TOKEN_HERE"}'></script>
-<script src="baio-theme.js?v=10"></script>
+<script src="baio-theme.js?v=11"></script>
 <link rel="stylesheet" href="widgets/widgets.css?v=3">
 <script src="baio-chapters.js?v=3"></script>
 <!-- Launch animation: plays once per app launch (installed app only, or ?splash=1), picking up from Android's static icon splash -->
@@ -1696,16 +1696,17 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
        its visible right edge found (faint glows ignored) and the drawing moved to match. Runs again when the theme,
        the drawing or the screen width changes. */
     (function(){
-      var seq = 0, FK = 'baio_hero_fit', lastW = 0;
+      var seq = 0, FK = 'baio_hero_fit2', lastW = 0, placed = '';
       function show(h){ if(h) h.classList.add('bh-art'); }
       /* one remembered position per drawing and hero width, so the next refresh places it before it is shown */
-      function sig(h, s){ return (s.getAttribute('viewBox') || '') + '|' + s.innerHTML.length + '|' + Math.round(h.getBoundingClientRect().width) + '|' + (document.documentElement.getAttribute('data-theme') || ''); }
+      function sig(h, s){ return (s.getAttribute('viewBox') || '') + '|' + s.innerHTML.length + '|' + Math.round(h.getBoundingClientRect().width); }
       function memo(){ try{ return JSON.parse(localStorage.getItem(FK) || '{}') || {}; }catch(e){ return {}; } }
       function fit(){
         var h = document.querySelector('.bh-hero'), s = h && h.querySelector(':scope > svg');
         if(!s) return show(h);
         var key = sig(h, s), m = memo();
-        if(typeof m[key] === 'number'){ s.style.right = m[key] + 'px'; show(h); }
+        if(key === placed && h.classList.contains('bh-art')) return;
+        if(typeof m[key] === 'number'){ s.style.right = m[key] + 'px'; placed = key; show(h); return; }
         var my = ++seq, S = s.getBoundingClientRect(), w = Math.round(S.width), ht = Math.round(S.height);
         if(!w || !ht) return show(h);
         try{
@@ -1731,6 +1732,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
               var gap = parseFloat(getComputedStyle(h).paddingLeft) || 20, cur = parseFloat(getComputedStyle(s).right) || 0;
               var r = Math.round(cur + gap - (H.right - edge));
               if(Math.abs(r - cur) > 1) s.style.right = r + 'px';
+              placed = key;
               try{ var mm = memo(), ks = Object.keys(mm); if(ks.length > 24) mm = {}; mm[key] = Math.abs(r - cur) > 1 ? r : Math.round(cur); localStorage.setItem(FK, JSON.stringify(mm)); }catch(e){}
             }catch(e){}
             show(h);
@@ -2547,7 +2549,7 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
   <header class="bh-old">
     <div class="eyebrow">PU Biology &middot; NEET / KCET Aligned</div>
     <div class="brand">Biology All In One <span>(BAIO)</span></div>
-    <div class="tag">Founder &amp; CEO &ndash; Narendra Naslai</div>
+    <div class="tag">Founder &amp; CEO &ndash; Narendra Sir</div>
     <div class="tag" style="margin-top:2px; letter-spacing:1px; font-size:11px;">Learn. Analyse. Improve. Achieve.</div>
   </header>
 

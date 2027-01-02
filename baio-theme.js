@@ -298,3 +298,84 @@
     return click.apply(this, arguments);
   };
 })();
+/* Readable text on every page, in light and dark. Some buttons and badges were styled for one theme only (for
+   example dark words on the "gold" accent, which is yellow in dark mode but deep purple or blue in light mode),
+   so their words disappeared in the other theme. After the page loads, and again whenever the theme changes or
+   new content appears, each piece of text is compared with the colour behind it; where the two are too close
+   (contrast under 3:1) the text switches to white or near-black, whichever reads better. Text over a picture,
+   a gradient or a floating layer is left alone, because the colour behind it cannot be read reliably. */
+(function () {
+  var MIN = 3, INK = [17, 17, 34], WHITE = [255, 255, 255], root = document.documentElement;
+  var SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|SVG|CANVAS|IMG|VIDEO|IFRAME|OPTION|BR|HR)$/;
+  function rgb(c) { var m = c && c.match(/rgba?\(([^)]+)\)/); if (!m) return null; var v = m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; }
+  function lin(x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }
+  function lum(c) { return 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]); }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function mix(top, bot) { var a = top[3]; return [top[0] * a + bot[0] * (1 - a), top[1] * a + bot[1] * (1 - a), top[2] * a + bot[2] * (1 - a), 1]; }
+  /* the solid colour behind el, or null when it cannot be known (picture, gradient, floating layer) */
+  function behind(el) {
+    var layers = [], e = el;
+    while (e && e.nodeType === 1) {
+      var cs = getComputedStyle(e);
+      if (cs.backgroundImage && cs.backgroundImage !== 'none') return null;
+      var c = rgb(cs.backgroundColor);
+      if (c && c[3] > 0) { layers.push(c); if (c[3] >= 0.99) break; }
+      if (e !== el && (cs.position === 'absolute' || cs.position === 'fixed') && !layers.length) return null;
+      if (cs.filter && cs.filter !== 'none' && /invert|hue/.test(cs.filter)) return null;
+      e = e.parentElement;
+    }
+    if (!layers.length || layers[layers.length - 1][3] < 0.99) return null;
+    var base = layers.pop(); while (layers.length) base = mix(layers.pop(), base); return base;
+  }
+  function ownText(el) {
+    if (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') return true;
+    if (el.tagName === 'INPUT') return /^(text|search|email|tel|number|password|url|)$/.test((el.getAttribute('type') || '').toLowerCase());
+    for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /[A-Za-z0-9\u0900-\u0DFF₹]/.test(n.nodeValue)) return true;
+    return false;
+  }
+  function check(el) {
+    if (SKIP.test(el.tagName) || el.closest('svg')) return;
+    if (el.hasAttribute('data-baio-ink')) {   /* undo an earlier fix first, restoring any colour the page itself set */
+      var was = (el.getAttribute('data-baio-ink') || '').split('|');
+      el.style.removeProperty('color'); el.style.removeProperty('-webkit-text-fill-color');
+      if (was[0]) el.style.setProperty('color', was[0], was[1] || ''); if (was[2]) el.style.setProperty('-webkit-text-fill-color', was[2], was[3] || '');
+      el.removeAttribute('data-baio-ink');
+    }
+    if (!ownText(el)) return;
+    var cs = getComputedStyle(el), fg = rgb(cs.color);
+    if (!fg || fg[3] < 0.35 || parseFloat(cs.opacity) < 0.35) return;
+    var tf = rgb(cs.webkitTextFillColor); if (tf && tf[3] < 0.35) return;
+    var bg = behind(el); if (!bg) return;
+    var now = ratio(mix(fg, bg), bg); if (now >= MIN) return;
+    var w = ratio(WHITE, bg), k = ratio(INK, bg), pick = w >= k ? WHITE : INK;
+    if (Math.max(w, k) < now + 1) return;
+    var st = el.style; el.setAttribute('data-baio-ink', [st.getPropertyValue('color'), st.getPropertyPriority('color'), st.getPropertyValue('-webkit-text-fill-color'), st.getPropertyPriority('-webkit-text-fill-color')].join('|'));
+    el.style.setProperty('color', 'rgb(' + pick.join(',') + ')', 'important');
+    el.style.setProperty('-webkit-text-fill-color', 'rgb(' + pick.join(',') + ')', 'important');
+  }
+  function scan(top) {
+    if (!top || top.nodeType !== 1) return;
+    var list = [top].concat([].slice.call(top.getElementsByTagName('*'))), i = 0;
+    (function chunk() {
+      var end = Math.min(i + 400, list.length);
+      for (; i < end; i++) { try { check(list[i]); } catch (e) {} }
+      if (i < list.length) (window.requestIdleCallback || setTimeout)(chunk);
+    })();
+  }
+  var full = 0, added = [], addT = 0;
+  function all() { clearTimeout(full); full = setTimeout(function () { added = []; scan(document.body); }, 120); }
+  function queue(n) { added.push(n); clearTimeout(addT); addT = setTimeout(function () { var a = added; added = []; a.forEach(function (x) { if (x.isConnected) scan(x); }); }, 200); }
+  function start() {
+    all();
+    window.addEventListener('load', all);
+    /* theme switch (light / dark, BAIO Theme colours): check everything again once the new colours are in */
+    new MutationObserver(function () { setTimeout(all, 500); }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-season', 'style'] });
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        if (m.type === 'childList') m.addedNodes.forEach(function (n) { if (n.nodeType === 1) queue(n); else if (n.nodeType === 3 && m.target.nodeType === 1) queue(m.target); });
+        else if (m.target.nodeType === 1 && !m.target.hasAttribute('data-baio-ink')) queue(m.target);
+      });
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'data-theme'] });
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
