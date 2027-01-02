@@ -35,7 +35,7 @@
   }
   function build(){
     var header = document.querySelector('.app > .header'); if(!header) return;
-    /* board marks for this chapter (2026-27 blueprint, same table as the Home chapter list): total + question split */
+    /* board marks for this chapter (2026-27 blueprint, same table as the Home chapter list): total + question split, in place of the hidden "Topics & credentials" button */
     var bm = (cid.match(/^pu([12])-ch(\d+)$/) || []), q = bm.length ? (BP[bm[1]] || {})[bm[2]] : null, tg = header.querySelector('#headerDetailsToggle');
     if(q && tg && !header.querySelector('.hs-bq')){
       var M = [1, 2, 3, 5], tot = 0, out = [];
