@@ -43,7 +43,7 @@ const CFG = { chap: M.chap, kick: 'PU-I BIOLOGY · CHAPTER ' + M.n + ' · REVISI
   };
   fs.writeFileSync(path.join(OUT, 'deck.json'), JSON.stringify({ id, title: M.title, sub: M.sub, part: M.part || '', date: M.date, dateLabel: M.dateLabel, minutes: 60,
     chapter: { n: M.n, name: M.name, href: M.chap + '.html' }, desc: M.desc,
-    pptx: 'https://narendra-bio-sir.github.io/BAIO-Media/' + M.chap + '-assets/revision/' + id + '.pptx?v=1',
+    pptx: 'https://narendra-bio-sir.github.io/BAIO-Media/' + M.chap + '-assets/revision/' + id + '.pptx?v=' + (M.pptxV || 1),
     parts: PARTS.map(p => ({ n: p.n, title: p.title, from: p.from, to: p.to, mins: p.mins, slide: D.findIndex(s => s.type === 'part' && s.part === p.n) })),
     slides: D.map(s => ({ t: title(s), at: s.at, notes: notes(s) })) }, null, 1));
 })();
