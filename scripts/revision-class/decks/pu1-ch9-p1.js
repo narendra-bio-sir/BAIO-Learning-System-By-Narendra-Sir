@@ -4,7 +4,7 @@
    the board questions are from the I PUC Biology Question Bank 2026-27. */
 const { part, finish, pyq, recall, rapid } = require('../deck-util.js');
 const META = {
-  chap: 'pu1-ch9', n: 9, name: 'Biomolecules', part: 'Part 1',
+  chap: 'pu1-ch9', n: 9, name: 'Biomolecules', part: 'Part 1', pptxV: 2,
   title: 'Biomolecules · Part 1', sub: 'Chemical composition, metabolites, macromolecules and protein structure',
   date: '2027-01-02', dateLabel: 'Sat 2 Jan',
   desc: 'Part 1 of the Chapter 9 revision class: chemical composition, metabolites, macromolecules and protein structure, with NCERT figures, PYQs and question bank practice. Revision Test Part 1 follows.',

@@ -63,7 +63,7 @@ FIGS = {
    'fig-6-5': (5, (55, 286, 321, 692)),      # T.S. dicot and monocot leaf
  }),
  'pu1-ch9': ('kebo109.pdf', {
-   'fig-9-1': (3, (40, 86, 545, 684)),      # small molecular weight compounds
+   'fig-9-1': (3, (40, 86, 545, 450)),      # small molecular weight compounds: sugars, amino acids, lipids (nucleic acid part is fig-9-1n)
   'fig-9-1n': (3, (40, 453, 545, 674)),     # nitrogen bases, nucleosides, nucleotide
   'fig-9-2': (6, (48, 392, 566, 680)),      # portion of glycogen
   'fig-9-3': (8, (52, 98, 321, 416)),       # protein structure
