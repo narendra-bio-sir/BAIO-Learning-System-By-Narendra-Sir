@@ -18,10 +18,10 @@
      g = group heading. The Exam Scorer PDFs (13 Dec 2026 rebrand of the Unit Test Prep Book, same
      content) sit in a subfolder of FOLDER; the rest are directly in FOLDER. */
   var FILES = [
-    { c: 'pu2', g: 'Board Exam Scorer', t: 'II PUC', s: 'Colour · 145 pages', p: 50, id: '1fgRgLmE3SHnNO-2RPDpzfIIYzT9G5KzC' },
-    { c: 'pu2', g: 'Board Exam Scorer', t: 'II PUC', s: 'Print (black & white) · 145 pages', p: 50, id: '1pRFrwyhldxzMGwxCSp02zKFPTM8DAlKT' },
-    { c: 'pu1', g: 'Board Exam Scorer', t: 'I PUC', s: 'Colour · 192 pages', p: 50, id: '1iSUHaOto8DvhyVA-1QUrrC2HcnKNyBXp' },
-    { c: 'pu1', g: 'Board Exam Scorer', t: 'I PUC', s: 'Print (black & white) · 192 pages', p: 50, id: '1-ouDW-hCLrx-Q-Wk2v9Yy6tLf5zfOg-9' },
+    { c: 'pu2', g: 'Board Exam Scorer', t: 'II PUC', s: 'Colour · 145 pages', p: 50, id: '1DSuUoqBoJlDtX_m5xuIk2cHgQ47Zahdf' },
+    { c: 'pu2', g: 'Board Exam Scorer', t: 'II PUC', s: 'Print (black & white) · 145 pages', p: 50, id: '1NP13Xel7OAfFjnKrkTTBmAL-zFQFAR9z' },
+    { c: 'pu1', g: 'Board Exam Scorer', t: 'I PUC', s: 'Colour · 192 pages', p: 50, id: '1uuApy3qBIBARvBKJfm4lkU0qfF5z4Eum' },
+    { c: 'pu1', g: 'Board Exam Scorer', t: 'I PUC', s: 'Print (black & white) · 192 pages', p: 50, id: '12en4JYEZdFWIgN8VGWYfxWflDr5GGbOX' },
     { c: 'pu2', g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Colour · 75 pages', p: 50, id: '1lrw7tQeWEiR251L7vsDEyeTXuSomjDFi' },
     { c: 'pu2', g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Print (black & white) · 75 pages', p: 50, id: '1dIl6PCjrXpNax6VpsGdLKSJ7evrUuxQe' },
     { c: 'pu1', g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Colour · 87 pages', p: 25, id: '1u1Xcii_toybXyKlS7sIJe7x4aOte7_Lj' },
