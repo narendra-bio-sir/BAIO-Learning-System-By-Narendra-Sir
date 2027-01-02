@@ -554,6 +554,12 @@ body{background:var(--bh-bg);}
 .bh-hero svg{position:absolute;right:14px;top:22px;width:176px;height:176px;filter:drop-shadow(0 12px 18px rgba(40,0,90,.4));animation:none;}
 @keyframes bhFloat{50%{transform:translateY(-6px) rotate(4deg);}}
 @media (prefers-reduced-motion:reduce){.bh-hero svg{animation:none;}}
+/* Hero drawing stays hidden until its final art (season/festival) and position are set, so a refresh never shows
+   the default cell first or a sideways jump. bh-art is added by the fit script; the animation shows it anyway after
+   1.2 s if that script never runs. */
+.bh-hero > svg{visibility:hidden;animation:bhArtShow 0s linear 1.2s forwards;}
+.bh-hero.bh-art > svg{visibility:visible;animation:none;}
+@keyframes bhArtShow{to{visibility:visible;}}
 .bh-promo{position:relative;margin-top:14px}
 .bh-promo-track{display:flex;gap:12px;padding:0;margin-bottom:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:stretch}
 .bh-promo-track::-webkit-scrollbar{display:none}
@@ -1690,12 +1696,18 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
        its visible right edge found (faint glows ignored) and the drawing moved to match. Runs again when the theme,
        the drawing or the screen width changes. */
     (function(){
-      var seq = 0;
+      var seq = 0, FK = 'baio_hero_fit', lastW = 0;
+      function show(h){ if(h) h.classList.add('bh-art'); }
+      /* one remembered position per drawing and hero width, so the next refresh places it before it is shown */
+      function sig(h, s){ return (s.getAttribute('viewBox') || '') + '|' + s.innerHTML.length + '|' + Math.round(h.getBoundingClientRect().width) + '|' + (document.documentElement.getAttribute('data-theme') || ''); }
+      function memo(){ try{ return JSON.parse(localStorage.getItem(FK) || '{}') || {}; }catch(e){ return {}; } }
       function fit(){
         var h = document.querySelector('.bh-hero'), s = h && h.querySelector(':scope > svg');
-        if(!s) return;
+        if(!s) return show(h);
+        var key = sig(h, s), m = memo();
+        if(typeof m[key] === 'number'){ s.style.right = m[key] + 'px'; show(h); }
         var my = ++seq, S = s.getBoundingClientRect(), w = Math.round(S.width), ht = Math.round(S.height);
-        if(!w || !ht) return;
+        if(!w || !ht) return show(h);
         try{
           var c = s.cloneNode(true); c.removeAttribute('style'); c.removeAttribute('class');
           /* words in the drawing (e.g. "2027") use the page's web font, which a drawing painted as a picture cannot
@@ -1715,17 +1727,24 @@ if(!n){try{n=c(localStorage.getItem('baio_user_name'));}catch(e){}}n=n.split(' '
                 if(t.closest('defs,clipPath,mask,pattern,symbol')) return;
                 var q = t.getBoundingClientRect(); if(q.width && getComputedStyle(t).visibility !== 'hidden') edge = Math.max(edge, q.right);
               });
-              if(edge < -1e8) return;
+              if(edge < -1e8) return show(h);
               var gap = parseFloat(getComputedStyle(h).paddingLeft) || 20, cur = parseFloat(getComputedStyle(s).right) || 0;
-              s.style.right = Math.round(cur + gap - (H.right - edge)) + 'px';
+              var r = Math.round(cur + gap - (H.right - edge));
+              if(Math.abs(r - cur) > 1) s.style.right = r + 'px';
+              try{ var mm = memo(), ks = Object.keys(mm); if(ks.length > 24) mm = {}; mm[key] = Math.abs(r - cur) > 1 ? r : Math.round(cur); localStorage.setItem(FK, JSON.stringify(mm)); }catch(e){}
             }catch(e){}
+            show(h);
           };
+          img.onerror = function(){ show(h); };
           img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
         }catch(e){}
       }
       fit();
+      (function(){ var h = document.querySelector('.bh-hero'); if(h) lastW = Math.round(h.getBoundingClientRect().width); })();
       window.addEventListener('load', fit);
-      window.addEventListener('resize', function(){ var s = document.querySelector('.bh-hero > svg'); if(s) s.style.right = ''; fit(); });
+      /* phones fire resize when the address bar shows or hides (scrolling, pull to refresh): refit only when the
+         hero's width really changes, and measure from where the drawing is now so it does not jump */
+      window.addEventListener('resize', function(){ var h = document.querySelector('.bh-hero'); if(!h) return; var w = Math.round(h.getBoundingClientRect().width); if(w === lastW) return; lastW = w; fit(); });
       try{
         var svg = document.querySelector('.bh-hero > svg');
         if(svg) new MutationObserver(function(){ svg.style.right = ''; requestAnimationFrame(fit); }).observe(svg, {childList: true, attributes: true, attributeFilter: ['viewBox', 'class']});
