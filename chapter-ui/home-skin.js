@@ -4,6 +4,9 @@
   if(window.__hsDone) return; window.__hsDone = true;
   var me = document.currentScript, icon = (me && me.getAttribute('data-icon')) || '📗';
   var cid = (me && me.getAttribute('data-ch')) || '';
+  /* 2026-27 board blueprint per chapter: [1M, 2M, 3M, 5M] question counts (same as BH_BP in index.html and worksheets/index.js) */
+  var BP = {"1":{"1":[2,0,0,0],"2":[1,0,1,0],"3":[1,1,1,0],"4":[1,1,0,1],"5":[0,0,0,1],"6":[2,1,0,0],"7":[0,0,1,0],"8":[3,1,0,1],"9":[1,0,0,1],"10":[0,1,1,0],"11":[1,0,0,1],"12":[1,0,0,1],"13":[2,1,1,0],"14":[0,1,1,0],"15":[1,0,0,1],"16":[1,0,0,1],"17":[1,0,0,1],"18":[1,0,1,0],"19":[1,0,0,1]},
+            "2":{"1":[1,1,1,1],"2":[2,0,1,1],"3":[1,1,1,0],"4":[1,1,0,2],"5":[1,1,0,2],"6":[2,1,1,0],"7":[3,0,1,1],"8":[2,1,1,0],"9":[2,0,0,1],"10":[1,0,0,1],"11":[1,0,0,1],"12":[1,0,1,0],"13":[2,1,0,0]}};
   var ROOT = me && me.src ? me.src.replace(/chapter-ui\/home-skin\.js.*$/, '') : '';
   /* two kinds of chapter page: static .tab-btn[data-tab] buttons (II PUC) or a rendered tab bar with switchTab() (I PUC) */
   var RENDERED = !document.querySelector('.tab-btn[data-tab]') && typeof window.switchTab === 'function';
@@ -32,6 +35,16 @@
   }
   function build(){
     var header = document.querySelector('.app > .header'); if(!header) return;
+    /* board marks for this chapter (2026-27 blueprint, same table as the Home chapter list): total + question split, in place of the hidden "Topics & credentials" button */
+    var bm = (cid.match(/^pu([12])-ch(\d+)$/) || []), q = bm.length ? (BP[bm[1]] || {})[bm[2]] : null, tg = header.querySelector('#headerDetailsToggle');
+    if(q && tg && !header.querySelector('.hs-bq')){
+      var M = [1, 2, 3, 5], tot = 0, out = [];
+      q.forEach(function(k, i){ if(k){ tot += k * M[i]; out.push('<i class="m' + M[i] + '">' + k + ' × ' + M[i] + 'M</i>'); } });
+      var bq = document.createElement('span'); bq.className = 'hs-bq';
+      bq.setAttribute('aria-label', 'Board exam 2026-27: ' + tot + ' marks from this chapter');
+      bq.innerHTML = '<i class="tot">Board ' + tot + ' marks</i>' + out.join('');
+      tg.parentNode.insertBefore(bq, tg.nextSibling);
+    }
     if(!header.querySelector('.hs-art')){ var a = document.createElement('span'); a.className = 'hs-art'; a.setAttribute('aria-hidden', 'true'); a.textContent = icon; header.appendChild(a); }
     RENDERED = !document.querySelector('.tab-btn[data-tab]') && typeof window.switchTab === 'function';
     var app = document.querySelector('.app');
