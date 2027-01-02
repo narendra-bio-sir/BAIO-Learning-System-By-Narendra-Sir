@@ -18,14 +18,14 @@
      g = group heading. The Exam Scorer PDFs (13 Dec 2026 rebrand of the Unit Test Prep Book, same
      content) sit in a subfolder of FOLDER; the rest are directly in FOLDER. */
   var FILES = [
-    { c: 'pu2', g: 'Board Exam Scorer', t: 'II PUC', s: 'Colour · 145 pages', p: 50, id: '1fgRgLmE3SHnNO-2RPDpzfIIYzT9G5KzC' },
-    { c: 'pu2', g: 'Board Exam Scorer', t: 'II PUC', s: 'Print (black & white) · 145 pages', p: 50, id: '1pRFrwyhldxzMGwxCSp02zKFPTM8DAlKT' },
-    { c: 'pu1', g: 'Board Exam Scorer', t: 'I PUC', s: 'Colour · 182 pages', p: 50, id: '1iSUHaOto8DvhyVA-1QUrrC2HcnKNyBXp' },
-    { c: 'pu1', g: 'Board Exam Scorer', t: 'I PUC', s: 'Print (black & white) · 182 pages', p: 50, id: '1-ouDW-hCLrx-Q-Wk2v9Yy6tLf5zfOg-9' },
-    { c: 'pu2', g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Colour · 81 pages', p: 50, id: '19Swq_v1X-fRzeJUgapbG7mzqhN5XNCUS' },
-    { c: 'pu2', g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Print (black & white) · 81 pages', p: 50, id: '1x0pIctocyyAL2iNuKBxsalxGpkuruB8m' },
-    { c: 'pu1', g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Colour · 59 pages', p: 25, id: '1NWH7qq6tNCctIflKz03pTuh3tU72f0aS' },
-    { c: 'pu1', g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Print (black & white) · 59 pages', p: 25, id: '1C8K_AiD8mHfTBcxihumAXQcf9aXXnIeM' },
+    { c: 'pu2', g: 'Board Exam Scorer', t: 'II PUC', s: 'Colour · 145 pages', p: 50, id: '1DSuUoqBoJlDtX_m5xuIk2cHgQ47Zahdf' },
+    { c: 'pu2', g: 'Board Exam Scorer', t: 'II PUC', s: 'Print (black & white) · 145 pages', p: 50, id: '1NP13Xel7OAfFjnKrkTTBmAL-zFQFAR9z' },
+    { c: 'pu1', g: 'Board Exam Scorer', t: 'I PUC', s: 'Colour · 192 pages', p: 50, id: '1uuApy3qBIBARvBKJfm4lkU0qfF5z4Eum' },
+    { c: 'pu1', g: 'Board Exam Scorer', t: 'I PUC', s: 'Print (black & white) · 192 pages', p: 50, id: '12en4JYEZdFWIgN8VGWYfxWflDr5GGbOX' },
+    { c: 'pu2', g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Colour · 75 pages', p: 50, id: '1lrw7tQeWEiR251L7vsDEyeTXuSomjDFi' },
+    { c: 'pu2', g: 'Model Papers · Worked Solutions', t: 'II PUC · KSEAB Model Papers 1–5', s: 'Print (black & white) · 75 pages', p: 50, id: '1dIl6PCjrXpNax6VpsGdLKSJ7evrUuxQe' },
+    { c: 'pu1', g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Colour · 87 pages', p: 25, id: '1u1Xcii_toybXyKlS7sIJe7x4aOte7_Lj' },
+    { c: 'pu1', g: 'Model Papers · Worked Solutions', t: 'I PUC · Model Papers', s: 'Print (black & white) · 87 pages', p: 25, id: '1465x4mGyXNPlnDPJCl0SPzPtP_bQ6Il5' },
     { c: 'pu1', g: 'NEET & KCET PYQ Analysis', t: 'I PUC · PYQ Analysis', s: 'NCERT topic-wise · Colour · 150 pages', p: 100, id: '1V8Oos8RSm6qTtUSYjN26eSAW83RTHM91' },
     { c: 'pu2', g: 'NEET & KCET PYQ Analysis', t: 'II PUC · PYQ Analysis', s: 'NCERT topic-wise · Colour · 158 pages', p: 100, id: '1hS8JuFpE8OdsOyp3AokB8pHK6dUscnaA' },
     { c: 'pu2', g: 'Board PYQ Solutions', t: 'II PUC · March 2026 board paper', s: 'Solutions · 7 pages', p: 50, id: '1lYsn87bHQzUcw_9unYFrAmx8TBWDnoXd' },
